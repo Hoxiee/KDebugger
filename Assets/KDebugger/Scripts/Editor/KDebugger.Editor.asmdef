@@ -1,0 +1,20 @@
+{
+    "name": "KDebugger.Editor",
+    "rootNamespace": "Kato.KDebugger.Editor",
+    "references": [
+        "GUID:3d25ee0d05c791a48a07b166790789b9"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "KDebugger"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

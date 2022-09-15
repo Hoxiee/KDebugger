@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7afca734ba354bfe8d107f75545151bd, type: 3}
+  m_Name: Settings
+  m_EditorClassIdentifier: 
+  <AutoInitialize>k__BackingField: 1
+  <AutoGenEventSystem>k__BackingField: 1
+  <EnableExamples>k__BackingField: 1
+  <ShowVersion>k__BackingField: 1
+  <EnabledTabs>k__BackingField:
+  - {fileID: 3346168845650606461, guid: a154ae9b1bf2a024fbbe0c64ebfd3e44, type: 3}
+  - {fileID: 5513236449959502501, guid: 5d233de0fb692024fab9c2785f188a06, type: 3}
+  - {fileID: 4927523970170316982, guid: a4891095dcac46b4098b32d2517b4b1e, type: 3}
+  - {fileID: 7659466330028754947, guid: 45682de2ee2e4b94aaf58f5a6042a164, type: 3}
+  - {fileID: 7745390478842149235, guid: e74e7be1add1b92449f809018dee2c45, type: 3}
+  - {fileID: 5761112188074664618, guid: 6403a2c1497406d4698ef4f106c40077, type: 3}
+  <InfoBar>k__BackingField:
+    <Enabled>k__BackingField: 1
+    <Elements>k__BackingField:
+      Date: 1
+      Time: 1
+      Battery: 1
+      Additional: 4294967295
+  <TabSettings>k__BackingField:
+    <System>k__BackingField:
+      <DefaultSortOrder>k__BackingField: 0
+      <InfoBlocks>k__BackingField: 4294967295

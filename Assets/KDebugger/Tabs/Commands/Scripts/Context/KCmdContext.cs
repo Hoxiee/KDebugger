@@ -1,0 +1,74 @@
+﻿using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace Kato.KDebugger.Tabs.Commands.Context
+{
+    [RequireComponent(typeof(RectTransform))]
+    public sealed class KCmdContext : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    {
+        [SerializeField] private Button _button;
+        
+        public readonly Stack<KCmdParam> Params = new Stack<KCmdParam>();
+
+        private KCmdParam _cmdParamPrefab;
+        private bool _inContext;
+        
+        private void Awake()
+        {
+            _button.onClick.AddListener(ToggleContextVisibility);
+        }
+
+        private void Start()
+        {
+            Hide();
+        }
+
+        private void Update()
+        {
+            if (_inContext) return;
+        
+            var input = EventSystem.current.currentInputModule.input;
+
+            if ((input.mousePresent && input.GetMouseButton(0) || input.GetMouseButton(1)) ||
+                (input.touchSupported && input.touchCount != 0))
+            {
+                Hide();
+            }
+        }
+
+        public void OnPointerEnter(PointerEventData eventData) => _inContext = true;
+        public void OnPointerExit(PointerEventData eventData) => _inContext = false;
+
+        public KCmdParam AddParam(string paramName, Type type)
+        {
+            _cmdParamPrefab ??= Resources.Load<KCmdParam>(KTabCommandsConst.CmdParamPath);
+        
+            var param = Instantiate(_cmdParamPrefab, transform);
+
+            param.Setup(paramName, type);
+
+            Params.Push(param);
+
+            return param;
+        }
+
+        public void RemoveParam()
+        {
+            if (Params.TryPop(out var param))
+            {
+                Destroy(param.gameObject);
+            }
+        }
+
+        public void Show() => gameObject.SetActive(true);
+        public void Hide() => gameObject.SetActive(false);
+
+        private void ToggleContextVisibility()
+        {
+            gameObject.SetActive(!gameObject.activeSelf);
+        }
+    }
+}
