@@ -10,12 +10,12 @@ namespace Kato.KDebugger.Tabs.Commands.Context
     public sealed class KCmdContext : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         [SerializeField] private Button _button;
-        
+
         public readonly Stack<KCmdParam> Params = new Stack<KCmdParam>();
 
         private KCmdParam _cmdParamPrefab;
         private bool _inContext;
-        
+
         private void Awake()
         {
             _button.onClick.AddListener(ToggleContextVisibility);
