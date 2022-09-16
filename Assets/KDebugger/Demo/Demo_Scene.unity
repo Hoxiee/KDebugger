@@ -272,7 +272,7 @@ GameObject:
   - component: {fileID: 324727229}
   - component: {fileID: 324727232}
   m_Layer: 5
-  m_Name: TEMP_Button
+  m_Name: Button_OpenPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
