@@ -81,3 +81,7 @@ crashlytics-build.properties
 !*.dll
 !*.obj
 ProjectSettings/RiderScriptEditorPersistedState.asset
+
+# StompyRobot
+/[As]ssets/StompyRobot.meta
+/[As]ssets/StompyRobot/
