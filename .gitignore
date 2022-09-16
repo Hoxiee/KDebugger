@@ -83,5 +83,6 @@ crashlytics-build.properties
 ProjectSettings/RiderScriptEditorPersistedState.asset
 
 # StompyRobot
-/[As]ssets/StompyRobot.meta
-/[As]ssets/StompyRobot/
+/[As]ssets/[Ss]tompy[Rr]obot.meta
+/[As]ssets/[Ss]tompy[Rr]obot/
+/[As]ssets/[Ss]tompy[Rr]obot/*
