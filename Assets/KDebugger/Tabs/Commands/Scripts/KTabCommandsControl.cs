@@ -9,9 +9,9 @@ namespace Kato.KDebugger.Tabs.Commands
     {
         [SerializeField] private RectTransform _cmdBlocksContainer;
         
-        private KCmdBlock _cmdBlockPrefab;
+        private KCmdGroup _cmdGroupPrefab;
 
-        private readonly Dictionary<string, KCmdBlock> _blocks = new Dictionary<string, KCmdBlock>();
+        private readonly Dictionary<string, KCmdGroup> _blocks = new Dictionary<string, KCmdGroup>();
 
         public const string TabId = "kdebugger.commands";
 
@@ -37,27 +37,27 @@ namespace Kato.KDebugger.Tabs.Commands
 
         public void AddCmdEntry(KCmdEntry entry)
         {
-            var block = _blocks.ContainsKey(entry.Category)
-                ? _blocks[entry.Category]
-                : CreateCmdBlock(entry.Category);
+            var block = _blocks.ContainsKey(entry.Group)
+                ? _blocks[entry.Group]
+                : CreateCmdBlock(entry.Group);
 
             block.AddCmdEntry(entry);
         }
 
         public void RemoveCmdEntry(KCmdEntry entry)
         {
-            if (_blocks.ContainsKey(entry.Category)) return;
+            if (_blocks.ContainsKey(entry.Group)) return;
 
-            _blocks[entry.Category].RemoveCmdEntry(entry);
+            _blocks[entry.Group].RemoveCmdEntry(entry);
         }
 
-        private KCmdBlock CreateCmdBlock(string category)
+        private KCmdGroup CreateCmdBlock(string category)
         {
             if (_blocks.ContainsKey(category.ToLower())) return null;
 
-            _cmdBlockPrefab ??= Resources.Load<KCmdBlock>(KTabCommandsConst.CmdBlockPath);
+            _cmdGroupPrefab ??= Resources.Load<KCmdGroup>(KTabCommandsConst.CmdBlockPath);
 
-            var cmdBlock = Instantiate(_cmdBlockPrefab, _cmdBlocksContainer, false);
+            var cmdBlock = Instantiate(_cmdGroupPrefab, _cmdBlocksContainer, false);
 
             cmdBlock.Setup(category);
             cmdBlock.name = category.ToUpper();

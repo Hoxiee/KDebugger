@@ -6,25 +6,25 @@ namespace Kato.KDebugger.Tabs.Commands.Examples
 {
     public sealed class KActionsCmdExamples : KExample
     {
-        private const string MethodsCategory = "Example Methods";
+        private const string MethodsGroup = "Example Methods";
         private const int MethodsSortOrder = 998;
         
         public override void Initialize()
         {
             var cmdAction = 
-                KCmdEntry.FromMethod("Action", () => Debug.LogWarning("[KDebugger][Example] Action"), MethodsCategory, MethodsSortOrder);
+                KCmdEntry.FromMethod("Action", () => Debug.LogWarning("[KDebugger][Example] Action"), MethodsGroup, MethodsSortOrder);
             var cmdMethodPrivate = 
-                KCmdEntry.FromMethod("Private Method", Cmd_PrivateMethod, MethodsCategory, MethodsSortOrder);
+                KCmdEntry.FromMethod("Private Method", Cmd_PrivateMethod, MethodsGroup, MethodsSortOrder);
             var cmdMethodPrivateStatic = 
-                KCmdEntry.FromMethod("Private Static Method", Cmd_PrivateStaticMethod, MethodsCategory, MethodsSortOrder);
+                KCmdEntry.FromMethod("Private Static Method", Cmd_PrivateStaticMethod, MethodsGroup, MethodsSortOrder);
             var cmdMethodPublic =
-                KCmdEntry.FromMethod("Public Method", Cmd_PublicMethod, MethodsCategory, MethodsSortOrder);
+                KCmdEntry.FromMethod("Public Method", Cmd_PublicMethod, MethodsGroup, MethodsSortOrder);
             var cmdMethodPublicStatic =
-                KCmdEntry.FromMethod("Public Static Method", Cmd_PublicStaticMethod, MethodsCategory, MethodsSortOrder);
+                KCmdEntry.FromMethod("Public Static Method", Cmd_PublicStaticMethod, MethodsGroup, MethodsSortOrder);
             var methodReturnsValue =
-                KCmdEntry.FromMethod("Method Returns Value", this, nameof(Cmd_MethodReturnsValue), MethodsCategory, MethodsSortOrder);
+                KCmdEntry.FromMethod("Method Returns Value", this, nameof(Cmd_MethodReturnsValue), MethodsGroup, MethodsSortOrder);
             var cmdMethodAcceptParams =
-                KCmdEntry.FromMethod("Method Accept Params", this, nameof(Cmd_MethodAcceptsParams), MethodsCategory, MethodsSortOrder);
+                KCmdEntry.FromMethod("Method Accept Params", this, nameof(Cmd_MethodAcceptsParams), MethodsGroup, MethodsSortOrder);
             
             KDebug.Instance.Commands().AddCmdEntry(cmdAction);
             KDebug.Instance.Commands().AddCmdEntry(cmdMethodPrivate);

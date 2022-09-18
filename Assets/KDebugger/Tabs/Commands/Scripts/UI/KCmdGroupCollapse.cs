@@ -4,7 +4,7 @@ using UnityEngine.UI;
 namespace Kato.KDebugger.Tabs.Commands.UI
 {
     [RequireComponent(typeof(Button))]
-    public sealed class KCmdBlockCollapse : MonoBehaviour
+    public sealed class KCmdGroupCollapse : MonoBehaviour
     {
         [SerializeField] private RectTransform _content;
         [SerializeField] private RectTransform _arrow;

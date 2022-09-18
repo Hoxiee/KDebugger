@@ -201,7 +201,7 @@ GameObject:
   - component: {fileID: 9015761800826629166}
   - component: {fileID: 9015761800826629165}
   m_Layer: 0
-  m_Name: CmdBlock
+  m_Name: CmdGroup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

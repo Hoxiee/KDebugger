@@ -5,7 +5,7 @@ namespace Kato.KDebugger.Tabs.Commands.Examples
 {
     public sealed class KDataCmdExamples : KExample
     {
-        private const string DataCategory = "Example Data";
+        private const string DataGroup = "Example Data";
         private const int DataSortOrder = 999;
 
         private bool _bool = true;
@@ -123,25 +123,25 @@ namespace Kato.KDebugger.Tabs.Commands.Examples
         public override void Initialize()
         {
             var cmdDataBool = 
-                KCmdEntry.FromProperty("Bool", () => KBool, v => KBool = v, DataCategory, DataSortOrder);
+                KCmdEntry.FromProperty("Bool", () => KBool, v => KBool = v, DataGroup, DataSortOrder);
             var cmdDataByte = 
-                KCmdEntry.FromProperty("Byte", this, nameof(KByte), DataCategory, DataSortOrder);
+                KCmdEntry.FromProperty("Byte", this, nameof(KByte), DataGroup, DataSortOrder);
             var cmdDataInt = 
-                KCmdEntry.FromProperty("Int", this, nameof(KInt), DataCategory, DataSortOrder);
+                KCmdEntry.FromProperty("Int", this, nameof(KInt), DataGroup, DataSortOrder);
             var cmdDataFloat = 
-                KCmdEntry.FromProperty("Float", () => KFloat, v => KFloat = v, DataCategory, DataSortOrder);
+                KCmdEntry.FromProperty("Float", () => KFloat, v => KFloat = v, DataGroup, DataSortOrder);
             var cmdDataString = 
-                KCmdEntry.FromProperty("String", () => KString, v => KString = v, DataCategory, DataSortOrder);
+                KCmdEntry.FromProperty("String", () => KString, v => KString = v, DataGroup, DataSortOrder);
             var cmdDataVector2 = 
-                KCmdEntry.FromProperty("Vector 2", () => KVector2, v => KVector2 = v, DataCategory, DataSortOrder);
+                KCmdEntry.FromProperty("Vector 2", () => KVector2, v => KVector2 = v, DataGroup, DataSortOrder);
             var cmdDataVector3 = 
-                KCmdEntry.FromProperty("Vector 3", () => KVector3, v => KVector3 = v, DataCategory, DataSortOrder);
+                KCmdEntry.FromProperty("Vector 3", () => KVector3, v => KVector3 = v, DataGroup, DataSortOrder);
             var cmdDataVector4 = 
-                KCmdEntry.FromProperty("Vector 4", () => KVector4, v => KVector4 = v, DataCategory, DataSortOrder);
+                KCmdEntry.FromProperty("Vector 4", () => KVector4, v => KVector4 = v, DataGroup, DataSortOrder);
             var cmdColor = 
-                KCmdEntry.FromProperty("Color", () => KColor, v => KColor = v, DataCategory, DataSortOrder);
+                KCmdEntry.FromProperty("Color", () => KColor, v => KColor = v, DataGroup, DataSortOrder);
             var enumFullScreen = 
-                KCmdEntry.FromProperty("Enum", () => KEnumFullScreen, v => KEnumFullScreen = v, DataCategory, DataSortOrder);
+                KCmdEntry.FromProperty("Enum", () => KEnumFullScreen, v => KEnumFullScreen = v, DataGroup, DataSortOrder);
             
             KDebug.Instance.Commands().AddCmdEntry(cmdDataBool);
             KDebug.Instance.Commands().AddCmdEntry(cmdDataByte);

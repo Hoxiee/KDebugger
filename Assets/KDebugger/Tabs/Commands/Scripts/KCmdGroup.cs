@@ -7,12 +7,12 @@ using UnityEngine;
 namespace Kato.KDebugger.Tabs.Commands
 {
     [DisallowMultipleComponent]
-    public sealed class KCmdBlock : MonoBehaviour
+    public sealed class KCmdGroup : MonoBehaviour
     {
         [SerializeField] private TextMeshProUGUI _titleText;
         [SerializeField] private RectTransform _commandContent;
-        
-        public IList<KCmdEntry> Commands { get; private set; } = new List<KCmdEntry>();
+
+        public IList<KCmd> Commands { get; private set; } = new List<KCmd>();
 
         private KActionCmd _actionCmd;
         private KActionArgsCmd _actionParamsCmd;
@@ -25,9 +25,8 @@ namespace Kato.KDebugger.Tabs.Commands
 
         public void AddCmdEntry(KCmdEntry entry)
         {
-            if (string.IsNullOrEmpty(entry.Title)) return;
-            if (string.IsNullOrEmpty(entry.Category)) return;
-            if (Commands.Any(t => t.Title == entry.Title)) return;
+            if (string.IsNullOrEmpty(entry.Title) || string.IsNullOrEmpty(entry.Group)) return;
+            if (Commands.Any(t => t.CmdEntry.Title == entry.Title && t.CmdEntry.Group == entry.Group)) return;
 
             var cmd = entry.IsMethod
                 ? (KCmd) (entry.Method.HasParameters
@@ -37,21 +36,28 @@ namespace Kato.KDebugger.Tabs.Commands
 
             if (!cmd)
             {
-                Debug.LogError($"[KDebugger][Commands] Error when creating \"{entry.Title}\" command in \"{entry.Category}\" category");
+                Debug.LogError($"[KDebugger][Commands] Error when creating \"{entry.Title}\" command in \"{entry.Group}\" group");
                 
                 return;
             }
 
-            Commands.Add(entry);
+            Commands.Add(cmd);
         }
 
         public void RemoveCmdEntry(KCmdEntry entry)
         {
-            if (!Commands.Contains(entry)) return;
-            
-            
-            
-            Commands.Remove(entry);
+            var cmd = Commands.First(t => t.CmdEntry.Title == entry.Title && t.CmdEntry.Group == entry.Group);
+
+            if (!cmd)
+            {
+                Debug.LogError($"[KDebugger][Commands] Can't remove \"{entry.Title}\" command. Command doesn't exist");
+                
+                return;
+            }
+
+            Commands.Remove(cmd);
+
+            Destroy(cmd.gameObject);
         }
 
         private KActionCmd CreateActionCmd(KCmdEntry entry)
@@ -90,7 +96,7 @@ namespace Kato.KDebugger.Tabs.Commands
 
                 return null;
             }
-            
+
             var cmd = Instantiate(cmdObject, _commandContent, false);
             cmd.SetCmdEntry(entry);
             cmd.Bind(entry.Title, entry.Property);
