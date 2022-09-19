@@ -7,11 +7,11 @@ namespace Kato.KDebugger.Tabs.Commands
 {
     public sealed class KTabCommandsControl : KTabControl
     {
-        [SerializeField] private RectTransform _cmdBlocksContainer;
+        [SerializeField] private RectTransform _cmdGroupContainer;
         
         private KCmdGroup _cmdGroupPrefab;
 
-        private readonly Dictionary<string, KCmdGroup> _blocks = new Dictionary<string, KCmdGroup>();
+        private readonly Dictionary<string, KCmdGroup> _groups = new Dictionary<string, KCmdGroup>();
 
         public const string TabId = "kdebugger.commands";
 
@@ -21,50 +21,50 @@ namespace Kato.KDebugger.Tabs.Commands
         {
             title = title.ToLower();
 
-            if (!_blocks.ContainsKey(title)) return;
+            if (!_groups.ContainsKey(title)) return;
 
-            _blocks[title].gameObject.SetActive(true);
+            _groups[title].gameObject.SetActive(true);
         }
 
         public void HideCmdBlock(string title)
         {
             title = title.ToLower();
 
-            if (!_blocks.ContainsKey(title)) return;
+            if (!_groups.ContainsKey(title)) return;
 
-            _blocks[title].gameObject.SetActive(false);
+            _groups[title].gameObject.SetActive(false);
         }
 
         public void AddCmdEntry(KCmdEntry entry)
         {
-            var block = _blocks.ContainsKey(entry.Group)
-                ? _blocks[entry.Group]
-                : CreateCmdBlock(entry.Group);
+            var group = _groups.ContainsKey(entry.Group)
+                ? _groups[entry.Group]
+                : CreateCmdGroup(entry.Group);
 
-            block.AddCmdEntry(entry);
+            group.AddCmdEntry(entry);
         }
 
         public void RemoveCmdEntry(KCmdEntry entry)
         {
-            if (_blocks.ContainsKey(entry.Group)) return;
+            if (_groups.ContainsKey(entry.Group)) return;
 
-            _blocks[entry.Group].RemoveCmdEntry(entry);
+            _groups[entry.Group].RemoveCmdEntry(entry);
         }
 
-        private KCmdGroup CreateCmdBlock(string category)
+        private KCmdGroup CreateCmdGroup(string title)
         {
-            if (_blocks.ContainsKey(category.ToLower())) return null;
+            if (_groups.ContainsKey(title.ToLower())) return null;
 
-            _cmdGroupPrefab ??= Resources.Load<KCmdGroup>(KTabCommandsConst.CmdBlockPath);
+            _cmdGroupPrefab ??= Resources.Load<KCmdGroup>(KTabCommandsConst.CmdGroupPath);
 
-            var cmdBlock = Instantiate(_cmdGroupPrefab, _cmdBlocksContainer, false);
+            var groupObj = Instantiate(_cmdGroupPrefab, _cmdGroupContainer, false);
 
-            cmdBlock.Setup(category);
-            cmdBlock.name = category.ToUpper();
+            groupObj.Setup(title);
+            groupObj.name = title.ToUpper();
 
-            _blocks.Add(category.ToLower(), cmdBlock);
+            _groups.Add(title.ToLower(), groupObj);
 
-            return cmdBlock;
+            return groupObj;
         }
     }
 

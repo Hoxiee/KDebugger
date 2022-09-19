@@ -96,7 +96,7 @@ namespace Kato.KDebugger.Runtime
                 foreach (var type in assembly.GetTypes())
                 {
                     if (type.IsAbstract || !type.IsClass || !type.IsSubclassOf(typeof(KExample))) continue;
-                        
+
                     var example = (KExample) examplesContainer.AddComponent(type);
 
                     try

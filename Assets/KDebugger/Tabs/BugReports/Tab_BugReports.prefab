@@ -90,7 +90,7 @@ MonoBehaviour:
   <Id>k__BackingField: kdebugger.bug_reports
   <SortIndex>k__BackingField: 2
   <Title>k__BackingField: BUG REPORTS
-  <Icon>k__BackingField: {fileID: 21300000, guid: 420879c106a5f664c82b1e578d87e824, type: 3}
+  <Icon>k__BackingField: {fileID: 21300000, guid: fdffceda70e0bc74cbc9cbd02f0966b5, type: 3}
 --- !u!114 &-1047951805881880171
 MonoBehaviour:
   m_ObjectHideFlags: 0

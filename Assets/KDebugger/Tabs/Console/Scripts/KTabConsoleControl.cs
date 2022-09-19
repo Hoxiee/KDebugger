@@ -8,6 +8,11 @@ namespace Kato.KDebugger.Tabs.Console
         public const string TabId = "kdebugger.console";
 
         public override string Id => TabId;
+
+        public void AddConsoleEntry()
+        {
+            
+        }
     }
 
     public static partial class KDebugTabExtension

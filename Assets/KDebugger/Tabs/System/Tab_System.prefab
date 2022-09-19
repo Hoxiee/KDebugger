@@ -61,10 +61,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4378534215347820137}
-  - component: {fileID: 4615833944331120059}
-  - component: {fileID: 6386925259493232642}
   - component: {fileID: 9168406903966271794}
   - component: {fileID: 3548024192101829345}
+  - component: {fileID: 4615833944331120059}
+  - component: {fileID: 6386925259493232642}
   m_Layer: 0
   m_Name: Content
   m_TagString: Untagged
@@ -92,34 +92,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 1}
---- !u!222 &4615833944331120059
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4378534215347820138}
-  m_CullTransparentMesh: 1
---- !u!114 &6386925259493232642
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4378534215347820138}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7133e3bd79624dbe957c7d9c49c80e25, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &9168406903966271794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -155,6 +127,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_HorizontalFit: 0
   m_VerticalFit: 2
+--- !u!222 &4615833944331120059
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4378534215347820138}
+  m_CullTransparentMesh: 1
+--- !u!114 &6386925259493232642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4378534215347820138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7133e3bd79624dbe957c7d9c49c80e25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &4378534216751420695
 GameObject:
   m_ObjectHideFlags: 0
@@ -210,7 +210,7 @@ MonoBehaviour:
   <Id>k__BackingField: kdebugger.system
   <SortIndex>k__BackingField: 1
   <Title>k__BackingField: SYSTEM
-  <Icon>k__BackingField: {fileID: 21300000, guid: 7febd4a7060c3cd4c805b8102262d43f, type: 3}
+  <Icon>k__BackingField: {fileID: 21300000, guid: b4569e6acb8b53d48a6ac7b9f53912f2, type: 3}
 --- !u!114 &6778357329810604026
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223,7 +223,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f48ca77c2504c75ae9d206de754058a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _infoBlockPrefab: {fileID: 6708249496835057108, guid: 3f39a496c8eb05243a91980f9e6beaa4, type: 3}
   _infoBlocksContainer: {fileID: 4378534215347820137}
 --- !u!114 &1712265597397330486
 MonoBehaviour:
@@ -244,7 +243,7 @@ MonoBehaviour:
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 10
+  m_ScrollSensitivity: 15
   m_Viewport: {fileID: 1651107868019092883}
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 0}

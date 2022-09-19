@@ -54,7 +54,7 @@ MonoBehaviour:
   <Id>k__BackingField: kdebugger.widgets
   <SortIndex>k__BackingField: 5
   <Title>k__BackingField: WIDGETS
-  <Icon>k__BackingField: {fileID: 21300000, guid: b4bb0bf40210b3e418b9b0c3d308e921, type: 3}
+  <Icon>k__BackingField: {fileID: 21300000, guid: ce624f9aed9ee234ebc8de179b07a6bc, type: 3}
 --- !u!114 &3914106923392544603
 MonoBehaviour:
   m_ObjectHideFlags: 0

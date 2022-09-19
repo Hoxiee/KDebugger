@@ -55,7 +55,7 @@ MonoBehaviour:
   <Id>k__BackingField: kdebugger.commands
   <SortIndex>k__BackingField: 4
   <Title>k__BackingField: COMMANDS
-  <Icon>k__BackingField: {fileID: 21300000, guid: 79b53cb10cc8b0742a2be4d0f714338d, type: 3}
+  <Icon>k__BackingField: {fileID: 21300000, guid: 3a22194cbb7315d44833cd980ee59fd8, type: 3}
 --- !u!114 &7997902144633781980
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68,8 +68,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 998be1a7643642e5adb2ac18e551a876, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cmdBlockPrefab: {fileID: 6824799601394211948, guid: 6025eb5afd33c1f418323d1a52281efe, type: 3}
-  _cmdBlocksContainer: {fileID: 4085393563378876398}
+  _cmdGroupContainer: {fileID: 4085393563378876398}
 --- !u!114 &4927523970170316981
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -89,7 +88,7 @@ MonoBehaviour:
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 10
+  m_ScrollSensitivity: 15
   m_Viewport: {fileID: 1076003058870981087}
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 0}
@@ -163,6 +162,8 @@ GameObject:
   - component: {fileID: 4085393563378876398}
   - component: {fileID: 4085393563378876397}
   - component: {fileID: 6197359837943107383}
+  - component: {fileID: 6750032044481074672}
+  - component: {fileID: 6226461862324341885}
   m_Layer: 0
   m_Name: Content
   m_TagString: Untagged
@@ -230,3 +231,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_HorizontalFit: 0
   m_VerticalFit: 2
+--- !u!222 &6750032044481074672
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4085393563378876399}
+  m_CullTransparentMesh: 1
+--- !u!114 &6226461862324341885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4085393563378876399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7133e3bd79624dbe957c7d9c49c80e25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
