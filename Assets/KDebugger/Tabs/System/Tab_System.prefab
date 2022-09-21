@@ -105,14 +105,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Padding:
-    m_Left: 32
-    m_Right: 32
-    m_Top: 32
-    m_Bottom: 32
+    m_Left: 24
+    m_Right: 24
+    m_Top: 24
+    m_Bottom: 24
   m_ChildAlignment: 0
   ChildForceExpandHeight: 1
   ChildForceExpandWidth: 1
-  Spacing: 32
+  Spacing: 24
 --- !u!114 &3548024192101829345
 MonoBehaviour:
   m_ObjectHideFlags: 0

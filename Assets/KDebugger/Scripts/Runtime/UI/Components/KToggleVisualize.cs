@@ -18,6 +18,8 @@ namespace Kato.KDebugger.Runtime.UI.Components
         {
             _toggle = GetComponent<Toggle>();
 
+            UpdateDisplay(_toggle.isOn);
+            
             if (_subscribe)
             {
                 _toggle.onValueChanged.AddListener(UpdateDisplay);
@@ -26,6 +28,8 @@ namespace Kato.KDebugger.Runtime.UI.Components
 
         public void UpdateDisplay(bool isOn)
         {
+            if (!_onDisplay || !_offDisplay) return;
+            
             _onDisplay.SetActive(isOn);
             _offDisplay.SetActive(!isOn);
         }
