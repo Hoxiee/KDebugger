@@ -143,16 +143,16 @@ namespace Kato.KDebugger.Tabs.Commands.Examples
             var enumFullScreen = 
                 KCmdEntry.FromProperty("Enum", () => KEnumFullScreen, v => KEnumFullScreen = v, DataGroup, DataSortOrder);
             
-            KDebug.Instance.Commands().AddCmdEntry(cmdDataBool);
-            KDebug.Instance.Commands().AddCmdEntry(cmdDataByte);
-            KDebug.Instance.Commands().AddCmdEntry(cmdDataInt);
-            KDebug.Instance.Commands().AddCmdEntry(cmdDataFloat);
-            KDebug.Instance.Commands().AddCmdEntry(cmdDataString);
-            KDebug.Instance.Commands().AddCmdEntry(cmdDataVector2);
-            KDebug.Instance.Commands().AddCmdEntry(cmdDataVector3);
-            KDebug.Instance.Commands().AddCmdEntry(cmdDataVector4);
-            KDebug.Instance.Commands().AddCmdEntry(cmdColor);
-            KDebug.Instance.Commands().AddCmdEntry(enumFullScreen);
+            KDebug.Instance.GetCommands().AddCmdEntry(cmdDataBool);
+            KDebug.Instance.GetCommands().AddCmdEntry(cmdDataByte);
+            KDebug.Instance.GetCommands().AddCmdEntry(cmdDataInt);
+            KDebug.Instance.GetCommands().AddCmdEntry(cmdDataFloat);
+            KDebug.Instance.GetCommands().AddCmdEntry(cmdDataString);
+            KDebug.Instance.GetCommands().AddCmdEntry(cmdDataVector2);
+            KDebug.Instance.GetCommands().AddCmdEntry(cmdDataVector3);
+            KDebug.Instance.GetCommands().AddCmdEntry(cmdDataVector4);
+            KDebug.Instance.GetCommands().AddCmdEntry(cmdColor);
+            KDebug.Instance.GetCommands().AddCmdEntry(enumFullScreen);
         }
         
         private static void OnValueUpdated(string title, object value)

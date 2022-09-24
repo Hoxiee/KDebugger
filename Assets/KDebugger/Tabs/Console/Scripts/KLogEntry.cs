@@ -2,17 +2,24 @@
 
 namespace Kato.KDebugger.Tabs.Console
 {
-    public readonly struct KLogEntry
+    public class KLogEntry
     {
         public readonly LogType LogType;
         public readonly string Message;
         public readonly string StackTrace;
 
-        public KLogEntry(LogType logType, string message, string stackTrace)
+        public int Count { get; private set; }
+
+        public KLogEntry(LogType logType, string message, string stackTrace, int count = 1)
         {
             LogType = logType;
             Message = message;
             StackTrace = stackTrace;
+            Count = count > 1 ? count : 1;
         }
+
+        public void Increase(int amount = 1) => Count += amount;
+
+        public void Reset() => Count = 0;
     }
 }

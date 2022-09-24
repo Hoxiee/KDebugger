@@ -13,10 +13,14 @@ namespace Kato.KDebugger.Tabs.System
 {
     public sealed class KTabSystemControl : KTabControl
     {
+        [field: SerializeField]
+        public TabSettings Settings { get; private set; } = new TabSettings();
+
+        [Space]
         [SerializeField] private RectTransform _infoBlocksContainer;
 
         private KInfoBlock _infoBlockPrefab;
-        
+
         private readonly Dictionary<string, KInfoBlock> _blocks = new Dictionary<string, KInfoBlock>();
 
         public const string TabId = "kdebugger.system";
@@ -70,7 +74,7 @@ namespace Kato.KDebugger.Tabs.System
 
         private void AddDefaultInfoBlocks()
         {
-            if (KSettings.Instance.TabSettings.System.InfoBlocks == DefaultInfoBlocks.None) return;
+            if (Settings.InfoBlocks == DefaultInfoBlocks.None) return;
 
 #if ENABLE_IL2CPP
             const bool il2CPP = true;
@@ -78,7 +82,7 @@ namespace Kato.KDebugger.Tabs.System
             const bool il2CPP = false;
 #endif
 
-            if (KSettings.Instance.TabSettings.System.InfoBlocks.HasFlag(DefaultInfoBlocks.System))
+            if (Settings.InfoBlocks.HasFlag(DefaultInfoBlocks.System))
             {
                 AddInfoBlock("System", new[]
                 {
@@ -86,10 +90,10 @@ namespace Kato.KDebugger.Tabs.System
                     KInfoEntry.Field("Device Name", SystemInfo.deviceName),
                     KInfoEntry.Field("Device Type", SystemInfo.deviceType),
                     KInfoEntry.Field("Device Model", SystemInfo.deviceModel),
-                }, KSettings.Instance.TabSettings.System.DefaultSortOrder);
+                }, Settings.DefaultSortOrder);
             }
 
-            if (KSettings.Instance.TabSettings.System.InfoBlocks.HasFlag(DefaultInfoBlocks.Memory))
+            if (Settings.InfoBlocks.HasFlag(DefaultInfoBlocks.Memory))
             {
                 AddInfoBlock("Memory", new[]
                 {
@@ -100,20 +104,20 @@ namespace Kato.KDebugger.Tabs.System
                     KInfoEntry.Field("Allocated",
                         () => $"{(Profiler.GetTotalAllocatedMemoryLong() / 1048576D).ToString("0.00")} MB"),
                     KInfoEntry.Field("Mono", () => $"{(Profiler.GetMonoUsedSizeLong() / 1048576D).ToString("0.00")} MB"),
-                }, KSettings.Instance.TabSettings.System.DefaultSortOrder, 0.5f);
+                }, Settings.DefaultSortOrder, 0.5f);
             }
 
-            if (KSettings.Instance.TabSettings.System.InfoBlocks.HasFlag(DefaultInfoBlocks.CPU))
+            if (Settings.InfoBlocks.HasFlag(DefaultInfoBlocks.CPU))
             {
                 AddInfoBlock("CPU", new[]
                 {
                     KInfoEntry.Field("CPU Type", SystemInfo.processorType),
                     KInfoEntry.Field("CPU Count", SystemInfo.processorCount),
                     KInfoEntry.Field("CPU Frequency", $"{SystemInfo.processorFrequency}MHz"),
-                }, KSettings.Instance.TabSettings.System.DefaultSortOrder);
+                }, Settings.DefaultSortOrder);
             }
 
-            if (KSettings.Instance.TabSettings.System.InfoBlocks.HasFlag(DefaultInfoBlocks.GPU))
+            if (Settings.InfoBlocks.HasFlag(DefaultInfoBlocks.GPU))
             {
                 AddInfoBlock("GPU", new[]
                 {
@@ -121,11 +125,11 @@ namespace Kato.KDebugger.Tabs.System
                     KInfoEntry.Field("Device Vendor", SystemInfo.graphicsDeviceVendor),
                     KInfoEntry.Field("Device Version", SystemInfo.graphicsDeviceVersion),
                     KInfoEntry.Field("Graphics Memory", KSizeFormatter.FromMegabytes(SystemInfo.graphicsMemorySize)),
-                }, KSettings.Instance.TabSettings.System.DefaultSortOrder);
+                }, Settings.DefaultSortOrder);
             }
 
 #if UNITY_STANDALONE
-            if (KSettings.Instance.TabSettings.System.InfoBlocks.HasFlag(DefaultInfoBlocks.Storage))
+            if (Settings.InfoBlocks.HasFlag(DefaultInfoBlocks.Storage))
             {
                 var storageEntries = new List<KInfoEntry>();
 
@@ -140,11 +144,11 @@ namespace Kato.KDebugger.Tabs.System
                     storageEntries.Add(KInfoEntry.Field("  Free", KSizeFormatter.FromBytes(drive.TotalFreeSpace)));
                 }
 
-                AddInfoBlock("Storage", storageEntries, KSettings.Instance.TabSettings.System.DefaultSortOrder, 300f);
+                AddInfoBlock("Storage", storageEntries, Settings.DefaultSortOrder, 300f);
             }
 #endif
 
-            if (KSettings.Instance.TabSettings.System.InfoBlocks.HasFlag(DefaultInfoBlocks.Battery))
+            if (Settings.InfoBlocks.HasFlag(DefaultInfoBlocks.Battery))
             {
                 if (SystemInfo.batteryStatus != BatteryStatus.Unknown)
                 {
@@ -152,11 +156,11 @@ namespace Kato.KDebugger.Tabs.System
                     {
                         KInfoEntry.Field("Status", () => SystemInfo.batteryStatus),
                         KInfoEntry.Field("Charge", () => $"{((byte) (SystemInfo.batteryLevel * 100)).ToString()}%"),
-                    }, KSettings.Instance.TabSettings.System.DefaultSortOrder, 10f);
+                    }, Settings.DefaultSortOrder, 10f);
                 }
             }
 
-            if (KSettings.Instance.TabSettings.System.InfoBlocks.HasFlag(DefaultInfoBlocks.Display))
+            if (Settings.InfoBlocks.HasFlag(DefaultInfoBlocks.Display))
             {
                 AddInfoBlock("Display", new[]
                 {
@@ -165,10 +169,10 @@ namespace Kato.KDebugger.Tabs.System
                     KInfoEntry.Field("Fullscreen Mode", () => Screen.fullScreenMode),
                     KInfoEntry.Field("Fullscreen", () => Screen.fullScreen),
                     KInfoEntry.Field("Orientation", () => Screen.orientation),
-                }, KSettings.Instance.TabSettings.System.DefaultSortOrder, 10f);
+                }, Settings.DefaultSortOrder, 10f);
             }
 
-            if (KSettings.Instance.TabSettings.System.InfoBlocks.HasFlag(DefaultInfoBlocks.Runtime))
+            if (Settings.InfoBlocks.HasFlag(DefaultInfoBlocks.Runtime))
             {
                 AddInfoBlock("Runtime", new[]
                 {
@@ -187,21 +191,21 @@ namespace Kato.KDebugger.Tabs.System
 
                         return $"{QualitySettings.names[quality]} ({quality.ToString()})";
                     })
-                }, KSettings.Instance.TabSettings.System.DefaultSortOrder, 0.2f);
+                }, Settings.DefaultSortOrder, 0.2f);
             }
 
 #if UNITY_IOS
-            if (KSettings.Instance.TabSettings.System.EnabledInfoBlocks.HasFlag(DefaultInfoBlocks.IOS))
+            if (Settings.EnabledInfoBlocks.HasFlag(DefaultInfoBlocks.IOS))
             {
                 AddInfoBlock("iOS", new[]
                 {
                     KInfoEntry.Create("Generation", UnityEngine.iOS.Device.generation),
                     KInfoEntry.Create("Ad Tracking", UnityEngine.iOS.Device.advertisingTrackingEnabled),
-                }, KSettings.Instance.TabSettings.System.DefaultSortOrder);
+                }, Settings.DefaultSortOrder);
             }
 #endif
 
-            if (KSettings.Instance.TabSettings.System.InfoBlocks.HasFlag(DefaultInfoBlocks.Unity))
+            if (Settings.InfoBlocks.HasFlag(DefaultInfoBlocks.Unity))
             {
                 AddInfoBlock("Unity", new[]
                 {
@@ -215,10 +219,10 @@ namespace Kato.KDebugger.Tabs.System
                     KInfoEntry.Field("Application Version", Application.version),
                     KInfoEntry.Field("Unity Version", Application.unityVersion),
                     KInfoEntry.Field("KDebugger Version", VersionInfo.Version),
-                }, KSettings.Instance.TabSettings.System.DefaultSortOrder);
+                }, Settings.DefaultSortOrder);
             }
 
-            if (KSettings.Instance.TabSettings.System.InfoBlocks.HasFlag(DefaultInfoBlocks.Features))
+            if (Settings.InfoBlocks.HasFlag(DefaultInfoBlocks.Features))
             {
                 AddInfoBlock("Features", new[]
                 {
@@ -227,10 +231,10 @@ namespace Kato.KDebugger.Tabs.System
                     KInfoEntry.Field("Location", SystemInfo.supportsLocationService),
                     KInfoEntry.Field("Gyroscope", SystemInfo.supportsGyroscope),
                     KInfoEntry.Field("Vibration", SystemInfo.supportsVibration),
-                }, KSettings.Instance.TabSettings.System.DefaultSortOrder);
+                }, Settings.DefaultSortOrder);
             }
 
-            if (KSettings.Instance.TabSettings.System.InfoBlocks.HasFlag(DefaultInfoBlocks.GraphicsFeatures))
+            if (Settings.InfoBlocks.HasFlag(DefaultInfoBlocks.GraphicsFeatures))
             {
                 AddInfoBlock("Graphics Features", new[]
                 {
@@ -257,7 +261,7 @@ namespace Kato.KDebugger.Tabs.System
                     KInfoEntry.Field("Multisampled Textures", SystemInfo.supportsMultisampledTextures),
                     KInfoEntry.Field("Texture Wrap Mirror Once", SystemInfo.supportsTextureWrapMirrorOnce),
                     KInfoEntry.Field("Reversed Z Buffer", SystemInfo.usesReversedZBuffer)
-                }, KSettings.Instance.TabSettings.System.DefaultSortOrder);
+                }, Settings.DefaultSortOrder);
             }
         }
 
@@ -271,6 +275,16 @@ namespace Kato.KDebugger.Tabs.System
             {
                 blocks[i].transform.SetSiblingIndex(i);
             }
+        }
+
+        [Serializable]
+        public class TabSettings
+        {
+            [field: SerializeField]
+            public int DefaultSortOrder { get; private set; } = 99;
+
+            [field: SerializeField]
+            public DefaultInfoBlocks InfoBlocks { get; private set; }
         }
 
         [Flags]
@@ -295,7 +309,7 @@ namespace Kato.KDebugger.Tabs.System
 
     public static partial class KDebugExtension
     {
-        public static KTabSystemControl System(this KDebug debug)
+        public static KTabSystemControl GetSystem(this KDebug debug)
         {
             return debug.GetTabControl<KTabSystemControl>(KTabSystemControl.TabId);
         }

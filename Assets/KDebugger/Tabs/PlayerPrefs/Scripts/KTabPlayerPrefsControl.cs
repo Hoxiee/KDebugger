@@ -12,7 +12,7 @@ namespace Kato.KDebugger.Tabs.PlayerPrefs
 
     public static partial class KDebugTabExtension
     {
-        public static KTabPlayerPrefsControl PlayerPrefs(this KDebug debug)
+        public static KTabPlayerPrefsControl GetPlayerPrefs(this KDebug debug)
         {
             return debug.GetTabControl<KTabPlayerPrefsControl>(KTabPlayerPrefsControl.TabId);
         }

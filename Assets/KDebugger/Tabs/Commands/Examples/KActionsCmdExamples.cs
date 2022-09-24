@@ -26,15 +26,15 @@ namespace Kato.KDebugger.Tabs.Commands.Examples
             var cmdMethodAcceptParams =
                 KCmdEntry.FromMethod("Method Accept Params", this, nameof(Cmd_MethodAcceptsParams), MethodsGroup, MethodsSortOrder);
             
-            KDebug.Instance.Commands().AddCmdEntry(cmdAction);
-            KDebug.Instance.Commands().AddCmdEntry(cmdMethodPrivate);
-            KDebug.Instance.Commands().AddCmdEntry(cmdMethodPrivateStatic);
-            KDebug.Instance.Commands().AddCmdEntry(cmdMethodPublic);
-            KDebug.Instance.Commands().AddCmdEntry(cmdMethodPublicStatic);
-            KDebug.Instance.Commands().AddCmdEntry(methodReturnsValue);
-            KDebug.Instance.Commands().AddCmdEntry(cmdMethodAcceptParams);
+            KDebug.Instance.GetCommands().AddCmdEntry(cmdAction);
+            KDebug.Instance.GetCommands().AddCmdEntry(cmdMethodPrivate);
+            KDebug.Instance.GetCommands().AddCmdEntry(cmdMethodPrivateStatic);
+            KDebug.Instance.GetCommands().AddCmdEntry(cmdMethodPublic);
+            KDebug.Instance.GetCommands().AddCmdEntry(cmdMethodPublicStatic);
+            KDebug.Instance.GetCommands().AddCmdEntry(methodReturnsValue);
+            KDebug.Instance.GetCommands().AddCmdEntry(cmdMethodAcceptParams);
         }
-        
+
         private void Cmd_PrivateMethod()
         {
             Debug.LogWarning($"[KDebugger][Example] Private Method");
@@ -52,7 +52,7 @@ namespace Kato.KDebugger.Tabs.Commands.Examples
 
         public static void Cmd_PublicStaticMethod()
         {
-            Debug.LogWarning($"[KDebugger][Example] Public Static Test Method");
+            Debug.LogWarning($"[KDebugger][Example] Public Static Method");
         }
 
         private string Cmd_MethodReturnsValue()

@@ -7,7 +7,7 @@ namespace Kato.KDebugger.Runtime.DebugPanel.TabSystem
     public abstract class KTabControl : MonoBehaviour
     {
         public abstract string Id { get; }
-        
+
         private KTab _tab;
         
         protected KTab Tab

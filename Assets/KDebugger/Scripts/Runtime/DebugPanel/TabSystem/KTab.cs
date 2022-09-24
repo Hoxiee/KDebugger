@@ -14,8 +14,12 @@ namespace Kato.KDebugger.Runtime.DebugPanel.TabSystem
         [field: SerializeField] public Sprite Icon { get; private set; } = null;
 
         public KTabButton AttachedButton { get; private set; }
+        public KTabControl TabControl { get; private set; }
 
-        public KTabControl TabControl => TryGetComponent<KTabControl>(out var control) ? control : null;
+        private void Awake()
+        {
+            TabControl = GetComponent<KTabControl>();
+        }
 
         public T GetTabControl<T>() where T : KTabControl
         {

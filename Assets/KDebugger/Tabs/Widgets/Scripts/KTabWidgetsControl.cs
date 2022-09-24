@@ -12,7 +12,7 @@ namespace Kato.KDebugger.Tabs.Widgets
 
     public static partial class KDebugTabExtension
     {
-        public static KTabWidgetsControl Widgets(this KDebug debug)
+        public static KTabWidgetsControl GetWidgets(this KDebug debug)
         {
             return debug.GetTabControl<KTabWidgetsControl>(KTabWidgetsControl.TabId);
         }

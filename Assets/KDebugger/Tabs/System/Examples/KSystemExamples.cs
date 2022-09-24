@@ -9,7 +9,7 @@ namespace Kato.KDebugger.Tabs.System.Examples
     {
         public override void Initialize()
         {
-            KDebug.Instance.System().AddInfoBlock("Example", new List<KInfoEntry>
+            KDebug.Instance.GetSystem().AddInfoBlock("Example", new List<KInfoEntry>
             {
                 KInfoEntry.Label("Label"),
                 KInfoEntry.Space(),

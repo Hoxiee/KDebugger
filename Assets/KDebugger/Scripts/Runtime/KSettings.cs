@@ -1,7 +1,6 @@
 ﻿using System;
 using Kato.KDebugger.Runtime.DebugPanel.TabSystem;
 using Kato.KDebugger.Runtime.DebugPanel.UI;
-using Kato.KDebugger.Tabs.System;
 using UnityEngine;
 
 namespace Kato.KDebugger.Runtime
@@ -10,6 +9,9 @@ namespace Kato.KDebugger.Runtime
     public sealed class KSettings : ScriptableObject
     {
         public static KSettings Instance => GetOrCreateInstance();
+
+        [field: SerializeField]
+        public bool UseThisSettingsProfile { get; private set; }
 
         [field: SerializeField]
         public bool AutoInitialize { get; private set; } = true;
@@ -24,13 +26,12 @@ namespace Kato.KDebugger.Runtime
         public bool ShowVersion { get; private set; } = true;
 
         [field: SerializeField]
-        public KTab[] EnabledTabs { get; private set; } = new KTab[0];
+        public KTab[] EnabledTabs { get; private set; } = {};
 
         [field: SerializeField]
         public InfoBarSettings InfoBar { get; private set; } = new InfoBarSettings();
 
-        [field: SerializeField]
-        public DefaultTabSettings TabSettings { get; private set; } = new DefaultTabSettings();
+        private void Awake() => GetOrCreateInstance();
 
         private static KSettings GetOrCreateInstance()
         {
@@ -39,6 +40,7 @@ namespace Kato.KDebugger.Runtime
             if (instance == null)
             {
                 instance = CreateInstance<KSettings>();
+                instance.name = "Default Settings";
             }
 
             return instance;
@@ -61,23 +63,6 @@ namespace Kato.KDebugger.Runtime
                 public bool Battery = true;
 
                 public KDebugPanelInfoBar.AdditionalInfoBarElements Additional;
-            }
-        }
-
-        [Serializable]
-        public class DefaultTabSettings
-        {
-            [field: SerializeField]
-            public SystemTab System { get; private set; } = new SystemTab();
-            
-            [Serializable]
-            public class SystemTab
-            {
-                [field: SerializeField]
-                public int DefaultSortOrder { get; private set; } = 99;
-                
-                [field: SerializeField]
-                public KTabSystemControl.DefaultInfoBlocks InfoBlocks { get; private set; }
             }
         }
     }

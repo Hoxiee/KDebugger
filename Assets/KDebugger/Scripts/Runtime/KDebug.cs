@@ -16,16 +16,11 @@ namespace Kato.KDebugger.Runtime
         {
             get
             {
-                if (!Initialized)
-                {
-                    Initialize();
-                }
+                TryInitialize();
 
                 return _instance;
             }
         }
-
-        public static bool Initialized => _instance != null;
 
         public Transform Container { get; }
         public KDebugPanel DebugPanel { get; private set; }
@@ -34,18 +29,17 @@ namespace Kato.KDebugger.Runtime
         {
             Container = new GameObject("[KDebugger]").transform;
 
-            Initialize_DebugPanel();
-            Initialize_EventSystem();
-
             Object.DontDestroyOnLoad(Container.gameObject);
         }
 
-        public static void Initialize()
+        public static void TryInitialize()
         {
-            if (Initialized) return;
+            if (_instance != null) return;
 
             _instance = new KDebug();
             
+            _instance.Initialize_DebugPanel();
+            _instance.Initialize_EventSystem();
             _instance.Initialize_Examples();
         }
 
@@ -114,9 +108,9 @@ namespace Kato.KDebugger.Runtime
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void AutoInitializeDebugPanel()
         {
-            if (KSettings.Instance.AutoInitialize && !Initialized)
+            if (KSettings.Instance.AutoInitialize)
             {
-                Initialize();
+                TryInitialize();
             }
         }
     }

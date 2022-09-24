@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Kato.KDebugger.Runtime;
 using Kato.KDebugger.Runtime.DebugPanel.TabSystem;
 using UnityEngine;
@@ -7,6 +8,10 @@ namespace Kato.KDebugger.Tabs.Commands
 {
     public sealed class KTabCommandsControl : KTabControl
     {
+        [field: SerializeField]
+        public TabSettings Settings { get; private set; } = new TabSettings();
+        
+        [Space]
         [SerializeField] private RectTransform _cmdGroupContainer;
         
         private KCmdGroup _cmdGroupPrefab;
@@ -66,11 +71,17 @@ namespace Kato.KDebugger.Tabs.Commands
 
             return groupObj;
         }
+        
+        [Serializable]
+        public class TabSettings
+        {
+            
+        }
     }
 
     public static partial class KDebugExtension
     {
-        public static KTabCommandsControl Commands(this KDebug debug)
+        public static KTabCommandsControl GetCommands(this KDebug debug)
         {
             return debug.GetTabControl<KTabCommandsControl>(KTabCommandsControl.TabId);
         }

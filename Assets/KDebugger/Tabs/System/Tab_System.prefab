@@ -223,6 +223,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f48ca77c2504c75ae9d206de754058a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <Settings>k__BackingField:
+    <DefaultSortOrder>k__BackingField: 99
+    <InfoBlocks>k__BackingField: 4294967295
   _infoBlocksContainer: {fileID: 4378534215347820137}
 --- !u!114 &1712265597397330486
 MonoBehaviour:

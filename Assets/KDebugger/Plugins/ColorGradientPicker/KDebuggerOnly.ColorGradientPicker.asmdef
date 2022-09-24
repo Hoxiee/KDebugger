@@ -1,0 +1,16 @@
+{
+    "name": "KDebuggerOnly.ColorGradientPicker",
+    "rootNamespace": "",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "KDebugger"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

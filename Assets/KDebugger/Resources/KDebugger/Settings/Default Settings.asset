@@ -10,8 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7afca734ba354bfe8d107f75545151bd, type: 3}
-  m_Name: Settings
+  m_Name: Default Settings
   m_EditorClassIdentifier: 
+  <UseThisSettingsProfile>k__BackingField: 0
   <AutoInitialize>k__BackingField: 1
   <AutoGenEventSystem>k__BackingField: 1
   <EnableExamples>k__BackingField: 1
@@ -30,7 +31,3 @@ MonoBehaviour:
       Time: 1
       Battery: 1
       Additional: 4294967295
-  <TabSettings>k__BackingField:
-    <System>k__BackingField:
-      <DefaultSortOrder>k__BackingField: 0
-      <InfoBlocks>k__BackingField: 4294967295

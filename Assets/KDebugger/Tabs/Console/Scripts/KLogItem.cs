@@ -1,11 +1,13 @@
-﻿using TMPro;
+﻿using Kato.KDebugger.Runtime;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using VirtualList;
 
 namespace Kato.KDebugger.Tabs.Console
 {
     [DisallowMultipleComponent]
-    public sealed class KLogItem : MonoBehaviour
+    public sealed class KLogItem : MonoBehaviour, IViewFor<KLogEntry>
     {
         [SerializeField] private Image _typeIcon;
         [SerializeField] private TextMeshProUGUI _messageText;
@@ -17,25 +19,31 @@ namespace Kato.KDebugger.Tabs.Console
         [SerializeField] private Sprite _errorIcon;
 
         public KLogEntry LogEntry { get; private set; }
-
-        public void Setup(KLogEntry logEntry)
+        
+        public void Set(KLogEntry value)
         {
-            LogEntry = logEntry;
-
-            switch (logEntry.LogType)
+            LogEntry = value;
+        
+            switch (value.LogType)
             {
-                case LogType.Log:
-                    _typeIcon.sprite = _infoIcon;
+                case LogType.Assert:
+                case LogType.Exception:
+                case LogType.Error:
+                    _typeIcon.sprite = _errorIcon;
                     break;
                 case LogType.Warning:
                     _typeIcon.sprite = _warnIcon;
                     break;
-                default:
-                    _typeIcon.sprite = _errorIcon;
+                case LogType.Log:
+                    _typeIcon.sprite = _infoIcon;
                     break;
             }
 
-            _messageText.SetText(logEntry.Message);
+            _messageText.SetText(value.Message);
+
+            _countText.SetText(value.Count > 1 ? value.Count.ToString() : "");
+
+            _messageText.richText = KDebug.Instance.GetConsole().Settings.RichTextEnabled;
         }
     }
 }

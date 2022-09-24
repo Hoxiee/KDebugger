@@ -4,9 +4,8 @@
     {
         #region General
         
-        internal const string SettingsPath = "KDebugger/Settings";
+        internal const string SettingsPath = "KDebugger/Settings/Default Settings";
         internal const string DebugPanelPath = "KDebugger/DebugPanel";
-        internal const string ExamplesPath = "KDebugger/Examples";
 
         internal const string InfoBarLabelColor = "#9A9A9A";
 
