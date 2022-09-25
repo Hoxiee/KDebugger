@@ -19,7 +19,8 @@ namespace Kato.KDebugger.Tabs.Console
         }
 
         public void Increase(int amount = 1) => Count += amount;
+        public void Decrease(int amount = 1) => Count -= amount;
 
-        public void Reset() => Count = 0;
+        public void Reset() => Count = 1;
     }
 }
