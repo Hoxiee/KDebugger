@@ -109,7 +109,7 @@ namespace Kato.KDebugger.Tabs.Console
 
         private void AddNewOrAdjustCountLog(KLogEntry log)
         {
-            var prevLog = _visibleLogEntries.Size > 0 ? _visibleLogEntries.Back() : default;
+            var prevLog = _visibleLogEntries.Size > 0 ? _visibleLogEntries.Back() : null;
 
             if (_collapseToggle.isOn && prevLog != null &&
                 log.LogType == prevLog.LogType && 
