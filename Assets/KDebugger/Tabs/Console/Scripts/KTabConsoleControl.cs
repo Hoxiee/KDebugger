@@ -60,12 +60,12 @@ namespace Kato.KDebugger.Tabs.Console
             _logWarnToggle.onValueChanged.AddListener(FullRefresh);
             _logErrorToggle.onValueChanged.AddListener(FullRefresh);
 
-            Application.logMessageReceived += LogMessageReceived;
+            Application.logMessageReceived += AddLog;
         }
 
         private void OnDestroy()
         {
-            Application.logMessageReceived -= LogMessageReceived;
+            Application.logMessageReceived -= AddLog;
         }
 
         public void Clear()
@@ -74,34 +74,23 @@ namespace Kato.KDebugger.Tabs.Console
 
             _allLogEntries.Clear();
 
-            Refresh();
+            RefreshLogCounters();
         }
 
-        private void ClearVisibleLogs(bool clearLayout = true)
+        private void AddLog(string condition, string stacktrace, LogType type)
         {
-            InfoCount = 0;
-            WarnCount = 0;
-            ErrorCount = 0;
-
-            _visibleLogEntries.Clear();
-            
-            if (clearLayout) _virtualLayout.Clear();
-        }
-
-        private void AddLogEntry(LogType type, string message, string stackTrace)
-        {
-            var log = new KLogEntry(type, message, stackTrace);
+            var log = new KLogEntry(type, condition, stacktrace);
 
             _allLogEntries.PushBack(log);
 
-            AddLogEntryIfCategoryEnabled(log);
+            AddLogIfCategoryEnabled(log);
 
             _virtualLayout.SetSource(new SimpleSource<KLogEntry, KLogItem>(_visibleLogEntries.ToArray()));
 
-            Refresh();
+            RefreshLogCounters();
         }
-        
-        private void AddLogEntryIfCategoryEnabled(KLogEntry log)
+
+        private void AddLogIfCategoryEnabled(KLogEntry log)
         {
             switch (log.LogType)
             {
@@ -109,21 +98,20 @@ namespace Kato.KDebugger.Tabs.Console
                 case LogType.Warning when _logWarnToggle.isOn:
                 case LogType.Assert or LogType.Exception or LogType.Error when _logErrorToggle.isOn:
                 {
-                    AdjustCountOrAddNewLog(log);
+                    AddNewOrAdjustCountLog(log);
 
                     break;
                 }
             }
             
-            AdjustLogsCounter(log.LogType, 1);
+            AdjustLogCounter(log.LogType, 1);
         }
-        
-        private void AdjustCountOrAddNewLog(KLogEntry log)
+
+        private void AddNewOrAdjustCountLog(KLogEntry log)
         {
             var prevLog = _visibleLogEntries.Size > 0 ? _visibleLogEntries.Back() : default;
 
-            if (_collapseToggle.isOn && 
-                prevLog != null &&
+            if (_collapseToggle.isOn && prevLog != null &&
                 log.LogType == prevLog.LogType && 
                 log.Message == prevLog.Message && 
                 log.StackTrace == prevLog.StackTrace)
@@ -136,7 +124,7 @@ namespace Kato.KDebugger.Tabs.Console
             _visibleLogEntries.PushBack(log);
         }
 
-        private void AdjustLogsCounter(LogType type, int amount)
+        private void AdjustLogCounter(LogType type, int amount)
         {
             switch (type)
             {
@@ -154,6 +142,13 @@ namespace Kato.KDebugger.Tabs.Console
             }
         }
 
+        private void RefreshLogCounters()
+        {
+            _logInfoToggleText.SetText(InfoCount.ToString());
+            _logWarnToggleText.SetText(WarnCount.ToString());
+            _logErrorToggleText.SetText(ErrorCount.ToString());
+        }
+
         private void FullRefresh()
         {
             ClearVisibleLogs();
@@ -164,7 +159,7 @@ namespace Kato.KDebugger.Tabs.Console
             {
                 log.Reset();
                 
-                AddLogEntryIfCategoryEnabled(log);
+                AddLogIfCategoryEnabled(log);
             }
 
             _virtualLayout.SetSource(new SimpleSource<KLogEntry, KLogItem>(_visibleLogEntries.ToArray()));
@@ -173,16 +168,15 @@ namespace Kato.KDebugger.Tabs.Console
         private void FullRefresh(bool arg) => FullRefresh();
         private void FullRefresh(string arg) => FullRefresh();
 
-        private void Refresh()
+        private void ClearVisibleLogs(bool clearLayout = true)
         {
-            _logInfoToggleText.SetText(InfoCount.ToString());
-            _logWarnToggleText.SetText(WarnCount.ToString());
-            _logErrorToggleText.SetText(ErrorCount.ToString());
-        }
+            InfoCount = 0;
+            WarnCount = 0;
+            ErrorCount = 0;
 
-        private void LogMessageReceived(string condition, string stacktrace, LogType type)
-        {
-            AddLogEntry(type, condition, stacktrace);
+            _visibleLogEntries.Clear();
+            
+            if (clearLayout) _virtualLayout.Clear();
         }
 
         [Serializable]
