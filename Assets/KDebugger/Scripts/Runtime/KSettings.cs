@@ -51,6 +51,9 @@ namespace Kato.KDebugger.Runtime
         {
             [field: SerializeField]
             public bool Enabled { get; private set; } = true;
+
+            [field: SerializeField]
+            public float UpdateRate { get; private set; } = 0.05f;
             
             [field: SerializeField]
             public InfoBarElements Elements { get; private set; } = new InfoBarElements();

@@ -9,7 +9,7 @@ namespace Kato.KDebugger.Tabs.Commands
     {
         [field: Header("Cmd")]
         [field: SerializeField]
-        protected TextMeshProUGUI Title { get; private set; }
+        public TextMeshProUGUI Title { get; private set; }
         
         public KCmdEntry CmdEntry { get; private set; }
 
@@ -51,7 +51,7 @@ namespace Kato.KDebugger.Tabs.Commands
 
         public void SetCmdEntry(KCmdEntry cmdEntry)
         {
-            if (!CmdEntry.Equals(default)) return;
+            if (CmdEntry.Equals(default)) return;
 
             CmdEntry = cmdEntry;
         }

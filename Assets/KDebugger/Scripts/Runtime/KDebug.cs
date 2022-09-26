@@ -50,6 +50,11 @@ namespace Kato.KDebugger.Runtime
             return tab ? tab.GetTabControl<T>() : null;
         }
 
+        public bool HasTabControl<T>(string tabId) where T : KTabControl
+        {
+            return GetTabControl<T>(tabId);
+        }
+
         public void ShowDebugPanel()
         {
             DebugPanel.Open();

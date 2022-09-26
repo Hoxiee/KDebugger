@@ -12,6 +12,7 @@ namespace Kato.KDebugger.Tabs.Console
         [SerializeField] private Image _typeIcon;
         [SerializeField] private TextMeshProUGUI _messageText;
         [SerializeField] private TextMeshProUGUI _countText;
+        [SerializeField] private ContentSizeFitter _sizeFitter;
         
         [Header("Icons")]
         [SerializeField] private Sprite _infoIcon;
@@ -42,6 +43,9 @@ namespace Kato.KDebugger.Tabs.Console
             _messageText.SetText(value.Message);
 
             _countText.SetText(value.Count > 1 ? value.Count.ToString() : "");
+
+            _sizeFitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+            _sizeFitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
 
             _messageText.richText = KDebug.Instance.GetConsole().Settings.RichTextEnabled;
         }

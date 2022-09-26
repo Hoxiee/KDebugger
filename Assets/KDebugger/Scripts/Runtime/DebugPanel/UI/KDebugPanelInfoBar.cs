@@ -12,8 +12,6 @@ namespace Kato.KDebugger.Runtime.DebugPanel.UI
     [RequireComponent(typeof(TextMeshProUGUI))]
     public sealed class KDebugPanelInfoBar : MonoBehaviour
     {
-        [SerializeField] private float _updateRate = 0.5f;
-
         private readonly List<Func<string>> _stringGetters = new List<Func<string>>();
 
         private TextMeshProUGUI _infoBarText;
@@ -33,7 +31,7 @@ namespace Kato.KDebugger.Runtime.DebugPanel.UI
         {
             if (!KSettings.Instance.InfoBar.Enabled) return;
             
-            InvokeRepeating(nameof(Refresh), 0, _updateRate);
+            InvokeRepeating(nameof(Refresh), 0, KSettings.Instance.InfoBar.UpdateRate);
         }
 
         private void OnDisable()

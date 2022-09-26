@@ -5,7 +5,7 @@ namespace Kato.KDebugger.Tabs.Commands.Examples
 {
     public sealed class KDataCmdExamples : KExample
     {
-        private const string DataGroup = "Example Data";
+        private const string DataGroup = "Example - Data";
         private const int DataSortOrder = 999;
 
         private bool _bool = true;
@@ -128,6 +128,8 @@ namespace Kato.KDebugger.Tabs.Commands.Examples
                 KCmdEntry.FromProperty("Byte", this, nameof(KByte), DataGroup, DataSortOrder);
             var cmdDataInt = 
                 KCmdEntry.FromProperty("Int", this, nameof(KInt), DataGroup, DataSortOrder);
+            var cmdDataUlong =
+                KCmdEntry.FromField("ULong", this, nameof(_ulong), DataGroup, DataSortOrder);
             var cmdDataFloat = 
                 KCmdEntry.FromProperty("Float", () => KFloat, v => KFloat = v, DataGroup, DataSortOrder);
             var cmdDataString = 
@@ -146,6 +148,7 @@ namespace Kato.KDebugger.Tabs.Commands.Examples
             KDebug.Instance.GetCommands().AddCmdEntry(cmdDataBool);
             KDebug.Instance.GetCommands().AddCmdEntry(cmdDataByte);
             KDebug.Instance.GetCommands().AddCmdEntry(cmdDataInt);
+            KDebug.Instance.GetCommands().AddCmdEntry(cmdDataUlong);
             KDebug.Instance.GetCommands().AddCmdEntry(cmdDataFloat);
             KDebug.Instance.GetCommands().AddCmdEntry(cmdDataString);
             KDebug.Instance.GetCommands().AddCmdEntry(cmdDataVector2);
@@ -157,7 +160,7 @@ namespace Kato.KDebugger.Tabs.Commands.Examples
         
         private static void OnValueUpdated(string title, object value)
         {
-            Debug.Log($"[KDebugger][Commands][Example] \"{title}\" value changed: {value}");
+            Debug.Log($"[KDebugger][Example][Commands] \"{title}\" value changed: {value}");
         }
     }
 }

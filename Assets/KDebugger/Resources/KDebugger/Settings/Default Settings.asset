@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7afca734ba354bfe8d107f75545151bd, type: 3}
   m_Name: Default Settings
   m_EditorClassIdentifier: 
-  <UseThisSettingsProfile>k__BackingField: 0
+  <UseThisSettingsProfile>k__BackingField: 1
   <AutoInitialize>k__BackingField: 1
   <AutoGenEventSystem>k__BackingField: 1
   <EnableExamples>k__BackingField: 1
@@ -26,6 +26,7 @@ MonoBehaviour:
   - {fileID: 5761112188074664618, guid: 6403a2c1497406d4698ef4f106c40077, type: 3}
   <InfoBar>k__BackingField:
     <Enabled>k__BackingField: 1
+    <UpdateRate>k__BackingField: 0.25
     <Elements>k__BackingField:
       Date: 1
       Time: 1

@@ -22,6 +22,7 @@ namespace Kato.KDebugger.Tabs.Console
         [SerializeField] private Button _clearButton;
         [SerializeField] private Toggle _collapseToggle;
         [SerializeField] private TMP_InputField _searchInput;
+        [SerializeField] private ScrollRect _scrollRect;
         
         [Header("Components - Toolbar Log Filtration Toggles")]
         [SerializeField] private Toggle _logInfoToggle;
@@ -32,6 +33,8 @@ namespace Kato.KDebugger.Tabs.Console
         [Space]
         [SerializeField] private Toggle _logErrorToggle;
         [SerializeField] private TextMeshProUGUI _logErrorToggleText;
+
+        private float? _scrollPosition;
 
         private KLogEntry _prevEntry;
         private CircularBuffer<KLogEntry> _allLogEntries;
@@ -68,6 +71,16 @@ namespace Kato.KDebugger.Tabs.Console
             Application.logMessageReceived -= AddLog;
         }
 
+        private void Update()
+        {
+            if (_scrollPosition.HasValue)
+            {
+                _scrollRect.verticalNormalizedPosition = _scrollPosition.Value;
+                
+                _scrollPosition = null;
+            }
+        }
+
         public void Clear()
         {
             ClearVisibleLogs();
@@ -88,6 +101,8 @@ namespace Kato.KDebugger.Tabs.Console
             _virtualLayout.SetSource(new SimpleSource<KLogEntry, KLogItem>(_visibleLogEntries.ToArray()));
 
             RefreshLogCounters();
+
+            _scrollRect.verticalNormalizedPosition = 0;
         }
 
         private void AddLogIfCategoryEnabled(KLogEntry log)

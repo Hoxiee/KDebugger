@@ -40,20 +40,25 @@ namespace Kato.KDebugger.Tabs.Commands
             _groups[title].gameObject.SetActive(false);
         }
 
-        public void AddCmdEntry(KCmdEntry entry)
+        public bool AddCmdEntry(KCmdEntry entry)
         {
             var group = _groups.ContainsKey(entry.Group)
                 ? _groups[entry.Group]
                 : CreateCmdGroup(entry.Group);
 
             group.AddCmdEntry(entry);
+
+            return true;
         }
 
-        public void RemoveCmdEntry(KCmdEntry entry)
+        public bool RemoveCmdEntry(KCmdEntry entry)
         {
-            if (_groups.ContainsKey(entry.Group)) return;
+            return _groups.ContainsKey(entry.Group) && _groups[entry.Group].RemoveCmdEntry(entry);
+        }
 
-            _groups[entry.Group].RemoveCmdEntry(entry);
+        public bool ReplaceCmdEntry(KCmdEntry oldEntry, KCmdEntry newEntry)
+        {
+            return RemoveCmdEntry(oldEntry) && AddCmdEntry(newEntry);
         }
 
         private KCmdGroup CreateCmdGroup(string title)
@@ -69,7 +74,7 @@ namespace Kato.KDebugger.Tabs.Commands
 
             _groups.Add(title.ToLower(), groupObj);
 
-            return groupObj;
+            return _groups[title.ToLower()];
         }
         
         [Serializable]

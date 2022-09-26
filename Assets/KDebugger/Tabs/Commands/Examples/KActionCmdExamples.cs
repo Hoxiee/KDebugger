@@ -1,18 +1,24 @@
-﻿using System.Linq;
+﻿using System.Collections;
+using System.Linq;
 using Kato.KDebugger.Runtime;
 using UnityEngine;
 
 namespace Kato.KDebugger.Tabs.Commands.Examples
 {
-    public sealed class KActionsCmdExamples : KExample
+    public sealed class KActionCmdExamples : KExample
     {
-        private const string MethodsGroup = "Example Methods";
+        private const string MethodsGroup = "Example - Methods";
         private const int MethodsSortOrder = 998;
+
+        private KCmdEntry _cmdEntryStartCoroutine;
+        private KCmdEntry _cmdEntryStopCoroutine;
+
+        private Coroutine _startedRoutine;
         
         public override void Initialize()
         {
             var cmdAction = 
-                KCmdEntry.FromMethod("Action", () => Debug.LogWarning("[KDebugger][Example] Action"), MethodsGroup, MethodsSortOrder);
+                KCmdEntry.FromMethod("Action", () => Debug.LogWarning("[KDebugger][Example][Commands] Action"), MethodsGroup, MethodsSortOrder);
             var cmdMethodPrivate = 
                 KCmdEntry.FromMethod("Private Method", Cmd_PrivateMethod, MethodsGroup, MethodsSortOrder);
             var cmdMethodPrivateStatic = 
@@ -26,6 +32,11 @@ namespace Kato.KDebugger.Tabs.Commands.Examples
             var cmdMethodAcceptParams =
                 KCmdEntry.FromMethod("Method Accept Params", this, nameof(Cmd_MethodAcceptsParams), MethodsGroup, MethodsSortOrder);
             
+            _cmdEntryStartCoroutine =
+                KCmdEntry.FromMethod("Start Coroutine", Cmd_StartCoroutine, MethodsGroup, MethodsSortOrder);
+            _cmdEntryStopCoroutine =
+                KCmdEntry.FromMethod("Stop Coroutine", Cmd_StopCoroutine, MethodsGroup, MethodsSortOrder);
+            
             KDebug.Instance.GetCommands().AddCmdEntry(cmdAction);
             KDebug.Instance.GetCommands().AddCmdEntry(cmdMethodPrivate);
             KDebug.Instance.GetCommands().AddCmdEntry(cmdMethodPrivateStatic);
@@ -33,44 +44,80 @@ namespace Kato.KDebugger.Tabs.Commands.Examples
             KDebug.Instance.GetCommands().AddCmdEntry(cmdMethodPublicStatic);
             KDebug.Instance.GetCommands().AddCmdEntry(methodReturnsValue);
             KDebug.Instance.GetCommands().AddCmdEntry(cmdMethodAcceptParams);
+            
+            KDebug.Instance.GetCommands().AddCmdEntry(_cmdEntryStartCoroutine);
         }
 
         private void Cmd_PrivateMethod()
         {
-            Debug.LogWarning($"[KDebugger][Example] Private Method");
+            Debug.LogWarning($"[KDebugger][Example][Commands] Private Method");
         }
 
         private static void Cmd_PrivateStaticMethod()
         {
-            Debug.LogWarning($"[KDebugger][Example] Private Static Method");
+            Debug.LogWarning($"[KDebugger][Example][Commands] Private Static Method");
         }
 
         public void Cmd_PublicMethod()
         {
-            Debug.LogWarning($"[KDebugger][Example] Public Method");
+            Debug.LogWarning($"[KDebugger][Example][Commands] Public Method");
         }
 
         public static void Cmd_PublicStaticMethod()
         {
-            Debug.LogWarning($"[KDebugger][Example] Public Static Method");
+            Debug.LogWarning($"[KDebugger][Example][Commands] Public Static Method");
         }
 
         private string Cmd_MethodReturnsValue()
         {
-            return "Some value returned";
+            return "Example of a method that returns some value";
         }
 
         public void Cmd_MethodAcceptsParams(string text, string separator, int repeatCount = 2, bool repeat = true)
         {
             if (repeat)
             {
-                Debug.LogWarning($"[KDebugger][Example] Method accepts parameters: " +
+                Debug.LogWarning($"[KDebugger][Example][Commands] Method accepts parameters: " +
                                  $"{string.Join(separator, Enumerable.Repeat(text, repeatCount))}");
             }
             else
             {
-                Debug.LogWarning($"[KDebugger][Example] Method accepts parameters: " +
+                Debug.LogWarning($"[KDebugger][Example][Commands] Method accepts parameters: " +
                                  $"[text={text}, separator={separator}, repeatCount={repeatCount}]");
+            }
+        }
+
+        private void Cmd_StartCoroutine()
+        {
+            Debug.LogWarning($"[KDebugger][Example][Commands] Coroutine Started");
+
+            _startedRoutine = StartCoroutine(Cmd_Coroutine());
+
+            KDebug.Instance.GetCommands().ReplaceCmdEntry(_cmdEntryStartCoroutine, _cmdEntryStopCoroutine);
+        }
+
+        private void Cmd_StopCoroutine()
+        {
+            Debug.LogWarning($"[KDebugger][Example][Commands] Coroutine Stopped");
+
+            StopCoroutine(_startedRoutine);
+
+            _startedRoutine = null;
+
+            KDebug.Instance.GetCommands().ReplaceCmdEntry(_cmdEntryStopCoroutine, _cmdEntryStartCoroutine);
+        }
+
+        private IEnumerator Cmd_Coroutine()
+        {
+            uint seconds = 0;
+
+            while (true)
+            {
+                Debug.Log($"[KDebugger][Example][Commands] Coroutine running {seconds} seconds");
+
+                seconds++;
+                
+                yield return new WaitForSeconds(1f);
             }
         }
     }

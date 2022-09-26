@@ -23,10 +23,10 @@ namespace Kato.KDebugger.Tabs.Commands
             _titleText.SetText(title);
         }
 
-        public void AddCmdEntry(KCmdEntry entry)
+        public bool AddCmdEntry(KCmdEntry entry)
         {
-            if (string.IsNullOrEmpty(entry.Title) || string.IsNullOrEmpty(entry.Group)) return;
-            if (Commands.Any(t => t.CmdEntry.Title == entry.Title && t.CmdEntry.Group == entry.Group)) return;
+            if (string.IsNullOrEmpty(entry.Title) || string.IsNullOrEmpty(entry.Group)) return false;
+            if (Commands.Any(t => t.CmdEntry.Title == entry.Title && t.CmdEntry.Group == entry.Group)) return false;
 
             var cmd = entry.IsMethod
                 ? (KCmd) (entry.Method.HasParameters
@@ -38,13 +38,15 @@ namespace Kato.KDebugger.Tabs.Commands
             {
                 Debug.LogError($"[KDebugger][Commands] Error when creating \"{entry.Title}\" command in \"{entry.Group}\" group");
                 
-                return;
+                return false;
             }
 
             Commands.Add(cmd);
+
+            return true;
         }
 
-        public void RemoveCmdEntry(KCmdEntry entry)
+        public bool RemoveCmdEntry(KCmdEntry entry)
         {
             var cmd = Commands.First(t => t.CmdEntry.Title == entry.Title && t.CmdEntry.Group == entry.Group);
 
@@ -52,12 +54,14 @@ namespace Kato.KDebugger.Tabs.Commands
             {
                 Debug.LogError($"[KDebugger][Commands] Can't remove \"{entry.Title}\" command. Command doesn't exist");
                 
-                return;
+                return false;
             }
 
             Commands.Remove(cmd);
 
             Destroy(cmd.gameObject);
+            
+            return true;
         }
 
         private KActionCmd CreateActionCmd(KCmdEntry entry)
