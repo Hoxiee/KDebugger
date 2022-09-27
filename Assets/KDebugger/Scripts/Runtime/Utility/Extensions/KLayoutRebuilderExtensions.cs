@@ -11,6 +11,18 @@ namespace Kato.KDebugger.Runtime.Utility.Extensions
             obj.StartCoroutine(RebuildLayout(obj.transform as RectTransform, layoutNesting));
         }
 
+        public static void Refresh(this ContentSizeFitter sizeFitter)
+        {
+            var horizontalFit = sizeFitter.horizontalFit;
+            var verticalFit = sizeFitter.verticalFit;
+                
+            sizeFitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+            sizeFitter.verticalFit = ContentSizeFitter.FitMode.Unconstrained;
+            
+            sizeFitter.horizontalFit = horizontalFit;
+            sizeFitter.verticalFit = verticalFit;
+        }
+
         private static IEnumerator RebuildLayout(RectTransform rectTransform, int iterations)
         {
             for (var i = 0; i < iterations; i++)
