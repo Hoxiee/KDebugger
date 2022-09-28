@@ -20,10 +20,10 @@ namespace Kato.KDebugger.Tabs.Console
 
         private void Awake()
         {
-            CloseStackTrace();
+            CloseStackTraceViewer();
         }
 
-        public void OpenStackTrace(KLogEntry logEntry)
+        public void OpenStackTraceViewer(KLogEntry logEntry)
         {
             _console.gameObject.SetActive(false);
             _stackTraceViewer.gameObject.SetActive(true);
@@ -31,7 +31,7 @@ namespace Kato.KDebugger.Tabs.Console
             _stackTraceViewer.Setup(logEntry);
         }
 
-        public void CloseStackTrace()
+        public void CloseStackTraceViewer()
         {
             _console.gameObject.SetActive(true);
             _stackTraceViewer.gameObject.SetActive(false);
@@ -55,9 +55,9 @@ namespace Kato.KDebugger.Tabs.Console
 
     public static partial class KDebugTabExtension
     {
-        public static KTabConsoleControl GetConsole(this KDebug debug)
+        public static KTabConsoleControl GetConsole(this KDebug.KDebugPanelTabs _)
         {
-            return debug.GetTabControl<KTabConsoleControl>(KTabConsoleControl.TabId);
+            return KDebug.GetTabControl<KTabConsoleControl>(KTabConsoleControl.TabId);
         }
     }
 }

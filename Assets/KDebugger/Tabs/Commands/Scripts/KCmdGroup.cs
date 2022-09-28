@@ -15,7 +15,7 @@ namespace Kato.KDebugger.Tabs.Commands
         public IList<KCmd> Commands { get; private set; } = new List<KCmd>();
 
         private KActionCmd _actionCmd;
-        private KActionArgsCmd _actionParamsCmd;
+        private KActionParamsCmd _actionParamsCmd;
         private KDataBoundCmd[] _dataCmds;
 
         public void Setup(string title)
@@ -76,9 +76,9 @@ namespace Kato.KDebugger.Tabs.Commands
             return cmd;
         }
 
-        private KActionArgsCmd CreateActionParamsCmd(KCmdEntry entry)
+        private KActionParamsCmd CreateActionParamsCmd(KCmdEntry entry)
         {
-            _actionParamsCmd ??= Resources.LoadAll<KActionArgsCmd>(KTabCommandsConst.CmdActionsPath).FirstOrDefault();
+            _actionParamsCmd ??= Resources.LoadAll<KActionParamsCmd>(KTabCommandsConst.CmdActionsPath).FirstOrDefault();
 
             var cmd = Instantiate(_actionParamsCmd, _commandContent, false);
             cmd.SetCmdEntry(entry);

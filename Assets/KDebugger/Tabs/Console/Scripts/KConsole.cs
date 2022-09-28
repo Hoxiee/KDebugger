@@ -34,7 +34,6 @@ namespace Kato.KDebugger.Tabs.Console
         private CircularBuffer<KLogEntry> _visibleLogEntries;
 
         private KLogEntry _prevEntry;
-        private float? _scrollPosition;
 
         public int InfoCount { get; private set; } = 0;
         public int WarnCount { get; private set; } = 0;
@@ -65,16 +64,6 @@ namespace Kato.KDebugger.Tabs.Console
             Application.logMessageReceived -= AddLog;
         }
 
-        private void Update()
-        {
-            if (_scrollPosition.HasValue)
-            {
-                _scrollRect.verticalNormalizedPosition = _scrollPosition.Value;
-
-                _scrollPosition = null;
-            }
-        }
-
         public void Clear()
         {
             ClearVisibleLogs();
@@ -96,7 +85,10 @@ namespace Kato.KDebugger.Tabs.Console
 
             RefreshLogCounters();
 
-            _scrollRect.verticalNormalizedPosition = 0;
+            if (!gameObject.activeSelf)
+            {
+                _scrollRect.verticalNormalizedPosition = 0;
+            }
         }
 
         private void AddLogIfCategoryEnabled(KLogEntry log)

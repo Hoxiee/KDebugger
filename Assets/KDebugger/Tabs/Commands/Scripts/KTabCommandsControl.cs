@@ -86,9 +86,9 @@ namespace Kato.KDebugger.Tabs.Commands
 
     public static partial class KDebugExtension
     {
-        public static KTabCommandsControl GetCommands(this KDebug debug)
+        public static KTabCommandsControl GetCommands(this KDebug.KDebugPanelTabs _)
         {
-            return debug.GetTabControl<KTabCommandsControl>(KTabCommandsControl.TabId);
+            return KDebug.GetTabControl<KTabCommandsControl>(KTabCommandsControl.TabId);
         }
     }
 }

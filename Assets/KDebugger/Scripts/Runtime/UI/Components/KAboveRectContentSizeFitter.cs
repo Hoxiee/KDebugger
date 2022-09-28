@@ -6,11 +6,13 @@ namespace Kato.KDebugger.Runtime.UI.Components
 {
     [ExecuteAlways]
     [DisallowMultipleComponent]
-    [AddComponentMenu("KDebugger/K Positive Content Size Fitter", 51)]
-    public class KPositiveSizeFitter : UIBehaviour, ILayoutSelfController
+    [AddComponentMenu("KDebugger/UI/K Above Rect Content Size Fitter")]
+    public class KAboveRectContentSizeFitter : UIBehaviour, ILayoutSelfController
     {
         [SerializeField] private FitMode _horizontalFit = FitMode.Unconstrained;
         [SerializeField] private FitMode _verticalFit = FitMode.Unconstrained;
+
+        private DrivenRectTransformTracker _tracker;
 
         public FitMode HorizontalFit
         { 
@@ -34,8 +36,8 @@ namespace Kato.KDebugger.Runtime.UI.Components
             }
         }
 
-        private RectTransform _rectTransform;
         private Vector2? _rectSize;
+        private RectTransform _rectTransform;
 
         private RectTransform RectTransform => _rectTransform ??= transform as RectTransform;
 
@@ -48,6 +50,8 @@ namespace Kato.KDebugger.Runtime.UI.Components
 
         protected override void OnDisable()
         {
+            _tracker.Clear();
+            
             LayoutRebuilder.MarkLayoutForRebuild(RectTransform);
             
             base.OnDisable();
@@ -60,37 +64,47 @@ namespace Kato.KDebugger.Runtime.UI.Components
 
         public virtual void SetLayoutHorizontal()
         {
-            if (HorizontalFit != FitMode.PreferredSize) return;
-
-            _rectSize ??= _rectTransform.rect.size;
-
-            var preferredSize = LayoutUtility.GetPreferredSize(RectTransform, 0);
-
-            if (preferredSize >= _rectSize.Value.x)
-            {
-                RectTransform.SetSizeWithCurrentAnchors((RectTransform.Axis) 0, preferredSize);
-            }
-            else
-            {
-                RectTransform.sizeDelta = new Vector2(0, RectTransform.sizeDelta.y);
-            }
+            _tracker.Clear();
+            
+            HandleSelfFittingAlongAxis(0);
         }
 
         public virtual void SetLayoutVertical()
         {
-            if (VerticalFit != FitMode.PreferredSize) return;
+            _tracker.Clear();
+            
+            HandleSelfFittingAlongAxis(1);
+        }
+
+        private void HandleSelfFittingAlongAxis(int axis)
+        {
+            var fitting = axis == 0 ? HorizontalFit : VerticalFit;
+
+            if (fitting != FitMode.PreferredSize)
+            {
+                _tracker.Add(this, _rectTransform, DrivenTransformProperties.None);
+                
+                return;
+            }
+            
+            _tracker.Add(this, RectTransform, axis == 0 
+                ? DrivenTransformProperties.SizeDeltaX 
+                : DrivenTransformProperties.SizeDeltaY);
             
             _rectSize ??= _rectTransform.rect.size;
             
-            var preferredSize = LayoutUtility.GetPreferredSize(RectTransform, 1);
-            
-            if (preferredSize >= _rectSize.Value.y)
+            var rectSize = axis == 0 ? _rectSize.Value.x : _rectSize.Value.y;
+            var preferredSize = LayoutUtility.GetPreferredSize(RectTransform, axis);
+
+            if (preferredSize >= rectSize)
             {
-                RectTransform.SetSizeWithCurrentAnchors((RectTransform.Axis) 1, preferredSize);
+                RectTransform.SetSizeWithCurrentAnchors((RectTransform.Axis) axis, preferredSize);
             }
             else
             {
-                RectTransform.sizeDelta = new Vector2(RectTransform.sizeDelta.x, 0);
+                RectTransform.sizeDelta = axis == 0 
+                    ? new Vector2(0, RectTransform.sizeDelta.y) 
+                    : new Vector2(RectTransform.sizeDelta.x, 0) ;
             }
         }
 
@@ -105,6 +119,8 @@ namespace Kato.KDebugger.Runtime.UI.Components
 #if UNITY_EDITOR
         protected override void OnValidate()
         {
+            _rectTransform = transform as RectTransform;
+            
             SetDirty();
         }
 #endif

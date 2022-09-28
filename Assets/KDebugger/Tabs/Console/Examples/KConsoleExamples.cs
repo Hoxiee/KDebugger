@@ -38,32 +38,36 @@ namespace Kato.KDebugger.Tabs.Console.Examples
         
         public override void Initialize()
         {
-            if (!KDebug.Instance.HasTabControl<KTabCommandsControl>(KTabCommandsControl.TabId)) return;
+            if (!KDebug.HasTabControl<KTabCommandsControl>(KTabCommandsControl.TabId)) return;
 
             var cmdTestConsole =
                 KCmdEntry.FromMethod("Test Console", this, nameof(Cmd_TestConsole), ConsoleGroup, ConsoleSortOrder);
+            
             var cmdTestLongMessage =
                 KCmdEntry.FromMethod("Test Long Message", Cmd_TestLongMessage, ConsoleGroup, ConsoleSortOrder);
 
             var cmdLogInfo =
                 KCmdEntry.FromMethod("Log Info", Cmd_LogInfo, ConsoleGroup, ConsoleSortOrder);
+            
             var cmdLogWarning =
                 KCmdEntry.FromMethod("Log Warning", Cmd_LogWarning, ConsoleGroup, ConsoleSortOrder);
+            
             var cmdLogError =
                 KCmdEntry.FromMethod("Log Error", Cmd_LogError, ConsoleGroup, ConsoleSortOrder);
+            
             var cmdRichText =
                 KCmdEntry.FromMethod("Test Rich Text", Cmd_TestRichText, ConsoleGroup, ConsoleSortOrder);
+            
             var cmdThrowException =
                 KCmdEntry.FromMethod("Throw Exception", Cmd_ThrowException, ConsoleGroup, ConsoleSortOrder);
 
-            KDebug.Instance.GetCommands().AddCmdEntry(cmdTestConsole);
-            KDebug.Instance.GetCommands().AddCmdEntry(cmdTestLongMessage);
-
-            KDebug.Instance.GetCommands().AddCmdEntry(cmdLogInfo);
-            KDebug.Instance.GetCommands().AddCmdEntry(cmdLogWarning);
-            KDebug.Instance.GetCommands().AddCmdEntry(cmdLogError);
-            KDebug.Instance.GetCommands().AddCmdEntry(cmdRichText);
-            KDebug.Instance.GetCommands().AddCmdEntry(cmdThrowException);
+            KDebug.Tabs.GetCommands().AddCmdEntry(cmdTestConsole);
+            KDebug.Tabs.GetCommands().AddCmdEntry(cmdTestLongMessage);
+            KDebug.Tabs.GetCommands().AddCmdEntry(cmdLogInfo);
+            KDebug.Tabs.GetCommands().AddCmdEntry(cmdLogWarning);
+            KDebug.Tabs.GetCommands().AddCmdEntry(cmdLogError);
+            KDebug.Tabs.GetCommands().AddCmdEntry(cmdRichText);
+            KDebug.Tabs.GetCommands().AddCmdEntry(cmdThrowException);
         }
 
         private void Cmd_TestConsole(uint testQuantity = 200)

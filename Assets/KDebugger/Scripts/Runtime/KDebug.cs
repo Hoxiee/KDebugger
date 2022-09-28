@@ -8,70 +8,49 @@ using Object = UnityEngine.Object;
 
 namespace Kato.KDebugger.Runtime
 {
-    public sealed class KDebug
+    public static class KDebug
     {
-        private static KDebug _instance;
+        public static KDebugPanelTabs Tabs { get; private set; } = new KDebugPanelTabs();
 
-        public static KDebug Instance
+        public static bool Initialized { get; private set; } = false;
+
+        public static Transform Container { get; private set; }
+        public static KDebugPanel DebugPanel { get; private set; }
+
+        public static void Initialize()
         {
-            get
-            {
-                TryInitialize();
-
-                return _instance;
-            }
-        }
-
-        public Transform Container { get; }
-        public KDebugPanel DebugPanel { get; private set; }
-
-        private KDebug()
-        {
-            Container = new GameObject("[KDebugger]").transform;
-
-            Object.DontDestroyOnLoad(Container.gameObject);
-        }
-
-        public static void TryInitialize()
-        {
-            if (_instance != null) return;
-
-            _instance = new KDebug();
+            if (Initialized) return;
             
-            _instance.Initialize_DebugPanel();
-            _instance.Initialize_EventSystem();
-            _instance.Initialize_Examples();
+            Container = new GameObject("[KDebugger]").transform;
+            
+            Object.DontDestroyOnLoad(Container.gameObject);
+            
+            Initialize_DebugPanel();
+            Initialize_EventSystem();
+            Initialize_Examples();
+
+            Initialized = true;
         }
 
-        public T GetTabControl<T>(string tabId) where T : KTabControl
+        public static bool HasTabControl<T>(string tabId) where T : KTabControl
+        {
+            return GetTabControl<T>(tabId);
+        }
+
+        public static T GetTabControl<T>(string tabId) where T : KTabControl
         {
             var tab = DebugPanel.TabController.GetTab(tabId);
 
             return tab ? tab.GetTabControl<T>() : null;
         }
 
-        public bool HasTabControl<T>(string tabId) where T : KTabControl
-        {
-            return GetTabControl<T>(tabId);
-        }
-
-        public void ShowDebugPanel()
-        {
-            DebugPanel.Open();
-        }
-
-        public void HideDebugPanel()
-        {
-            DebugPanel.Close();
-        }
-
-        private void Initialize_DebugPanel()
+        private static void Initialize_DebugPanel()
         {
             DebugPanel = Object.Instantiate(Resources.Load<KDebugPanel>(KDebugConst.DebugPanelPath), Container);
             DebugPanel.name = "Debug Panel";
         }
 
-        private void Initialize_EventSystem()
+        private static void Initialize_EventSystem()
         {
             if (!KSettings.Instance.AutoGenEventSystem) return;
             
@@ -83,7 +62,7 @@ namespace Kato.KDebugger.Runtime
             };
         }
 
-        private void Initialize_Examples()
+        private static void Initialize_Examples()
         {
             if (!KSettings.Instance.EnableExamples) return;
 
@@ -115,8 +94,10 @@ namespace Kato.KDebugger.Runtime
         {
             if (KSettings.Instance.AutoInitialize)
             {
-                TryInitialize();
+                Initialize();
             }
         }
+
+        public sealed class KDebugPanelTabs { }
     }
 }

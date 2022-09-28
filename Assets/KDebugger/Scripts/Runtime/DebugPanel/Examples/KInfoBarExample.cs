@@ -7,8 +7,7 @@ namespace Kato.KDebugger.Runtime.DebugPanel.Examples
     {
         public override void Initialize()
         {
-            KDebug.Instance.DebugPanel.InfoBar.AddElement("EXAMPLE", 
-                () => Time.unscaledTime.ToString(CultureInfo.InvariantCulture));
+            KDebug.DebugPanel.InfoBar.AddElement("EXAMPLE", () => Time.unscaledTime.ToString(CultureInfo.InvariantCulture));
         }
     }
 }

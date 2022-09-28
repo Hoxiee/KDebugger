@@ -16,10 +16,11 @@ namespace Kato.KDebugger.Tabs.System
         [field: SerializeField]
         public TabSettings Settings { get; private set; } = new TabSettings();
 
-        [Space]
-        [SerializeField] private RectTransform _infoBlocksContainer;
+        [Header("Prefabs")]
+        [SerializeField] private KInfoBlock _infoBlockPrefab;
 
-        private KInfoBlock _infoBlockPrefab;
+        [Header("Components")]
+        [SerializeField] private RectTransform _infoBlocksContainer;
 
         private readonly Dictionary<string, KInfoBlock> _blocks = new Dictionary<string, KInfoBlock>();
 
@@ -49,8 +50,6 @@ namespace Kato.KDebugger.Tabs.System
         public void AddInfoBlock(string category, IList<KInfoEntry> infoEntries, int sortOrder = -1, float refreshTime = 0)
         {
             if (_blocks.ContainsKey(category.ToLower())) return;
-
-            _infoBlockPrefab ??= Resources.Load<KInfoBlock>(KTabSystemConst.InfoBlockPath);
 
             var infoBlock = Instantiate(_infoBlockPrefab, _infoBlocksContainer, false);
 
@@ -309,9 +308,9 @@ namespace Kato.KDebugger.Tabs.System
 
     public static partial class KDebugExtension
     {
-        public static KTabSystemControl GetSystem(this KDebug debug)
+        public static KTabSystemControl GetSystem(this KDebug.KDebugPanelTabs _)
         {
-            return debug.GetTabControl<KTabSystemControl>(KTabSystemControl.TabId);
+            return KDebug.GetTabControl<KTabSystemControl>(KTabSystemControl.TabId);
         }
     }
 }

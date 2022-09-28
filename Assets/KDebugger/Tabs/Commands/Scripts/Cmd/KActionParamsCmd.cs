@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace Kato.KDebugger.Tabs.Commands.Cmd
 {
-    public sealed class KActionArgsCmd : KCmd
+    public sealed class KActionParamsCmd : KCmd
     {
         [Header("Components")]
         [SerializeField] private Button _button;
@@ -26,6 +26,11 @@ namespace Kato.KDebugger.Tabs.Commands.Cmd
             foreach (var parameterInfo in _method.Parameters)
             {
                 var param = Context.AddParam(parameterInfo.Name, parameterInfo.ParameterType);
+
+                if (parameterInfo.HasDefaultValue)
+                {
+                    param.Value = parameterInfo.DefaultValue!.ToString();
+                }
                 
                 _params.Add(param);
             }

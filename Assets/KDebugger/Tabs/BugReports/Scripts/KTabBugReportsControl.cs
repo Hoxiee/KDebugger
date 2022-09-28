@@ -12,9 +12,9 @@ namespace Kato.KDebugger.Tabs.BugReports
 
     public static partial class KDebugTabExtension
     {
-        public static KTabBugReportsControl GetBugReports(this KDebug debug)
+        public static KTabBugReportsControl GetBugReports(this KDebug.KDebugPanelTabs _)
         {
-            return debug.GetTabControl<KTabBugReportsControl>(KTabBugReportsControl.TabId);
+            return KDebug.GetTabControl<KTabBugReportsControl>(KTabBugReportsControl.TabId);
         }
     }
 }

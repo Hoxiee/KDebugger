@@ -3,7 +3,9 @@ using UnityEngine.UI;
 
 namespace Kato.KDebugger.Runtime.UI.Components
 {
-    [ExecuteInEditMode]
+    [ExecuteAlways]
+    [DisallowMultipleComponent]
+    [AddComponentMenu("KDebugger/UI/K Fit Size For Target")]
     public sealed class KFitSizeForTarget : MonoBehaviour
     {
         [SerializeField] private RectTransform _target;
@@ -13,39 +15,29 @@ namespace Kato.KDebugger.Runtime.UI.Components
         private LayoutElement _layoutElement;
         private RectTransform _rectTransform;
 
+        private RectTransform RectTransform => _rectTransform ??= transform as RectTransform;
+
         private void Awake()
         {
             if (!Application.isPlaying) return;
             
             _layoutElement = _target.GetComponent<LayoutElement>();
-            _rectTransform = transform as RectTransform;
         }
 
         private void Update()
         {
-            #if UNITY_EDITOR
-            {
-                if (_target)
-                {
-                    _layoutElement ??= _target.GetComponent<LayoutElement>();
-                }
-                
-                _rectTransform ??= transform as RectTransform;
-            }
-            #endif
-            
-            if (!_target) return;
+            if (!_target || !RectTransform) return;
 
             if (_width)
             {
                 if (_layoutElement)
                 {
-                    _layoutElement.minWidth = _rectTransform!.sizeDelta.x;
-                    _layoutElement.preferredWidth = _rectTransform.sizeDelta.x;
+                    _layoutElement.minWidth = RectTransform.sizeDelta.x;
+                    _layoutElement.preferredWidth = RectTransform.sizeDelta.x;
                 }
                 else
                 {
-                    _target.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _rectTransform!.sizeDelta.x);
+                    _target.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, RectTransform.sizeDelta.x);
                 }
             }
 
@@ -53,15 +45,31 @@ namespace Kato.KDebugger.Runtime.UI.Components
             {
                 if (_layoutElement)
                 {
-                    _layoutElement.minHeight = _rectTransform!.sizeDelta.y;
-                    _layoutElement.preferredHeight = _rectTransform.sizeDelta.y;
+                    _layoutElement.minHeight = RectTransform.sizeDelta.y;
+                    _layoutElement.preferredHeight = RectTransform.sizeDelta.y;
                 }
                 else
                 {
-                    _target.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, _rectTransform!.sizeDelta.y);
+                    _target.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, RectTransform.sizeDelta.y);
                 }
                 
             }
         }
+
+        private void Reset()
+        {
+            _layoutElement = null;
+            _rectTransform = null;
+        }
+
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            if (!_target) return;
+            
+            _layoutElement = _target.GetComponent<LayoutElement>();
+            _rectTransform = transform as RectTransform;
+        }
+#endif
     }
 }

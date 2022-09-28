@@ -9,7 +9,7 @@ namespace Kato.KDebugger
     {
         private void Awake()
         {
-            GetComponent<Button>().onClick.AddListener(() => KDebug.Instance.ShowDebugPanel());
+            GetComponent<Button>().onClick.AddListener(() => KDebug.DebugPanel.Open());
         }
     }
 }

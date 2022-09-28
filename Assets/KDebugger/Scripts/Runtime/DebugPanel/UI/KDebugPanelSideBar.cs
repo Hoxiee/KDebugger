@@ -1,30 +1,32 @@
-﻿using UnityEngine;
+﻿using Kato.KDebugger.Runtime.Utility;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace Kato.KDebugger.Runtime.DebugPanel.UI
 {
     [ExecuteInEditMode]
     [DisallowMultipleComponent]
-    public sealed class KDebugPanelSide : MonoBehaviour
+    public sealed class KDebugPanelSideBar : MonoBehaviour
     {
         [Header("Orientation config")]
         [SerializeField] private float landscapeWidth = 300;
         [SerializeField] private float portraitWidth = 100;
 
-        private RectTransform RectTransform => (RectTransform) transform;
-        private static bool IsLandscape => Screen.width > Screen.height;
+        private RectTransform _rectTransform;
+
+        private RectTransform RectTransform => _rectTransform ??= transform as RectTransform;
 
         private void OnEnable()
         {
             if (!Application.isPlaying) return;
-        
+            
             InvokeRepeating(nameof(FixPanelWidthWithOrientation), 0, 1f);
         }
 
         private void OnDisable()
         {
             if (!Application.isPlaying) return;
-
+        
             CancelInvoke(nameof(FixPanelWidthWithOrientation));
         }
 
@@ -39,7 +41,7 @@ namespace Kato.KDebugger.Runtime.DebugPanel.UI
 
         private void FixPanelWidthWithOrientation()
         {
-            var size = IsLandscape ? landscapeWidth : portraitWidth;
+            var size = KScreenUtility.IsLandscape() ? landscapeWidth : portraitWidth;
             
             RectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, size);
 

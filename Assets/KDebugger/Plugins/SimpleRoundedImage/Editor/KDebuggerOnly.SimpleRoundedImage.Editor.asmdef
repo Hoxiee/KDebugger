@@ -1,0 +1,18 @@
+{
+    "name": "KDebuggerOnly.SimpleRoundedImage.Editor",
+    "rootNamespace": "Kato.SimpleRoundedImage.Editor",
+    "references": [
+        "GUID:2623a2419624e7c4f9562e9e87e6eb9c"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "KDebugger"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

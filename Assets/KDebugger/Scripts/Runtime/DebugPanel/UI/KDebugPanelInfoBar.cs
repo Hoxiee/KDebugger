@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using Kato.KDebugger.Runtime.Utility;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Profiling;
@@ -16,8 +17,6 @@ namespace Kato.KDebugger.Runtime.DebugPanel.UI
 
         private TextMeshProUGUI _infoBarText;
 
-        private static bool IsLandscape => Screen.width > Screen.height;
-
         private void Awake()
         {
             _infoBarText = GetComponent<TextMeshProUGUI>();
@@ -29,14 +28,14 @@ namespace Kato.KDebugger.Runtime.DebugPanel.UI
 
         private void OnEnable()
         {
-            if (!KSettings.Instance.InfoBar.Enabled) return;
+            if (!KSettings.Instance.UI.InfoBar.Enabled) return;
             
-            InvokeRepeating(nameof(Refresh), 0, KSettings.Instance.InfoBar.UpdateRate);
+            InvokeRepeating(nameof(Refresh), 0, KSettings.Instance.UI.InfoBar.UpdateRate);
         }
 
         private void OnDisable()
         {
-            if (!KSettings.Instance.InfoBar.Enabled) return;
+            if (!KSettings.Instance.UI.InfoBar.Enabled) return;
             
             CancelInvoke(nameof(Refresh));
         }
@@ -55,7 +54,7 @@ namespace Kato.KDebugger.Runtime.DebugPanel.UI
         {
             var infoString = new StringBuilder();
             
-            if (IsLandscape)
+            if (KScreenUtility.IsLandscape())
             {
                 for (var index = _stringGetters.Count - 1; index >= 0; index--)
                 {
@@ -66,18 +65,18 @@ namespace Kato.KDebugger.Runtime.DebugPanel.UI
                     infoString.Append($"{str}  |  ");
                 }
 
-                if (KSettings.Instance.InfoBar.Elements.Date)
+                if (KSettings.Instance.UI.InfoBar.Elements.Date)
                 {
                     infoString.Append($"{GetDateString()}  ");
                 }
             }
 
-            if (KSettings.Instance.InfoBar.Elements.Time)
+            if (KSettings.Instance.UI.InfoBar.Elements.Time)
             {
                 infoString.Append($"{GetTimeString()}  ");
             }
 
-            if (KSettings.Instance.InfoBar.Elements.Battery && SystemInfo.batteryStatus != BatteryStatus.Unknown)
+            if (KSettings.Instance.UI.InfoBar.Elements.Battery && SystemInfo.batteryStatus != BatteryStatus.Unknown)
             {
                 infoString.Append(GetBatteryString());
             }
@@ -89,14 +88,14 @@ namespace Kato.KDebugger.Runtime.DebugPanel.UI
 
         private void AddDefaultElements()
         {
-            if (KSettings.Instance.InfoBar.Elements.Additional == AdditionalInfoBarElements.None) return;
+            if (KSettings.Instance.UI.InfoBar.Elements.Default == DefaultInfoBarElements.None) return;
 
-            if (KSettings.Instance.InfoBar.Elements.Additional.HasFlag(AdditionalInfoBarElements.InGame))
+            if (KSettings.Instance.UI.InfoBar.Elements.Default.HasFlag(DefaultInfoBarElements.InGame))
             {
                 AddElement("IN GAME", () => $"{TimeSpan.FromSeconds(Time.realtimeSinceStartup).ToString("hh':'mm':'ss")}");
             }
             
-            if (KSettings.Instance.InfoBar.Elements.Additional.HasFlag(AdditionalInfoBarElements.Memory))
+            if (KSettings.Instance.UI.InfoBar.Elements.Default.HasFlag(DefaultInfoBarElements.Memory))
             {
                 AddElement("MEMORY", () => $"{(Profiler.GetTotalAllocatedMemoryLong() / 1048576D).ToString("0.00")} MB");
             }
@@ -135,7 +134,7 @@ namespace Kato.KDebugger.Runtime.DebugPanel.UI
         #endregion
 
         [Flags]
-        public enum AdditionalInfoBarElements : uint
+        public enum DefaultInfoBarElements : uint
         {
             None = 0,
             All = uint.MaxValue,

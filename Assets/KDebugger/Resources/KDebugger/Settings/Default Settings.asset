@@ -24,6 +24,8 @@ MonoBehaviour:
   - {fileID: 7659466330028754947, guid: 45682de2ee2e4b94aaf58f5a6042a164, type: 3}
   - {fileID: 7745390478842149235, guid: e74e7be1add1b92449f809018dee2c45, type: 3}
   - {fileID: 5761112188074664618, guid: 6403a2c1497406d4698ef4f106c40077, type: 3}
+  <UI>k__BackingField:
+    <ScrollSensitivity>k__BackingField: 40
   <InfoBar>k__BackingField:
     <Enabled>k__BackingField: 1
     <UpdateRate>k__BackingField: 0.25

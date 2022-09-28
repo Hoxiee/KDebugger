@@ -25,7 +25,7 @@ namespace Kato.KDebugger.Tabs.Console
 
         private void Start()
         {
-            _messageText.richText = KDebug.Instance.GetConsole().Settings.RichTextEnabled;
+            _messageText.richText = KDebug.Tabs.GetConsole().Settings.RichTextEnabled;
         }
 
         public void Set(KLogEntry value)
@@ -73,6 +73,6 @@ namespace Kato.KDebugger.Tabs.Console
             _sizeFitter.Refresh();
         }
 
-        private void Button_OnClick() => KDebug.Instance.GetConsole().OpenStackTrace(LogEntry);
+        private void Button_OnClick() => KDebug.Tabs.GetConsole().OpenStackTraceViewer(LogEntry);
     }
 }

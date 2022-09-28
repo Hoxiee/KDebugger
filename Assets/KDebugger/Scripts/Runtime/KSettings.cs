@@ -10,12 +10,27 @@ namespace Kato.KDebugger.Runtime
     {
         public static KSettings Instance => GetOrCreateInstance();
 
+        [field: Header("General")]
         [field: SerializeField]
         public bool UseThisSettingsProfile { get; private set; }
 
         [field: SerializeField]
         public bool AutoInitialize { get; private set; } = true;
 
+        [field: Header("Open settings")]
+        [field: SerializeField]
+        public bool OpenPanelButton { get; private set; } = true;
+
+        [field: SerializeField]
+        public ButtonPosition OpenPanelButtonAlignment { get; private set; } = ButtonPosition.TopLeft;
+
+        [field: SerializeField]
+        public float OpenPanelButtonIndent { get; private set; } = 8f;
+
+        [field: SerializeField]
+        public bool OpenPanelButtonDraggable { get; private set; } = true;
+
+        [field: Header("Additionally")]
         [field: SerializeField]
         public bool AutoGenEventSystem { get; private set; } = true;
 
@@ -23,13 +38,10 @@ namespace Kato.KDebugger.Runtime
         public bool EnableExamples { get; private set; } = false;
 
         [field: SerializeField]
-        public bool ShowVersion { get; private set; } = true;
-
-        [field: SerializeField]
         public KTab[] EnabledTabs { get; private set; } = {};
 
         [field: SerializeField]
-        public InfoBarSettings InfoBar { get; private set; } = new InfoBarSettings();
+        public UISettings UI { get; private set; } = new UISettings();
 
         private void Awake() => GetOrCreateInstance();
 
@@ -47,26 +59,53 @@ namespace Kato.KDebugger.Runtime
         }
 
         [Serializable]
-        public class InfoBarSettings
+        public class UISettings
         {
             [field: SerializeField]
-            public bool Enabled { get; private set; } = true;
-
-            [field: SerializeField]
-            public float UpdateRate { get; private set; } = 0.05f;
+            public bool ShowVersion { get; private set; } = true;
             
             [field: SerializeField]
-            public InfoBarElements Elements { get; private set; } = new InfoBarElements();
+            public float ScrollSensitivity { get; private set; } = 15;
+            
+            [field: SerializeField]
+            public InfoBarSettings InfoBar { get; private set; } = new InfoBarSettings();
             
             [Serializable]
-            public class InfoBarElements
+            public class InfoBarSettings
             {
-                public bool Date = true;
-                public bool Time = true;
-                public bool Battery = true;
+                [field: SerializeField]
+                public bool Enabled { get; private set; } = true;
 
-                public KDebugPanelInfoBar.AdditionalInfoBarElements Additional;
+                [field: SerializeField]
+                public float UpdateRate { get; private set; } = 0.05f;
+            
+                [field: SerializeField]
+                public InfoBarElements Elements { get; private set; } = new InfoBarElements();
+            
+                [Serializable]
+                public class InfoBarElements
+                {
+                    public bool Date = true;
+                    public bool Time = true;
+                    public bool Battery = true;
+
+                    public KDebugPanelInfoBar.DefaultInfoBarElements Default = KDebugPanelInfoBar.DefaultInfoBarElements.None;
+                }
             }
+        }
+        
+        public enum ButtonPosition
+        {
+            TopLeft,
+            TopCenter,
+            TopRight,
+            
+            MiddleLeft,
+            MiddleRight,
+            
+            BottomLeft,
+            BottomCenter,
+            BottomRight,
         }
     }
 }

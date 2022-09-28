@@ -12,9 +12,9 @@ namespace Kato.KDebugger.Tabs.Inspector
 
     public static partial class KDebugTabExtension
     {
-        public static KTabInspectorControl GetInspector(this KDebug debug)
+        public static KTabInspectorControl GetInspector(this KDebug.KDebugPanelTabs _)
         {
-            return debug.GetTabControl<KTabInspectorControl>(KTabInspectorControl.TabId);
+            return KDebug.GetTabControl<KTabInspectorControl>(KTabInspectorControl.TabId);
         }
     }
 }

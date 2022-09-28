@@ -19,33 +19,39 @@ namespace Kato.KDebugger.Tabs.Commands.Examples
         {
             var cmdAction = 
                 KCmdEntry.FromMethod("Action", () => Debug.LogWarning("[KDebugger][Example][Commands] Action"), MethodsGroup, MethodsSortOrder);
+            
             var cmdMethodPrivate = 
                 KCmdEntry.FromMethod("Private Method", Cmd_PrivateMethod, MethodsGroup, MethodsSortOrder);
+            
             var cmdMethodPrivateStatic = 
                 KCmdEntry.FromMethod("Private Static Method", Cmd_PrivateStaticMethod, MethodsGroup, MethodsSortOrder);
+            
             var cmdMethodPublic =
                 KCmdEntry.FromMethod("Public Method", Cmd_PublicMethod, MethodsGroup, MethodsSortOrder);
+            
             var cmdMethodPublicStatic =
                 KCmdEntry.FromMethod("Public Static Method", Cmd_PublicStaticMethod, MethodsGroup, MethodsSortOrder);
+            
             var methodReturnsValue =
                 KCmdEntry.FromMethod("Method Returns Value", this, nameof(Cmd_MethodReturnsValue), MethodsGroup, MethodsSortOrder);
+            
             var cmdMethodAcceptParams =
                 KCmdEntry.FromMethod("Method Accept Params", this, nameof(Cmd_MethodAcceptsParams), MethodsGroup, MethodsSortOrder);
             
             _cmdEntryStartCoroutine =
                 KCmdEntry.FromMethod("Start Coroutine", Cmd_StartCoroutine, MethodsGroup, MethodsSortOrder);
+            
             _cmdEntryStopCoroutine =
                 KCmdEntry.FromMethod("Stop Coroutine", Cmd_StopCoroutine, MethodsGroup, MethodsSortOrder);
             
-            KDebug.Instance.GetCommands().AddCmdEntry(cmdAction);
-            KDebug.Instance.GetCommands().AddCmdEntry(cmdMethodPrivate);
-            KDebug.Instance.GetCommands().AddCmdEntry(cmdMethodPrivateStatic);
-            KDebug.Instance.GetCommands().AddCmdEntry(cmdMethodPublic);
-            KDebug.Instance.GetCommands().AddCmdEntry(cmdMethodPublicStatic);
-            KDebug.Instance.GetCommands().AddCmdEntry(methodReturnsValue);
-            KDebug.Instance.GetCommands().AddCmdEntry(cmdMethodAcceptParams);
-            
-            KDebug.Instance.GetCommands().AddCmdEntry(_cmdEntryStartCoroutine);
+            KDebug.Tabs.GetCommands().AddCmdEntry(cmdAction);
+            KDebug.Tabs.GetCommands().AddCmdEntry(cmdMethodPrivate);
+            KDebug.Tabs.GetCommands().AddCmdEntry(cmdMethodPrivateStatic);
+            KDebug.Tabs.GetCommands().AddCmdEntry(cmdMethodPublic);
+            KDebug.Tabs.GetCommands().AddCmdEntry(cmdMethodPublicStatic);
+            KDebug.Tabs.GetCommands().AddCmdEntry(methodReturnsValue);
+            KDebug.Tabs.GetCommands().AddCmdEntry(cmdMethodAcceptParams);
+            KDebug.Tabs.GetCommands().AddCmdEntry(_cmdEntryStartCoroutine);
         }
 
         private void Cmd_PrivateMethod()
@@ -93,7 +99,7 @@ namespace Kato.KDebugger.Tabs.Commands.Examples
 
             _startedRoutine = StartCoroutine(Cmd_Coroutine());
 
-            KDebug.Instance.GetCommands().ReplaceCmdEntry(_cmdEntryStartCoroutine, _cmdEntryStopCoroutine);
+            KDebug.Tabs.GetCommands().ReplaceCmdEntry(_cmdEntryStartCoroutine, _cmdEntryStopCoroutine);
         }
 
         private void Cmd_StopCoroutine()
@@ -104,7 +110,7 @@ namespace Kato.KDebugger.Tabs.Commands.Examples
 
             _startedRoutine = null;
 
-            KDebug.Instance.GetCommands().ReplaceCmdEntry(_cmdEntryStopCoroutine, _cmdEntryStartCoroutine);
+            KDebug.Tabs.GetCommands().ReplaceCmdEntry(_cmdEntryStopCoroutine, _cmdEntryStartCoroutine);
         }
 
         private IEnumerator Cmd_Coroutine()
@@ -116,8 +122,15 @@ namespace Kato.KDebugger.Tabs.Commands.Examples
                 Debug.Log($"[KDebugger][Example][Commands] Coroutine running {seconds} seconds");
 
                 seconds++;
-                
+
                 yield return new WaitForSeconds(1f);
+
+                if (seconds >= 1000)
+                {
+                    Cmd_StopCoroutine();
+                    
+                    yield break;
+                }
             }
         }
     }

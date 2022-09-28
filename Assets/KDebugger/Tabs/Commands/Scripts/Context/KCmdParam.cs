@@ -48,7 +48,7 @@ namespace Kato.KDebugger.Tabs.Commands.Context
 
                 if (_boolField.gameObject.activeSelf)
                 {
-                    _boolField.isOn = value == "true" || value != "false" && _boolField.isOn;
+                    _boolField.isOn = value == "True" || value != "False" && _boolField.isOn;
                 }
             }
         }
