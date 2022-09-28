@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace Kato.KDebugger.Tabs.Console
 {
     [DisallowMultipleComponent]
-    public sealed class KStackTraceViewer : MonoBehaviour
+    internal sealed class KStackTraceViewer : MonoBehaviour
     {
         [SerializeField] [Range(0, 500)] private int _messageLengthLimitation = 200;
 
@@ -29,7 +29,7 @@ namespace Kato.KDebugger.Tabs.Console
             _closeButton.onClick.AddListener(() => KDebug.Tabs.GetConsole().CloseStackTraceViewer());
         }
 
-        public void Setup(KLogEntry logEntry)
+        internal void Setup(KLogEntry logEntry)
         {
             _logEntry = logEntry;
             
@@ -51,7 +51,7 @@ namespace Kato.KDebugger.Tabs.Console
             }
         }
 
-        public void Reset()
+        internal void Reset()
         {
             _messageText.SetText(string.Empty);
             _stackTraceText.SetText(string.Empty);

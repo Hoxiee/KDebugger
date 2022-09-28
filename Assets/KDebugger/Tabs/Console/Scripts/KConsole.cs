@@ -8,7 +8,7 @@ using VirtualList;
 namespace Kato.KDebugger.Tabs.Console
 {
     [DisallowMultipleComponent]
-    public sealed class KConsole : MonoBehaviour
+    internal sealed class KConsole : MonoBehaviour
     {
         [Header("Components")]
         [SerializeField] private VirtualVerticalList _virtualLayout;
@@ -35,9 +35,9 @@ namespace Kato.KDebugger.Tabs.Console
 
         private KLogEntry _prevEntry;
 
-        public int InfoCount { get; private set; } = 0;
-        public int WarnCount { get; private set; } = 0;
-        public int ErrorCount { get; private set; } = 0;
+        internal int InfoCount { get; private set; } = 0;
+        internal int WarnCount { get; private set; } = 0;
+        internal int ErrorCount { get; private set; } = 0;
 
         private void Awake()
         {
@@ -64,13 +64,25 @@ namespace Kato.KDebugger.Tabs.Console
             Application.logMessageReceived -= AddLog;
         }
 
-        public void Clear()
+        internal void Clear()
         {
             ClearVisibleLogs();
 
             _allLogEntries.Clear();
 
+            AdjustScrollRect(1);
+            
+            FullRefresh();
             RefreshLogCounters();
+        }
+
+        internal void AdjustScrollRect(float value = 0)
+        {
+            value = value <= 0 ? 0 : 1;
+            
+            _scrollRect.verticalNormalizedPosition = value;
+            
+            _virtualLayout.Invalidate();
         }
 
         private void AddLog(string condition, string stacktrace, LogType type)
@@ -84,11 +96,6 @@ namespace Kato.KDebugger.Tabs.Console
             _virtualLayout.SetSource(new SimpleSource<KLogEntry, KLogItem>(_visibleLogEntries.ToArray()));
 
             RefreshLogCounters();
-
-            if (!gameObject.activeSelf)
-            {
-                _scrollRect.verticalNormalizedPosition = 0;
-            }
         }
 
         private void AddLogIfCategoryEnabled(KLogEntry log)
@@ -169,15 +176,14 @@ namespace Kato.KDebugger.Tabs.Console
         private void FullRefresh(bool arg) => FullRefresh();
         private void FullRefresh(string arg) => FullRefresh();
 
-        private void ClearVisibleLogs(bool clearLayout = true)
+        private void ClearVisibleLogs()
         {
             InfoCount = 0;
             WarnCount = 0;
             ErrorCount = 0;
 
-            _visibleLogEntries.Clear();
-
-            if (clearLayout) _virtualLayout.Clear();
+            _visibleLogEntries.Clear(); 
+            _virtualLayout.Clear();
         }
     }
 }

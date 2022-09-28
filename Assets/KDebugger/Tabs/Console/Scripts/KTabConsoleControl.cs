@@ -23,6 +23,16 @@ namespace Kato.KDebugger.Tabs.Console
             CloseStackTraceViewer();
         }
 
+        protected override void OnTabEnter()
+        {
+            _console.AdjustScrollRect();
+        }
+
+        protected override void OnTabExit()
+        {
+            CloseStackTraceViewer();
+        }
+
         public void OpenStackTraceViewer(KLogEntry logEntry)
         {
             _console.gameObject.SetActive(false);
