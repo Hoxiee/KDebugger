@@ -25,12 +25,13 @@ MonoBehaviour:
   - {fileID: 7659466330028754947, guid: 45682de2ee2e4b94aaf58f5a6042a164, type: 3}
   _ui:
     _showVersion: 1
-    _scrollSensitivity: 15
+    _scrollSensitivity: 30
     _openButton:
       _enable: 1
       _draggable: 1
-      _alignment: 6
+      _alignment: 3
       _indent: 8
+      _alpha: 0.85
     _infoBar:
       _enabled: 1
       _updateRate: 0.25
@@ -38,4 +39,4 @@ MonoBehaviour:
         Date: 1
         Time: 1
         Battery: 1
-        Default: 2
+        Default: -1

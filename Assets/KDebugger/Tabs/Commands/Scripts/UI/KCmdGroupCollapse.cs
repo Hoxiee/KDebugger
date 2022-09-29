@@ -30,9 +30,9 @@ namespace Kato.KDebugger.Tabs.Commands.UI
 
         public void ToggleCollapsing(bool collapse)
         {
-            _content.gameObject.SetActive(collapse);
+            _content.gameObject.SetActive(!collapse);
             
-            _arrow.localRotation = Quaternion.Euler(0, 0, collapse ? 0 : 90);
+            _arrow.localRotation = Quaternion.Euler(0, 0, !collapse ? 0 : 90);
         }
     }
 }
