@@ -29,7 +29,7 @@ MonoBehaviour:
     _openButton:
       _enable: 1
       _draggable: 1
-      _alignment: 3
+      _alignment: 0
       _indent: 8
       _alpha: 0.85
     _infoBar:

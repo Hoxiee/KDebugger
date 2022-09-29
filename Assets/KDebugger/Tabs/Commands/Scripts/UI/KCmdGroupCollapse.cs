@@ -26,7 +26,7 @@ namespace Kato.KDebugger.Tabs.Commands.UI
 
         public void Collapse() => ToggleCollapsing(true);
         public void Expand() => ToggleCollapsing(true);
-        public void ToggleCollapsing() => ToggleCollapsing(!_content.gameObject.activeSelf);
+        public void ToggleCollapsing() => ToggleCollapsing(_content.gameObject.activeSelf);
 
         public void ToggleCollapsing(bool collapse)
         {

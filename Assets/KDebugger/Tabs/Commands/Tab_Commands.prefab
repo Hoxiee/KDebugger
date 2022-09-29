@@ -70,7 +70,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _settings:
-    _collapseGroupsByDefault: 1
+    _collapseGroupsByDefault: 0
   _cmdGroupPrefab: {fileID: 6824799601394211948, guid: 4c6ad0135f634d2dbe7c2f94c02e06df,
     type: 3}
   _cmdGroupContainer: {fileID: 4085393563378876398}

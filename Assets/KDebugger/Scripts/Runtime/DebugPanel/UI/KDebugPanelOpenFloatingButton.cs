@@ -29,8 +29,8 @@ namespace Kato.KDebugger.Runtime.DebugPanel.UI
             _drag.enabled = KSettings.Instance.UI.OpenButton.Draggable;
             _canvasGroup.alpha = KSettings.Instance.UI.OpenButton.Alpha;
 
-            var halfH = _container.rect.height;
-            var halfW = _container.rect.width;
+            var halfH = _container.rect.height / 2;
+            var halfW = _container.rect.width / 2;
 
             switch (KSettings.Instance.UI.OpenButton.Alignment)
             {
