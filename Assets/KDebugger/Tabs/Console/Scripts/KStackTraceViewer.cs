@@ -9,19 +9,25 @@ namespace Kato.KDebugger.Tabs.Console
     [DisallowMultipleComponent]
     internal sealed class KStackTraceViewer : MonoBehaviour
     {
-        [SerializeField] [Range(0, 500)] private int _messageLengthLimitation = 200;
-
-        [Header("Components")]
+        [SerializeField, Range(0, 500)] private int _messageLengthLimitation = 200;
+        
+        [Header("General")]
         [SerializeField] private TextMeshProUGUI _messageText;
         [SerializeField] private TextMeshProUGUI _stackTraceText;
-        [Space]
-        [SerializeField] private ScrollRect _scrollRect;
-        [Space]
+
+        [Header("Buttons")]
         [SerializeField] private Button _copyButton;
         [SerializeField] private Button _closeButton;
 
+        [Header("Components")]
+        [SerializeField] private ScrollRect _scrollRect;
+
         private KLogEntry _logEntry;
+        
         private Regex _stackTraceRegex;
+        private Regex StackTraceRegex => 
+            _stackTraceRegex ?? (_stackTraceRegex = 
+                new Regex(@"\(at ([/\\\w-[_]][:\w@#$~\/\\\-=\[\]{},. ]+:[0-9]+)\)", RegexOptions.Multiline));
 
         private void Start()
         {
@@ -32,16 +38,14 @@ namespace Kato.KDebugger.Tabs.Console
         internal void Setup(KLogEntry logEntry)
         {
             _logEntry = logEntry;
-            
-            _stackTraceRegex ??= new Regex(@"\(at ([/\\\w-[_]][:\w@#$~\/\\\-=\[\]{},. ]+:[0-9]+)\)", RegexOptions.Multiline);
-            
+
             _messageText.SetText(logEntry.Message.Length > _messageLengthLimitation 
                 ? $"{logEntry.Message.Substring(0, _messageLengthLimitation)} ..."
                 : logEntry.Message);
             
-            if (_stackTraceRegex.IsMatch(logEntry.StackTrace))
+            if (StackTraceRegex.IsMatch(logEntry.StackTrace))
             {
-                var stackTraceFormatted = _stackTraceRegex.Replace(logEntry.StackTrace, "(at <color=#4c7eff>$1</color>)");
+                var stackTraceFormatted = StackTraceRegex.Replace(logEntry.StackTrace, "(at <color=#4c7eff>$1</color>)");
                 
                 _stackTraceText.SetText(stackTraceFormatted);
             }

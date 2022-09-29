@@ -20,17 +20,25 @@ namespace Kato.KDebugger.Runtime.UI.Components
         /// </summary>
         private readonly IList<RectTransform> _rowList = new List<RectTransform>();
 
-        protected bool IsCenterAlign => 
-            childAlignment is TextAnchor.LowerCenter or TextAnchor.MiddleCenter or TextAnchor.UpperCenter;
+        protected bool IsCenterAlign =>
+            childAlignment == TextAnchor.LowerCenter || 
+            childAlignment == TextAnchor.MiddleCenter || 
+            childAlignment == TextAnchor.UpperCenter;
 
         protected bool IsRightAlign =>
-            childAlignment is TextAnchor.LowerRight or TextAnchor.MiddleRight or TextAnchor.UpperRight;
+            childAlignment == TextAnchor.LowerRight || 
+            childAlignment == TextAnchor.MiddleRight ||
+            childAlignment == TextAnchor.UpperRight;
 
-        protected bool IsMiddleAlign => 
-            childAlignment is TextAnchor.MiddleLeft or TextAnchor.MiddleRight or TextAnchor.MiddleCenter;
+        protected bool IsMiddleAlign =>
+            childAlignment == TextAnchor.MiddleLeft ||
+            childAlignment == TextAnchor.MiddleRight ||
+            childAlignment == TextAnchor.MiddleCenter;
 
         protected bool IsLowerAlign =>
-            childAlignment is TextAnchor.LowerLeft or TextAnchor.LowerRight or TextAnchor.LowerCenter;
+            childAlignment == TextAnchor.LowerLeft ||
+            childAlignment == TextAnchor.LowerRight ||
+            childAlignment == TextAnchor.LowerCenter;
 
         public override void CalculateLayoutInputHorizontal()
         {

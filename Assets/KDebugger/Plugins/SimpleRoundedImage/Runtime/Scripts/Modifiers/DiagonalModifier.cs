@@ -25,12 +25,15 @@ namespace Kato.SimpleRoundedImage.Modifiers
         
         public override Vector4 Calculate(Rect imageRect)
         {
-            return _direction switch
+            switch (_direction)
             {
-                DiagonalDirection.TopLeftAndBottomRight => new Vector4(_radius, 0f, _radius, 0f),
-                DiagonalDirection.TopRightAndBottomLeft => new Vector4(0f, _radius, 0f, _radius),
-                _ =>                                       Vector4.zero
-            };
+                case DiagonalDirection.TopLeftAndBottomRight:
+                    return new Vector4(_radius, 0f, _radius, 0f);
+                case DiagonalDirection.TopRightAndBottomLeft:
+                    return new Vector4(0f, _radius, 0f, _radius);
+                default:
+                    return Vector4.zero;
+            }
         }
         
         public enum DiagonalDirection

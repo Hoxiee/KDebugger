@@ -6,18 +6,24 @@ namespace Kato.KDebugger.Runtime.DebugPanel.TabSystem
     [RequireComponent(typeof(RectTransform))]
     public sealed class KTab : MonoBehaviour
     {
-        [field: SerializeField] public string Id { get; private set; }
-        [field: Space]
-        [field: SerializeField] public int SortIndex { get; private set; } = 0;
-        [field: Space]
-        [field: SerializeField] public string Title { get; private set; } = string.Empty;
-        [field: SerializeField] public Sprite Icon { get; private set; } = null;
+        [SerializeField] private string _id;
+        [Space]
+        [SerializeField] private int _sortIndex = 0;
+        [Space]
+        [SerializeField] private string _title = string.Empty;
+        [SerializeField] private Sprite _icon = null;
 
         public KTabButton AttachedButton { get; private set; }
 
-        private KTabControl _tabControl;
+        public string Id => _id;
+        public int SortIndex => _sortIndex;
+        public string Title => _title;
+        public Sprite Icon => _icon;
 
-        public KTabControl TabControl => _tabControl ??= GetComponent<KTabControl>();
+        private KTabControl _tabControl;
+        public KTabControl TabControl => _tabControl 
+            ? _tabControl 
+            : _tabControl = GetComponent<KTabControl>();
 
         public T GetTabControl<T>() where T : KTabControl
         {
@@ -26,8 +32,8 @@ namespace Kato.KDebugger.Runtime.DebugPanel.TabSystem
 
         public void Setup(KTabButton button)
         {
-            Id = Id.ToLower();
-            Title = Title.ToUpper();
+            _id = Id.ToLower();
+            _title = Title.ToUpper();
             
             gameObject.SetActive(false);
             

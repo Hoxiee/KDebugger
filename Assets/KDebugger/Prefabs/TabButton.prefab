@@ -26,7 +26,6 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8492853497305301317}
   m_RootOrder: 3
@@ -62,7 +61,6 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8492853497305301317}
   m_RootOrder: 0
@@ -101,7 +99,6 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8492853497305301317}
   m_RootOrder: 2
@@ -154,7 +151,6 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
@@ -162,7 +158,8 @@ MonoBehaviour:
   m_text: '#tab title'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fdba912b62e79424f943330472ff1302, type: 2}
-  m_sharedMaterial: {fileID: 6813564731365528660, guid: fdba912b62e79424f943330472ff1302, type: 2}
+  m_sharedMaterial: {fileID: 6813564731365528660, guid: fdba912b62e79424f943330472ff1302,
+    type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -255,7 +252,6 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1728383755429243381}
   - {fileID: 8492853497909180536}
@@ -294,7 +290,6 @@ MonoBehaviour:
   m_ChildControlHeight: 1
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
-  m_ReverseArrangement: 1
 --- !u!1 &8492853497909180539
 GameObject:
   m_ObjectHideFlags: 0
@@ -324,7 +319,6 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8492853497305301317}
   m_RootOrder: 1
@@ -377,7 +371,6 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
@@ -422,7 +415,6 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8492853498238075712}
   m_Father: {fileID: 0}
@@ -482,7 +474,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Navigation:
     m_Mode: 3
-    m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
@@ -524,15 +515,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7e756fdb073f684abc2bd395b96584e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <Entries>k__BackingField:
-  - <Components>k__BackingField: []
-    <GameObjects>k__BackingField:
+  _entries:
+  - _components: []
+    _gameObjects:
     - {fileID: 4397863597382826633}
     - {fileID: 8492853497180851312}
     - {fileID: 281306343235173882}
-    <EnableMode>k__BackingField: 0
-    <ThresholdHeight>k__BackingField: 0
-    <ThresholdWidth>k__BackingField: 140
+    _enableMode: 0
+    _thresholdHeight: 0
+    _thresholdWidth: 140
 --- !u!1 &8492853498192406316
 GameObject:
   m_ObjectHideFlags: 0
@@ -561,7 +552,6 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8492853498238075712}
   m_RootOrder: 0
@@ -594,7 +584,6 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
@@ -635,7 +624,6 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8492853498192406317}
   - {fileID: 8492853497305301317}

@@ -13,9 +13,11 @@ namespace Kato.KDebugger.Runtime.UI.Components
         [SerializeField] private bool _height;
 
         private LayoutElement _layoutElement;
-        private RectTransform _rectTransform;
 
-        private RectTransform RectTransform => _rectTransform ??= transform as RectTransform;
+        private RectTransform _rectTransform;
+        private RectTransform RectTransform => _rectTransform = _rectTransform 
+            ? _rectTransform 
+            : transform as RectTransform;
 
         private void Awake()
         {

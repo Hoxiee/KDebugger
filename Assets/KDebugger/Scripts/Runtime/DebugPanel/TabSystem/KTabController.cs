@@ -33,7 +33,10 @@ namespace Kato.KDebugger.Runtime.DebugPanel.TabSystem
                 AddTab(tab);
             }
 
-            ShowTab(_tabs.First(t => t.SortIndex == _tabs.Min(kt => kt.SortIndex)));
+            if (_tabs.Count > 0)
+            {
+                ShowTab(_tabs.First(t => t.SortIndex == _tabs.Min(kt => kt.SortIndex)));
+            }
         }
 
         public KTab GetTab(string id)

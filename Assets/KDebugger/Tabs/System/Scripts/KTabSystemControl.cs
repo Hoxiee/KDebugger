@@ -13,20 +13,21 @@ namespace Kato.KDebugger.Tabs.System
 {
     public sealed class KTabSystemControl : KTabControl
     {
-        [field: SerializeField]
-        public TabSettings Settings { get; private set; } = new TabSettings();
-
-        [Header("Prefabs")]
+        [SerializeField] private TabSettings _settings = new TabSettings();
+        
+        [Header("References")]
         [SerializeField] private KInfoBlock _infoBlockPrefab;
 
         [Header("Components")]
         [SerializeField] private RectTransform _infoBlocksContainer;
 
-        private readonly Dictionary<string, KInfoBlock> _blocks = new Dictionary<string, KInfoBlock>();
+        public TabSettings Settings => _settings;
 
         public const string TabId = "kdebugger.system";
 
         public override string Id => TabId;
+
+        private readonly Dictionary<string, KInfoBlock> _blocks = new Dictionary<string, KInfoBlock>();
 
         private void Awake()
         {
@@ -277,13 +278,13 @@ namespace Kato.KDebugger.Tabs.System
         }
 
         [Serializable]
-        public class TabSettings
+        public class TabSettings : KTabSettings
         {
-            [field: SerializeField]
-            public int DefaultSortOrder { get; private set; } = 99;
+            [SerializeField] private int _defaultSortOrder = 99;
+            [SerializeField] private DefaultInfoBlocks _infoBlocks = DefaultInfoBlocks.All;
 
-            [field: SerializeField]
-            public DefaultInfoBlocks InfoBlocks { get; private set; }
+            public int DefaultSortOrder => _defaultSortOrder;
+            public DefaultInfoBlocks InfoBlocks => _infoBlocks;
         }
 
         [Flags]

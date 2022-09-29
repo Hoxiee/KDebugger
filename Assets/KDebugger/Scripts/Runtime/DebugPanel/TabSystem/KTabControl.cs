@@ -9,8 +9,9 @@ namespace Kato.KDebugger.Runtime.DebugPanel.TabSystem
         public abstract string Id { get; }
 
         private KTab _tab;
-
-        protected KTab Tab => _tab ??= GetComponent<KTab>();
+        protected KTab Tab => _tab = _tab 
+            ? _tab 
+            : _tab = GetComponent<KTab>();
 
         protected virtual void OnEnable()
         {

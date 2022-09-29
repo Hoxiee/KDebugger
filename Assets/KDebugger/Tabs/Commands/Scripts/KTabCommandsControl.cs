@@ -8,21 +8,23 @@ namespace Kato.KDebugger.Tabs.Commands
 {
     public sealed class KTabCommandsControl : KTabControl
     {
-        [field: SerializeField]
-        public TabSettings Settings { get; private set; } = new TabSettings();
-        
-        [Space]
-        [SerializeField] private RectTransform _cmdGroupContainer;
-        
-        private KCmdGroup _cmdGroupPrefab;
+        [SerializeField] private TabSettings _settings = new TabSettings();
 
+        [Header("References")]
+        [SerializeField] private KCmdGroup _cmdGroupPrefab;
+
+        [Header("Components")]
+        [SerializeField] private RectTransform _cmdGroupContainer;
+
+        public TabSettings Settings => _settings;
+        
+        public override string Id => TabId;
+        
+        public const string TabId = "kdebugger.commands";
+        
         private readonly Dictionary<string, KCmdGroup> _groups = new Dictionary<string, KCmdGroup>();
 
-        public const string TabId = "kdebugger.commands";
-
-        public override string Id => TabId;
-
-        public void ShowCmdBlock(string title)
+        public void ShowCmdGroup(string title)
         {
             title = title.ToLower();
 
@@ -31,7 +33,7 @@ namespace Kato.KDebugger.Tabs.Commands
             _groups[title].gameObject.SetActive(true);
         }
 
-        public void HideCmdBlock(string title)
+        public void HideCmdGroup(string title)
         {
             title = title.ToLower();
 
@@ -65,22 +67,22 @@ namespace Kato.KDebugger.Tabs.Commands
         {
             if (_groups.ContainsKey(title.ToLower())) return null;
 
-            _cmdGroupPrefab ??= Resources.Load<KCmdGroup>(KTabCommandsConst.CmdGroupPath);
+            var group = Instantiate(_cmdGroupPrefab, _cmdGroupContainer, false);
 
-            var groupObj = Instantiate(_cmdGroupPrefab, _cmdGroupContainer, false);
+            group.Setup(title);
+            group.name = title.ToUpper();
 
-            groupObj.Setup(title);
-            groupObj.name = title.ToUpper();
-
-            _groups.Add(title.ToLower(), groupObj);
+            _groups.Add(title.ToLower(), group);
 
             return _groups[title.ToLower()];
         }
-        
+
         [Serializable]
-        public class TabSettings
+        public class TabSettings : KTabSettings
         {
+            [SerializeField] private bool _collapseGroupsByDefault = false;
             
+            public bool CollapseGroupsByDefault => _collapseGroupsByDefault;
         }
     }
 

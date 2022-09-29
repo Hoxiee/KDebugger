@@ -36,15 +36,20 @@ namespace Kato.KDebugger.Tabs.Console
 
             LogEntry = value;
 
-            _typeIcon.sprite = value.LogType switch
+            switch (value.LogType)
             {
-                LogType.Error => _errorIcon,
-                LogType.Assert => _errorIcon,
-                LogType.Warning => _warnIcon,
-                LogType.Log => _infoIcon,
-                LogType.Exception => _errorIcon,
-                _ => _infoIcon,
-            };
+                case LogType.Error:
+                case LogType.Assert:
+                case LogType.Exception:
+                    _typeIcon.sprite = _errorIcon;
+                    break;
+                case LogType.Warning:
+                    _typeIcon.sprite = _warnIcon;
+                    break;
+                case LogType.Log:
+                    _typeIcon.sprite = _infoIcon;
+                    break;
+            }
 
             _messageText.SetText(value.Message);
             _countText.SetText(value.Count > 1 ? value.Count.ToString() : "");

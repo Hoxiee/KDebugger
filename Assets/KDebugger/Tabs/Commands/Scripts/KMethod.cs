@@ -6,10 +6,10 @@ namespace Kato.KDebugger.Tabs.Commands
     public sealed class KMethod
     {
         private readonly Func<object[], object> _method;
-        
+
         public ParameterInfo[] Parameters { get; private set; }
         
-        public bool HasParameters => Parameters is { Length: > 0 };
+        public bool HasParameters => Parameters != null && Parameters.Length > 0;
         
         public KMethod(Func<object[], object> method)
         {

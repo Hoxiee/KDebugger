@@ -8,7 +8,9 @@ namespace Kato.SimpleRoundedImage
     {
         private Graphic _graphic;
         
-        protected Graphic Graphic => _graphic ??= GetComponent<Graphic>();
+        protected Graphic Graphic => _graphic = _graphic 
+            ? _graphic 
+            : GetComponent<Graphic>();
         
         public abstract Vector4 Calculate(Rect imageRect);
     }

@@ -1,5 +1,4 @@
-﻿using System.Reflection;
-using Kato.KDebugger.Runtime.DebugPanel.TabSystem;
+﻿using Kato.KDebugger.Runtime.DebugPanel.TabSystem;
 using UnityEditor;
 using UnityEngine;
 
@@ -17,18 +16,16 @@ namespace Kato.KDebugger.Editor.DebugPanel.TabSystem
         private bool _updated;
         private KTab _tab;
         private KTabControl _tabControl;
-        private PropertyInfo _tabIdProperty;
 
         private void OnEnable()
         {
             _script = serializedObject.FindProperty("m_Script");
-            _id = serializedObject.FindProperty("<Id>k__BackingField");
-            _sortIndex = serializedObject.FindProperty("<SortIndex>k__BackingField");
-            _title = serializedObject.FindProperty("<Title>k__BackingField");
-            _icon = serializedObject.FindProperty("<Icon>k__BackingField");
+            _id = serializedObject.FindProperty("_id");
+            _sortIndex = serializedObject.FindProperty("_sortIndex");
+            _title = serializedObject.FindProperty("_title");
+            _icon = serializedObject.FindProperty("_icon");
 
             _tab = (KTab) target;
-            _tabIdProperty = _tab.GetType().GetProperty("Id");
         }
 
         public override void OnInspectorGUI()
@@ -52,7 +49,7 @@ namespace Kato.KDebugger.Editor.DebugPanel.TabSystem
 
                 if (_tab.Id != _tabControl.Id)
                 {
-                    _tabIdProperty?.SetValue(_tab, _tabControl.Id);
+                    _id.stringValue = _tabControl.Id;
                 }
             }
             else

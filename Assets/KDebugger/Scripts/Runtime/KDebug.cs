@@ -81,9 +81,10 @@ namespace Kato.KDebugger.Runtime
                     {
                         example.Initialize();
                     }
-                    catch
+                    catch (Exception e)
                     {
                         Object.Destroy(example);
+                        Debug.LogError($"[KDebugger][Examples] Cannot create {example.name} examples:\n{e.Message}");
                     }
                 }
             }

@@ -13,8 +13,9 @@ namespace Kato.KDebugger.Runtime.DebugPanel.UI
         [SerializeField] private float portraitWidth = 100;
 
         private RectTransform _rectTransform;
-
-        private RectTransform RectTransform => _rectTransform ??= transform as RectTransform;
+        private RectTransform RectTransform => _rectTransform = _rectTransform 
+            ? _rectTransform 
+            : transform as RectTransform;
 
         private void OnEnable()
         {

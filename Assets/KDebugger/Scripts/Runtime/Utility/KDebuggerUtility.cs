@@ -7,10 +7,10 @@ namespace Kato.KDebugger.Runtime.Utility
     {
         internal static bool IsMobilePlatform()
         {
-            return Application.isMobilePlatform || Application.platform
-                is RuntimePlatform.WSAPlayerARM
-                or RuntimePlatform.WSAPlayerX64
-                or RuntimePlatform.WSAPlayerX86;
+            return Application.isMobilePlatform || 
+                   Application.platform == RuntimePlatform.WSAPlayerARM ||
+                   Application.platform == RuntimePlatform.WSAPlayerX64 ||
+                   Application.platform == RuntimePlatform.WSAPlayerX86;
         }
 
         internal static void EnsureEventSystem()

@@ -13,12 +13,15 @@ namespace Kato.KDebugger.Runtime.UI.Components
         [SerializeField] private RatioMode _ratioMode;
         [SerializeField] private float _preferredCellSize;
         
-        private RectTransform _rectTransform;
         private GridLayoutGroup _grid;
+        
+        private RectTransform _rectTransform;
+        private RectTransform RectTransform => _rectTransform = _rectTransform 
+            ? _rectTransform 
+            : transform as RectTransform;
 
         private void Awake()
         {
-            _rectTransform = transform as RectTransform;
             _grid = GetComponent<GridLayoutGroup>();
         }
 
@@ -31,11 +34,11 @@ namespace Kato.KDebugger.Runtime.UI.Components
             {
                 if (_grid.constraint == GridLayoutGroup.Constraint.Flexible)
                 {
-                    _grid.constraintCount = (int) (_rectTransform.rect.width / _preferredCellSize);
+                    _grid.constraintCount = (int) (RectTransform.rect.width / _preferredCellSize);
                 }
                 
                 var spacing = (_grid.constraintCount - 1) * _grid.spacing.x;
-                var contentSize = _rectTransform.rect.width - _grid.padding.left - _grid.padding.right - spacing;
+                var contentSize = RectTransform.rect.width - _grid.padding.left - _grid.padding.right - spacing;
                 var sizePerCell = contentSize / _grid.constraintCount;
 
                 _grid.cellSize = new Vector2(sizePerCell, _ratioMode == RatioMode.Free ? _grid.cellSize.y : sizePerCell);
@@ -44,11 +47,11 @@ namespace Kato.KDebugger.Runtime.UI.Components
             {
                 if (_grid.constraint == GridLayoutGroup.Constraint.Flexible)
                 {
-                    _grid.constraintCount = (int) (_rectTransform.rect.height / _preferredCellSize);
+                    _grid.constraintCount = (int) (RectTransform.rect.height / _preferredCellSize);
                 }
                 
                 var spacing = (_grid.constraintCount - 1) * _grid.spacing.y;
-                var contentSize = _rectTransform.rect.height - _grid.padding.top - _grid.padding.bottom - spacing;
+                var contentSize = RectTransform.rect.height - _grid.padding.top - _grid.padding.bottom - spacing;
                 var sizePerCell = contentSize / _grid.constraintCount;
 
                 _grid.cellSize = new Vector2(_ratioMode == RatioMode.Free ? _grid.cellSize.x : sizePerCell, sizePerCell);
@@ -59,7 +62,6 @@ namespace Kato.KDebugger.Runtime.UI.Components
         [ExecuteAlways]
         private void Update()
         {
-            _rectTransform = transform as RectTransform;
             _grid = GetComponent<GridLayoutGroup>();
             
             UpdateCell();

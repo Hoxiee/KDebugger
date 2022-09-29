@@ -7,16 +7,17 @@ namespace Kato.KDebugger.Tabs.Console
 {
     public sealed class KTabConsoleControl : KTabControl
     {
-        [field: SerializeField]
-        public TabSettings Settings { get; private set; } = new TabSettings();
+        [SerializeField] private TabSettings _settings = new TabSettings();
 
         [Header("Containers")]
         [SerializeField] private KConsole _console;
         [SerializeField] private KStackTraceViewer _stackTraceViewer;
 
-        public const string TabId = "kdebugger.console";
+        public TabSettings Settings => _settings;
 
         public override string Id => TabId;
+
+        public const string TabId = "kdebugger.console";
 
         private void Awake()
         {
@@ -50,16 +51,15 @@ namespace Kato.KDebugger.Tabs.Console
         }
 
         [Serializable]
-        public class TabSettings
+        public sealed class TabSettings : KTabSettings
         {
-            [field: SerializeField]
-            public bool RichTextEnabled { get; private set; } = true;
-
-            [field: SerializeField]
-            public bool CollapseEntriesByDefault { get; private set; } = true;
-
-            [field: SerializeField, Range(10, 9999)] 
-            public int ConsoleEntries { get; private set; } = 1000;
+            [SerializeField] private bool _richTextEnabled = true;
+            [SerializeField] private bool _collapseEntriesByDefault = true;
+            [SerializeField, Range(10, 9999)] private int _consoleEntries = 1000;
+            
+            public bool RichTextEnabled => _richTextEnabled;
+            public bool CollapseEntriesByDefault => _collapseEntriesByDefault;
+            public int ConsoleEntries => _consoleEntries;
         }
     }
 

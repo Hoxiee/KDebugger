@@ -72,7 +72,9 @@ namespace Kato.KDebugger.Tabs.Commands.Context
 
         private void SetupInputField()
         {
-            _placeholder ??= _valueInputField.placeholder.GetComponent<TextMeshProUGUI>();
+            _placeholder = _placeholder 
+                ? _placeholder 
+                : _valueInputField.placeholder.GetComponent<TextMeshProUGUI>();
             
             _valueInputField.contentType = TMP_InputField.ContentType.Custom;
 
@@ -139,53 +141,42 @@ namespace Kato.KDebugger.Tabs.Commands.Context
             {
                 if (string.IsNullOrEmpty(text)) return;
 
-                switch (text.Length)
+                if (text.Length == 1 && text[0] == ',')
                 {
-                    case 1 when text[0] == ',':
+                    _valueInputField.text = string.Empty;
+
+                    return;
+                }
+                else if (text.Length > 0 && text[0] == '-')
+                {
+                    if (text.Length == 1)
                     {
-                        _valueInputField.text = string.Empty;
+                        if (KNumberTypesUtility.ValueRanges[ParamType].MinValue >= 0 || text[1] == ',')
+                        {
+                            _valueInputField.text = string.Empty;
+                        }
 
                         return;
                     }
-                    case > 0 when text[0] == '-':
+
+                    if (text.Length > 1 && text[1] == '0')
                     {
-                        switch (text.Length)
-                        {
-                            case 1:
-                            {
-                                if (KNumberTypesUtility.ValueRanges[ParamType].MinValue >= 0 || text[1] == ',')
-                                {
-                                    _valueInputField.text = string.Empty;
-                                }
-
-                                return;
-                            }
-                            case > 1 when text[1] == '0':
-                            {
-                                _valueInputField.text = text.Remove(1, 1);
-
-                                break;
-                            }
-                        }
-
-                        break;
-                    }
-                    case > 1 when text[0] == '0':
-                    {
-                        switch (text[1])
-                        {
-                            case '0':
-                            {
-                                _valueInputField.text = text.Remove(1, 1);
-                                break;
-                            }
-                            case ',': return;
-                        }
-
-                        break;
+                        _valueInputField.text = text.Remove(1, 1);
                     }
                 }
-                
+                else if (text.Length > 1 && text[0] == '0')
+                {
+                    switch (text[1])
+                    {
+                        case '0':
+                        {
+                            _valueInputField.text = text.Remove(1, 1);
+                            break;
+                        }
+                        case ',': return;
+                    }
+                }
+
                 var value = double.Parse(text);
 
                 if (value < KNumberTypesUtility.ValueRanges[ParamType].MinValue)

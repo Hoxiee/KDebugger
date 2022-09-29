@@ -29,7 +29,7 @@ namespace Kato.KDebugger.Tabs.Commands.Cmd
 
                 if (parameterInfo.HasDefaultValue)
                 {
-                    param.Value = parameterInfo.DefaultValue!.ToString();
+                    param.Value = parameterInfo.DefaultValue?.ToString();
                 }
                 
                 _params.Add(param);

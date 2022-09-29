@@ -55,9 +55,10 @@ namespace Kato.SimpleRoundedImage
             set => base.material = value;
         }
 
-        private static Material BasicMaterialInstance => _materialInstance ??= 
-            new Material(Shader.Find("UI/SR Image"));
-        
+        private static Material BasicMaterialInstance => _materialInstance 
+            ? _materialInstance 
+            : _materialInstance = new Material(Shader.Find("UI/SR Image"));
+
         private SRImageModifier _modifier;
         private static Material _materialInstance;
 

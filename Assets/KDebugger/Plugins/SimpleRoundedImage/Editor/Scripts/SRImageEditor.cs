@@ -218,7 +218,9 @@ namespace Kato.SimpleRoundedImage.Editor
                 EditorGUI.indentLevel++;
                 {
                     EditorGUILayout.PropertyField(m_RaycastTarget);
+#if UNITY_2020_3_OR_NEWER
                     EditorGUILayout.PropertyField(m_RaycastPadding);
+#endif
                     EditorGUILayout.Space();
                     EditorGUILayout.PropertyField(m_Maskable);
                 }
@@ -272,20 +274,32 @@ namespace Kato.SimpleRoundedImage.Editor
                         _fillOrigin.intValue = 0;
                     }
 
-                    _fillOrigin.intValue = (Image.FillMethod) _fillMethod.enumValueIndex switch
+                    switch ((Image.FillMethod) _fillMethod.enumValueIndex)
                     {
-                        Image.FillMethod.Horizontal => (int) (Image.OriginHorizontal) EditorGUILayout.EnumPopup(
-                            "Fill Origin", (Image.OriginHorizontal) _fillOrigin.intValue),
-                        Image.FillMethod.Vertical => (int) (Image.OriginVertical) EditorGUILayout.EnumPopup(
-                            "Fill Origin", (Image.OriginVertical) _fillOrigin.intValue),
-                        Image.FillMethod.Radial90 => (int) (Image.Origin90) EditorGUILayout.EnumPopup(
-                            "Fill Origin", (Image.Origin90) _fillOrigin.intValue),
-                        Image.FillMethod.Radial180 => (int) (Image.Origin180) EditorGUILayout.EnumPopup(
-                            "Fill Origin", (Image.Origin180) _fillOrigin.intValue),
-                        Image.FillMethod.Radial360 => (int) (Image.Origin360) EditorGUILayout.EnumPopup(
-                            "Fill Origin", (Image.Origin360) _fillOrigin.intValue),
-                        _ => _fillOrigin.intValue
-                    };
+                        case Image.FillMethod.Horizontal:
+                            _fillOrigin.intValue = (int) (Image.OriginHorizontal) EditorGUILayout.EnumPopup(
+                                "Fill Origin", (Image.OriginHorizontal) _fillOrigin.intValue);
+                            break;
+                        case Image.FillMethod.Vertical:
+                            _fillOrigin.intValue = (int) (Image.OriginVertical) EditorGUILayout.EnumPopup("Fill Origin",
+                                (Image.OriginVertical) _fillOrigin.intValue);
+                            break;
+                        case Image.FillMethod.Radial90:
+                            _fillOrigin.intValue = (int) (Image.Origin90) EditorGUILayout.EnumPopup(
+                                "Fill Origin", (Image.Origin90) _fillOrigin.intValue);
+                            break;
+                        case Image.FillMethod.Radial180:
+                            _fillOrigin.intValue = (int) (Image.Origin180) EditorGUILayout.EnumPopup(
+                                "Fill Origin", (Image.Origin180) _fillOrigin.intValue);
+                            break;
+                        case Image.FillMethod.Radial360:
+                            _fillOrigin.intValue = (int) (Image.Origin360) EditorGUILayout.EnumPopup(
+                                "Fill Origin", (Image.Origin360) _fillOrigin.intValue);
+                            break;
+                        default:
+                            _fillOrigin.intValue = _fillOrigin.intValue;
+                            break;
+                    }
 
                     EditorGUILayout.PropertyField(_fillAmount);
 

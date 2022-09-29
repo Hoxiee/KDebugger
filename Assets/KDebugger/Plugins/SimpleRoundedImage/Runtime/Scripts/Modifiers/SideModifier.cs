@@ -25,14 +25,19 @@ namespace Kato.SimpleRoundedImage.Modifiers
         
         public override Vector4 Calculate(Rect imageRect)
         {
-            return _side switch
+            switch (_side)
             {
-                ImageSide.Top =>     new Vector4(_radius, _radius, 0f, 0f),
-                ImageSide.Bottom =>  new Vector4(0f, 0f, _radius, _radius),
-                ImageSide.Left =>    new Vector4(_radius, 0f, 0f, _radius),
-                ImageSide.Right =>   new Vector4(0f, _radius, _radius, 0f),
-                _ =>                 Vector4.zero
-            };
+                case ImageSide.Top:
+                    return new Vector4(_radius, _radius, 0f, 0f);
+                case ImageSide.Bottom:
+                    return new Vector4(0f, 0f, _radius, _radius);
+                case ImageSide.Left:
+                    return new Vector4(_radius, 0f, 0f, _radius);
+                case ImageSide.Right:
+                    return new Vector4(0f, _radius, _radius, 0f);
+                default:
+                    return Vector4.zero;
+            }
         }
         
         public enum ImageSide

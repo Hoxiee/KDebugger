@@ -7,12 +7,14 @@ namespace Kato.KDebugger.Runtime.UI.Components
     [AddComponentMenu("KDebugger/UI/K Responsive Enable")]
     public sealed class KResponsiveEnable : KResponsive
     {
-        [field: SerializeField]
-        public Entry[] Entries { get; private set; } = new Entry[0];
-        
+        #if UNITY_2019
+        [NaughtyAttributes.ReorderableList]
+        #endif
+        [SerializeField] private Entry[] _entries = new Entry[0];
+
         protected override void Refresh()
         {
-            foreach (var entry in Entries)
+            foreach (var entry in _entries)
             {
                 var enable = true;
 
@@ -69,27 +71,26 @@ namespace Kato.KDebugger.Runtime.UI.Components
         [Serializable]
         public struct Entry
         {
-            [field: SerializeField]
-            public Behaviour[] Components { get; private set; }
+            [SerializeField] private Behaviour[] _components;
+            [SerializeField] private GameObject[] _gameObjects;
+            [Space]
+            [SerializeField] private EnableModes _enableMode;
+            [SerializeField] private float _thresholdHeight;
+            [SerializeField] private float _thresholdWidth;
 
-            [field: SerializeField]
-            public GameObject[] GameObjects { get; private set; }
             
-            [field: Space]
-            [field: SerializeField]
-            public EnableModes EnableMode { get; private set; }
+            public Behaviour[] Components => _components;
+            public GameObject[] GameObjects => _gameObjects;
             
-            [field: SerializeField]
-            public float ThresholdHeight { get; private set; }
-            
-            [field: SerializeField]
-            public float ThresholdWidth { get; private set; }
+            public EnableModes EnableMode => _enableMode;
+            public float ThresholdHeight => _thresholdHeight;
+            public float ThresholdWidth => _thresholdWidth;
         }
         
         public enum EnableModes
         {
             Above,
-            Below
+            Below,
         }
     }
 }

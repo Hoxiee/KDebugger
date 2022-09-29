@@ -88,7 +88,7 @@ namespace Kato.KDebugger.Runtime.DebugPanel.UI
 
         private void AddDefaultElements()
         {
-            if (KSettings.Instance.UI.InfoBar.Elements.Default == DefaultInfoBarElements.None) return;
+            if (KSettings.Instance.UI.InfoBar.Elements.Default == 0) return;
 
             if (KSettings.Instance.UI.InfoBar.Elements.Default.HasFlag(DefaultInfoBarElements.InGame))
             {
@@ -117,15 +117,30 @@ namespace Kato.KDebugger.Runtime.DebugPanel.UI
             }
             else
             {
-                battery = batteryLevel switch
+                if (batteryLevel < 10)
                 {
-                    >= 0 and < 10 => "<sprite=0>",
-                    >= 10 and < 25 => "<sprite=1>",
-                    >= 25 and < 50 => "<sprite=2>",
-                    >= 50 and < 75 => "<sprite=3>",
-                    >= 75 and <= 100 => "<sprite=4>",
-                    _ => "<sprite=1>"
-                };
+                    battery = "<sprite=0>";
+                }
+                else if (batteryLevel >= 10 && batteryLevel < 25)
+                {
+                    battery = "<sprite=1>";
+                }
+                else if (batteryLevel >= 25 && batteryLevel < 50)
+                {
+                    battery = "<sprite=2>";
+                }
+                else if (batteryLevel >= 50 && batteryLevel < 75)
+                {
+                    battery = "<sprite=3>";
+                }
+                else if (batteryLevel >= 75 && batteryLevel <= 100)
+                {
+                    battery = "<sprite=4>";
+                }
+                else
+                {
+                    battery = "<sprite=1>";
+                }
             }
 
             return $"{battery}{batteryLevel.ToString()}%";
@@ -134,12 +149,10 @@ namespace Kato.KDebugger.Runtime.DebugPanel.UI
         #endregion
 
         [Flags]
-        public enum DefaultInfoBarElements : uint
+        public enum DefaultInfoBarElements
         {
-            None = 0,
-            All = uint.MaxValue,
-            Memory = 1 << 1,
-            InGame = 1 << 2,
+            Memory = 1,
+            InGame = 1 << 1,
         }
     }
 }

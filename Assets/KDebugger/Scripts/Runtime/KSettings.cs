@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Kato.KDebugger.Runtime.DebugPanel.TabSystem;
 using Kato.KDebugger.Runtime.DebugPanel.UI;
 using UnityEngine;
@@ -10,38 +11,29 @@ namespace Kato.KDebugger.Runtime
     {
         public static KSettings Instance => GetOrCreateInstance();
 
-        [field: Header("General")]
-        [field: SerializeField]
-        public bool UseThisSettingsProfile { get; private set; }
+        [Header("General")]
+        [SerializeField] private bool _useThisSettingsProfile = false;
+        [SerializeField] private bool _autoInitialize = true;
 
-        [field: SerializeField]
-        public bool AutoInitialize { get; private set; } = true;
-
-        [field: Header("Open settings")]
-        [field: SerializeField]
-        public bool OpenPanelButton { get; private set; } = true;
-
-        [field: SerializeField]
-        public ButtonPosition OpenPanelButtonAlignment { get; private set; } = ButtonPosition.TopLeft;
-
-        [field: SerializeField]
-        public float OpenPanelButtonIndent { get; private set; } = 8f;
-
-        [field: SerializeField]
-        public bool OpenPanelButtonDraggable { get; private set; } = true;
-
-        [field: Header("Additionally")]
-        [field: SerializeField]
-        public bool AutoGenEventSystem { get; private set; } = true;
-
-        [field: SerializeField]
-        public bool EnableExamples { get; private set; } = false;
-
-        [field: SerializeField]
-        public KTab[] EnabledTabs { get; private set; } = {};
-
-        [field: SerializeField]
-        public UISettings UI { get; private set; } = new UISettings();
+        [Header("Additionally")]
+        [SerializeField] private bool _autoGenEventSystem = true;
+        [SerializeField] private bool _enableExamples = false;
+        [Space]
+        #if UNITY_2019
+        [NaughtyAttributes.ReorderableList]
+        #endif
+        [SerializeField] private KTab[] _enabledTabs = new KTab[0];
+        [Space]
+        [SerializeField] private UISettings _ui = new UISettings();
+        
+        public bool UseThisSettingsProfile => _useThisSettingsProfile;
+        public bool AutoInitialize => _autoInitialize;
+        
+        public bool AutoGenEventSystem => _autoGenEventSystem;
+        public bool EnableExamples => _enableExamples;
+        
+        public IEnumerable<KTab> EnabledTabs => _enabledTabs;
+        public UISettings UI => _ui;
 
         private void Awake() => GetOrCreateInstance();
 
@@ -61,35 +53,56 @@ namespace Kato.KDebugger.Runtime
         [Serializable]
         public class UISettings
         {
-            [field: SerializeField]
-            public bool ShowVersion { get; private set; } = true;
+            [SerializeField] private bool _showVersion = true;
+            [SerializeField] private float _scrollSensitivity = 15;
+            [Space]
+            [SerializeField] private OpenButtonSettings _openButton = new OpenButtonSettings();
+            [Space]
+            [SerializeField] private InfoBarSettings _infoBar = new InfoBarSettings();
             
-            [field: SerializeField]
-            public float ScrollSensitivity { get; private set; } = 15;
-            
-            [field: SerializeField]
-            public InfoBarSettings InfoBar { get; private set; } = new InfoBarSettings();
-            
+            public bool ShowVersion => _showVersion;
+            public float ScrollSensitivity => _scrollSensitivity;
+            public OpenButtonSettings OpenButton => _openButton;
+            public InfoBarSettings InfoBar => _infoBar;
+
+            [Serializable]
+            public class OpenButtonSettings
+            {
+                [SerializeField] private bool _enable = true;
+                [SerializeField] private bool _draggable = true;
+                
+                [Header("Visual")]
+                [SerializeField] private ButtonPosition _alignment = ButtonPosition.TopLeft;
+                [SerializeField, Range(0, 100)] private float _indent = 8f;
+                [SerializeField, Range(0, 1)] private float _alpha = 1f;
+                
+                public bool Enable => _enable;
+                public bool Draggable => _draggable;
+                public ButtonPosition Alignment => _alignment;
+                public float Indent => _indent;
+                public float Alpha => _alpha;
+            }
+
             [Serializable]
             public class InfoBarSettings
             {
-                [field: SerializeField]
-                public bool Enabled { get; private set; } = true;
+                [SerializeField] private bool _enabled = true;
+                [SerializeField] private float _updateRate = 0.25f;
+                [Space]
+                [SerializeField] private InfoBarElements _elements = new InfoBarElements();
+                
+                public bool Enabled => _enabled;
+                public float UpdateRate => _updateRate;
+                public InfoBarElements Elements => _elements;
 
-                [field: SerializeField]
-                public float UpdateRate { get; private set; } = 0.05f;
-            
-                [field: SerializeField]
-                public InfoBarElements Elements { get; private set; } = new InfoBarElements();
-            
                 [Serializable]
                 public class InfoBarElements
                 {
                     public bool Date = true;
                     public bool Time = true;
                     public bool Battery = true;
-
-                    public KDebugPanelInfoBar.DefaultInfoBarElements Default = KDebugPanelInfoBar.DefaultInfoBarElements.None;
+                    [Space]
+                    public KDebugPanelInfoBar.DefaultInfoBarElements Default;
                 }
             }
         }

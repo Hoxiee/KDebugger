@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Kato.KDebugger.Runtime;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace Kato.KDebugger.Tabs.Commands.UI
@@ -15,14 +16,23 @@ namespace Kato.KDebugger.Tabs.Commands.UI
         {
             _button = GetComponent<Button>();
             
-            _button.onClick.AddListener(Toggle);
+            _button.onClick.AddListener(ToggleCollapsing);
         }
 
-        private void Toggle()
+        private void Start()
         {
-            _content.gameObject.SetActive(!_content.gameObject.activeSelf);
+            ToggleCollapsing(KDebug.Tabs.GetCommands().Settings.CollapseGroupsByDefault);
+        }
+
+        public void Collapse() => ToggleCollapsing(true);
+        public void Expand() => ToggleCollapsing(true);
+        public void ToggleCollapsing() => ToggleCollapsing(!_content.gameObject.activeSelf);
+
+        public void ToggleCollapsing(bool collapse)
+        {
+            _content.gameObject.SetActive(collapse);
             
-            _arrow.localRotation = Quaternion.Euler(0, 0, _content.gameObject.activeSelf ? 0 : 90);
+            _arrow.localRotation = Quaternion.Euler(0, 0, collapse ? 0 : 90);
         }
     }
 }

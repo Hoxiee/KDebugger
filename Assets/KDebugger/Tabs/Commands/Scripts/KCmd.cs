@@ -7,31 +7,24 @@ namespace Kato.KDebugger.Tabs.Commands
     [DisallowMultipleComponent]
     public abstract class KCmd : MonoBehaviour
     {
-        [field: Header("Cmd")]
-        [field: SerializeField]
-        public TextMeshProUGUI Title { get; private set; }
+        [Header("Cmd")]
+        [SerializeField] private TextMeshProUGUI _title;
         
         public KCmdEntry CmdEntry { get; private set; }
 
-        private KCmdContext _context;
+        public TextMeshProUGUI Title => _title;
+
         private KCmdContext _contextPrefab;
+        private KCmdContext ContextPrefab => _contextPrefab 
+            ? _contextPrefab 
+            : _contextPrefab = Resources.Load<KCmdContext>(KTabCommandsConst.CmdContextPath);
 
-        protected KCmdContext Context
-        {
-            get
-            {
-                if (_context) return _context;
-
-                _context = GetComponentInChildren<KCmdContext>();
-
-                if (_context) return _context;
-
-                _contextPrefab ??= Resources.Load<KCmdContext>(KTabCommandsConst.CmdContextPath);
-                _context = Instantiate(_contextPrefab);
-
-                return _context;
-            }
-        }
+        private KCmdContext _context;
+        protected KCmdContext Context => _context
+            ? _context
+            : (_context = GetComponentInChildren<KCmdContext>()) != null
+                ? _context
+                : _context = Instantiate(ContextPrefab);
 
         protected virtual void Awake()
         {

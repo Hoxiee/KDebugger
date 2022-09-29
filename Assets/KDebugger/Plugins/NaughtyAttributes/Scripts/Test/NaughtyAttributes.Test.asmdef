@@ -1,0 +1,17 @@
+{
+    "name": "KDebuggerOnly.NaughtyAttributes.Test",
+    "references": [
+        "KDebuggerOnly.NaughtyAttributes.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "KDebugger"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

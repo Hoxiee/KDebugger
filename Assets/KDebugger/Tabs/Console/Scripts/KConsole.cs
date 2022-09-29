@@ -104,7 +104,9 @@ namespace Kato.KDebugger.Tabs.Console
             {
                 case LogType.Log when _logInfoToggle.isOn:
                 case LogType.Warning when _logWarnToggle.isOn:
-                case LogType.Assert or LogType.Exception or LogType.Error when _logErrorToggle.isOn:
+                case LogType.Assert when _logErrorToggle.isOn:
+                case LogType.Exception when _logErrorToggle.isOn:
+                case LogType.Error when _logErrorToggle.isOn:
                 {
                     AddNewOrAdjustCountLog(log);
 

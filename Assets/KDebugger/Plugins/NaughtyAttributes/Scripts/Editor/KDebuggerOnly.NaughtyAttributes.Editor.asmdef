@@ -1,0 +1,19 @@
+{
+    "name": "KDebuggerOnly.NaughtyAttributes.Editor",
+    "references": [
+        "KDebuggerOnly.NaughtyAttributes.Core"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "KDebugger"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

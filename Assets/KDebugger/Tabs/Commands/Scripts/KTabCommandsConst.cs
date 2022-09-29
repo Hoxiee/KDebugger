@@ -2,7 +2,6 @@
 {
     internal static class KTabCommandsConst
     {
-        internal const string CmdGroupPath = "KDebugger/Commands/Base/CmdGroup";
         internal const string CmdContextPath = "KDebugger/Commands/Base/CmdContext";
         internal const string CmdParamPath = "KDebugger/Commands/Base/CmdParam";
 

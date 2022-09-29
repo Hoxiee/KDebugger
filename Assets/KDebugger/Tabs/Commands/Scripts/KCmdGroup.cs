@@ -14,9 +14,21 @@ namespace Kato.KDebugger.Tabs.Commands
 
         public IList<KCmd> Commands { get; private set; } = new List<KCmd>();
 
-        private KActionCmd _actionCmd;
         private KActionParamsCmd _actionParamsCmd;
-        private KDataBoundCmd[] _dataCmds;
+        
+        private KActionCmd _actionCmdPrefab;
+        private KActionCmd ActionCmdPrefab => _actionCmdPrefab
+            ? _actionCmdPrefab
+            : _actionCmdPrefab = Resources.LoadAll<KActionCmd>(KTabCommandsConst.CmdActionsPath).FirstOrDefault();
+        
+        private KActionParamsCmd _actionParamsCmdPrefab;
+        private KActionParamsCmd ActionParamsCmdPrefab => _actionParamsCmdPrefab
+            ? _actionParamsCmdPrefab
+            : _actionParamsCmdPrefab = Resources.LoadAll<KActionParamsCmd>(KTabCommandsConst.CmdActionsPath).FirstOrDefault();
+
+        private KDataBoundCmd[] _dataCmdPrefabs;
+        private KDataBoundCmd[] DataCmdPrefabs => 
+            _dataCmdPrefabs ?? (_dataCmdPrefabs = Resources.LoadAll<KDataBoundCmd>(KTabCommandsConst.CmdDataPath));
 
         public void Setup(string title)
         {
@@ -29,10 +41,10 @@ namespace Kato.KDebugger.Tabs.Commands
             if (Commands.Any(t => t.CmdEntry.Title == entry.Title && t.CmdEntry.Group == entry.Group)) return false;
 
             var cmd = entry.IsMethod
-                ? (KCmd) (entry.Method.HasParameters
-                    ? CreateActionParamsCmd(entry)
-                    : CreateActionCmd(entry))
-                : CreateDataCmd(entry);
+                ? entry.Method.HasParameters
+                    ? (KCmd) CreateActionParamsCmd(entry)
+                    : (KCmd) CreateActionCmd(entry)
+                : (KCmd) CreateDataCmd(entry);
 
             if (!cmd)
             {
@@ -66,9 +78,7 @@ namespace Kato.KDebugger.Tabs.Commands
 
         private KActionCmd CreateActionCmd(KCmdEntry entry)
         {
-            _actionCmd ??= Resources.LoadAll<KActionCmd>(KTabCommandsConst.CmdActionsPath).FirstOrDefault();
-
-            var cmd = Instantiate(_actionCmd, _commandContent, false);
+            var cmd = Instantiate(ActionCmdPrefab, _commandContent, false);
             cmd.SetCmdEntry(entry);
             cmd.Setup(entry.Title, entry.Method);
             cmd.name = $"{entry.Title} [Action]";
@@ -78,9 +88,7 @@ namespace Kato.KDebugger.Tabs.Commands
 
         private KActionParamsCmd CreateActionParamsCmd(KCmdEntry entry)
         {
-            _actionParamsCmd ??= Resources.LoadAll<KActionParamsCmd>(KTabCommandsConst.CmdActionsPath).FirstOrDefault();
-
-            var cmd = Instantiate(_actionParamsCmd, _commandContent, false);
+            var cmd = Instantiate(ActionParamsCmdPrefab, _commandContent, false);
             cmd.SetCmdEntry(entry);
             cmd.Setup(entry.Title, entry.Method);
             cmd.name = $"{entry.Title} [Action ({string.Join(", ", entry.Method.Parameters.Select(p => p.ParameterType.Name))})]";
@@ -90,18 +98,16 @@ namespace Kato.KDebugger.Tabs.Commands
 
         private KDataBoundCmd CreateDataCmd(KCmdEntry entry)
         {
-            _dataCmds ??= Resources.LoadAll<KDataBoundCmd>(KTabCommandsConst.CmdDataPath);
-            
-            var cmdObject = _dataCmds.FirstOrDefault(c => c.CanBind(entry.Property.PropertyType));
+            var cmdPrefab = DataCmdPrefabs.FirstOrDefault(c => c.CanBind(entry.Property.PropertyType));
 
-            if (!cmdObject)
+            if (!cmdPrefab)
             {
-                Debug.LogError($"[KDebugger][Commands] Type is not supported");
+                Debug.LogError($"[KDebugger][Commands] Type \"{entry.Property.PropertyType}\" is not supported");
 
                 return null;
             }
 
-            var cmd = Instantiate(cmdObject, _commandContent, false);
+            var cmd = Instantiate(cmdPrefab, _commandContent, false);
             cmd.SetCmdEntry(entry);
             cmd.Bind(entry.Title, entry.Property);
             cmd.name = $"{entry.Title} [{entry.Property.PropertyType.Name}]";

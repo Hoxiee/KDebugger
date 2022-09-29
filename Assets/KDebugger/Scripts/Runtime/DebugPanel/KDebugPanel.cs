@@ -9,13 +9,16 @@ namespace Kato.KDebugger.Runtime.DebugPanel
     [DefaultExecutionOrder(-32000)]
     public sealed class KDebugPanel : MonoBehaviour
     {
-        [field: Header("References")]
-        [field: SerializeField] public KTabController TabController { get; private set; }
-        [field: SerializeField] public KDebugPanelInfoBar InfoBar { get; private set; }
+        [Header("References")]
+        [SerializeField] private KTabController _tabController;
+        [SerializeField] private KDebugPanelInfoBar _infoBar;
 
         [Header("Components")]
         [SerializeField] private RectTransform _container;
 
+        public KTabController TabController => _tabController;
+        public KDebugPanelInfoBar InfoBar => _infoBar;
+        
         public event Action DebugPanelOpen;
         public event Action DebugPanelClose;
 

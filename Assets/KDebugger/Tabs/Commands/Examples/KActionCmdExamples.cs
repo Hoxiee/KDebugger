@@ -14,7 +14,7 @@ namespace Kato.KDebugger.Tabs.Commands.Examples
         private KCmdEntry _cmdEntryStopCoroutine;
 
         private Coroutine _startedRoutine;
-        
+
         public override void Initialize()
         {
             var cmdAction = 

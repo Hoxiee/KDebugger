@@ -13,8 +13,12 @@ namespace Kato.KDebugger.Tabs.Commands.Context
 
         public readonly Stack<KCmdParam> Params = new Stack<KCmdParam>();
 
-        private KCmdParam _cmdParamPrefab;
         private bool _inContext;
+        
+        private KCmdParam _cmdParamPrefab;
+        private KCmdParam CmdParamPrefab => _cmdParamPrefab
+            ? _cmdParamPrefab
+            : _cmdParamPrefab = Resources.Load<KCmdParam>(KTabCommandsConst.CmdParamPath);
 
         private void Awake()
         {
@@ -44,9 +48,7 @@ namespace Kato.KDebugger.Tabs.Commands.Context
 
         public KCmdParam AddParam(string paramName, Type type)
         {
-            _cmdParamPrefab ??= Resources.Load<KCmdParam>(KTabCommandsConst.CmdParamPath);
-        
-            var param = Instantiate(_cmdParamPrefab, transform);
+            var param = Instantiate(CmdParamPrefab, transform);
 
             param.Setup(paramName, type);
 
@@ -57,9 +59,9 @@ namespace Kato.KDebugger.Tabs.Commands.Context
 
         public void RemoveParam()
         {
-            if (Params.TryPop(out var param))
+            if (Params.Count > 0)
             {
-                Destroy(param.gameObject);
+                Destroy(Params.Pop().gameObject);
             }
         }
 

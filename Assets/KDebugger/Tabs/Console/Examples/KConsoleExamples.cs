@@ -70,7 +70,7 @@ namespace Kato.KDebugger.Tabs.Console.Examples
             KDebug.Tabs.GetCommands().AddCmdEntry(cmdThrowException);
         }
 
-        private void Cmd_TestConsole(uint testQuantity = 200)
+        private void Cmd_TestConsole(uint testQuantity = 200, bool log = true, bool warning = true, bool error = true)
         {
             var stopwatch = new Stopwatch();
 

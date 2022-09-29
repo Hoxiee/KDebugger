@@ -8,12 +8,14 @@ namespace Kato.KDebugger.Runtime.UI.Components
     [AddComponentMenu("KDebugger/UI/K Responsive Resize Width")]
     public sealed class KResponsiveResizeWidth : KResponsive
     {
-        [field: SerializeField]
-        public Element[] Elements { get; private set; } = new Element[0];
+        #if UNITY_2019
+        [NaughtyAttributes.ReorderableList]
+        #endif
+        [SerializeField] private Element[] _elements = new Element[0];
         
         protected override void Refresh()
         {
-            foreach (var element in Elements)
+            foreach (var element in _elements)
             {
                 if (!element.Target) continue;
 
@@ -44,20 +46,23 @@ namespace Kato.KDebugger.Runtime.UI.Components
         [Serializable]
         public struct Element
         {
-            [field: SerializeField]
-            public SizeDefinition[] SizeDefinitions { get; private set; }
+            #if UNITY_2019
+            [NaughtyAttributes.BoxGroup("1")]
+            #endif
+            [SerializeField] private SizeDefinition[] _sizeDefinitions;
+            [SerializeField] private RectTransform _target;
             
-            [field: SerializeField]
-            public RectTransform Target { get; private set; }
+            public SizeDefinition[] SizeDefinitions => _sizeDefinitions;
+            public RectTransform Target => _target;
 
             [Serializable]
             public struct SizeDefinition
             {
-                [field: SerializeField]
-                public float Width { get; private set; }
+                [SerializeField] private float _width;
+                [SerializeField] private float _threshold;
                 
-                [field: SerializeField]
-                public float Threshold { get; private set; }
+                public float Width => _width;
+                public float Threshold => _threshold;
             }
         }
     }
