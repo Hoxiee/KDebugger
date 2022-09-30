@@ -1,9 +1,8 @@
 ﻿using System;
-using Kato.KDebugger.Runtime;
-using Kato.KDebugger.Runtime.DebugPanel.TabSystem;
+using KDebugger.DebugPanel.TabSystem;
 using UnityEngine;
 
-namespace Kato.KDebugger.Tabs.Inspector
+namespace KDebugger.Tabs.Inspector
 {
     public sealed class KTabInspectorControl : KTabControl
     {

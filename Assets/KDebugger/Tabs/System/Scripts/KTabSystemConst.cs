@@ -1,4 +1,4 @@
-﻿namespace Kato.KDebugger.Tabs.System
+﻿namespace KDebugger.Tabs.System
 {
     public static class KTabSystemConst
     {

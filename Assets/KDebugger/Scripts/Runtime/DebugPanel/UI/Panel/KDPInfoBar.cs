@@ -2,16 +2,16 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using Kato.KDebugger.Runtime.Utility;
+using KDebugger.Utility;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Profiling;
 
-namespace Kato.KDebugger.Runtime.DebugPanel.UI
+namespace KDebugger.DebugPanel.UI.Panel
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(TextMeshProUGUI))]
-    public sealed class KDebugPanelInfoBar : MonoBehaviour
+    public sealed class KDPInfoBar : MonoBehaviour
     {
         private readonly List<Func<string>> _stringGetters = new List<Func<string>>();
 

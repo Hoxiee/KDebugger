@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Kato.KDebugger.Tabs.System
+namespace KDebugger.Tabs.System
 {
     public readonly struct KInfoEntry
     {

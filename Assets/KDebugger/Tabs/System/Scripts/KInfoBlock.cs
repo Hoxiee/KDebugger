@@ -4,7 +4,7 @@ using System.Text;
 using TMPro;
 using UnityEngine;
 
-namespace Kato.KDebugger.Tabs.System
+namespace KDebugger.Tabs.System
 {
     [DisallowMultipleComponent]
     public sealed class KInfoBlock : MonoBehaviour

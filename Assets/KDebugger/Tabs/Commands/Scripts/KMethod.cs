@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Reflection;
 
-namespace Kato.KDebugger.Tabs.Commands
+namespace KDebugger.Tabs.Commands
 {
     public sealed class KMethod
     {

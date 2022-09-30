@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Globalization;
-using Kato.KDebugger.Runtime.Utility;
-using Kato.KDebugger.Tabs.Commands.Context;
+using KDebugger.Tabs.Commands.Context;
+using KDebugger.Utility;
 
-namespace Kato.KDebugger.Tabs.Commands.Cmd
+namespace KDebugger.Tabs.Commands.Cmd
 {
     public sealed class KNumberCmd : KDataBoundCmd
     {

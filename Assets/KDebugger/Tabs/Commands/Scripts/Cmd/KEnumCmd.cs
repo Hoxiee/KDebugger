@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Kato.KDebugger.Tabs.Commands.Cmd
+namespace KDebugger.Tabs.Commands.Cmd
 {
     public sealed class KEnumCmd : KDataBoundCmd
     {

@@ -1,9 +1,8 @@
 ﻿using System;
-using Kato.KDebugger.Runtime;
-using Kato.KDebugger.Runtime.DebugPanel.TabSystem;
+using KDebugger.DebugPanel.TabSystem;
 using UnityEngine;
 
-namespace Kato.KDebugger.Tabs.BugReports
+namespace KDebugger.Tabs.BugReports
 {
     public sealed class KTabBugReportsControl : KTabControl
     {

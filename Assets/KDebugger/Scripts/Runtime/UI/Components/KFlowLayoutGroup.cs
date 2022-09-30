@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Kato.KDebugger.Runtime.UI.Components
+namespace KDebugger.UI.Components
 {
     [DisallowMultipleComponent]
     [AddComponentMenu("KDebugger/Layout/K Flow Layout Group")]

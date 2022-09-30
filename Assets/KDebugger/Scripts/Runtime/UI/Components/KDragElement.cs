@@ -2,7 +2,7 @@
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
-namespace Kato.KDebugger.Runtime.UI.Components
+namespace KDebugger.UI.Components
 {
     [DisallowMultipleComponent]
     public sealed class KDragElement : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler

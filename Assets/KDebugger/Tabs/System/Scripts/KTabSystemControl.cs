@@ -2,14 +2,13 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Kato.KDebugger.Runtime;
-using Kato.KDebugger.Runtime.DebugPanel.TabSystem;
-using Kato.KDebugger.Runtime.Utility;
+using KDebugger.DebugPanel.TabSystem;
+using KDebugger.Utility;
 using UnityEngine;
 using UnityEngine.Profiling;
 using UnityEngine.SceneManagement;
 
-namespace Kato.KDebugger.Tabs.System
+namespace KDebugger.Tabs.System
 {
     public sealed class KTabSystemControl : KTabControl
     {

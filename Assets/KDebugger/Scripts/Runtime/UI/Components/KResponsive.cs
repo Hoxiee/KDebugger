@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Kato.KDebugger.Runtime.UI.Components
+namespace KDebugger.UI.Components
 {
     [ExecuteInEditMode]
     [RequireComponent(typeof(RectTransform))]

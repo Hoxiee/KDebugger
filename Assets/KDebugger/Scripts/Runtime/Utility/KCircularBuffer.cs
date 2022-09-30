@@ -12,7 +12,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 
-namespace Kato.KDebugger.Runtime.Utility
+namespace KDebugger.Utility
 {
     /// <inheritdoc/>
     /// <summary>

@@ -1,8 +1,7 @@
-﻿using Kato.KDebugger.Runtime;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
-namespace Kato.KDebugger.Tabs.Commands.UI
+namespace KDebugger.Tabs.Commands.UI
 {
     [RequireComponent(typeof(Button))]
     public sealed class KCmdGroupCollapse : MonoBehaviour

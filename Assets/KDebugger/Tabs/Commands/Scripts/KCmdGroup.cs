@@ -1,10 +1,10 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using Kato.KDebugger.Tabs.Commands.Cmd;
+using KDebugger.Tabs.Commands.Cmd;
 using TMPro;
 using UnityEngine;
 
-namespace Kato.KDebugger.Tabs.Commands
+namespace KDebugger.Tabs.Commands
 {
     [DisallowMultipleComponent]
     public sealed class KCmdGroup : MonoBehaviour

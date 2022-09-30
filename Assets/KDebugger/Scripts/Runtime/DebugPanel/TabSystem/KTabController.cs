@@ -4,7 +4,7 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 
-namespace Kato.KDebugger.Runtime.DebugPanel.TabSystem
+namespace KDebugger.DebugPanel.TabSystem
 {
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-31999)]
@@ -22,7 +22,7 @@ namespace Kato.KDebugger.Runtime.DebugPanel.TabSystem
 
         public event Action<KTab> ActiveTabChanged;
 
-        private readonly List<KTab> _tabs = new List<KTab>(15);
+        private readonly List<KTab> _tabs = new List<KTab>(5);
 
         private void Awake()
         {
@@ -43,7 +43,7 @@ namespace Kato.KDebugger.Runtime.DebugPanel.TabSystem
         {
             return _tabs.FirstOrDefault(t => string.Equals(t.Id, id, StringComparison.CurrentCultureIgnoreCase));
         }
-        
+
         public void AddTab(KTab tab, bool isPrefab = true)
         {
             if (isPrefab)
@@ -100,6 +100,13 @@ namespace Kato.KDebugger.Runtime.DebugPanel.TabSystem
             }
         }
 
+        public void ShowTabObject(GameObject tabObject)
+        {
+            ActiveTab = null;
+            
+            
+        }
+        
         private void SortTabs()
         {
             _tabs.Sort((tab1, tab2) => tab1.SortIndex.CompareTo(tab2.SortIndex));

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Kato.KDebugger.Runtime.Utility
+namespace KDebugger.Utility
 {
     public static class KScreenUtility
     {

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Kato.KDebugger.Runtime.Utility
+namespace KDebugger.Utility
 {
     internal static class KNumberTypesUtility
     {

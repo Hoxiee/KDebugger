@@ -1,7 +1,6 @@
-﻿using Kato.KDebugger.Runtime;
-using UnityEngine;
+﻿using UnityEngine;
 
-namespace Kato.KDebugger.Tabs.Commands.Examples
+namespace KDebugger.Tabs.Commands.Examples
 {
     public sealed class KDataCmdExamples : KExample
     {

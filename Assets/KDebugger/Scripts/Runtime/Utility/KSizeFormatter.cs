@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Kato.KDebugger.Runtime.Utility
+namespace KDebugger.Utility
 {
     internal static class KSizeFormatter
     {

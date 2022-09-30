@@ -1,12 +1,12 @@
-﻿using Kato.KDebugger.Runtime.UI.Components;
-using Kato.KDebugger.Runtime.Utility.Extensions;
+﻿using KDebugger.UI.Components;
+using KDebugger.Utility.Extensions;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Kato.KDebugger.Runtime.DebugPanel.UI
+namespace KDebugger.DebugPanel.UI
 {
     [DisallowMultipleComponent]
-    public sealed class KDebugPanelOpenFloatingButton : MonoBehaviour
+    public sealed class KDPOpenFloatingButton : MonoBehaviour
     {
         [SerializeField] private RectTransform _container;
         [SerializeField] private Button _button;

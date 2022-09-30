@@ -1,4 +1,4 @@
-﻿namespace Kato.KDebugger.Tabs.Commands
+﻿namespace KDebugger.Tabs.Commands
 {
     internal static class KTabCommandsConst
     {

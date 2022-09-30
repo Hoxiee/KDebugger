@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace Kato.KDebugger.Tabs.Commands.Context
+namespace KDebugger.Tabs.Commands.Context
 {
     [RequireComponent(typeof(RectTransform))]
     public sealed class KCmdContext : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler

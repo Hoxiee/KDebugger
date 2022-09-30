@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-namespace Kato.KDebugger.Runtime.UI.Components
+namespace KDebugger.UI.Components
 {
     [ExecuteAlways]
     [DisallowMultipleComponent]

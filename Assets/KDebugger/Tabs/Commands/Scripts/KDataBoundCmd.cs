@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Kato.KDebugger.Tabs.Commands
+namespace KDebugger.Tabs.Commands
 {
     public abstract class KDataBoundCmd : KCmd
     {

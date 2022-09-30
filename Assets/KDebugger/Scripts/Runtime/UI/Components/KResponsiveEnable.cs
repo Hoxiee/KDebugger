@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Kato.KDebugger.Runtime.UI.Components
+namespace KDebugger.UI.Components
 {
     [ExecuteInEditMode]
     [AddComponentMenu("KDebugger/UI/K Responsive Enable")]

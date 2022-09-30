@@ -1,4 +1,4 @@
-﻿namespace Kato.KDebugger.Runtime
+﻿namespace KDebugger
 {
     public static class VersionInfo
     {

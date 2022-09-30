@@ -1,8 +1,8 @@
 ﻿using UnityEngine;
 
-namespace Kato.KDebugger.Runtime.DebugPanel.UI
+namespace KDebugger.DebugPanel
 {
-    public sealed class KDebugPanelShortcutListener : MonoBehaviour
+    public sealed class KShortcutListener : MonoBehaviour
     {
 #if ENABLE_INPUT_SYSTEM
         private void Awake()

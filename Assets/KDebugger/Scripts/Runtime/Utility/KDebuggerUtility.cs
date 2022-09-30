@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace Kato.KDebugger.Runtime.Utility
+namespace KDebugger.Utility
 {
     internal static class KDebuggerUtility
     {

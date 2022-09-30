@@ -1,11 +1,11 @@
 ﻿using TMPro;
 using UnityEngine;
 
-namespace Kato.KDebugger.Runtime.DebugPanel.UI
+namespace KDebugger.DebugPanel.UI.Panel
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(TextMeshProUGUI))]
-    public sealed class KDebugPanelTitle : MonoBehaviour
+    public sealed class KDPTitle : MonoBehaviour
     {
         private TextMeshProUGUI _titleText;
 

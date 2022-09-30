@@ -1,7 +1,7 @@
 ﻿using System.Globalization;
 using UnityEngine;
 
-namespace Kato.KDebugger.Runtime.DebugPanel.Examples
+namespace KDebugger.DebugPanel.Examples
 {
     public sealed class KInfoBarExample : KExample
     {

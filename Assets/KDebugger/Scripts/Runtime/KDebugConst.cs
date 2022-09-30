@@ -1,4 +1,4 @@
-﻿namespace Kato.KDebugger.Runtime
+﻿namespace KDebugger
 {
     internal static class KDebugConst
     {

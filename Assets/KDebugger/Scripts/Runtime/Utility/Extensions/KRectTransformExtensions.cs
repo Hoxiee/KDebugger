@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Kato.KDebugger.Runtime.Utility.Extensions
+namespace KDebugger.Utility.Extensions
 {
     public static class KRectTransformExtensions
     {

@@ -1,11 +1,10 @@
-﻿using Kato.KDebugger.Runtime;
-using Kato.KDebugger.Runtime.Utility.Extensions;
+﻿using KDebugger.Utility.Extensions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using VirtualList;
 
-namespace Kato.KDebugger.Tabs.Console
+namespace KDebugger.Tabs.Console
 {
     [DisallowMultipleComponent]
     public sealed class KLogItem : MonoBehaviour, IViewFor<KLogEntry>

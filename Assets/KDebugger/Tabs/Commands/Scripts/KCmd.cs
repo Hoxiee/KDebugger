@@ -1,8 +1,8 @@
-﻿using Kato.KDebugger.Tabs.Commands.Context;
+﻿using KDebugger.Tabs.Commands.Context;
 using TMPro;
 using UnityEngine;
 
-namespace Kato.KDebugger.Tabs.Commands
+namespace KDebugger.Tabs.Commands
 {
     [DisallowMultipleComponent]
     public abstract class KCmd : MonoBehaviour

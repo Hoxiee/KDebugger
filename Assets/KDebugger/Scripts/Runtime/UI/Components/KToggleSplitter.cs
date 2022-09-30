@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-namespace Kato.KDebugger.Runtime.UI.Components
+namespace KDebugger.UI.Components
 {
     [RequireComponent(typeof(Toggle))]
     [AddComponentMenu("KDebugger/UI/K Toggle Splitter")]

@@ -1,12 +1,12 @@
 using System;
-using Kato.KDebugger.Runtime.DebugPanel;
-using Kato.KDebugger.Runtime.DebugPanel.TabSystem;
-using Kato.KDebugger.Runtime.Utility;
+using KDebugger.DebugPanel;
+using KDebugger.DebugPanel.TabSystem;
+using KDebugger.Utility;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
-namespace Kato.KDebugger.Runtime
+namespace KDebugger
 {
     public static class KDebug
     {

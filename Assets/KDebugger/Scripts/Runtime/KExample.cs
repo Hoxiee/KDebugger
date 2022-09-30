@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Kato.KDebugger.Runtime
+namespace KDebugger
 {
     public abstract class KExample : MonoBehaviour
     {

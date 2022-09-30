@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using Kato.KDebugger.Tabs.Commands.Context;
+using KDebugger.Tabs.Commands.Context;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Kato.KDebugger.Tabs.Commands.Cmd
+namespace KDebugger.Tabs.Commands.Cmd
 {
     public sealed class KActionParamsCmd : KCmd
     {

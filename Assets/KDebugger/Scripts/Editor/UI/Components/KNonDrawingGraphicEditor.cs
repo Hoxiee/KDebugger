@@ -1,4 +1,4 @@
-﻿using Kato.KDebugger.Runtime.UI.Components;
+﻿using KDebugger.UI.Components;
 using UnityEditor;
 using UnityEditor.UI;
 using UnityEngine;

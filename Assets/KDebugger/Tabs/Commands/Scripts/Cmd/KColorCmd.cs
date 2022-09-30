@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Kato.KDebugger.Tabs.Commands.Cmd
+namespace KDebugger.Tabs.Commands.Cmd
 {
     public sealed class KColorCmd : KDataBoundCmd
     {

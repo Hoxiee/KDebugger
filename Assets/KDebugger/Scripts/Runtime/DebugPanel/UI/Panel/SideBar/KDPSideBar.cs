@@ -1,12 +1,12 @@
-﻿using Kato.KDebugger.Runtime.Utility;
+﻿using KDebugger.Utility;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Kato.KDebugger.Runtime.DebugPanel.UI
+namespace KDebugger.DebugPanel.UI.Panel.SideBar
 {
     [ExecuteInEditMode]
     [DisallowMultipleComponent]
-    public sealed class KDebugPanelSideBar : MonoBehaviour
+    public sealed class KDPSideBar : MonoBehaviour
     {
         [Header("Orientation config")]
         [SerializeField] private float landscapeWidth = 300;

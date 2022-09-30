@@ -1,7 +1,7 @@
 ﻿using System;
-using Kato.KDebugger.Tabs.Commands.Context;
+using KDebugger.Tabs.Commands.Context;
 
-namespace Kato.KDebugger.Tabs.Commands.Cmd
+namespace KDebugger.Tabs.Commands.Cmd
 {
     public sealed class KStringCmd : KDataBoundCmd
     {

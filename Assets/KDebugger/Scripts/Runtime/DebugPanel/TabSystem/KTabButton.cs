@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Kato.KDebugger.Runtime.DebugPanel.TabSystem
+namespace KDebugger.DebugPanel.TabSystem
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(RectTransform))]

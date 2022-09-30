@@ -1,4 +1,4 @@
-﻿namespace Kato.KDebugger.Runtime.DebugPanel.TabSystem
+﻿namespace KDebugger.DebugPanel.TabSystem
 {
     public abstract class KTabSettings
     {

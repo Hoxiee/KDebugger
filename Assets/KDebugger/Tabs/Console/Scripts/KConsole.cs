@@ -1,11 +1,11 @@
 ﻿using System.Linq;
-using Kato.KDebugger.Runtime.Utility;
+using KDebugger.Utility;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using VirtualList;
 
-namespace Kato.KDebugger.Tabs.Console
+namespace KDebugger.Tabs.Console
 {
     [DisallowMultipleComponent]
     internal sealed class KConsole : MonoBehaviour

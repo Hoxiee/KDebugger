@@ -1,9 +1,8 @@
 ﻿using System;
-using Kato.KDebugger.Runtime;
-using Kato.KDebugger.Runtime.DebugPanel.TabSystem;
+using KDebugger.DebugPanel.TabSystem;
 using UnityEngine;
 
-namespace Kato.KDebugger.Tabs.PlayerPrefs
+namespace KDebugger.Tabs.PlayerPrefs
 {
     public sealed class KTabPlayerPrefsControl : KTabControl
     {

@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using Kato.KDebugger.Runtime.DebugPanel.TabSystem;
-using Kato.KDebugger.Runtime.DebugPanel.UI;
+using KDebugger.DebugPanel.TabSystem;
+using KDebugger.DebugPanel.UI.Panel;
 using UnityEngine;
 
-namespace Kato.KDebugger.Runtime
+namespace KDebugger
 {
     [CreateAssetMenu(menuName = "KDebugger/K Settings", fileName = "Settings", order = 51)]
     public sealed class KSettings : ScriptableObject
@@ -102,7 +102,7 @@ namespace Kato.KDebugger.Runtime
                     public bool Time = true;
                     public bool Battery = true;
                     [Space]
-                    public KDebugPanelInfoBar.DefaultInfoBarElements Default;
+                    public KDPInfoBar.DefaultInfoBarElements Default;
                 }
             }
         }

@@ -1,8 +1,8 @@
-﻿using Kato.KDebugger.Runtime.Utility;
+﻿using KDebugger.Utility;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Kato.KDebugger.Runtime.UI.Settings
+namespace KDebugger.UI.Settings
 {
     [DisallowMultipleComponent]
     [AddComponentMenu("KDebugger/Settings/K Scroll Settings Setup")]

@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Globalization;
-using Kato.KDebugger.Runtime.Utility;
+using KDebugger.Utility;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Kato.KDebugger.Tabs.Commands.Context
+namespace KDebugger.Tabs.Commands.Context
 {
     [RequireComponent(typeof(RectTransform))]
     public sealed class KCmdParam : MonoBehaviour

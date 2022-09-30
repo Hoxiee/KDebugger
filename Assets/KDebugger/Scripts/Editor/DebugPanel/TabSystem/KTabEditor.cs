@@ -1,4 +1,4 @@
-﻿using Kato.KDebugger.Runtime.DebugPanel.TabSystem;
+﻿using KDebugger.DebugPanel.TabSystem;
 using UnityEditor;
 using UnityEngine;
 

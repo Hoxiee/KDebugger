@@ -1,10 +1,9 @@
 ﻿using System.Text.RegularExpressions;
-using Kato.KDebugger.Runtime;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Kato.KDebugger.Tabs.Console
+namespace KDebugger.Tabs.Console
 {
     [DisallowMultipleComponent]
     internal sealed class KStackTraceViewer : MonoBehaviour

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Kato.KDebugger.Runtime.DebugPanel.TabSystem
+namespace KDebugger.DebugPanel.TabSystem
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(KTab))]

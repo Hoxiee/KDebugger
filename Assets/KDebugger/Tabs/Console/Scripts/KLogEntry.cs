@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Kato.KDebugger.Tabs.Console
+namespace KDebugger.Tabs.Console
 {
     public class KLogEntry
     {

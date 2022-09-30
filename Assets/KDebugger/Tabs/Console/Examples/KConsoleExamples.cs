@@ -1,11 +1,10 @@
 ﻿using System;
 using System.Diagnostics;
-using Kato.KDebugger.Runtime;
-using Kato.KDebugger.Tabs.Commands;
+using KDebugger.Tabs.Commands;
 using Debug = UnityEngine.Debug;
 using Random = UnityEngine.Random;
 
-namespace Kato.KDebugger.Tabs.Console.Examples
+namespace KDebugger.Tabs.Console.Examples
 {
     public sealed class KConsoleExamples : KExample
     {

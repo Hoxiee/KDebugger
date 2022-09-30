@@ -1,11 +1,11 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-namespace Kato.KDebugger.Runtime.DebugPanel.UI
+namespace KDebugger.DebugPanel.UI.Panel
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Button))]
-    public sealed class KDebugPanelClose : MonoBehaviour
+    public sealed class KDPClose : MonoBehaviour
     {
         private void Awake()
         {
