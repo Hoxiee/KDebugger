@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using KDebugger.DebugPanel.TabSystem.Tab;
 using TMPro;
 using UnityEngine;
 
@@ -10,19 +11,18 @@ namespace KDebugger.DebugPanel.TabSystem
     [DefaultExecutionOrder(-31999)]
     public sealed class KTabController : MonoBehaviour
     {
-        [Header("Prefabs")]
-        [SerializeField] private KTabButton _tabButtonPrefab;
-
         [Header("Components")]
         [SerializeField] private RectTransform _tabButtonsContainer;
         [SerializeField] private RectTransform _tabContainer;
         [SerializeField] private TextMeshProUGUI _tabTitleText;
 
-        public KTab ActiveTab { get; private set; }
+        public RectTransform TabContainer => _tabContainer;
+        public RectTransform TabButtonsContainer => _tabButtonsContainer;
 
-        public event Action<KTab> ActiveTabChanged;
+        public List<KTabBase> Tabs { get; } = new List<KTabBase>(10);
+        public KTabBase ActiveTab { get; private set; }
 
-        private readonly List<KTab> _tabs = new List<KTab>(5);
+        public event Action<KTabBase> ActiveTabChanged;
 
         private void Awake()
         {
@@ -33,18 +33,24 @@ namespace KDebugger.DebugPanel.TabSystem
                 AddTab(tab);
             }
 
-            if (_tabs.Count > 0)
+            var tabs = GetTabs<KTab>();
+            if (tabs.Any())
             {
-                ShowTab(_tabs.First(t => t.SortIndex == _tabs.Min(kt => kt.SortIndex)));
+                ShowTab(tabs.First(t => t.SortIndex == tabs.Min(kt => kt.SortIndex)));
             }
         }
 
-        public KTab GetTab(string id)
+        public T GetTab<T>(string id) where T : KTabBase
         {
-            return _tabs.FirstOrDefault(t => string.Equals(t.Id, id, StringComparison.CurrentCultureIgnoreCase));
+            return (T) GetTab(id);
         }
 
-        public void AddTab(KTab tab, bool isPrefab = true)
+        public KTabBase GetTab(string id)
+        {
+            return Tabs.FirstOrDefault(t => string.Equals(t.Id, id, StringComparison.CurrentCultureIgnoreCase));
+        }
+
+        public void AddTab(KTabBase tab, bool isPrefab = true)
         {
             if (isPrefab)
             {
@@ -55,69 +61,80 @@ namespace KDebugger.DebugPanel.TabSystem
                 tab.transform.SetParent(_tabContainer, false);
             }
             
-            var button = Instantiate(_tabButtonPrefab, _tabButtonsContainer, false);
-            
-            button.Setup(this, tab.Title, tab.Icon, tab);
-            tab.Setup(button);
-            
-            _tabs.Add(tab);
-            
+            tab.Setup(this);
+
+            Tabs.Add(tab);
+
             SortTabs();
         }
 
-        public void RemoveTab(KTab tab)
+        public void RemoveTab(KTabBase tab)
         {
-            if (!_tabs.Contains(tab)) return;
+            if (!Tabs.Contains(tab)) return;
             
-            Destroy(tab.AttachedButton);
+            tab.Uninstall();
+            
             Destroy(tab);
             
-            _tabs.Remove(tab);
+            Tabs.Remove(tab);
             
             SortTabs();
         }
 
-        public void ShowTab(KTab tab)
+        public void ShowTab(KTabBase tab)
         {
-            if (!_tabs.Contains(tab))
+            if (!Tabs.Contains(tab))
             {
-                throw new ArgumentException("Tab is not a member of this tab controller", nameof(tab));
+                throw new ArgumentException("Tab is not a member of this Tab Controller", nameof(tab));
             }
             
-            foreach (var kTab in _tabs)
+            foreach (var kTab in Tabs)
             {
-                var tabActive = kTab == tab;
-                
-                kTab.gameObject.SetActive(tabActive);
-                kTab.AttachedButton.SetInteractable(!tabActive);
-                
-                if (!kTab.gameObject.activeSelf) continue;
+                kTab.gameObject.SetActive(kTab == tab);
 
-                _tabTitleText.SetText(kTab.Title.ToUpper());
-                
-                ActiveTab = kTab;
-                ActiveTabChanged?.Invoke(kTab);
-            }
-        }
-
-        public void ShowTabObject(GameObject tabObject)
-        {
-            ActiveTab = null;
-            
-            
-        }
-        
-        private void SortTabs()
-        {
-            _tabs.Sort((tab1, tab2) => tab1.SortIndex.CompareTo(tab2.SortIndex));
-
-            for (var i = 0; i < _tabs.Count; i++)
-            {
-                if (_tabs[i].AttachedButton != null)
+                if (kTab.gameObject.activeSelf)
                 {
-                    _tabs[i].AttachedButton.transform.SetSiblingIndex(i);
+                    kTab.OnTabEnter();
+                    
+                    _tabTitleText.SetText(kTab.Title.ToUpper());
+                    
+                    ActiveTab = kTab;
+                    ActiveTabChanged?.Invoke(kTab);
+                }
+                else
+                {
+                    kTab.OnTabExit();
                 }
             }
+        }
+
+        private void SortTabs()
+        {
+            Tabs.Sort((tab1, tab2) => tab1.SortIndex.CompareTo(tab2.SortIndex));
+
+            for (var i = 0; i < Tabs.Count; i++)
+            {
+                var basicTab = Tabs[i] as KTab;
+
+                if (basicTab)
+                {
+                    basicTab.AttachedButton.transform.SetSiblingIndex(i);
+
+                    continue;
+                }
+
+                var extraTab = Tabs[i] as KTabExtra;
+
+                if (extraTab)
+                {
+                    
+                }
+            }
+        }
+
+        private List<T> GetTabs<T>() where T : KTabBase
+        {
+            return Tabs.Where(t => t is T).Cast<T>().ToList();
         }
     }
 }

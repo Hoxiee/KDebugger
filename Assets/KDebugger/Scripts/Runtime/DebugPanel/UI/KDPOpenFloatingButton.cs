@@ -12,8 +12,8 @@ namespace KDebugger.DebugPanel.UI
         [SerializeField] private Button _button;
         [SerializeField] private CanvasGroup _canvasGroup;
         [SerializeField] private KDragElement _drag;
-
-        private void Awake()
+        
+        public void Awake()
         {
             if (Application.isMobilePlatform)
             {

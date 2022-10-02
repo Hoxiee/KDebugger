@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using KDebugger.DebugPanel.TabSystem.Tab;
+using UnityEngine;
 
 namespace KDebugger.DebugPanel.TabSystem
 {

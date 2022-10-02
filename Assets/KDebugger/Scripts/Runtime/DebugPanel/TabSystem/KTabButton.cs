@@ -1,3 +1,4 @@
+using KDebugger.DebugPanel.TabSystem.Tab;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,15 +15,11 @@ namespace KDebugger.DebugPanel.TabSystem
 
         public KTab AttachedTab { get; private set; }
 
-        private KTabController _tabController;
-        
-        public void Setup(KTabController tabController, string title, Sprite icon, KTab tab)
+        public void Setup(KTab tab, string title, Sprite icon)
         {
-            _tabController = tabController;
-        
             _titleText.SetText(title);
             _iconImage.sprite = icon;
-            _button.onClick.AddListener(() => _tabController.ShowTab(tab));
+            _button.onClick.AddListener(() => KDebug.DebugPanel.TabController.ShowTab(tab));
 
             AttachedTab = tab;
         }

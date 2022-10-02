@@ -7,6 +7,8 @@ namespace KDebugger.DebugPanel.UI.Panel
     [RequireComponent(typeof(TextMeshProUGUI))]
     public sealed class KDPTitle : MonoBehaviour
     {
+        [SerializeField] private int _versionTextSize = 16;
+        
         private TextMeshProUGUI _titleText;
 
         private void Awake()
@@ -16,7 +18,7 @@ namespace KDebugger.DebugPanel.UI.Panel
             _titleText.SetText("<color=#f73203>K</color>DEBUGGER");
             if (KSettings.Instance.UI.ShowVersion)
             {
-                _titleText.SetText($"{_titleText.text} <size=16><color=#7e7e7e>v{VersionInfo.Version}</color></size>");
+                _titleText.SetText($"{_titleText.text} <size={_versionTextSize.ToString()}><color=#7e7e7e>v{VersionInfo.Version}</color></size>");
             }
         }
     }

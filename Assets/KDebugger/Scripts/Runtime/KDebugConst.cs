@@ -6,6 +6,7 @@
         
         internal const string SettingsPath = "KDebugger/Settings/Default Settings";
         internal const string DebugPanelPath = "KDebugger/DebugPanel";
+        internal const string TabButtonPath = "KDebugger/TabButton";
 
         internal const string InfoBarLabelColor = "#9A9A9A";
 

@@ -28,7 +28,7 @@ namespace KDebugger.UI.Components
 
         private void Update()
         {
-            if (!_target || !RectTransform) return;
+            if (!_target) return;
 
             if (_width)
             {
@@ -61,16 +61,14 @@ namespace KDebugger.UI.Components
         private void Reset()
         {
             _layoutElement = null;
-            _rectTransform = null;
         }
 
 #if UNITY_EDITOR
         private void OnValidate()
         {
-            if (!_target) return;
+            if (!_target || _layoutElement) return;
             
             _layoutElement = _target.GetComponent<LayoutElement>();
-            _rectTransform = transform as RectTransform;
         }
 #endif
     }

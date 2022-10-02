@@ -1,43 +1,44 @@
 using UnityEngine;
 
-namespace KDebugger.DebugPanel.TabSystem
+namespace KDebugger.DebugPanel.TabSystem.Tab
 {
-    [DisallowMultipleComponent]
-    [RequireComponent(typeof(RectTransform))]
-    public sealed class KTab : MonoBehaviour
+    public sealed class KTab : KTabBase
     {
-        [SerializeField] private string _id;
-        [Space]
-        [SerializeField] private int _sortIndex = 0;
-        [Space]
-        [SerializeField] private string _title = string.Empty;
-        [SerializeField] private Sprite _icon = null;
+        [SerializeField] private Sprite _icon;
+
+        public Sprite Icon => _icon;
 
         public KTabButton AttachedButton { get; private set; }
 
-        public string Id => _id;
-        public int SortIndex => _sortIndex;
-        public string Title => _title;
-        public Sprite Icon => _icon;
+        private static KTabButton _tabButtonPrefab;
+        private static KTabButton TabButtonPrefab => _tabButtonPrefab
+            ? _tabButtonPrefab
+            : _tabButtonPrefab = Resources.Load<KTabButton>(KDebugConst.TabButtonPath);
 
-        private KTabControl _tabControl;
-        public KTabControl TabControl => _tabControl 
-            ? _tabControl 
-            : _tabControl = GetComponent<KTabControl>();
-
-        public T GetTabControl<T>() where T : KTabControl
+        internal override void Setup(KTabController tabController)
         {
-            return (T) TabControl;
+            gameObject.SetActive(false);
+
+            var button = Instantiate(TabButtonPrefab, tabController.TabButtonsContainer, false);
+
+            button.Setup(this, Title, Icon);
+
+            AttachedButton = button;
         }
 
-        public void Setup(KTabButton button)
+        internal override void Uninstall()
         {
-            _id = Id.ToLower();
-            _title = Title.ToUpper();
-            
-            gameObject.SetActive(false);
-            
-            AttachedButton = button;
+            Destroy(AttachedButton.gameObject);
+        }
+
+        internal override void OnTabEnter()
+        {
+            AttachedButton.SetInteractable(false);
+        }
+
+        internal override void OnTabExit()
+        {
+            AttachedButton.SetInteractable(true);
         }
     }
 }
