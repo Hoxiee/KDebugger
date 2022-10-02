@@ -36,55 +36,46 @@ namespace KDebugger.DebugPanel.UI
             {
                 case KSettings.ButtonPosition.TopLeft:
                     _container.SetAnchor(AnchorPresets.TopLeft);
-                    // _container.SetPivot(PivotPresets.TopLeft);
                     _container.anchoredPosition = 
                         new Vector2(halfW + KSettings.Instance.UI.OpenButton.Indent, -(halfH + KSettings.Instance.UI.OpenButton.Indent));
                     break;
                 case KSettings.ButtonPosition.TopCenter:
                     _container.SetAnchor(AnchorPresets.TopCenter);
-                    // _container.SetPivot(PivotPresets.TopCenter);
                     _container.anchoredPosition = 
                         new Vector2(halfW, -(halfH + KSettings.Instance.UI.OpenButton.Indent));
                     break;
                 case KSettings.ButtonPosition.TopRight:
                     _container.SetAnchor(AnchorPresets.TopRight);
-                    // _container.SetPivot(PivotPresets.TopRight);
                     _container.anchoredPosition = 
                         new Vector2(-(halfW + KSettings.Instance.UI.OpenButton.Indent), -(halfH + KSettings.Instance.UI.OpenButton.Indent));
                     break;
                 case KSettings.ButtonPosition.MiddleLeft:
                     _container.SetAnchor(AnchorPresets.MiddleLeft);
-                    // _container.SetPivot(PivotPresets.MiddleLeft);
                     _container.anchoredPosition = 
                         new Vector2(halfW + KSettings.Instance.UI.OpenButton.Indent, halfH);
                     break;
                 case KSettings.ButtonPosition.MiddleRight:
                     _container.SetAnchor(AnchorPresets.MiddleRight);
-                    // _container.SetPivot(PivotPresets.MiddleRight);
                     _container.anchoredPosition = 
                         new Vector2(-(halfW + KSettings.Instance.UI.OpenButton.Indent), halfH);
                     break;
                 case KSettings.ButtonPosition.BottomLeft:
                     _container.SetAnchor(AnchorPresets.BottomLeft);
-                    // _container.SetPivot(PivotPresets.BottomRight);
                     _container.anchoredPosition = 
                         new Vector2(halfW + KSettings.Instance.UI.OpenButton.Indent, halfH + KSettings.Instance.UI.OpenButton.Indent);
                     break;
                 case KSettings.ButtonPosition.BottomCenter:
                     _container.SetAnchor(AnchorPresets.BottomCenter);
-                    // _container.SetPivot(PivotPresets.BottomCenter);
                     _container.anchoredPosition = 
                         new Vector2(halfW, halfH + KSettings.Instance.UI.OpenButton.Indent);
                     break;
                 case KSettings.ButtonPosition.BottomRight:
                     _container.SetAnchor(AnchorPresets.BottomRight);
-                    // _container.SetPivot(PivotPresets.BottomRight);
                     _container.anchoredPosition = 
                         new Vector2(-(halfW + KSettings.Instance.UI.OpenButton.Indent), halfH + KSettings.Instance.UI.OpenButton.Indent);
                     break;
                 default:
                     _container.SetAnchor(AnchorPresets.MiddleCenter);
-                    // _container.SetPivot(PivotPresets.MiddleCenter);
                     _container.anchoredPosition = 
                         new Vector2(halfW, halfH);
                     break;
