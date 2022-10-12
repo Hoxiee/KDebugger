@@ -1,0 +1,68 @@
+﻿using System.Collections.Generic;
+
+#if UNITY_STANDALONE_WIN
+using System.Globalization;
+using UnityEngine;
+#else
+using System;
+#endif
+
+namespace KDebugger.Tabs.PlayerPrefs.Accessor.PlatformSpecificAccessors
+{
+    public sealed class WindowsPlayerPrefsAccessor : PlayerPrefsAccessorBase
+    {
+        public override List<PlayerPrefsEntry> Retrieve()
+        {
+#if UNITY_STANDALONE_WIN
+            var registryKey = Microsoft.Win32.Registry.CurrentUser
+                .OpenSubKey($"Software\\Unity\\UnityEditor\\{Application.companyName}\\{Application.productName}", true);
+
+            if (registryKey == null) return null;
+
+            var valueNames = registryKey.GetValueNames();
+
+            var playerPrefsEntries = new List<PlayerPrefsEntry>();
+
+            foreach (var key in valueNames)
+            {
+                var index = key.LastIndexOf('_');
+                var keyName = index == -1 ? key : key.Remove(index, key.Length - index);
+                
+                switch (registryKey.GetValue(key))
+                {
+                    case int _:
+                    case long _:
+                    {
+                        if (UnityEngine.PlayerPrefs.GetFloat(keyName) != 0)
+                        {
+                            var value = UnityEngine.PlayerPrefs.GetFloat(keyName).ToString(CultureInfo.CreateSpecificCulture("es-ES"));
+                            
+                            playerPrefsEntries.Add(new PlayerPrefsEntry(PlayerPrefsType.Float, keyName, value));
+                        }
+                        else if (UnityEngine.PlayerPrefs.GetInt(keyName) != 0)
+                        {
+                            var value = UnityEngine.PlayerPrefs.GetInt(keyName).ToString();
+                            
+                            playerPrefsEntries.Add(new PlayerPrefsEntry(PlayerPrefsType.Int, keyName, value));
+                        }
+
+                        break;
+                    }
+                    case byte[] _:
+                    {
+                        var value = UnityEngine.PlayerPrefs.GetString(keyName);
+                        
+                        playerPrefsEntries.Add(new PlayerPrefsEntry(PlayerPrefsType.String, keyName, value));
+
+                        break;
+                    }
+                }
+            }
+
+            return playerPrefsEntries;
+#else
+            throw new NotSupportedException("This accessor is not supported on the current platform");
+#endif
+        }
+    }
+}

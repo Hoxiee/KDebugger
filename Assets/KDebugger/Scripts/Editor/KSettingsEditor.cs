@@ -1,4 +1,4 @@
-﻿namespace Kato.KDebugger.Editor
+﻿namespace KDebugger.Editor
 {
     // [CustomEditor(typeof(KSettings))]
     public sealed class KSettingsEditor : UnityEditor.Editor

@@ -49,12 +49,12 @@ namespace KDebugger.Tabs.Console
             _collapseToggle.isOn = _consoleTabControl.Settings.CollapseEntriesByDefault;
 
             _clearButton.onClick.AddListener(Clear);
-            _collapseToggle.onValueChanged.AddListener(FullRefresh);
-            _searchInput.onValueChanged.AddListener(FullRefresh);
+            _collapseToggle.onValueChanged.AddListener(Refresh);
+            _searchInput.onValueChanged.AddListener(Refresh);
 
-            _logInfoToggle.onValueChanged.AddListener(FullRefresh);
-            _logWarnToggle.onValueChanged.AddListener(FullRefresh);
-            _logErrorToggle.onValueChanged.AddListener(FullRefresh);
+            _logInfoToggle.onValueChanged.AddListener(Refresh);
+            _logWarnToggle.onValueChanged.AddListener(Refresh);
+            _logErrorToggle.onValueChanged.AddListener(Refresh);
 
             Application.logMessageReceived += AddLog;
         }
@@ -72,7 +72,7 @@ namespace KDebugger.Tabs.Console
 
             AdjustScrollRect(1);
             
-            FullRefresh();
+            Refresh();
             RefreshLogCounters();
         }
 
@@ -159,7 +159,7 @@ namespace KDebugger.Tabs.Console
             _logErrorToggleText.SetText(ErrorCount.ToString());
         }
 
-        private void FullRefresh()
+        private void Refresh()
         {
             ClearVisibleLogs();
 
@@ -175,8 +175,8 @@ namespace KDebugger.Tabs.Console
             _virtualLayout.SetSource(new SimpleSource<KLogEntry, KLogItem>(_visibleLogEntries.ToArray()));
         }
 
-        private void FullRefresh(bool arg) => FullRefresh();
-        private void FullRefresh(string arg) => FullRefresh();
+        private void Refresh(bool arg) => Refresh();
+        private void Refresh(string arg) => Refresh();
 
         private void ClearVisibleLogs()
         {

@@ -11,13 +11,13 @@ namespace KDebugger.DebugPanel
     {
         [Header("References")]
         [SerializeField] private KTabController _tabController;
-        [SerializeField] private KDPInfoBar _infoBar;
+        [SerializeField] private KPanelInfoBar _infoBar;
 
         [Header("Components")]
         [SerializeField] private RectTransform _container;
 
         public KTabController TabController => _tabController;
-        public KDPInfoBar InfoBar => _infoBar;
+        public KPanelInfoBar InfoBar => _infoBar;
 
         public event Action DebugPanelOpen;
         public event Action DebugPanelClose;

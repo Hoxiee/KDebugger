@@ -102,7 +102,7 @@ namespace KDebugger
                     public bool Time = true;
                     public bool Battery = true;
                     [Space]
-                    public KDPInfoBar.DefaultInfoBarElements Default;
+                    public KPanelInfoBar.DefaultInfoBarElements Default;
                 }
             }
         }

@@ -1,6 +1,5 @@
 {
     "name": "KDebugger.Editor",
-    "rootNamespace": "Kato.KDebugger.Editor",
     "references": [
         "GUID:3d25ee0d05c791a48a07b166790789b9"
     ],
@@ -12,9 +11,7 @@
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": true,
-    "defineConstraints": [
-        "KDebugger"
-    ],
+    "defineConstraints": [],
     "versionDefines": [],
     "noEngineReferences": false
 }

@@ -1,0 +1,21 @@
+﻿using System;
+using System.Collections.Generic;
+using KDebugger.Tabs.SystemData;
+using UnityEngine;
+
+namespace KDebugger.Tabs.System.Examples
+{
+    public sealed class KSystemExamples : KExample
+    {
+        public override void Initialize()
+        {
+            KDebug.Tabs.GetSystem().AddInfoBlock("Example", new List<KInfoEntry>
+            {
+                KInfoEntry.Label("Label"),
+                KInfoEntry.Space(),
+                KInfoEntry.Field("Dynamic text", () => TimeSpan.FromSeconds(Time.unscaledTime).ToString("hh':'mm':'ss")),
+                KInfoEntry.Field("Static text", "Text")
+            }, -1, 0.25f);
+        }
+    }
+}

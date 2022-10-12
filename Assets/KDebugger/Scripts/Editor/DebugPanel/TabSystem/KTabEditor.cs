@@ -1,9 +1,10 @@
-﻿using KDebugger.DebugPanel.TabSystem;
+﻿#if KDebugger
+using KDebugger.DebugPanel.TabSystem;
 using KDebugger.DebugPanel.TabSystem.Tab;
 using UnityEditor;
 using UnityEngine;
 
-namespace Kato.KDebugger.Editor.DebugPanel.TabSystem
+namespace KDebugger.Editor.DebugPanel.TabSystem
 {
     [CustomEditor(typeof(KTab))]
     public sealed class KTabEditor : UnityEditor.Editor
@@ -68,3 +69,4 @@ namespace Kato.KDebugger.Editor.DebugPanel.TabSystem
         }
     }
 }
+#endif

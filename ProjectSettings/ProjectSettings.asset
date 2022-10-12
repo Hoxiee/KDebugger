@@ -591,6 +591,20 @@ PlayerSettings:
   webGLWasmStreaming: 0
   scriptingDefineSymbols:
     1: KDebugger
+    4: KDebugger
+    7: KDebugger
+    13: KDebugger
+    14: KDebugger
+    19: KDebugger
+    21: KDebugger
+    25: KDebugger
+    27: KDebugger
+    28: KDebugger
+    29: KDebugger
+    30: KDebugger
+    31: KDebugger
+    32: KDebugger
+    33: KDebugger
   platformArchitecture: {}
   scriptingBackend: {}
   il2cppCompilerConfiguration: {}
@@ -603,7 +617,8 @@ PlayerSettings:
   gcIncremental: 0
   assemblyVersionValidation: 1
   gcWBarrierValidation: 0
-  apiCompatibilityLevelPerPlatform: {}
+  apiCompatibilityLevelPerPlatform:
+    Standalone: 3
   m_RenderingPath: 1
   m_MobileRenderingPath: 1
   metroPackageName: Template_2D

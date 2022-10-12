@@ -4,7 +4,6 @@ using UnityEngine.UI;
 
 namespace KDebugger.UI.Components
 {
-    [ExecuteInEditMode]
     [AddComponentMenu("KDebugger/UI/K Responsive Resize Width")]
     public sealed class KResponsiveResizeWidth : KResponsive
     {

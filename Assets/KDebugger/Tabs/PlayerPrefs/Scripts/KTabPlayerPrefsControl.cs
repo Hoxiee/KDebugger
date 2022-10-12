@@ -1,5 +1,8 @@
 ﻿using System;
 using KDebugger.DebugPanel.TabSystem;
+using KDebugger.Tabs.PlayerPrefs;
+using KDebugger.Tabs.PlayerPrefs.Accessor;
+using KDebugger.Tabs.PlayerPrefs.Containers;
 using UnityEngine;
 
 namespace KDebugger.Tabs.PlayerPrefs
@@ -7,25 +10,72 @@ namespace KDebugger.Tabs.PlayerPrefs
     public sealed class KTabPlayerPrefsControl : KTabControl
     {
         [SerializeField] private TabSettings _settings = new TabSettings();
-        
+
+        [Header("Containers")]
+        [SerializeField] private KPlayerPrefsViewer _playerPrefsViewer;
+        [SerializeField] private KPlayerPrefsInfoViewer _playerPrefsInfoViewer;
+        [SerializeField] private RectTransform _notSupportedMessage;
+
         public TabSettings Settings => _settings;
-        
+
+        internal KPlayerPrefsViewer PlayerPrefsViewer => _playerPrefsViewer;
+        internal KPlayerPrefsInfoViewer PlayerPrefsInfoViewer => _playerPrefsInfoViewer;
+
         public override string Id => TabId;
-        
+
         public const string TabId = "kdebugger.player_prefs";
-        
+
+        protected override void OnTabEnter()
+        {
+#if NET_STANDARD || NET_STANDARD_2_0 || NET_STANDARD_2_1
+            Open(PlayerPrefsViewers.NotSupportedMessage);
+#else
+            OpenViewer();
+#endif
+        }
+
+        internal void OpenViewer()
+        {
+            Open(PlayerPrefsViewers.Viewer);
+            
+            _playerPrefsViewer.Refresh();
+        }
+
+        internal void OpenInfoViewer(PlayerPrefsEntry entry)
+        {
+            Open(PlayerPrefsViewers.InfoViewer);
+            
+            _playerPrefsInfoViewer.Setup(entry);
+        }
+
+        private void Open(PlayerPrefsViewers viewer)
+        {
+            _playerPrefsViewer.gameObject.SetActive(viewer == PlayerPrefsViewers.Viewer);
+            _playerPrefsInfoViewer.gameObject.SetActive(viewer == PlayerPrefsViewers.InfoViewer);
+            _notSupportedMessage.gameObject.SetActive(viewer == PlayerPrefsViewers.NotSupportedMessage);
+        }
+
         [Serializable]
         public class TabSettings : KTabSettings
         {
-            
+            [SerializeField] private string[] _hiddenPlayerPrefs = new string[0];
+
+            public string[] HiddenPlayerPrefs => _hiddenPlayerPrefs;
+        }
+
+        private enum PlayerPrefsViewers
+        {
+            Viewer,
+            InfoViewer,
+            NotSupportedMessage,
         }
     }
+}
 
-    public static partial class KDebugTabExtension
+public static partial class KDebugTabExtension
+{
+    public static KTabPlayerPrefsControl GetPlayerPrefs(this KDebug.KDebugPanelTabs _)
     {
-        public static KTabPlayerPrefsControl GetPlayerPrefs(this KDebug.KDebugPanelTabs _)
-        {
-            return KDebug.GetTabControl<KTabPlayerPrefsControl>(KTabPlayerPrefsControl.TabId);
-        }
+        return KDebug.GetTabControl<KTabPlayerPrefsControl>(KTabPlayerPrefsControl.TabId);
     }
 }

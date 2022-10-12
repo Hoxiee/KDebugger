@@ -1,4 +1,5 @@
 using System;
+using KDebugger;
 using KDebugger.DebugPanel;
 using KDebugger.DebugPanel.TabSystem;
 using KDebugger.Utility;
@@ -6,99 +7,97 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
-namespace KDebugger
+public static class KDebug
 {
-    public static class KDebug
+    public static KDebugPanelTabs Tabs { get; private set; } = new KDebugPanelTabs();
+
+    public static bool Initialized { get; private set; } = false;
+
+    public static Transform Container { get; private set; }
+    public static KDebugPanel DebugPanel { get; private set; }
+
+    public static void Initialize()
     {
-        public static KDebugPanelTabs Tabs { get; private set; } = new KDebugPanelTabs();
+        if (Initialized) return;
 
-        public static bool Initialized { get; private set; } = false;
+        Container = new GameObject("[KDebugger]").transform;
 
-        public static Transform Container { get; private set; }
-        public static KDebugPanel DebugPanel { get; private set; }
+        Object.DontDestroyOnLoad(Container.gameObject);
 
-        public static void Initialize()
+        Initialize_DebugPanel();
+        Initialize_EventSystem();
+        Initialize_Examples();
+
+        Initialized = true;
+    }
+
+    public static bool HasTabControl<T>(string tabId) where T : KTabControl
+    {
+        return GetTabControl<T>(tabId);
+    }
+
+    public static T GetTabControl<T>(string tabId) where T : KTabControl
+    {
+        if (!DebugPanel) return null;
+        
+        var tab = DebugPanel.TabController.GetTab(tabId);
+
+        return tab ? tab.GetTabControl<T>() : null;
+    }
+
+    private static void Initialize_DebugPanel()
+    {
+        DebugPanel = Object.Instantiate(Resources.Load<KDebugPanel>(KDebugConst.DebugPanelPath), Container);
+        DebugPanel.name = "Debug Panel";
+    }
+
+    private static void Initialize_EventSystem()
+    {
+        if (!KSettings.Instance.AutoGenEventSystem) return;
+
+        KDebuggerUtility.EnsureEventSystem();
+
+        SceneManager.sceneLoaded += delegate { KDebuggerUtility.EnsureEventSystem(); };
+    }
+
+    private static void Initialize_Examples()
+    {
+        if (!KSettings.Instance.EnableExamples) return;
+
+        var examplesContainer = new GameObject("Examples");
+        examplesContainer.transform.SetParent(Container);
+
+        foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
         {
-            if (Initialized) return;
-            
-            Container = new GameObject("[KDebugger]").transform;
-            
-            Object.DontDestroyOnLoad(Container.gameObject);
-            
-            Initialize_DebugPanel();
-            Initialize_EventSystem();
-            Initialize_Examples();
-
-            Initialized = true;
-        }
-
-        public static bool HasTabControl<T>(string tabId) where T : KTabControl
-        {
-            return GetTabControl<T>(tabId);
-        }
-
-        public static T GetTabControl<T>(string tabId) where T : KTabControl
-        {
-            var tab = DebugPanel.TabController.GetTab(tabId);
-
-            return tab ? tab.GetTabControl<T>() : null;
-        }
-
-        private static void Initialize_DebugPanel()
-        {
-            DebugPanel = Object.Instantiate(Resources.Load<KDebugPanel>(KDebugConst.DebugPanelPath), Container);
-            DebugPanel.name = "Debug Panel";
-        }
-
-        private static void Initialize_EventSystem()
-        {
-            if (!KSettings.Instance.AutoGenEventSystem) return;
-            
-            KDebuggerUtility.EnsureEventSystem();
-
-            SceneManager.sceneLoaded += delegate
+            foreach (var type in assembly.GetTypes())
             {
-                KDebuggerUtility.EnsureEventSystem();
-            };
-        }
+                if (type.IsAbstract || !type.IsClass || !type.IsSubclassOf(typeof(KExample))) continue;
 
-        private static void Initialize_Examples()
-        {
-            if (!KSettings.Instance.EnableExamples) return;
+                var example = (KExample) examplesContainer.AddComponent(type);
 
-            var examplesContainer = new GameObject("Examples");
-            examplesContainer.transform.SetParent(Container);
-
-            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
-            {
-                foreach (var type in assembly.GetTypes())
+                try
                 {
-                    if (type.IsAbstract || !type.IsClass || !type.IsSubclassOf(typeof(KExample))) continue;
-
-                    var example = (KExample) examplesContainer.AddComponent(type);
-
-                    try
-                    {
-                        example.Initialize();
-                    }
-                    catch (Exception e)
-                    {
-                        Object.Destroy(example);
-                        Debug.LogError($"[KDebugger][Examples] Cannot create {example.name} examples:\n{e.Message}");
-                    }
+                    example.Initialize();
+                }
+                catch (Exception e)
+                {
+                    Object.Destroy(example);
+                    Debug.LogError($"[KDebugger][Examples] Cannot create {example.name} examples:\n{e.Message}");
                 }
             }
         }
+    }
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void AutoInitializeDebugPanel()
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void AutoInitializeDebugPanel()
+    {
+        if (KSettings.Instance.AutoInitialize)
         {
-            if (KSettings.Instance.AutoInitialize)
-            {
-                Initialize();
-            }
+            Initialize();
         }
+    }
 
-        public sealed class KDebugPanelTabs { }
+    public sealed class KDebugPanelTabs
+    {
     }
 }

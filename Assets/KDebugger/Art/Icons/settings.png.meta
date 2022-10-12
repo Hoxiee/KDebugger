@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: f72dae942428359498edf949ea6eded1
+labels:
+- Icons8
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}

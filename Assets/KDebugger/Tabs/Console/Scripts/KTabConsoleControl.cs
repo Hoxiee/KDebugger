@@ -1,5 +1,6 @@
 ﻿using System;
 using KDebugger.DebugPanel.TabSystem;
+using KDebugger.Tabs.Console;
 using UnityEngine;
 
 namespace KDebugger.Tabs.Console
@@ -18,7 +19,7 @@ namespace KDebugger.Tabs.Console
 
         public const string TabId = "kdebugger.console";
 
-        private void Awake()
+        protected override void OnTabInit()
         {
             CloseStackTraceViewer();
         }
@@ -33,7 +34,7 @@ namespace KDebugger.Tabs.Console
             CloseStackTraceViewer();
         }
 
-        public void OpenStackTraceViewer(KLogEntry logEntry)
+        internal void OpenStackTraceViewer(KLogEntry logEntry)
         {
             _console.gameObject.SetActive(false);
             _stackTraceViewer.gameObject.SetActive(true);
@@ -41,7 +42,7 @@ namespace KDebugger.Tabs.Console
             _stackTraceViewer.Setup(logEntry);
         }
 
-        public void CloseStackTraceViewer()
+        internal void CloseStackTraceViewer()
         {
             _console.gameObject.SetActive(true);
             _stackTraceViewer.gameObject.SetActive(false);
@@ -61,12 +62,12 @@ namespace KDebugger.Tabs.Console
             public int ConsoleEntries => _consoleEntries;
         }
     }
+}
 
-    public static partial class KDebugTabExtension
+public static partial class KDebugTabExtension
+{
+    public static KTabConsoleControl GetConsole(this KDebug.KDebugPanelTabs _)
     {
-        public static KTabConsoleControl GetConsole(this KDebug.KDebugPanelTabs _)
-        {
-            return KDebug.GetTabControl<KTabConsoleControl>(KTabConsoleControl.TabId);
-        }
+        return KDebug.GetTabControl<KTabConsoleControl>(KTabConsoleControl.TabId);
     }
 }

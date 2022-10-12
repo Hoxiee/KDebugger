@@ -56,9 +56,9 @@ namespace KDebugger.Tabs.Console
             if (!string.IsNullOrEmpty(value.StackTrace))
             {
                 _button.interactable = true;
-                _button.onClick.AddListener(Button_OnClick);
+                _button.onClick.AddListener(OpenStackTraceViewer);
             }
-            
+
             _sizeFitter.Refresh();
         }
 
@@ -72,11 +72,11 @@ namespace KDebugger.Tabs.Console
             _countText.SetText(string.Empty);
 
             _button.interactable = false;
-            _button.onClick.RemoveListener(Button_OnClick);
+            _button.onClick.RemoveListener(OpenStackTraceViewer);
 
             _sizeFitter.Refresh();
         }
 
-        private void Button_OnClick() => KDebug.Tabs.GetConsole().OpenStackTraceViewer(LogEntry);
+        private void OpenStackTraceViewer() => KDebug.Tabs.GetConsole().OpenStackTraceViewer(LogEntry);
     }
 }

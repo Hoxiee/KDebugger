@@ -1,9 +1,10 @@
-﻿using KDebugger.UI.Components;
+﻿#if KDebugger
+using KDebugger.UI.Components;
 using UnityEditor;
 using UnityEditor.UI;
 using UnityEngine;
 
-namespace Kato.KDebugger.Editor.UI.Components
+namespace KDebugger.Editor.UI.Components
 {
     [CanEditMultipleObjects]
     [CustomEditor(typeof(KNonDrawingGraphic), false)]
@@ -22,3 +23,4 @@ namespace Kato.KDebugger.Editor.UI.Components
         }
     }
 }
+#endif

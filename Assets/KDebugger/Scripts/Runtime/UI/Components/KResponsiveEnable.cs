@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace KDebugger.UI.Components
 {
-    [ExecuteInEditMode]
     [AddComponentMenu("KDebugger/UI/K Responsive Enable")]
     public sealed class KResponsiveEnable : KResponsive
     {
@@ -50,7 +49,7 @@ namespace KDebugger.UI.Components
                         throw new ArgumentOutOfRangeException();
                 }
                 
-                if (entry.Components != null)
+                if (entry.GameObjects != null)
                 {
                     foreach (var obj in entry.GameObjects)
                     {
