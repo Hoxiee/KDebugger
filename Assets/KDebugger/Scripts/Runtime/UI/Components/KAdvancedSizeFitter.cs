@@ -6,10 +6,13 @@ namespace KDebugger.UI.Components
 {
     [ExecuteAlways]
     [DisallowMultipleComponent]
-    [AddComponentMenu("KDebugger/UI/K Above Rect Content Size Fitter")]
-    public class KAboveRectContentSizeFitter : UIBehaviour, ILayoutSelfController
+    [AddComponentMenu("KDebugger/UI/K Advanced Size Fitter")]
+    public class KAdvancedSizeFitter : UIBehaviour, ILayoutSelfController
     {
+        [Tooltip("Threshold values use size of parent rect")]
         [SerializeField] private FitMode _horizontalFit = FitMode.Unconstrained;
+
+        [Tooltip("Threshold values use size of parent rect")]
         [SerializeField] private FitMode _verticalFit = FitMode.Unconstrained;
 
         private DrivenRectTransformTracker _tracker;
@@ -36,12 +39,15 @@ namespace KDebugger.UI.Components
             }
         }
 
-        private Vector2? _rectSize;
-        
         private RectTransform _rectTransform;
         private RectTransform RectTransform => _rectTransform = _rectTransform 
             ? _rectTransform 
             : transform as RectTransform;
+        
+        private RectTransform _parentRectTransform;
+        private RectTransform ParentRectTransform => _parentRectTransform = _parentRectTransform 
+            ? _parentRectTransform 
+            : transform.parent as RectTransform;
 
         protected override void OnEnable()
         {
@@ -58,7 +64,7 @@ namespace KDebugger.UI.Components
             
             base.OnDisable();
         }
-        
+
         protected override void OnRectTransformDimensionsChange()
         {
             SetDirty();
@@ -82,31 +88,58 @@ namespace KDebugger.UI.Components
         {
             var fitting = axis == 0 ? HorizontalFit : VerticalFit;
 
-            if (fitting != FitMode.PreferredSize)
+            if (fitting == FitMode.Unconstrained)
             {
                 _tracker.Add(this, _rectTransform, DrivenTransformProperties.None);
-                
+
                 return;
             }
-            
-            _tracker.Add(this, RectTransform, axis == 0 
-                ? DrivenTransformProperties.SizeDeltaX 
+
+            _tracker.Add(this, RectTransform, axis == 0
+                ? DrivenTransformProperties.SizeDeltaX
                 : DrivenTransformProperties.SizeDeltaY);
-            
-            _rectSize = _rectSize ?? _rectTransform.rect.size;
-            
-            var rectSize = axis == 0 ? _rectSize.Value.x : _rectSize.Value.y;
+
+            var rectSize = axis == 0 ? ParentRectTransform.rect.width : ParentRectTransform.rect.height;
+            var minSize = LayoutUtility.GetMinSize(RectTransform, axis);
             var preferredSize = LayoutUtility.GetPreferredSize(RectTransform, axis);
 
-            if (preferredSize >= rectSize)
+            switch (fitting)
             {
-                RectTransform.SetSizeWithCurrentAnchors((RectTransform.Axis) axis, preferredSize);
-            }
-            else
-            {
-                RectTransform.sizeDelta = axis == 0 
-                    ? new Vector2(0, RectTransform.sizeDelta.y) 
-                    : new Vector2(RectTransform.sizeDelta.x, 0) ;
+                case FitMode.MinSize:
+                {
+                    RectTransform.SetSizeWithCurrentAnchors((RectTransform.Axis)axis, minSize);
+                    
+                    break;
+                }
+                case FitMode.PreferredSize:
+                {
+                    RectTransform.SetSizeWithCurrentAnchors((RectTransform.Axis)axis, preferredSize);
+                    
+                    break;
+                }
+                case FitMode.PreferredSizeUpperThreshold:
+                {
+                    RectTransform.SetSizeWithCurrentAnchors((RectTransform.Axis) axis, preferredSize <= rectSize
+                        ? preferredSize
+                        : rectSize);
+
+                    break;
+                }
+                case FitMode.PreferredSizeLowerThreshold:
+                {
+                    if (preferredSize >= rectSize)
+                    {
+                        RectTransform.SetSizeWithCurrentAnchors((RectTransform.Axis) axis, preferredSize);
+                    }
+                    else
+                    {
+                        RectTransform.sizeDelta = axis == 0 
+                            ? new Vector2(0, RectTransform.sizeDelta.y)
+                            : new Vector2(RectTransform.sizeDelta.x, 0);
+                    }
+                    
+                    break;
+                }
             }
         }
 
@@ -126,11 +159,14 @@ namespace KDebugger.UI.Components
             SetDirty();
         }
 #endif
-        
+
         public enum FitMode
         {
             Unconstrained,
+            MinSize,
             PreferredSize,
+            PreferredSizeUpperThreshold,
+            PreferredSizeLowerThreshold,
         }
     }
 }

@@ -39,7 +39,7 @@ namespace KDebugger.UI.Components
                 }
                 else
                 {
-                    _target.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, RectTransform.sizeDelta.x);
+                    _target.sizeDelta = new Vector2(RectTransform.sizeDelta.x, _target.sizeDelta.y);
                 }
             }
 
@@ -52,7 +52,7 @@ namespace KDebugger.UI.Components
                 }
                 else
                 {
-                    _target.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, RectTransform.sizeDelta.y);
+                    _target.sizeDelta = new Vector2(_target.sizeDelta.x, RectTransform.sizeDelta.y);
                 }
                 
             }

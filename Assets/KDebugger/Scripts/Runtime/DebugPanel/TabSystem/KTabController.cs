@@ -50,6 +50,11 @@ namespace KDebugger.DebugPanel.TabSystem
             return Tabs.FirstOrDefault(t => string.Equals(t.Id, id, StringComparison.CurrentCultureIgnoreCase));
         }
 
+        public bool HasTab(string id)
+        {
+            return GetTab(id);
+        }
+
         public void AddTab(KTabBase tab, bool isPrefab = true)
         {
             if (isPrefab)

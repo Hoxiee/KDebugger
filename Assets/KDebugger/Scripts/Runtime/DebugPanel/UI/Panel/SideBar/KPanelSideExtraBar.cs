@@ -1,4 +1,5 @@
-﻿using KDebugger.DebugPanel.TabSystem.Tab;
+﻿using System;
+using KDebugger.DebugPanel.TabSystem.Tab;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,38 +7,38 @@ namespace KDebugger.DebugPanel.UI.Panel.SideBar
 {
     public sealed class KPanelSideExtraBar : MonoBehaviour
     {
-        [Header("Tabs")]
-        [SerializeField] private KTabExtra _tabAbout;
-        
-        [Header("Tab Buttons")]
-        [SerializeField] private Button _aboutButton;
-        
+        [SerializeField] private ExtraTabDefinition[] _tabs = new ExtraTabDefinition[0];
+
         [Header("Another Buttons")]
         [SerializeField] private Button _shutdownButton;
 
-        private static bool _tabsAlreadyAdded;
-        
         private void Start()
         {
             _shutdownButton.onClick.AddListener(Button_Shutdown);
 
-            if (_tabsAlreadyAdded) return;
-            
-            KDebug.DebugPanel.TabController.AddTab(_tabAbout, false);
-
-            _tabsAlreadyAdded = true;
-        }
-
-        private void OnEnable()
-        {
-            _aboutButton.onClick.AddListener(Button_ShowAbout);
-            
-            _tabAbout.AttachButton(_aboutButton);
-        }
-
-        private void OnDisable()
-        {
-            _aboutButton.onClick.RemoveListener(Button_ShowAbout);
+            foreach (var tab in _tabs)
+            {
+                if (KDebug.DebugPanel.TabController.HasTab(tab.Tab.Id))
+                {
+                    var tabInstance = (KTabExtra) KDebug.DebugPanel.TabController.GetTab(tab.Tab.Id);
+                    
+                    tab.AttachedButton.onClick.RemoveAllListeners();
+                    
+                    tab.AttachedButton.onClick.AddListener(() => KDebug.DebugPanel.TabController.ShowTab(tabInstance));
+                    
+                    tabInstance.AttachButton(tab.AttachedButton);
+                }
+                else
+                {
+                    var tabInstance = Instantiate(tab.Tab, KDebug.DebugPanel.TabController.TabContainer);
+                    
+                    tab.AttachedButton.onClick.AddListener(() => KDebug.DebugPanel.TabController.ShowTab(tabInstance));
+                
+                    tabInstance.AttachButton(tab.AttachedButton);
+                    
+                    KDebug.DebugPanel.TabController.AddTab(tabInstance, false);
+                }
+            }
         }
 
         private void Button_Shutdown()
@@ -48,10 +49,15 @@ namespace KDebugger.DebugPanel.UI.Panel.SideBar
             Application.Quit();
 #endif
         }
-
-        private void Button_ShowAbout()
+        
+        [Serializable]
+        private class ExtraTabDefinition
         {
-            KDebug.DebugPanel.TabController.ShowTab(_tabAbout);
+            [SerializeField] private KTabExtra _tab;
+            [SerializeField] private Button _attachedButton;
+            
+            public KTabExtra Tab => _tab;
+            public Button AttachedButton => _attachedButton;
         }
     }
 }

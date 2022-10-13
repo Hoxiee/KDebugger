@@ -10,12 +10,12 @@ namespace KDebugger.DebugPanel.TabSystem.Tab
         {
             gameObject.SetActive(false);
 
-            _attachedButton.targetGraphic.enabled = true;
+            _attachedButton.gameObject.SetActive(true);
         }
 
         internal override void Uninstall()
         {
-            _attachedButton.targetGraphic.enabled = false;
+            _attachedButton.gameObject.SetActive(false);
         }
 
         internal override void OnTabEnter()
@@ -28,7 +28,7 @@ namespace KDebugger.DebugPanel.TabSystem.Tab
             _attachedButton.interactable = true;
         }
 
-        public void AttachButton(Button button)
+        internal void AttachButton(Button button)
         {
             _attachedButton = button;
         }

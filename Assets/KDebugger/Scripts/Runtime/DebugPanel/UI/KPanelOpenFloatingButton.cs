@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace KDebugger.DebugPanel.UI
 {
     [DisallowMultipleComponent]
-    public sealed class KDPOpenFloatingButton : MonoBehaviour
+    public sealed class KPanelOpenFloatingButton : MonoBehaviour
     {
         [SerializeField] private RectTransform _container;
         [SerializeField] private Button _button;
