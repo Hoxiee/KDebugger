@@ -1780,7 +1780,7 @@ GameObject:
   - component: {fileID: 2434177157028837176}
   - component: {fileID: 8414774540291468243}
   m_Layer: 0
-  m_Name: Image
+  m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3450,7 +3450,7 @@ PrefabInstance:
     - target: {fileID: 8201036755598985830, guid: ea3e2c03120fe9942b7fa817ce1dc0ec,
         type: 3}
       propertyPath: m_Size
-      value: 0.95720875
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8201036755598985830, guid: ea3e2c03120fe9942b7fa817ce1dc0ec,
         type: 3}
@@ -3470,7 +3470,7 @@ PrefabInstance:
     - target: {fileID: 9159032953025887718, guid: ea3e2c03120fe9942b7fa817ce1dc0ec,
         type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0.95720875
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9159032953025887718, guid: ea3e2c03120fe9942b7fa817ce1dc0ec,
         type: 3}
