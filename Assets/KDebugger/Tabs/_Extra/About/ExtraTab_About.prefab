@@ -63,7 +63,7 @@ GameObject:
   - component: {fileID: 3510946966834755892}
   - component: {fileID: 3510946966834755893}
   m_Layer: 0
-  m_Name: Container
+  m_Name: About
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

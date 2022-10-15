@@ -590,7 +590,7 @@ PlayerSettings:
   webGLThreadsSupport: 0
   webGLWasmStreaming: 0
   scriptingDefineSymbols:
-    1: KDebugger
+    1: KDebugger;JAHRO_DEBUG
     4: KDebugger
     7: KDebugger
     13: KDebugger

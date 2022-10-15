@@ -2,7 +2,6 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using NotImplementedException = System.NotImplementedException;
 
 namespace KDebugger.Tabs.PlayerPrefs.Containers
 {
@@ -39,6 +38,19 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
             _typeText.SetText(entry.Type.ToString());
             _keyText.SetText(entry.Key);
             _valueInput.text = entry.Value;
+
+            switch (entry.Type)
+            {
+                case PlayerPrefsType.String:
+                    _valueInput.contentType = TMP_InputField.ContentType.Standard;
+                    break;
+                case PlayerPrefsType.Float:
+                    _valueInput.contentType = TMP_InputField.ContentType.DecimalNumber;
+                    break;
+                case PlayerPrefsType.Int:
+                    _valueInput.contentType = TMP_InputField.ContentType.IntegerNumber;
+                    break;
+            }
         }
 
         public void Reset()
