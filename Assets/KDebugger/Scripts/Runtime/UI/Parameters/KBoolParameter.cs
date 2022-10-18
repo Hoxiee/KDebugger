@@ -10,6 +10,13 @@ namespace KDebugger.UI.Parameters
         [Header("Components")]
         [SerializeField] private Toggle _toggle;
 
+        public override event Action<object> ValueChanged;
+
+        /// <summary>
+        /// Setup parameter with default value
+        /// <remarks>Value must be a <b>bool</b></remarks>
+        /// </summary>
+        /// <param name="defaultValue"></param>
         public override void Setup(object defaultValue)
         {
             if (defaultValue is bool value)
@@ -20,8 +27,28 @@ namespace KDebugger.UI.Parameters
             {
                 _toggle.isOn = false;
             }
+            
+            ValueChanged?.Invoke(GetValue());
         }
 
-        public override object GetValue() => _toggle.isOn;
+        /// <summary>
+        /// Bool <b>GetValue()</b> implementation
+        /// </summary>
+        /// <returns>Object with the <b>bool</b> type</returns>
+        public override object GetValue()
+        {
+            return _toggle.isOn;
+        }
+
+        /// <summary>
+        /// Set bool value
+        /// </summary>
+        /// <param name="value"></param>
+        public void SetValue(bool value)
+        {
+            _toggle.isOn = value;
+            
+            ValueChanged?.Invoke(GetValue());
+        }
     }
 }

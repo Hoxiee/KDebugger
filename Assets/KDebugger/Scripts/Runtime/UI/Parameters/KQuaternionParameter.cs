@@ -1,5 +1,6 @@
-﻿using System.Globalization;
-using KDebugger.UI.Components;
+﻿using System;
+using System.Globalization;
+using KDebugger.UI.Components.UI;
 using KDebugger.UI.Parameters.Base;
 using TMPro;
 using UnityEngine;
@@ -14,6 +15,13 @@ namespace KDebugger.UI.Parameters
         [SerializeField] private KValueDragField _valueDragFieldZ;
         [SerializeField] private KValueDragField _valueDragFieldW;
 
+        public override event Action<object> ValueChanged;
+
+        /// <summary>
+        /// Setup parameter with default value
+        /// <remarks>Value must be a <b>Quaternion</b></remarks>
+        /// </summary>
+        /// <param name="defaultValue"></param>
         public override void Setup(object defaultValue)
         {
             switch (defaultValue)
@@ -36,15 +44,32 @@ namespace KDebugger.UI.Parameters
                     _valueDragFieldW.Setup("0.0");
                     break;
             }
+            
+            ValueChanged?.Invoke(GetValue());
         }
 
+        /// <summary>
+        /// Quaternion <b>GetValue()</b> implementation
+        /// </summary>
+        /// <returns>Object with the <b>Quaternion</b> type</returns>
         public override object GetValue()
         {
-            return new Vector4(
-                float.Parse(_valueDragFieldX.Value, NumberStyles.Any),
-                float.Parse(_valueDragFieldY.Value, NumberStyles.Any),
-                float.Parse(_valueDragFieldZ.Value, NumberStyles.Any),
-                float.Parse(_valueDragFieldW.Value, NumberStyles.Any));
+            return (object) new Quaternion(float.Parse(_valueDragFieldX.Value), float.Parse(_valueDragFieldY.Value),
+                float.Parse(_valueDragFieldZ.Value), float.Parse(_valueDragFieldW.Value));
         }
+
+        /// <summary>
+        /// Set Quaternion value
+        /// </summary>
+        /// <param name="value"></param>
+        public void SetValue(Quaternion value)
+        {
+            _valueDragFieldX.Value = value.x.ToString();
+            _valueDragFieldY.Value = value.y.ToString();
+            _valueDragFieldZ.Value = value.z.ToString();
+            _valueDragFieldW.Value = value.w.ToString();
+            
+            ValueChanged?.Invoke(GetValue());
+        } 
     }
 }

@@ -2,6 +2,7 @@
 using KDebugger.DebugPanel.TabSystem;
 using KDebugger.DebugPanel.UI.Panel;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace KDebugger.DebugPanel
 {
@@ -15,6 +16,8 @@ namespace KDebugger.DebugPanel
 
         [Header("Components")]
         [SerializeField] private RectTransform _container;
+        [SerializeField] private RectTransform _blocker;
+        [SerializeField] private Button _closeButton;
 
         public KTabController TabController => _tabController;
         public KPanelInfoBar InfoBar => _infoBar;
@@ -22,14 +25,23 @@ namespace KDebugger.DebugPanel
         public event Action DebugPanelOpen;
         public event Action DebugPanelClose;
 
-        private void Start() => Close();
-
-        public void Open() => Toggle(true);
-        public void Close() => Toggle(false);
-        public void Toggle() => Toggle(!_container.gameObject.activeSelf);
-        
-        public void Toggle(bool active)
+        private void Start()
         {
+            Close();
+        }
+
+        private void Awake()
+        {
+            _closeButton.onClick.AddListener(Close);
+        }
+
+        public void Open() => SetVisibility(true);
+        public void Close() => SetVisibility(false);
+        public void Toggle() => SetVisibility(!_container.gameObject.activeSelf);
+        
+        public void SetVisibility(bool active)
+        {
+            _blocker.gameObject.SetActive(active);
             _container.gameObject.SetActive(active);
 
             if (active)

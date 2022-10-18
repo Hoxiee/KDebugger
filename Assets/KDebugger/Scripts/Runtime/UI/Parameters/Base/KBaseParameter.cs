@@ -1,4 +1,5 @@
-﻿using TMPro;
+﻿using System;
+using TMPro;
 using UnityEngine;
 
 namespace KDebugger.UI.Parameters.Base
@@ -8,7 +9,9 @@ namespace KDebugger.UI.Parameters.Base
     {
         [SerializeField] private TextMeshProUGUI _labelText;
 
-        protected string LabelText
+        public abstract event Action<object> ValueChanged;
+
+        public string LabelText
         {
             get => _labelText.text;
             set => _labelText.SetText(value);

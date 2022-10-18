@@ -13,10 +13,15 @@ namespace KDebugger.Tabs.PlayerPrefs.Accessor.PlatformSpecificAccessors
     {
         public override List<PlayerPrefsEntry> Retrieve()
         {
-#if UNITY_STANDALONE_WIN
+#if UNITY_EDITOR_WIN
             var registryKey = Microsoft.Win32.Registry.CurrentUser
                 .OpenSubKey($"Software\\Unity\\UnityEditor\\{Application.companyName}\\{Application.productName}", true);
+#elif UNITY_STANDALONE_WIN
+            var registryKey = Microsoft.Win32.Registry.CurrentUser
+                .OpenSubKey($"Software\\{Application.companyName}\\{Application.productName}", true);
+#endif
 
+#if UNITY_STANDALONE_WIN
             if (registryKey == null) return null;
 
             var valueNames = registryKey.GetValueNames();
@@ -27,19 +32,19 @@ namespace KDebugger.Tabs.PlayerPrefs.Accessor.PlatformSpecificAccessors
             {
                 var index = key.LastIndexOf('_');
                 var keyName = index == -1 ? key : key.Remove(index, key.Length - index);
-                
+
                 switch (registryKey.GetValue(key))
                 {
                     case int _:
                     case long _:
                     {
-                        if (UnityEngine.PlayerPrefs.GetFloat(keyName) != 0)
+                        if (UnityEngine.PlayerPrefs.GetInt(keyName, -1) == -1 && UnityEngine.PlayerPrefs.GetInt(keyName, 0) == 0)
                         {
                             var value = UnityEngine.PlayerPrefs.GetFloat(keyName).ToString(CultureInfo.CreateSpecificCulture("es-ES"));
                             
                             playerPrefsEntries.Add(new PlayerPrefsEntry(PlayerPrefsType.Float, keyName, value));
                         }
-                        else if (UnityEngine.PlayerPrefs.GetInt(keyName) != 0)
+                        else if (UnityEngine.PlayerPrefs.GetFloat(keyName, -1) == -1 && UnityEngine.PlayerPrefs.GetFloat(keyName, 0) == 0)
                         {
                             var value = UnityEngine.PlayerPrefs.GetInt(keyName).ToString();
                             

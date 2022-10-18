@@ -434,6 +434,7 @@ GameObject:
   - component: {fileID: 6685702576573906624}
   - component: {fileID: 178859622990561245}
   - component: {fileID: 2248930522885338313}
+  - component: {fileID: -5927625435486912582}
   m_Layer: 0
   m_Name: ColorParameter
   m_TagString: Untagged
@@ -460,7 +461,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 500, y: 56}
+  m_SizeDelta: {x: 824, y: 56}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &178859622990561245
 MonoBehaviour:
@@ -518,3 +519,16 @@ MonoBehaviour:
       _anchorMax: {x: 1, y: 1}
       _anchoredPosition: {x: -1, y: -1}
       _sizeDelta: {x: 0, y: 0}
+--- !u!114 &-5927625435486912582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8549444624458465643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bed5caa9802b3a14d9932546e56eea7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _invert: 1

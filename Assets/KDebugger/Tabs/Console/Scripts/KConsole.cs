@@ -93,9 +93,15 @@ namespace KDebugger.Tabs.Console
 
             AddLogIfCategoryEnabled(log);
 
-            _virtualLayout.SetSource(new SimpleSource<KLogEntry, KLogItem>(_visibleLogEntries.ToArray()));
+            var source = new SimpleSource<KLogEntry, KLogItem>(_visibleLogEntries.ToArray());
+            _virtualLayout.SetSource(source);
 
             RefreshLogCounters();
+            
+            if (_virtualLayout.EndIndex == source.Count)
+            {
+                AdjustScrollRect();
+            }
         }
 
         private void AddLogIfCategoryEnabled(KLogEntry log)

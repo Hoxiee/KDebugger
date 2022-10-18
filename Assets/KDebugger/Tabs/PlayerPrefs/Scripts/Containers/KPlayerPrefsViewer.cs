@@ -11,6 +11,12 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
 {
     public sealed class KPlayerPrefsViewer : MonoBehaviour
     {
+        [Header("References")]
+        [SerializeField] private RectTransform _content;
+        [SerializeField] private RectTransform _emptyMessage;
+        [Space]
+        [SerializeField] private KAddPlayerPrefsPopupWindow _addPopupWindow;
+
         [Header("Components")]
         [SerializeField] private VirtualVerticalList _virtualLayout;
         [SerializeField] private ScrollRect _scrollRect;
@@ -28,9 +34,12 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
 
         private void Awake()
         {
+            _content.gameObject.SetActive(true);
+            _emptyMessage.gameObject.SetActive(false);
+            
             _clearAllButton.onClick.AddListener(ClearAll);
             _refreshButton.onClick.AddListener(Refresh);
-            _addButton.onClick.AddListener(AddEntry);
+            _addButton.onClick.AddListener(OpenAddPopupWindow);
             
             _searchInput.onValueChanged.AddListener(Refresh);
         }
@@ -57,16 +66,23 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
                 return;
             }
 
-            foreach (var playerPref in KDebug.Tabs.GetPlayerPrefs().Settings.HiddenPlayerPrefs)
+            if (KDebug.Tabs.GetPlayerPrefs().Settings.HideUnnecessaryPrefs)
             {
-                var index = playerPref.EndsWith("*")
-                    ? _visibleEntries.FindIndex(t => t.Key.StartsWith(playerPref.TrimEnd('*')))
-                    : _visibleEntries.FindIndex(t => t.Key == playerPref);
-                
-                if (index == -1) continue;
-                
-                _visibleEntries.RemoveAt(index);
+                foreach (var playerPref in KDebug.Tabs.GetPlayerPrefs().Settings.HiddenPlayerPrefs)
+                {
+                    var index = playerPref.EndsWith("*")
+                        ? _visibleEntries.FindIndex(t => t.Key.StartsWith(
+                            playerPref.Remove(playerPref.LastIndexOf("*", StringComparison.Ordinal))))
+                        : _visibleEntries.FindIndex(t => t.Key == playerPref);
+
+                    if (index == -1) continue;
+
+                    _visibleEntries.RemoveAt(index);
+                }
             }
+
+            _content.gameObject.SetActive(_visibleEntries.Count != 0);
+            _emptyMessage.gameObject.SetActive(_visibleEntries.Count == 0);
 
             // TODO: Add update waiting
             _virtualLayout.SetSource(new SimpleSource<PlayerPrefsEntry, KPlayerPrefsItem>(_visibleEntries));
@@ -77,7 +93,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
         }
 
         private void Refresh(string arg) => Refresh();
-        
+
         internal void AdjustScrollRect(float value = 0)
         {
             value = value <= 0 ? 0 : 1;
@@ -87,9 +103,9 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
             _virtualLayout.Invalidate();
         }
 
-        internal void AddEntry()
+        internal void OpenAddPopupWindow()
         {
-            
+            _addPopupWindow.Open();
         }
 
         internal void SetValueToEntry(PlayerPrefsEntry entry)

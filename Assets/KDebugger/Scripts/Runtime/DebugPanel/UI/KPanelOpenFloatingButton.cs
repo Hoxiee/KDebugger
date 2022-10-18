@@ -1,4 +1,5 @@
 ﻿using KDebugger.UI.Components;
+using KDebugger.UI.Components.UI;
 using KDebugger.Utility.Extensions;
 using UnityEngine;
 using UnityEngine.UI;

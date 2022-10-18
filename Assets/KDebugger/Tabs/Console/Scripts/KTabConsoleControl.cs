@@ -22,6 +22,8 @@ namespace KDebugger.Tabs.Console
         protected override void OnTabInit()
         {
             CloseStackTraceViewer();
+            
+            Debug.developerConsoleVisible = _settings.ShowDefaultUnityConsole;
         }
 
         protected override void OnTabEnter()
@@ -53,10 +55,12 @@ namespace KDebugger.Tabs.Console
         [Serializable]
         public sealed class TabSettings : KTabSettings
         {
+            [SerializeField] private bool _showDefaultUnityConsole = false;
             [SerializeField] private bool _richTextEnabled = true;
             [SerializeField] private bool _collapseEntriesByDefault = true;
             [SerializeField, Range(10, 9999)] private int _consoleEntries = 1000;
-            
+
+            public bool ShowDefaultUnityConsole => _showDefaultUnityConsole;
             public bool RichTextEnabled => _richTextEnabled;
             public bool CollapseEntriesByDefault => _collapseEntriesByDefault;
             public int ConsoleEntries => _consoleEntries;

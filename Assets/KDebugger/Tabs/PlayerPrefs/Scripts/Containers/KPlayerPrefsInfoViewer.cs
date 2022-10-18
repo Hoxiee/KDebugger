@@ -1,7 +1,9 @@
 ﻿using KDebugger.Tabs.PlayerPrefs.Accessor;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using NotImplementedException = System.NotImplementedException;
 
 namespace KDebugger.Tabs.PlayerPrefs.Containers
 {
@@ -22,10 +24,10 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
 
         private void Start()
         {
-            _underline.gameObject.SetActive(false);
-            
             _valueInput.onSelect.AddListener(OnSelect);
+            _valueInput.onValueChanged.AddListener(OnValueChanged);
             _valueInput.onEndEdit.AddListener(OnEndEdit);
+            _valueInput.onDeselect.AddListener(OnDeselect);
             
             _save.onClick.AddListener(Save);
             _close.onClick.AddListener(Close);
@@ -34,7 +36,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
         public void Setup(PlayerPrefsEntry entry)
         {
             _entry = entry;
-            
+
             _typeText.SetText(entry.Type.ToString());
             _keyText.SetText(entry.Key);
             _valueInput.text = entry.Value;
@@ -58,6 +60,8 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
             _typeText.SetText(string.Empty);
             _keyText.SetText(string.Empty);
             _valueInput.text = string.Empty;
+            _underline.gameObject.SetActive(false);
+            _save.gameObject.SetActive(false);
         }
 
         private void Save()
@@ -67,11 +71,15 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
             KDebug.Tabs.GetPlayerPrefs().PlayerPrefsViewer.SetValueToEntry(newEntry);
             
             _save.gameObject.SetActive(false);
+
+            EventSystem.current.SetSelectedGameObject(_save.gameObject);
         }
 
         private void Close()
         {
             KDebug.Tabs.GetPlayerPrefs().OpenViewer();
+            
+            Reset();
         }
 
         private void OnSelect(string arg)
@@ -79,11 +87,21 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
             _underline.gameObject.SetActive(true);
         }
 
+        private void OnValueChanged(string arg)
+        {
+            _save.gameObject.SetActive(_entry.Value != arg);
+        }
+
         private void OnEndEdit(string arg)
         {
             _underline.gameObject.SetActive(false);
             
-            _save.gameObject.SetActive(_entry.Value != _valueInput.text);
+            _save.gameObject.SetActive(_entry.Value != arg);
+        }
+
+        private void OnDeselect(string arg)
+        {
+            _underline.gameObject.SetActive(false);
         }
     }
 }

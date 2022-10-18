@@ -1,5 +1,6 @@
 ﻿#if KDebugger
 using KDebugger.UI.Components;
+using KDebugger.UI.Components.UI;
 using UnityEditor;
 using UnityEditor.UI;
 using UnityEngine;

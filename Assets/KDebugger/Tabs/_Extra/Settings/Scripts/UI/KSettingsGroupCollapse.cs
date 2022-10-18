@@ -6,6 +6,8 @@ namespace KDebugger.Tabs._Extra.Settings.UI
     [RequireComponent(typeof(Button))]
     public sealed class KSettingsGroupCollapse : MonoBehaviour
     {
+        [SerializeField] private bool _collapseByDefault;
+        [Space]
         [SerializeField] private RectTransform _content;
         [SerializeField] private RectTransform _arrow;
 
@@ -20,7 +22,7 @@ namespace KDebugger.Tabs._Extra.Settings.UI
 
         private void Start()
         {
-            ToggleCollapsing(KDebug.Tabs.GetCommands().Settings.CollapseGroupsByDefault);
+            ToggleCollapsing(_collapseByDefault);
         }
 
         public void Collapse() => ToggleCollapsing(true);

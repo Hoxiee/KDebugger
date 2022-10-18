@@ -3,6 +3,7 @@ using KDebugger.DebugPanel.TabSystem;
 using KDebugger.Tabs.PlayerPrefs;
 using KDebugger.Tabs.PlayerPrefs.Accessor;
 using KDebugger.Tabs.PlayerPrefs.Containers;
+using KDebugger.UI.Windows.Popup;
 using UnityEngine;
 
 namespace KDebugger.Tabs.PlayerPrefs
@@ -15,6 +16,7 @@ namespace KDebugger.Tabs.PlayerPrefs
         [SerializeField] private KPlayerPrefsViewer _playerPrefsViewer;
         [SerializeField] private KPlayerPrefsInfoViewer _playerPrefsInfoViewer;
         [SerializeField] private RectTransform _notSupportedMessage;
+        [SerializeField] private KPopupWindow _addPrefsPopupWindow;
 
         public TabSettings Settings => _settings;
 
@@ -32,6 +34,16 @@ namespace KDebugger.Tabs.PlayerPrefs
 #else
             OpenViewer();
 #endif
+        }
+
+        internal void OpenAddPlayerPrefsPopupWindow()
+        {
+            _addPrefsPopupWindow.Open();
+        }
+
+        internal void CloseAddPlayerPrefsPopupWindow()
+        {
+            _addPrefsPopupWindow.Close();
         }
 
         internal void OpenViewer()
@@ -58,8 +70,10 @@ namespace KDebugger.Tabs.PlayerPrefs
         [Serializable]
         public class TabSettings : KTabSettings
         {
+            [SerializeField] private bool _hideUnnecessaryPrefs = true;
             [SerializeField] private string[] _hiddenPlayerPrefs = new string[0];
 
+            public bool HideUnnecessaryPrefs => _hideUnnecessaryPrefs;
             public string[] HiddenPlayerPrefs => _hiddenPlayerPrefs;
         }
 
