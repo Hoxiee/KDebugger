@@ -70,14 +70,14 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
             {
                 foreach (var playerPref in KDebug.Tabs.GetPlayerPrefs().Settings.HiddenPlayerPrefs)
                 {
-                    var index = playerPref.EndsWith("*")
-                        ? _visibleEntries.FindIndex(t => t.Key.StartsWith(
-                            playerPref.Remove(playerPref.LastIndexOf("*", StringComparison.Ordinal))))
-                        : _visibleEntries.FindIndex(t => t.Key == playerPref);
+                    if (playerPref.EndsWith("*"))
+                    {
+                        _visibleEntries.RemoveAll(t => t.Key.StartsWith(playerPref.TrimEnd('*')));
+                        
+                        continue;
+                    }
 
-                    if (index == -1) continue;
-
-                    _visibleEntries.RemoveAt(index);
+                    _visibleEntries.RemoveAll(t => t.Key == playerPref);
                 }
             }
 

@@ -228,13 +228,11 @@ MonoBehaviour:
   _settings:
     _hideUnnecessaryPrefs: 1
     _hiddenPlayerPrefs:
-    - unity.cloud_userid
-    - unity.player_session_count
-    - unity.player_sessionid
-    - UnityGraphicsQuality
-    - UnitySelectMonitor
-    - UnityVisibleBackground
+    - Unity*
+    - unity.*
     - Screenmanager*
+    - Addressables*
+    - ToolchainAutomaticallyInstallPackage
   _playerPrefsViewer: {fileID: 2739575197391610788}
   _playerPrefsInfoViewer: {fileID: 2098469035608796105}
   _notSupportedMessage: {fileID: 3441148847005018564}
