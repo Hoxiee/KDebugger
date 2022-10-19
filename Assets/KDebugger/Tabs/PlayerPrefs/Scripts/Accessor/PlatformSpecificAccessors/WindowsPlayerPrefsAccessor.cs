@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-#if (UNITY_STANDALONE_WIN && !(NET_STANDARD || NET_STANDARD_2_0 || NET_STANDARD_2_1))
+#if (UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN) && !(NET_STANDARD || NET_STANDARD_2_0 || NET_STANDARD_2_1)
 using System.Globalization;
 using UnityEngine;
 #else
