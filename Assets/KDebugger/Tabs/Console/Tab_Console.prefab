@@ -16,7 +16,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1826188916434419296
 RectTransform:
   m_ObjectHideFlags: 0
@@ -31,10 +31,10 @@ RectTransform:
   m_Father: {fileID: 2993347928259705151}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 611.5575, y: -23.5}
+  m_SizeDelta: {x: 640.275, y: 35}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8923107747133726469
 MonoBehaviour:
@@ -893,7 +893,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &3582280574359448226
 RectTransform:
   m_ObjectHideFlags: 0
@@ -912,7 +912,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 35, y: 0}
+  m_SizeDelta: {x: 45, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3555441973287087958
 CanvasRenderer:
@@ -1497,7 +1497,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3827914143028832593
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1512,10 +1512,10 @@ RectTransform:
   m_Father: {fileID: 2993347928259705151}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1655.97, y: -23.5}
+  m_SizeDelta: {x: 32, y: 35}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &3978886323465697050
 MonoBehaviour:
@@ -1554,7 +1554,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &479919967310414232
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1574,7 +1574,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 35, y: 0}
+  m_SizeDelta: {x: 45, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1867539509702420461
 CanvasRenderer:
@@ -2071,22 +2071,22 @@ PrefabInstance:
     - target: {fileID: 2923789701101769020, guid: ef892ddd02890e145810cd69aafff58b,
         type: 3}
       propertyPath: m_MinWidth
-      value: 153.81
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 2923789701101769020, guid: ef892ddd02890e145810cd69aafff58b,
         type: 3}
       propertyPath: m_PreferredWidth
-      value: 153.81
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 3964063910930808490, guid: ef892ddd02890e145810cd69aafff58b,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 153.81
       objectReference: {fileID: 0}
     - target: {fileID: 4141156906020996501, guid: ef892ddd02890e145810cd69aafff58b,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4478034047963797631, guid: ef892ddd02890e145810cd69aafff58b,
         type: 3}
@@ -2255,22 +2255,22 @@ PrefabInstance:
     - target: {fileID: 3926707358724702816, guid: 1eb9c867977521a419bce94599188577,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 113.61
       objectReference: {fileID: 0}
     - target: {fileID: 4443920368477803736, guid: 1eb9c867977521a419bce94599188577,
         type: 3}
       propertyPath: m_MinWidth
-      value: 113.61
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 4443920368477803736, guid: 1eb9c867977521a419bce94599188577,
         type: 3}
       propertyPath: m_PreferredWidth
-      value: 113.61
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 6932462719559900872, guid: 1eb9c867977521a419bce94599188577,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8901603060181878584, guid: 1eb9c867977521a419bce94599188577,
         type: 3}
