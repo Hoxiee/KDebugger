@@ -124,6 +124,8 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
                     break;
             }
             
+            UnityEngine.PlayerPrefs.Save();
+            
             _playerPrefsViewer.Refresh();
             
             Close();
