@@ -19,7 +19,7 @@ namespace KDebugger.DebugPanel.TabSystem
         public RectTransform TabContainer => _tabContainer;
         public RectTransform TabButtonsContainer => _tabButtonsContainer;
 
-        public List<KTabBase> Tabs { get; } = new List<KTabBase>(10);
+        public List<KTabBase> Tabs { get; } = new List<KTabBase>();
         public KTabBase ActiveTab { get; private set; }
 
         public event Action<KTabBase> ActiveTabChanged;

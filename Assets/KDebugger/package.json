@@ -1,0 +1,27 @@
+{
+    "name": "com.kato.kdebugger",
+    "version": "0.0.1",
+    "displayName": "KDebugger",
+    "description": "Powerful debugging tool for Unity!",
+    "unity": "2019.3",
+    "documentationUrl": "https://example.com/",
+    "dependencies": {
+        "com.unity.textmeshpro": "3.0.6",
+        "com.modules.ui": "1.0.0"
+    },
+    "optionalDependencies": {
+        "com.unity.inputsystem": "1.0.2"
+    },
+    "keywords": [
+        "KDebugger",
+        "Debugger",
+        "Debug",
+        "Tools",
+        "Debugging Tools"
+    ],
+    "author": {
+        "name": "KATO",
+        "email": "hoshiza78@gmail.com",
+        "url": "https://kato.itch.io"
+    }
+}

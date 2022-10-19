@@ -29,10 +29,17 @@ namespace KDebugger.Tabs.PlayerPrefs
 
         protected override void OnTabEnter()
         {
-#if NET_STANDARD || NET_STANDARD_2_0 || NET_STANDARD_2_1
-            Open(PlayerPrefsViewers.NotSupportedMessage);
-#else
+#if (UNITY_STANDALONE_WIN && !(NET_STANDARD || NET_STANDARD_2_0 || NET_STANDARD_2_1))
             OpenViewer();
+#else
+            Open(PlayerPrefsViewers.NotSupportedMessage);
+#endif
+        }
+
+        protected override void OnTabExit()
+        {
+#if (UNITY_STANDALONE_WIN && !(NET_STANDARD || NET_STANDARD_2_0 || NET_STANDARD_2_1))
+            CloseAddPlayerPrefsPopupWindow();
 #endif
         }
 

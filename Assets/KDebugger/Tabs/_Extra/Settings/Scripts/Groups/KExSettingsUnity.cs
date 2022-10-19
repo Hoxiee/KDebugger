@@ -97,8 +97,8 @@ namespace KDebugger.Tabs._Extra.Settings.Groups
             else
             {
                 _resolution.SetOptions(Screen.resolutions.Reverse()
-                    .Where(t => t.refreshRate == 60)
-                    .Select(t => $"{t.width}x{t.height}"));
+                    .Select(t => $"{t.width}x{t.height}@{t.refreshRate}")
+                    .ToList());
                 _resolution.Setup($"{Screen.currentResolution.width}x{Screen.currentResolution.height}");
             }
             
@@ -121,19 +121,16 @@ namespace KDebugger.Tabs._Extra.Settings.Groups
             }
             else
             {
-                var value = _resolution.GetValue().ToString().Split('x');
+                var value = _resolution.GetValue().ToString().Split('x', '@');
                 resolution = new Resolution
                 {
-                    width = int.Parse(value[0]),
-                    height = int.Parse(value[1]),
-                    refreshRate =  60,
+                    width = value.Length > 0 ? int.Parse(value[0]) : 1920,
+                    height = value.Length > 1 ? int.Parse(value[1]) : 1080,
+                    refreshRate = value.Length > 2 ? int.Parse(value[2]) : 60,
                 };
             }
             
-            if (!resolution.Equals(default))
-            {
-                Screen.SetResolution(resolution.width, resolution.height, (FullScreenMode) _fullscreenMode.GetValue());
-            }
+            Screen.SetResolution(resolution.width, resolution.height, (FullScreenMode) _fullscreenMode.GetValue());
         }
 
         #endregion
@@ -142,7 +139,7 @@ namespace KDebugger.Tabs._Extra.Settings.Groups
 
         private void Setup_Physics2D()
         {
-            _gravity2d.SetInputType<float>();
+            _gravity2d.SetInputType<Vector2>();
             _gravity2d.Setup(Physics2D.gravity);
         }
 
@@ -154,7 +151,7 @@ namespace KDebugger.Tabs._Extra.Settings.Groups
         #endregion
 
         #region Physics3D
-        
+
         private void Setup_Physics3D()
         {
             // _gravity3d.SetInputType<float>();
@@ -165,7 +162,7 @@ namespace KDebugger.Tabs._Extra.Settings.Groups
         {
             Physics.gravity = (Vector3) _gravity3d.GetValue();
         }
-        
+
         #endregion
     }
 }

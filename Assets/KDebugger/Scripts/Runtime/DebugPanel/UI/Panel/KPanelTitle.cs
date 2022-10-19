@@ -18,7 +18,7 @@ namespace KDebugger.DebugPanel.UI.Panel
             _titleText.SetText("<color=#f73203>K</color>DEBUGGER");
             if (KSettings.Instance.UI.ShowVersion)
             {
-                _titleText.SetText($"{_titleText.text} <size={_versionTextSize.ToString()}><color=#7e7e7e>v{VersionInfo.Version}</color></size>");
+                _titleText.SetText($"{_titleText.text} <size={_versionTextSize.ToString()}><color=#7e7e7e>{VersionInfo.Version}</color></size>");
             }
         }
     }

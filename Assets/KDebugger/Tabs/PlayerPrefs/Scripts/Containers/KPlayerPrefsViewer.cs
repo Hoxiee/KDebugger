@@ -22,8 +22,6 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
         [SerializeField] private ScrollRect _scrollRect;
 
         [Header("Toolbar")]
-        [SerializeField] private TextMeshProUGUI _keyCounterText;
-        [Space]
         [SerializeField] private TMP_InputField _searchInput;
         [Space]
         [SerializeField] private Button _clearAllButton;
@@ -46,18 +44,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
 
         internal void Refresh()
         {
-            var allEntries = PlayerPrefsAccessor.RetrieveUseCurrentPlatformAccessor();
-
-            if (allEntries == null)
-            {
-                _virtualLayout.Clear();
-                
-                return;
-            }
-
-            _visibleEntries = !string.IsNullOrEmpty(_searchInput.text)
-                ? allEntries.Where(t => t.Key.Contains(_searchInput.text)).ToList()
-                : allEntries;
+            _visibleEntries = PlayerPrefsAccessor.RetrieveUseCurrentPlatformAccessor();
 
             if (_visibleEntries == null)
             {
@@ -65,7 +52,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
                 
                 return;
             }
-
+            
             if (KDebug.Tabs.GetPlayerPrefs().Settings.HideUnnecessaryPrefs)
             {
                 foreach (var playerPref in KDebug.Tabs.GetPlayerPrefs().Settings.HiddenPlayerPrefs)
@@ -81,15 +68,24 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
                 }
             }
 
+            if (!string.IsNullOrEmpty(_searchInput.text))
+            {
+                _visibleEntries = _visibleEntries.Where(t => t.Key.Contains(_searchInput.text)).ToList();
+            }
+
+            if (_visibleEntries == null)
+            {
+                _virtualLayout.Clear();
+                
+                return;
+            }
+
             _content.gameObject.SetActive(_visibleEntries.Count != 0);
             _emptyMessage.gameObject.SetActive(_visibleEntries.Count == 0);
 
-            // TODO: Add update waiting
             _virtualLayout.SetSource(new SimpleSource<PlayerPrefsEntry, KPlayerPrefsItem>(_visibleEntries));
 
             AdjustScrollRect(1);
-
-            _keyCounterText.SetText($"Keys: {_visibleEntries.Count.ToString()}");
         }
 
         private void Refresh(string arg) => Refresh();
@@ -110,8 +106,6 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
 
         internal void SetValueToEntry(PlayerPrefsEntry entry)
         {
-            Debug.Log($"key: {entry.Key}  ||  value: {entry.Value}  ||  type: {entry.Type.ToString()}");
-            
             switch (entry.Type)
             {
                 case PlayerPrefsType.String:
@@ -126,7 +120,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
                 case PlayerPrefsType.Int:
                     if (int.TryParse(entry.Value, out var intValue))
                     {
-                        UnityEngine.PlayerPrefs.SetFloat(entry.Key, intValue);
+                        UnityEngine.PlayerPrefs.SetInt(entry.Key, intValue);
                     }
                     break;
                 default:

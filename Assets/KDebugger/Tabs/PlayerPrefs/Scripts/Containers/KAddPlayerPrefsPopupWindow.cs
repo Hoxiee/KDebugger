@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using KDebugger.UI.Parameters;
 using KDebugger.UI.Parameters.Base;
 using KDebugger.UI.Windows.Popup;
@@ -29,7 +30,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Containers
 
         private void Awake()
         {
-            _typeParameter.SetOptions(new string[]
+            _typeParameter.SetOptions(new List<string>
             {
                 "String",
                 "Float",

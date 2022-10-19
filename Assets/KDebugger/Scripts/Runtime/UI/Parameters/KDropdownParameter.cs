@@ -65,13 +65,13 @@ namespace KDebugger.UI.Parameters
         /// Set options for dropdown
         /// </summary>
         /// <param name="options"></param>
-        public void SetOptions(IEnumerable<string> options)
+        public void SetOptions(List<string> options)
         {
             _dropdown.ClearOptions();
             
             _values = options.ToArray();
             
-            _dropdown.AddOptions(_values.ToList());
+            _dropdown.AddOptions(options);
         }
     }
 }

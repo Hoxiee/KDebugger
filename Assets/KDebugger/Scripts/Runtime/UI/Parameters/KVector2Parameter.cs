@@ -29,25 +29,10 @@ namespace KDebugger.UI.Parameters
         /// <param name="defaultValue"></param>
         public override void Setup(object defaultValue)
         {
-            _valueDragFieldX.ValueDragHandler.OnDragValueApply += OnApplyValue;
-            _valueDragFieldY.ValueDragHandler.OnDragValueApply += OnApplyValue;
-
-            _valueDragFieldX.ValueDragHandler.OnDragValueChanged += OnValueChangedX;
-            _valueDragFieldY.ValueDragHandler.OnDragValueChanged += OnValueChangedY;
-
-            if (_isVectorInt)
+            if (_isVectorInt || _isVector)
             {
-                var value = defaultValue is Vector2Int vector2Int ? vector2Int : default;
-                
-                _valueDragFieldX.Setup(value.x.ToString());
-                _valueDragFieldY.Setup(value.y.ToString());
-            }
-            else if (_isVector)
-            {
-                var value = defaultValue is Vector2 vector2 ? vector2 : default;
-                
-                _valueDragFieldX.Setup(value.x.ToString(CultureInfo.CreateSpecificCulture("es-ES")));
-                _valueDragFieldY.Setup(value.y.ToString(CultureInfo.CreateSpecificCulture("es-ES")));
+                _valueDragFieldX.Setup(((Vector2) defaultValue).x.ToString());
+                _valueDragFieldY.Setup(((Vector2) defaultValue).y.ToString());
             }
             else
             {
@@ -56,6 +41,12 @@ namespace KDebugger.UI.Parameters
             }
             
             ValueChanged?.Invoke(GetValue());
+            
+            _valueDragFieldX.ValueDragHandler.OnDragValueApply += OnApplyValue;
+            _valueDragFieldY.ValueDragHandler.OnDragValueApply += OnApplyValue;
+
+            _valueDragFieldX.ValueDragHandler.OnDragValueChanged += OnValueChangedX;
+            _valueDragFieldY.ValueDragHandler.OnDragValueChanged += OnValueChangedY;
         }
         
         /// <summary>
@@ -95,14 +86,14 @@ namespace KDebugger.UI.Parameters
                 _valueDragFieldX.InputField.contentType = TMP_InputField.ContentType.IntegerNumber;
                 _valueDragFieldY.InputField.contentType = TMP_InputField.ContentType.IntegerNumber;
             }
-            else
+            else if (_isVector)
             {
                 _valueDragFieldX.InputField.contentType = TMP_InputField.ContentType.DecimalNumber;
                 _valueDragFieldY.InputField.contentType = TMP_InputField.ContentType.DecimalNumber;
             }
         }
 
-        public void SetInputType<TVectorType>() where TVectorType : struct
+        public void SetInputType<TVectorType>()
         {
             SetInputType(typeof(TVectorType));
         }
@@ -111,11 +102,11 @@ namespace KDebugger.UI.Parameters
         {
             if (_isVectorInt)
             {
-                _vectorIntValue = new Vector2Int(int.Parse(_valueDragFieldX.Value), int.Parse(_valueDragFieldY.Value));
+                _vectorIntValue = (Vector2Int) GetValue();
             }
             else if (_isVector)
             {
-                _vectorValue = new Vector2(float.Parse(_valueDragFieldX.Value), float.Parse(_valueDragFieldY.Value));
+                _vectorValue = (Vector2) GetValue();
             }
         }
 
@@ -129,6 +120,8 @@ namespace KDebugger.UI.Parameters
             {
                 _valueDragFieldX.Value = (_vectorValue.x + delta / 51f).ToString("0.00");
             }
+            
+            ValueChanged?.Invoke(GetValue());
         }
 
         private void OnValueChangedY(float delta)
@@ -141,6 +134,8 @@ namespace KDebugger.UI.Parameters
             {
                 _valueDragFieldY.Value = (_vectorValue.y + delta / 51f).ToString("0.00");
             }
+            
+            ValueChanged?.Invoke(GetValue());
         }
     }
 }
