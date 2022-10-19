@@ -15,7 +15,13 @@ namespace KDebugger.Tabs.PlayerPrefs.Accessor
         static PlayerPrefsAccessor()
         {
             PlayerPrefsAccessorInstance =
-#if UNITY_STANDALONE_WIN && !(NET_STANDARD || NET_STANDARD_2_0 || NET_STANDARD_2_1)
+#if UNITY_EDITOR_WIN
+                new WindowsPlayerPrefsAccessor();
+#elif UNITY_EDITOR_OSX
+                new MacOsPlayerPrefsAccessor();
+#elif UNITY_EDITOR_LINUX
+                new LinuxPlayerPrefsAccessor();
+#elif UNITY_STANDALONE_WIN
                 new WindowsPlayerPrefsAccessor();
 #elif UNITY_STANDALONE_OSX
                 new MacOsPlayerPrefsAccessor();
