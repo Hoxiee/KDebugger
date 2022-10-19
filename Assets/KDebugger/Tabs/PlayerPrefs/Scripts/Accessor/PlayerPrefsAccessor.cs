@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using KDebugger.Tabs.PlayerPrefs.Accessor.PlatformSpecificAccessors;
 
 namespace KDebugger.Tabs.PlayerPrefs.Accessor
@@ -7,10 +8,14 @@ namespace KDebugger.Tabs.PlayerPrefs.Accessor
     {
         private static readonly PlayerPrefsAccessorBase PlayerPrefsAccessorInstance;
 
+        private static bool? _supportedOnCurrentPlatform;
+        public static bool SupportedOnCurrentPlatform => 
+            _supportedOnCurrentPlatform ?? (bool) (_supportedOnCurrentPlatform = CheckSupportOfCurrentPlatform());
+
         static PlayerPrefsAccessor()
         {
             PlayerPrefsAccessorInstance =
-#if UNITY_STANDALONE_WIN
+#if UNITY_STANDALONE_WIN && !(NET_STANDARD || NET_STANDARD_2_0 || NET_STANDARD_2_1)
                 new WindowsPlayerPrefsAccessor();
 #elif UNITY_STANDALONE_OSX
                 new MacOsPlayerPrefsAccessor();
@@ -30,6 +35,20 @@ namespace KDebugger.Tabs.PlayerPrefs.Accessor
         public static List<PlayerPrefsEntry> RetrieveUseCurrentPlatformAccessor()
         {
             return PlayerPrefsAccessorInstance.Retrieve();
+        }
+
+        private static bool CheckSupportOfCurrentPlatform()
+        {
+            try
+            {
+                RetrieveUseCurrentPlatformAccessor();
+
+                return true;
+            }
+            catch (NotSupportedException)
+            {
+                return false;
+            }
         }
     }
 }
