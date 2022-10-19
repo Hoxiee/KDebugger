@@ -1,9 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using KDebugger.Tabs.SystemData;
 using UnityEngine;
 
-namespace KDebugger.Tabs.System.Examples
+namespace KDebugger.Tabs.SystemData.Examples
 {
     public sealed class KSystemExamples : KExample
     {
