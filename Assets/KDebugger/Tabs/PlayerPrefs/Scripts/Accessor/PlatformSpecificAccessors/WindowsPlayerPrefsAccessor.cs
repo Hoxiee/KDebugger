@@ -41,7 +41,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Accessor.PlatformSpecificAccessors
                     {
                         if (UnityEngine.PlayerPrefs.GetInt(keyName, -1) == -1 && UnityEngine.PlayerPrefs.GetInt(keyName, 0) == 0)
                         {
-                            var value = UnityEngine.PlayerPrefs.GetFloat(keyName).ToString(new CultureInfo("fr-FR"));
+                            var value = UnityEngine.PlayerPrefs.GetFloat(keyName).ToString();
                             
                             playerPrefsEntries.Add(new PlayerPrefsEntry(PlayerPrefsType.Float, keyName, value));
                         }

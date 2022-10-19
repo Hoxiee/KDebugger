@@ -12,7 +12,7 @@ namespace KDebugger
 
         internal const string InfoBarLabelColor = "#9A9A9A";
 
-        internal static readonly CultureInfo UsedCulture = new CultureInfo("fr-FR");
+        internal static readonly CultureInfo UsedCulture = CultureInfo.InvariantCulture;
 
         #endregion
     }

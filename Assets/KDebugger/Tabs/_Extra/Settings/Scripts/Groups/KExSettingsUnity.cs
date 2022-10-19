@@ -111,9 +111,9 @@ namespace KDebugger.Tabs._Extra.Settings.Groups
             _fullscreenMode.SetEnum<FullScreenMode>();
             _fullscreenMode.Setup(Screen.fullScreenMode);
 #else
-            Destroy(_resolution.gameObject);
-            Destroy(_customResolution.gameObject);
-            Destroy(_fullscreenMode.gameObject);
+            Destroy(_resolution.transform.parent.gameObject);
+            Destroy(_customResolution.transform.parent.gameObject);
+            Destroy(_fullscreenMode.transform.parent.gameObject);
 #endif
         }
 

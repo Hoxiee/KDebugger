@@ -37,7 +37,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Accessor.PlatformSpecificAccessors
                     } while (line != null);
                 }
             }
-            
+
             xmlDoc.LoadXml(xmlText);
             var baseNode = xmlDoc.DocumentElement;
 
@@ -46,8 +46,6 @@ namespace KDebugger.Tabs.PlayerPrefs.Accessor.PlatformSpecificAccessors
             foreach (XmlNode node in baseNode.ChildNodes)
             {
                 var key = WebUtility.UrlDecode(node.Attributes?["name"].Value);
-                Debug.Log(node.Name);
-                Debug.LogError(key);
 
                 switch (node.Name)
                 {
@@ -57,7 +55,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Accessor.PlatformSpecificAccessors
                         playerPrefsEntries.Add(new PlayerPrefsEntry(PlayerPrefsType.String, key, stringValue));
                         break;
                     case "float":
-                        var floatValue = UnityEngine.PlayerPrefs.GetFloat(key).ToString(new CultureInfo("fr-FR"));
+                        var floatValue = UnityEngine.PlayerPrefs.GetFloat(key).ToString();
                         
                         playerPrefsEntries.Add(new PlayerPrefsEntry(PlayerPrefsType.Float, key, floatValue));
                         break;

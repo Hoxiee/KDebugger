@@ -21,9 +21,9 @@ namespace KDebugger.Tabs.Console
 
         protected override void OnTabInit()
         {
-            CloseStackTraceViewer();
-            
             Debug.developerConsoleVisible = _settings.ShowDefaultUnityConsole;
+            
+            CloseStackTraceViewer();
         }
 
         protected override void OnTabEnter()
