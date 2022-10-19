@@ -8,9 +8,9 @@
 
         public override void Initialize()
         {
-            UnityEngine.PlayerPrefs.SetString(StringKey, "This is a example string saved with PlayerPrefs");
+            UnityEngine.PlayerPrefs.SetString(StringKey, "This is an example of a string saved with PlayerPrefs");
             UnityEngine.PlayerPrefs.SetFloat(FloatKey, 23.9f);
-            UnityEngine.PlayerPrefs.SetInt(IntKey, 999);
+            UnityEngine.PlayerPrefs.SetInt(IntKey, 998);
         }
 
         protected override void OnDestroy()

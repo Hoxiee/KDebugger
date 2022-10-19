@@ -18,10 +18,8 @@ MonoBehaviour:
   _enableExamples: 1
   _enabledTabs:
   - {fileID: 3346168845650606461, guid: a154ae9b1bf2a024fbbe0c64ebfd3e44, type: 3}
-  - {fileID: 0}
   - {fileID: 5513236449959502501, guid: 5d233de0fb692024fab9c2785f188a06, type: 3}
   - {fileID: 4927523970170316982, guid: a4891095dcac46b4098b32d2517b4b1e, type: 3}
-  - {fileID: 0}
   - {fileID: 5761112188074664618, guid: 6403a2c1497406d4698ef4f106c40077, type: 3}
   _ui:
     _showVersion: 1

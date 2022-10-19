@@ -1,7 +1,12 @@
-﻿using System.Linq;
-using KDebugger.UI.Parameters;
+﻿using KDebugger.UI.Parameters;
 using UnityEngine;
 using UnityEngine.UI;
+
+#if UNITY_STANDALONE
+using System.Linq;
+#else
+
+#endif
 
 namespace KDebugger.Tabs._Extra.Settings.Groups
 {
@@ -86,6 +91,7 @@ namespace KDebugger.Tabs._Extra.Settings.Groups
 
         private void Setup_Screen()
         {
+#if UNITY_STANDALONE
             _customResolution.transform.parent.gameObject.SetActive(_useCustomResolutionSelector);
             _resolution.transform.parent.gameObject.SetActive(!_useCustomResolutionSelector);
             
@@ -104,10 +110,16 @@ namespace KDebugger.Tabs._Extra.Settings.Groups
             
             _fullscreenMode.SetEnum<FullScreenMode>();
             _fullscreenMode.Setup(Screen.fullScreenMode);
+#else
+            Destroy(_resolution.gameObject);
+            Destroy(_customResolution.gameObject);
+            Destroy(_fullscreenMode.gameObject);
+#endif
         }
 
         private void Save_Screen()
         {
+#if UNITY_STANDALONE
             Resolution resolution;
             if (_useCustomResolutionSelector)
             {
@@ -131,6 +143,7 @@ namespace KDebugger.Tabs._Extra.Settings.Groups
             }
             
             Screen.SetResolution(resolution.width, resolution.height, (FullScreenMode) _fullscreenMode.GetValue());
+#endif
         }
 
         #endregion

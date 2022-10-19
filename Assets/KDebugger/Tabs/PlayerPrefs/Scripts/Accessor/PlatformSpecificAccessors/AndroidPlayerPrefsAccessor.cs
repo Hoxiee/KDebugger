@@ -2,6 +2,7 @@
 
 #if UNITY_ANDROID
 using System.IO;
+using System.Globalization;
 using System.Net;
 using System.Xml;
 using UnityEngine;
@@ -45,28 +46,26 @@ namespace KDebugger.Tabs.PlayerPrefs.Accessor.PlatformSpecificAccessors
             foreach (XmlNode node in baseNode.ChildNodes)
             {
                 var key = WebUtility.UrlDecode(node.Attributes?["name"].Value);
+                Debug.Log(node.Name);
                 Debug.LogError(key);
-                
-                if (key != null)
+
+                switch (node.Name)
                 {
-                    if (UnityEngine.PlayerPrefs.GetInt(key, -1) == -1 && UnityEngine.PlayerPrefs.GetInt(key, 0) == 0)
-                    {
-                        var value = UnityEngine.PlayerPrefs.GetFloat(key).ToString();
-                            
-                        playerPrefsEntries.Add(new PlayerPrefsEntry(PlayerPrefsType.Float, key, value));
-                    }
-                    else if (UnityEngine.PlayerPrefs.GetFloat(key, -1) == -1 && UnityEngine.PlayerPrefs.GetFloat(key, 0) == 0)
-                    {
-                        var value = UnityEngine.PlayerPrefs.GetInt(key).ToString();
-                            
-                        playerPrefsEntries.Add(new PlayerPrefsEntry(PlayerPrefsType.Int, key, value));
-                    }
-                    else
-                    {
-                        var value = UnityEngine.PlayerPrefs.GetString(key);
-                                                
-                        playerPrefsEntries.Add(new PlayerPrefsEntry(PlayerPrefsType.String, key, value));
-                    }
+                    case "string":
+                        var stringValue = UnityEngine.PlayerPrefs.GetString(key);
+                        
+                        playerPrefsEntries.Add(new PlayerPrefsEntry(PlayerPrefsType.String, key, stringValue));
+                        break;
+                    case "float":
+                        var floatValue = UnityEngine.PlayerPrefs.GetFloat(key).ToString(new CultureInfo("fr-FR"));
+                        
+                        playerPrefsEntries.Add(new PlayerPrefsEntry(PlayerPrefsType.Float, key, floatValue));
+                        break;
+                    case "int":
+                        var intValue = UnityEngine.PlayerPrefs.GetInt(key).ToString();
+                        
+                        playerPrefsEntries.Add(new PlayerPrefsEntry(PlayerPrefsType.Int, key, intValue));
+                        break;
                 }
             }
 

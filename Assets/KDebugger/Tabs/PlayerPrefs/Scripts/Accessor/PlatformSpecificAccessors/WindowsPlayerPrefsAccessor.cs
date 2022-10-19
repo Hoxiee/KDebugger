@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 
 #if (UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN) && !(NET_STANDARD || NET_STANDARD_2_0 || NET_STANDARD_2_1)
+using System.Globalization;
 using UnityEngine;
 #else
 using System;
@@ -40,7 +41,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Accessor.PlatformSpecificAccessors
                     {
                         if (UnityEngine.PlayerPrefs.GetInt(keyName, -1) == -1 && UnityEngine.PlayerPrefs.GetInt(keyName, 0) == 0)
                         {
-                            var value = UnityEngine.PlayerPrefs.GetFloat(keyName).ToString();
+                            var value = UnityEngine.PlayerPrefs.GetFloat(keyName).ToString(new CultureInfo("fr-FR"));
                             
                             playerPrefsEntries.Add(new PlayerPrefsEntry(PlayerPrefsType.Float, keyName, value));
                         }

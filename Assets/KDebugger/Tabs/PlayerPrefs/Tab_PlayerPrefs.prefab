@@ -248,6 +248,7 @@ MonoBehaviour:
     - Screenmanager*
     - Addressables*
     - ToolchainAutomaticallyInstallPackage
+    - __UNITY_PLAYERPREFS_VERSION__
   _playerPrefsViewer: {fileID: 2739575197391610788}
   _playerPrefsInfoViewer: {fileID: 2098469035608796105}
   _notSupportedMessage: {fileID: 3441148847005018564}
@@ -2212,6 +2213,16 @@ PrefabInstance:
       propertyPath: m_text
       value: Key
       objectReference: {fileID: 0}
+    - target: {fileID: 4742391448713354618, guid: bd368b3b9a53f3b42b896b586f4a2f7f,
+        type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5339700023490148047, guid: bd368b3b9a53f3b42b896b586f4a2f7f,
+        type: 3}
+      propertyPath: _currentProfileId
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6685702576573906624, guid: bd368b3b9a53f3b42b896b586f4a2f7f,
         type: 3}
       propertyPath: m_Pivot.x
@@ -2311,6 +2322,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004183256571768394, guid: bd368b3b9a53f3b42b896b586f4a2f7f,
+        type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 8549444624458465643, guid: bd368b3b9a53f3b42b896b586f4a2f7f,
         type: 3}
@@ -2817,13 +2833,13 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1922561798359726670, guid: a572952e49fe4734f96d5f4410594b48,
         type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0.75
+      propertyPath: m_AnchorMin.x
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 1922561798359726670, guid: a572952e49fe4734f96d5f4410594b48,
         type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0.25
+      propertyPath: m_LocalPosition.x
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2657478370799845308, guid: a572952e49fe4734f96d5f4410594b48,
         type: 3}
@@ -2943,11 +2959,6 @@ PrefabInstance:
     - target: {fileID: 6513619262532939391, guid: a572952e49fe4734f96d5f4410594b48,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6771561166862371999, guid: a572952e49fe4734f96d5f4410594b48,
-        type: 3}
-      propertyPath: _currentProfileId
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9023244987990230313, guid: a572952e49fe4734f96d5f4410594b48,
@@ -3649,6 +3660,11 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0.6
       objectReference: {fileID: 0}
+    - target: {fileID: 6604546627306563643, guid: dc502e87ffad64d4891d391f7b187be4,
+        type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.6
+      objectReference: {fileID: 0}
     - target: {fileID: 6685702576573906624, guid: dc502e87ffad64d4891d391f7b187be4,
         type: 3}
       propertyPath: m_Pivot.x
@@ -3748,6 +3764,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7151049436302928416, guid: dc502e87ffad64d4891d391f7b187be4,
+        type: 3}
+      propertyPath: _currentProfileId
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8549444624458465643, guid: dc502e87ffad64d4891d391f7b187be4,
         type: 3}
