@@ -26,6 +26,11 @@ namespace KDebugger.UI.Components.UI
         private KRectTransformProfiles RectTransformProfiles => _rectTransformProfiles
             ? _rectTransformProfiles
             : _rectTransformProfiles = GetComponent<KRectTransformProfiles>();
+        
+        private void Update()
+        {
+            SetProfile();
+        }
 
         private void SetProfile()
         {
@@ -42,12 +47,5 @@ namespace KDebugger.UI.Components.UI
                     : (byte) 1);
             }
         }
-
-#if UNITY_EDITOR
-        private void Update()
-        {
-            SetProfile();
-        }
-#endif
     }
 }

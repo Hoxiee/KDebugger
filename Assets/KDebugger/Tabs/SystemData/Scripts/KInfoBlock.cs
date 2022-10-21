@@ -26,7 +26,7 @@ namespace KDebugger.Tabs.SystemData
                 
                 if (value <= 0)
                 {
-                    _refreshTime = 0;
+                    _refreshTime = value == 0 ? 0 : -1;
                 }
                 else
                 {
@@ -51,19 +51,29 @@ namespace KDebugger.Tabs.SystemData
             CancelInvoke(nameof(Refresh));
         }
 
-        public void Setup(string title, IList<KInfoEntry> entries, int sortOrder = -1, float refreshTime = 0)
+        private void Update()
         {
-            Info = entries;
+            if (RefreshTime == 0) Refresh();
+        }
+
+        public void Setup(string title, IList<KInfoEntry> entries, int sortOrder = -1, float refreshTime = -1)
+        {
             SortIndex = sortOrder;
             RefreshTime = refreshTime;
             
             _titleText.SetText(title);
+
+            if (entries == null) return;
             
+            Info = entries;
+                
             Refresh();
         }
         
-        private void Refresh()
+        public void Refresh()
         {
+            if (Info == null || !_infoText) return;
+            
             var sb = new StringBuilder();
 
             var maxTitleLength = Info

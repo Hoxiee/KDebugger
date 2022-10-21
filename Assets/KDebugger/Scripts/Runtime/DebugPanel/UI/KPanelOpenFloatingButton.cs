@@ -12,7 +12,7 @@ namespace KDebugger.DebugPanel.UI
         [SerializeField] private RectTransform _container;
         [SerializeField] private Button _button;
         [SerializeField] private CanvasGroup _canvasGroup;
-        [SerializeField] private KDragElement _drag;
+        [SerializeField] private KDraggableRect _drag;
         
         public void Awake()
         {

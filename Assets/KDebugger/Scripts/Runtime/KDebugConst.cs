@@ -2,7 +2,7 @@
 
 namespace KDebugger
 {
-    internal static class KDebugConst
+    public static class KDebugConst
     {
         #region General
 
@@ -12,7 +12,13 @@ namespace KDebugger
 
         internal const string InfoBarLabelColor = "#9A9A9A";
 
-        internal static readonly CultureInfo UsedCulture = CultureInfo.InvariantCulture;
+        public static readonly CultureInfo UsedCulture = CultureInfo.InvariantCulture;
+        
+        public static readonly NumberFormatInfo UsedNumberFormat = new NumberFormatInfo
+        {
+            NumberDecimalSeparator = ",",
+            NumberGroupSeparator = " ",
+        };
 
         #endregion
     }

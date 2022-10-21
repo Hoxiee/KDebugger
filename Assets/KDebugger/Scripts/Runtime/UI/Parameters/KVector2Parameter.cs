@@ -31,13 +31,13 @@ namespace KDebugger.UI.Parameters
         {
             if (_isVectorInt || _isVector)
             {
-                _valueDragFieldX.Setup(((Vector2) defaultValue).x.ToString());
-                _valueDragFieldY.Setup(((Vector2) defaultValue).y.ToString());
+                _valueDragFieldX.Setup(((Vector2) defaultValue).x.ToString("0.00", CultureInfo.CurrentCulture));
+                _valueDragFieldY.Setup(((Vector2) defaultValue).y.ToString("0.00", CultureInfo.CurrentCulture));
             }
             else
             {
-                _valueDragFieldX.Setup("0.0");
-                _valueDragFieldY.Setup("0.0");
+                _valueDragFieldX.Setup(0.00f.ToString("0.00", CultureInfo.CurrentCulture));
+                _valueDragFieldY.Setup(0.00f.ToString("0.00", CultureInfo.CurrentCulture));
             }
             
             ValueChanged?.Invoke(GetValue());
@@ -59,7 +59,7 @@ namespace KDebugger.UI.Parameters
             {
                 return (object) new Vector2Int(int.Parse(_valueDragFieldX.Value), int.Parse(_valueDragFieldX.Value));
             }
-            else if (_isVector)
+            if (_isVector)
             {
                 return (object) new Vector2(float.Parse(_valueDragFieldX.Value), float.Parse(_valueDragFieldY.Value));
             }
@@ -69,8 +69,8 @@ namespace KDebugger.UI.Parameters
         
         public void SetValue(Vector2 value)
         {
-            _valueDragFieldX.Value = value.x.ToString();
-            _valueDragFieldY.Value = value.y.ToString();
+            _valueDragFieldX.Value = value.x.ToString("0.00", CultureInfo.CurrentCulture);
+            _valueDragFieldY.Value = value.y.ToString("0.00", CultureInfo.CurrentCulture);
             
             ValueChanged?.Invoke(GetValue());
         }

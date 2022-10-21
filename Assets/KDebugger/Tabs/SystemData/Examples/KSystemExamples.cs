@@ -8,13 +8,15 @@ namespace KDebugger.Tabs.SystemData.Examples
     {
         public override void Initialize()
         {
-            KDebug.Tabs.GetSystem().AddInfoBlock("Example", new List<KInfoEntry>
+            KDebug.Tabs.GetSystem().AddLabel("Example Label");
+            
+            KDebug.Tabs.GetSystem().AddInfoBlock("Example Block", new List<KInfoEntry>
             {
                 KInfoEntry.Label("Label"),
                 KInfoEntry.Space(),
                 KInfoEntry.Field("Dynamic text", () => TimeSpan.FromSeconds(Time.unscaledTime).ToString("hh':'mm':'ss")),
                 KInfoEntry.Field("Static text", "Text")
-            }, -1, 0.25f);
+            }, -1, 0.5f);
         }
     }
 }

@@ -44,9 +44,9 @@ namespace KDebugger.UI.Parameters
                     _valueDragFieldY.InputField.contentType = TMP_InputField.ContentType.DecimalNumber;
                     _valueDragFieldZ.InputField.contentType = TMP_InputField.ContentType.DecimalNumber;
                     
-                    _valueDragFieldX.Setup(floatValue.x.ToString(CultureInfo.CreateSpecificCulture("es-ES")));
-                    _valueDragFieldY.Setup(floatValue.y.ToString(CultureInfo.CreateSpecificCulture("es-ES")));
-                    _valueDragFieldZ.Setup(floatValue.z.ToString(CultureInfo.CreateSpecificCulture("es-ES")));
+                    _valueDragFieldX.Setup(floatValue.x.ToString("0.00", CultureInfo.CurrentCulture));
+                    _valueDragFieldY.Setup(floatValue.y.ToString("0.00", CultureInfo.CurrentCulture));
+                    _valueDragFieldZ.Setup(floatValue.z.ToString("0.00", CultureInfo.CurrentCulture));
                     break;
                 case Vector3Int intValue:
                     _valueDragFieldX.InputField.contentType = TMP_InputField.ContentType.IntegerNumber;
@@ -58,9 +58,9 @@ namespace KDebugger.UI.Parameters
                     _valueDragFieldZ.Setup(intValue.z.ToString());
                     break;
                 default:
-                    _valueDragFieldX.Setup("0.0");
-                    _valueDragFieldY.Setup("0.0");
-                    _valueDragFieldZ.Setup("0.0");
+                    _valueDragFieldX.Setup(0.00f.ToString("0.00", CultureInfo.CurrentCulture));
+                    _valueDragFieldY.Setup(0.00f.ToString("0.00", CultureInfo.CurrentCulture));
+                    _valueDragFieldZ.Setup(0.00f.ToString("0.00", CultureInfo.CurrentCulture));
                     break;
             }
             
@@ -89,9 +89,9 @@ namespace KDebugger.UI.Parameters
         
         public void SetValue(Vector3 value)
         {
-            _valueDragFieldX.Value = value.x.ToString();
-            _valueDragFieldY.Value = value.y.ToString();
-            _valueDragFieldZ.Value = value.z.ToString();
+            _valueDragFieldX.Value = value.x.ToString("0.00", CultureInfo.CurrentCulture);
+            _valueDragFieldY.Value = value.y.ToString("0.00", CultureInfo.CurrentCulture);
+            _valueDragFieldZ.Value = value.z.ToString("0.00", CultureInfo.CurrentCulture);
         } 
 
         private void OnApplyValue()

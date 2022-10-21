@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 
 namespace KDebugger.Utility
 {
@@ -56,7 +57,7 @@ namespace KDebugger.Utility
                 i++;
             }
 
-            return string.Format("{0:n" + decimalPlaces + "} {1}", dValue, SizeSuffixes[i]);
+            return $"{dValue.ToString($"N{decimalPlaces.ToString()}", CultureInfo.CurrentCulture)} {SizeSuffixes[i]}";
         }
     }
 }

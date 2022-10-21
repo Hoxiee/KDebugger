@@ -18,7 +18,7 @@ namespace KDebugger.Tabs.Commands.Cmd
 
             try
             {
-                var number = Convert.ChangeType(newValue, _type, CultureInfo.CreateSpecificCulture("es-ES"));
+                var number = Convert.ChangeType(newValue, _type, CultureInfo.CurrentCulture);
                 
                 UpdateValue(number);
                 
@@ -42,7 +42,7 @@ namespace KDebugger.Tabs.Commands.Cmd
 
         protected override void OnValueUpdated(object newValue)
         {
-            var value = Convert.ToDecimal(newValue).ToString(CultureInfo.CreateSpecificCulture("es-ES"));
+            var value = Convert.ToDecimal(newValue).ToString(CultureInfo.CurrentCulture);
             
             _paramValue.Value = _prevValue;
             _prevValue = value;

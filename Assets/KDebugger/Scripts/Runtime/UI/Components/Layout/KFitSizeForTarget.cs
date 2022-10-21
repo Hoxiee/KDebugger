@@ -15,7 +15,7 @@ namespace KDebugger.UI.Components.Layout
         private LayoutElement _layoutElement;
 
         private RectTransform _rectTransform;
-        private RectTransform RectTransform => _rectTransform = _rectTransform 
+        private RectTransform RectTransform => _rectTransform = _rectTransform
             ? _rectTransform 
             : transform as RectTransform;
 

@@ -119,13 +119,13 @@ namespace KDebugger.Tabs.Commands.Context
                 {
                     _valueInputField.characterValidation = TMP_InputField.CharacterValidation.Decimal;
                     _valueInputField.keyboardType = TouchScreenKeyboardType.DecimalPad;
-                    _valueInputField.text = 0.0.ToString(CultureInfo.InvariantCulture);
+                    _valueInputField.text = 0.0.ToString(CultureInfo.CurrentCulture);
                 }
                 
                 _placeholder.SetText($"{range.MinValue}-{range.MaxValue}");
                 
                 _valueInputField.lineType = TMP_InputField.LineType.MultiLineSubmit;
-                _valueInputField.characterLimit = range.MaxValue.ToString(CultureInfo.InvariantCulture).Length;
+                _valueInputField.characterLimit = range.MaxValue.ToString(CultureInfo.CurrentCulture).Length;
                 
                 _valueInputField.onValueChanged.AddListener(ValidateNumber);
                 _valueInputField.onEndEdit.AddListener(AddZeroIfEmpty);
@@ -182,12 +182,12 @@ namespace KDebugger.Tabs.Commands.Context
                 if (value < KNumberTypesUtility.ValueRanges[ParamType].MinValue)
                 {
                     _valueInputField.text = KNumberTypesUtility.ValueRanges[ParamType].MinValue
-                        .ToString(CultureInfo.CreateSpecificCulture("es-ES"));
+                        .ToString(CultureInfo.CurrentCulture);
                 }
                 else if (value > KNumberTypesUtility.ValueRanges[ParamType].MaxValue)
                 {
                     _valueInputField.text = KNumberTypesUtility.ValueRanges[ParamType].MaxValue
-                        .ToString(CultureInfo.CreateSpecificCulture("es-ES"));
+                        .ToString(CultureInfo.CurrentCulture);
                 }
             }
 
@@ -197,7 +197,7 @@ namespace KDebugger.Tabs.Commands.Context
 
                 _valueInputField.text = KNumberTypesUtility.IsInteger(ParamType)
                     ? 0.ToString()
-                    : 0.0.ToString(CultureInfo.InvariantCulture);
+                    : 0.0.ToString(CultureInfo.CurrentCulture);
             }
         }
     }

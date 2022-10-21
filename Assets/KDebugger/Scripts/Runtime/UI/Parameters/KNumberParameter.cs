@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using KDebugger.UI.Components.UI;
 using KDebugger.UI.Parameters.Base;
 using KDebugger.Utility;
@@ -33,7 +34,7 @@ namespace KDebugger.UI.Parameters
             }
             else
             {
-                _valueDragField.Setup("0");
+                _valueDragField.Setup(0.0f.ToString(CultureInfo.CurrentCulture));
             }
             
             ValueChanged?.Invoke(GetValue());
@@ -58,8 +59,10 @@ namespace KDebugger.UI.Parameters
         /// <param name="value"></param>
         public void SetValue(double value)
         {
-            _valueDragField.Value = value.ToString();
-            
+            _valueDragField.Value = _isInteger
+                ? value.ToString(CultureInfo.CurrentCulture)
+                : value.ToString("0.00", CultureInfo.CurrentCulture);
+
             ValueChanged?.Invoke(GetValue());
         }
 
@@ -80,7 +83,8 @@ namespace KDebugger.UI.Parameters
                 _valueDragField.InputField.contentType = _isInteger
                     ? TMP_InputField.ContentType.IntegerNumber
                     : TMP_InputField.ContentType.DecimalNumber;
-                _valueDragField.InputField.characterLimit = (valueRange.MaxValue + 1).ToString().Length;
+                _valueDragField.InputField.characterLimit = (valueRange.MaxValue + 1)
+                    .ToString(CultureInfo.CurrentCulture).Length;
                 _valueDragField.InputField.placeholder.GetComponent<TextMeshProUGUI>()
                     .SetText($"{valueRange.MinValue}-{valueRange.MaxValue}");
             }

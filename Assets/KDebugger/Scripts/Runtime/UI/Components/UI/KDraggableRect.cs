@@ -5,8 +5,8 @@ using UnityEngine.EventSystems;
 namespace KDebugger.UI.Components.UI
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("KDebugger/UI/K Drag Element")]
-    public sealed class KDragElement : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+    [AddComponentMenu("KDebugger/UI/K Draggable Rect")]
+    public sealed class KDraggableRect : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
         [SerializeField] private RectTransform _target;
         [Space]
