@@ -82,7 +82,9 @@ crashlytics-build.properties
 !*.obj
 ProjectSettings/RiderScriptEditorPersistedState.asset
 
-# StompyRobot
+# All Assets Without Needed
 Assets/*
 !Assets/KDebugger/
+!Assets/KDebugger.meta
 !Assets/TextMesh Pro/
+!Assets/TextMesh Pro.meta
