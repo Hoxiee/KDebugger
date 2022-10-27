@@ -74,6 +74,11 @@ namespace KDebugger.Tabs.Console
             
             Refresh();
             RefreshLogCounters();
+
+            if (KDebug.Tabs.GetConsole().Settings.SyncWithUnityConsole)
+            {
+                Debug.ClearDeveloperConsole();
+            }
         }
 
         internal void AdjustScrollRect(float value = 0)

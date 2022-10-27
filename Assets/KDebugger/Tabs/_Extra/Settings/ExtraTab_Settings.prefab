@@ -391,7 +391,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6719665378433837670}
-  - component: {fileID: 6867039179477356358}
+  - component: {fileID: 5234058947557344711}
   - component: {fileID: 4601930087466850986}
   m_Layer: 0
   m_Name: Viewer
@@ -422,7 +422,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -24}
   m_SizeDelta: {x: 0, y: -48}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &6867039179477356358
+--- !u!114 &5234058947557344711
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -431,7 +431,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8519168239961009431}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1aa08ab6e0800fa44ae55d278d1423e3, type: 3}
+  m_Script: {fileID: 11500000, guid: 16dbfa33ee3d42ae9831ef69160d4708, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Content: {fileID: 5850660117730851921}
@@ -439,19 +439,21 @@ MonoBehaviour:
   m_Vertical: 1
   m_MovementType: 1
   m_Elasticity: 0.1
-  m_Inertia: 0
+  m_Inertia: 1
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 1
+  m_ScrollSensitivity: 15
   m_Viewport: {fileID: 3081637183565513863}
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 8259245092051060315}
-  m_HorizontalScrollbarVisibility: 1
+  m_HorizontalScrollbarVisibility: 0
   m_VerticalScrollbarVisibility: 1
   m_HorizontalScrollbarSpacing: 0
   m_VerticalScrollbarSpacing: 0
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+  _smoothScrolling: 1
+  _smoothScrollTime: 0.08
 --- !u!114 &4601930087466850986
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -647,12 +649,12 @@ PrefabInstance:
     - target: {fileID: 8201036755598985830, guid: ea3e2c03120fe9942b7fa817ce1dc0ec,
         type: 3}
       propertyPath: m_Size
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8201036755598985830, guid: ea3e2c03120fe9942b7fa817ce1dc0ec,
         type: 3}
       propertyPath: m_Value
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9159032953025887718, guid: ea3e2c03120fe9942b7fa817ce1dc0ec,
         type: 3}

@@ -82,7 +82,7 @@ public static class KDebug
                 catch (Exception e)
                 {
                     Object.Destroy(example);
-                    Debug.LogError($"[KDebugger][Examples] Cannot create {example.name} examples:\n{e.Message}");
+                    Debug.LogError($"[KDebugger][Examples] Cannot create {example.name} example\n{e.Message}\n({e.Source})");
                 }
             }
         }

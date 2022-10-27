@@ -8,9 +8,26 @@ namespace KDebugger.UI.Components.UI
     public class KToggleVisualize : MonoBehaviour
     {
         [SerializeField] private bool _subscribe;
+        [SerializeField] private bool _changeTargetGraphic;
         [Space]
         [SerializeField] private GameObject _onDisplay;
         [SerializeField] private GameObject _offDisplay;
+
+        public GameObject CurrentDisplay => _toggle.isOn ? _onDisplay : _offDisplay;
+        public GameObject OnDisplay => _onDisplay;
+        public GameObject OffDisplay => _offDisplay;
+
+        public Image CurrentDisplayImage => _toggle.isOn ? OnDisplayImage : OffDisplayImage;
+        
+        private Image _onDisplayImage;
+        public Image OnDisplayImage => _onDisplayImage
+            ? _onDisplayImage
+            : _onDisplayImage = OnDisplay.GetComponent<Image>();
+
+        private Image _offDisplayImage;
+        public Image OffDisplayImage => _offDisplayImage
+            ? _offDisplayImage
+            : _offDisplayImage = OffDisplay.GetComponent<Image>();
 
         private Toggle _toggle;
 
@@ -32,6 +49,11 @@ namespace KDebugger.UI.Components.UI
             
             _onDisplay.SetActive(isOn);
             _offDisplay.SetActive(!isOn);
+            
+            if (_changeTargetGraphic && CurrentDisplayImage != null)
+            {
+                _toggle.targetGraphic = CurrentDisplayImage;
+            }
         }
 
 #if UNITY_EDITOR

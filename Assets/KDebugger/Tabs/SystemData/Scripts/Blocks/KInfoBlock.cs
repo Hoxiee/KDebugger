@@ -3,20 +3,25 @@ using System.Linq;
 using System.Text;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
-namespace KDebugger.Tabs.SystemData
+namespace KDebugger.Tabs.SystemData.Blocks
 {
-    [DisallowMultipleComponent]
-    public sealed class KInfoBlock : MonoBehaviour
+    public sealed class KInfoBlock : KBlockBase, ISelectHandler, IDeselectHandler, IPointerClickHandler
     {
+        [SerializeField] private Toggle _toggle;
+        [SerializeField] private Selectable _selectable;
+        [Space]
         [SerializeField] private TextMeshProUGUI _titleText;
         [SerializeField] private TextMeshProUGUI _infoText;
 
         private float _refreshTime;
-
-        public int SortIndex { get; private set; }
-        public IList<KInfoEntry> Info { get; private set; } = new List<KInfoEntry>();
+        private KInfoBlock _pinnedBlock;
+        private RectTransform _container;
         
+        public IList<KInfoEntry> Info { get; private set; } = new List<KInfoEntry>();
+
         public float RefreshTime
         {
             get => _refreshTime;
@@ -34,6 +39,27 @@ namespace KDebugger.Tabs.SystemData
                     InvokeRepeating(nameof(Refresh), 0, _refreshTime);
                 }
             }
+        }
+
+        private void Awake()
+        {
+            _toggle.isOn = false;
+            
+            _toggle.onValueChanged.AddListener(OnPinned);
+        }
+
+        private void OnDestroy()
+        {
+            _toggle.onValueChanged.RemoveListener(OnPinned);
+        }
+
+        private void Start()
+        {
+#if UNITY_STANDALONE || UNITY_ANDROID || UNITY_IOS
+            _selectable.interactable = false;
+#else
+            _selectable.interactable = true;
+#endif
         }
 
         private void OnEnable()
@@ -56,24 +82,69 @@ namespace KDebugger.Tabs.SystemData
             if (RefreshTime == 0) Refresh();
         }
 
+        public void OnSelect(BaseEventData eventData)
+        {
+            _selectable.targetGraphic = _toggle.targetGraphic;
+        }
+
+        public void OnDeselect(BaseEventData eventData)
+        {
+            
+        }
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (eventData.clickCount == 2)
+            {
+                _toggle.isOn = !_toggle.isOn;
+            }
+        }
+
         public void Setup(string title, IList<KInfoEntry> entries, int sortOrder = -1, float refreshTime = -1)
         {
             SortIndex = sortOrder;
             RefreshTime = refreshTime;
             
             _titleText.SetText(title);
-
-            if (entries == null) return;
             
             Info = entries;
-                
+            
             Refresh();
         }
-        
+
+        public void SetPinContainer(RectTransform container)
+        {
+            _container = container;
+        }
+
+        public void Pin()
+        {
+            if (!_container) return;
+            
+            
+        }
+
+        public void Unpin()
+        {
+            if (!_container) return;
+            
+            
+        }
+
+        private void OnPinned(bool pinned)
+        {
+            if (pinned)
+            {
+                Pin();
+            }
+            else
+            {
+                Unpin();
+            }
+        }
+
         public void Refresh()
         {
-            if (Info == null || !_infoText) return;
-            
             var sb = new StringBuilder();
 
             var maxTitleLength = Info

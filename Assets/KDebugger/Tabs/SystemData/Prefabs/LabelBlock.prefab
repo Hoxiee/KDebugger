@@ -160,13 +160,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6296231691664251838}
-  - component: {fileID: -3687277863408287068}
+  - component: {fileID: -8122022787270091678}
   - component: {fileID: 6358498109319224921}
   - component: {fileID: 5104174139666586165}
   - component: {fileID: 9199183435274816551}
   - component: {fileID: 4405917144143206278}
   m_Layer: 0
-  m_Name: LabelInfoBlock
+  m_Name: LabelBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -193,7 +193,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 300, y: 65.61}
   m_Pivot: {x: 0.5, y: 1}
---- !u!114 &-3687277863408287068
+--- !u!114 &-8122022787270091678
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -202,11 +202,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 6296231691664251839}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bbbc5aff32de496faefeb01f4d4407de, type: 3}
+  m_Script: {fileID: 11500000, guid: 4641a6ec1d224af29140d6edd367cb97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _titleText: {fileID: 6296231691541604173}
-  _infoText: {fileID: 0}
+  _title: {fileID: 6296231691541604173}
 --- !u!222 &6358498109319224921
 CanvasRenderer:
   m_ObjectHideFlags: 0

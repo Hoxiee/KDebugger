@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using KDebugger.DebugPanel.TabSystem;
 using KDebugger.Tabs.SystemData;
+using KDebugger.Tabs.SystemData.Blocks;
 using KDebugger.Tabs.SystemData.DefaultBlocks;
 using UnityEngine;
 
@@ -13,7 +14,7 @@ namespace KDebugger.Tabs.SystemData
         [SerializeField] private TabSettings _settings = new TabSettings();
 
         [Header("References")]
-        [SerializeField] private KInfoBlock _labelInfoBlockPrefab;
+        [SerializeField] private KLabelBlock _labelPrefab;
         [SerializeField] private KInfoBlock _infoBlockPrefab;
 
         [Header("Components")]
@@ -25,7 +26,13 @@ namespace KDebugger.Tabs.SystemData
 
         public override string Id => TabId;
 
-        private readonly Dictionary<string, KInfoBlock> _blocks = new Dictionary<string, KInfoBlock>();
+        private List<KBlockBase> AllBlocks => new List<KBlockBase>()
+            .Concat(_labelBlocks.Values)
+            .Concat(_infoBlocks.Values)
+            .ToList();
+
+        private readonly Dictionary<string, KInfoBlock> _infoBlocks = new Dictionary<string, KInfoBlock>();
+        private readonly Dictionary<string, KLabelBlock> _labelBlocks = new Dictionary<string, KLabelBlock>();
 
         protected override void OnTabInit()
         {
@@ -34,7 +41,7 @@ namespace KDebugger.Tabs.SystemData
 
         protected override void OnTabEnter()
         {
-            foreach (var block in _blocks)
+            foreach (var block in _infoBlocks)
             {
                 block.Value.Refresh();
             }
@@ -42,71 +49,77 @@ namespace KDebugger.Tabs.SystemData
 
         public void ShowInfoBlock(string category)
         {
-            if (!_blocks.ContainsKey(category.ToLower())) return;
+            if (!_infoBlocks.ContainsKey(category.ToLower())) return;
 
-            _blocks[category].gameObject.SetActive(true);
+            _infoBlocks[category].gameObject.SetActive(true);
         }
 
         public void HideInfoBlock(string category)
         {
-            if (!_blocks.ContainsKey(category.ToLower())) return;
+            if (!_infoBlocks.ContainsKey(category.ToLower())) return;
 
-            _blocks[category].gameObject.SetActive(false);
+            _infoBlocks[category].gameObject.SetActive(false);
         }
 
         public void AddLabel(string title, int sortOrder = -1)
         {
-            if (_blocks.ContainsKey(title.ToLower())) return;
+            if (_labelBlocks.ContainsKey(title.ToLower())) return;
             
-            var label = Instantiate(_labelInfoBlockPrefab, _infoBlocksContainer, false);
+            var label = Instantiate(_labelPrefab, _infoBlocksContainer, false);
             
-            label.Setup(title, null, sortOrder);
+            label.Setup(title, sortOrder);
             
-            _blocks.Add(title.ToLower(), label);
+            _labelBlocks.Add(title.ToLower(), label);
             
             SortBlocks();
         }
 
         public void RemoveLabel(string title)
         {
-            RemoveInfoBlock(title);
+            if (!_labelBlocks.ContainsKey(title.ToLower())) return;
+
+            Destroy(_labelBlocks[title].gameObject);
+
+            _labelBlocks.Remove(title);
+
+            SortBlocks();
         }
 
         public void AddInfoBlock(string category, IList<KInfoEntry> infoEntries, int sortOrder = -1, float refreshTime = -1)
         {
-            if (_blocks.ContainsKey(category.ToLower())) return;
+            if (_infoBlocks.ContainsKey(category.ToLower())) return;
 
             var infoBlock = Instantiate(_infoBlockPrefab, _infoBlocksContainer, false);
 
             infoBlock.Setup(category, infoEntries, sortOrder, refreshTime);
 
-            _blocks.Add(category.ToLower(), infoBlock);
+            _infoBlocks.Add(category.ToLower(), infoBlock);
 
             SortBlocks();
         }
 
         public void RemoveInfoBlock(string category)
         {
-            if (!_blocks.ContainsKey(category.ToLower())) return;
+            if (!_infoBlocks.ContainsKey(category.ToLower())) return;
 
-            Destroy(_blocks[category].gameObject);
+            Destroy(_infoBlocks[category].gameObject);
 
-            _blocks.Remove(category);
+            _infoBlocks.Remove(category);
 
             SortBlocks();
         }
 
         public void RefreshInfoBlock(string category)
         {
-            if (_blocks.ContainsKey(category))
+            if (_infoBlocks.ContainsKey(category))
             {
-                _blocks[category].Refresh();
+                _infoBlocks[category].Refresh();
             }
         }
 
         public void RefreshAllInfoBlocks()
         {
-            foreach (var block in _blocks)
+            foreach (var block in _infoBlocks)
             {
                 block.Value.Refresh();
             }
@@ -141,11 +154,11 @@ namespace KDebugger.Tabs.SystemData
 
         private void SortBlocks()
         {
-            var blocks = _blocks.Values.ToList();
+            var blocks = AllBlocks;
 
             blocks.Sort((block1, block2) => block1.SortIndex.CompareTo(block2.SortIndex));
 
-            for (var i = 0; i < _blocks.Count; i++)
+            for (var i = 0; i < blocks.Count; i++)
             {
                 blocks[i].transform.SetSiblingIndex(i);
             }
