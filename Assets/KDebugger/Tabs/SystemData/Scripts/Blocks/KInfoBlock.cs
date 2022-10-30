@@ -8,17 +8,20 @@ using UnityEngine.UI;
 
 namespace KDebugger.Tabs.SystemData.Blocks
 {
-    public sealed class KInfoBlock : KBlockBase, ISelectHandler, IDeselectHandler, IPointerClickHandler
+    public sealed class KInfoBlock : KBlockBase, ISelectHandler, IPointerClickHandler
     {
         [SerializeField] private Toggle _toggle;
         [SerializeField] private Selectable _selectable;
         [Space]
         [SerializeField] private TextMeshProUGUI _titleText;
         [SerializeField] private TextMeshProUGUI _infoText;
+        
+        [Header("References")]
+        [SerializeField] private KPinnedInfoBlock _pinnedInfoBlockPrefab;
 
         private float _refreshTime;
-        private KInfoBlock _pinnedBlock;
         private RectTransform _container;
+        private KPinnedInfoBlock _pinnedInfoBlock;
         
         public IList<KInfoEntry> Info { get; private set; } = new List<KInfoEntry>();
 
@@ -51,6 +54,8 @@ namespace KDebugger.Tabs.SystemData.Blocks
         private void OnDestroy()
         {
             _toggle.onValueChanged.RemoveListener(OnPinned);
+            
+            if (_pinnedInfoBlock) Destroy(_pinnedInfoBlock.gameObject);
         }
 
         private void Start()
@@ -87,11 +92,6 @@ namespace KDebugger.Tabs.SystemData.Blocks
             _selectable.targetGraphic = _toggle.targetGraphic;
         }
 
-        public void OnDeselect(BaseEventData eventData)
-        {
-            
-        }
-
         public void OnPointerClick(PointerEventData eventData)
         {
             if (eventData.clickCount == 2)
@@ -120,37 +120,35 @@ namespace KDebugger.Tabs.SystemData.Blocks
         public void Pin()
         {
             if (!_container) return;
-            
-            
+            if (_pinnedInfoBlock != null) return;
+
+            _pinnedInfoBlock = Instantiate(_pinnedInfoBlockPrefab, _container, false);
+            _pinnedInfoBlock.Setup(this, _titleText.text, _infoText.text);
         }
 
         public void Unpin()
         {
             if (!_container) return;
-            
-            
-        }
+            if (_pinnedInfoBlock == null) return;
 
-        private void OnPinned(bool pinned)
-        {
-            if (pinned)
-            {
-                Pin();
-            }
-            else
-            {
-                Unpin();
-            }
+            Destroy(_pinnedInfoBlock.gameObject);
+
+            _pinnedInfoBlock = null;
         }
 
         public void Refresh()
         {
+            _infoText.SetText(GetUpdatedText());
+        }
+
+        public string GetUpdatedText()
+        {
             var sb = new StringBuilder();
 
             var maxTitleLength = Info
-                    .Where(info => !string.IsNullOrEmpty(info.Title))
-                    .Select(info => info.Title.Length)
-                    .Prepend(0).Max();
+                .Where(info => !string.IsNullOrEmpty(info.Title))
+                .Select(info => info.Title.Length)
+                .Prepend(0).Max();
             maxTitleLength += 2;
 
             for (var i = 0; i < Info.Count; i++)
@@ -175,7 +173,19 @@ namespace KDebugger.Tabs.SystemData.Blocks
                 sb.Append("</color>");
             }
 
-            _infoText.SetText(sb);
+            return sb.ToString();
+        }
+
+        private void OnPinned(bool pinned)
+        {
+            if (pinned)
+            {
+                Pin();
+            }
+            else
+            {
+                Unpin();
+            }
         }
     }
 }

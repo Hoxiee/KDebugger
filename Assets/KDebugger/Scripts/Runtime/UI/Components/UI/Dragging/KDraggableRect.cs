@@ -2,7 +2,7 @@
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
-namespace KDebugger.UI.Components.UI
+namespace KDebugger.UI.Components.UI.Dragging
 {
     [DisallowMultipleComponent]
     [AddComponentMenu("KDebugger/UI/K Draggable Rect")]

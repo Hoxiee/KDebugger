@@ -5,7 +5,9 @@ using KDebugger.DebugPanel.TabSystem;
 using KDebugger.Tabs.SystemData;
 using KDebugger.Tabs.SystemData.Blocks;
 using KDebugger.Tabs.SystemData.DefaultBlocks;
+using KDebugger.Utility.Extensions;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace KDebugger.Tabs.SystemData
 {
@@ -13,11 +15,12 @@ namespace KDebugger.Tabs.SystemData
     {
         [SerializeField] private TabSettings _settings = new TabSettings();
 
-        [Header("References")]
+        [Header("Prefabs")]
+        [SerializeField] private RectTransform _pinAreaPrefab;
         [SerializeField] private KLabelBlock _labelPrefab;
         [SerializeField] private KInfoBlock _infoBlockPrefab;
 
-        [Header("Components")]
+        [Header("References")]
         [SerializeField] private RectTransform _infoBlocksContainer;
 
         public TabSettings Settings => _settings;
@@ -33,6 +36,13 @@ namespace KDebugger.Tabs.SystemData
 
         private readonly Dictionary<string, KInfoBlock> _infoBlocks = new Dictionary<string, KInfoBlock>();
         private readonly Dictionary<string, KLabelBlock> _labelBlocks = new Dictionary<string, KLabelBlock>();
+
+        private RectTransform _pinContainer;
+
+        private void OnDestroy()
+        {
+            if (_pinContainer) Destroy(_pinContainer.gameObject);
+        }
 
         protected override void OnTabInit()
         {
@@ -89,9 +99,19 @@ namespace KDebugger.Tabs.SystemData
         {
             if (_infoBlocks.ContainsKey(category.ToLower())) return;
 
+            if (!_pinContainer)
+            {
+                var container = Instantiate(_pinAreaPrefab, KDebug.Container, true);
+
+                _pinContainer = container.transform as RectTransform;
+                
+                _pinContainer.SetAnchor(AnchorPresets.StretchAll);
+            }
+
             var infoBlock = Instantiate(_infoBlockPrefab, _infoBlocksContainer, false);
 
             infoBlock.Setup(category, infoEntries, sortOrder, refreshTime);
+            infoBlock.SetPinContainer(_pinContainer);
 
             _infoBlocks.Add(category.ToLower(), infoBlock);
 
@@ -170,8 +190,14 @@ namespace KDebugger.Tabs.SystemData
             [SerializeField] private int _defaultSortOrder = 1000;
             [SerializeField] private DefaultInfoBlocks _infoBlocks = (DefaultInfoBlocks) uint.MaxValue;
 
+            [Header("Visual")]
+            [SerializeField, Range(0, 255)] private float _pinnedNormalAlpha;
+            [SerializeField, Range(0, 255)] private float _pinnedLockedAlpha;
+
             public int DefaultSortOrder => _defaultSortOrder;
             public DefaultInfoBlocks InfoBlocks => _infoBlocks;
+            public float PinnedNormalAlpha => _pinnedNormalAlpha;
+            public float PinnedLockedAlpha => _pinnedLockedAlpha;
         }
 
         [Flags]

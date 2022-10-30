@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using KDebugger.DebugPanel.TabSystem.Tab;
 using KDebugger.DebugPanel.UI.Panel;
+using NaughtyAttributes;
 using UnityEngine;
 
 namespace KDebugger
@@ -69,15 +70,20 @@ namespace KDebugger
             public class OpenButtonSettings
             {
                 [SerializeField] private bool _enable = true;
+                [SerializeField] private bool _autoEnableOnMobile = true;
+                [Space]
                 [SerializeField] private bool _draggable = true;
+                [SerializeField, ShowIf("_draggable")] private bool _strict = true;
                 
                 [Header("Visual")]
                 [SerializeField] private ButtonPosition _alignment = ButtonPosition.TopLeft;
                 [SerializeField, Range(0, 100)] private float _indent = 8f;
                 [SerializeField, Range(0, 1)] private float _alpha = 1f;
-                
+
+                public bool AutoEnableOnMobile => _autoEnableOnMobile;
                 public bool Enable => _enable;
                 public bool Draggable => _draggable;
+                public bool Strict => _strict;
                 public ButtonPosition Alignment => _alignment;
                 public float Indent => _indent;
                 public float Alpha => _alpha;

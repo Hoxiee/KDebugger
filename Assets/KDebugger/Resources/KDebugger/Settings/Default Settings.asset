@@ -26,9 +26,11 @@ MonoBehaviour:
     _scrollSensitivity: 30
     _openButton:
       _enable: 1
+      _autoEnableOnMobile: 1
       _draggable: 1
+      _strict: 1
       _alignment: 0
-      _indent: 8
+      _indent: 32
       _alpha: 0.85
     _infoBar:
       _enabled: 1
