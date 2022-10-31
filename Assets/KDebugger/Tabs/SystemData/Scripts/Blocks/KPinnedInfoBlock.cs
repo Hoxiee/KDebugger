@@ -98,7 +98,7 @@ namespace KDebugger.Tabs.SystemData.Blocks
             _layoutElement.ignoreLayout = ignore;
 
             _pinIcon.sprite = ignore ? _unpinnedSprite : _pinnedSprite;
-            
+
             _pinButton.interactable = !(_isPinned && _isLocked);
         }
 
