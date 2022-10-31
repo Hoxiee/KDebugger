@@ -1,6 +1,5 @@
 ﻿using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
 
 namespace KDebugger.UI.Components.UI.Dragging
 {
@@ -56,8 +55,8 @@ namespace KDebugger.UI.Components.UI.Dragging
 
         protected override void Start()
         {
-            SetTarget(_target != null ? _target : RectTransform);
-            SetHandle(_handle != null ? _handle : RectTransform);
+            SetTarget(_target ? _target : RectTransform);
+            SetHandle(_handle ? _handle : RectTransform);
         }
 
         protected override void OnDestroy()
@@ -124,23 +123,16 @@ namespace KDebugger.UI.Components.UI.Dragging
         private void SetTarget(RectTransform target)
         {
             if (target == null) return;
-            
+
             _target = target;
 
-            if (_target.TryGetComponent<LayoutElement>(out var layout))
-            {
-                layout.ignoreLayout = true;
-            }
-            
             RectTransform.SetParent(_target.parent, false);
-            
+
             CopyRectTransformValues();
         }
 
         private void SetHandle(RectTransform handle)
         {
-            if (handle == null) return;
-
             if (handle != null)
             {
                 RemoveListeners();

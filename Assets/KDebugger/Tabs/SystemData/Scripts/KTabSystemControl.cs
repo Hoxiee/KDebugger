@@ -7,7 +7,6 @@ using KDebugger.Tabs.SystemData.Blocks;
 using KDebugger.Tabs.SystemData.DefaultBlocks;
 using KDebugger.Utility.Extensions;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace KDebugger.Tabs.SystemData
 {

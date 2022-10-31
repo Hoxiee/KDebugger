@@ -10,11 +10,13 @@ namespace KDebugger.Tabs.SystemData.Blocks
 {
     public sealed class KInfoBlock : KBlockBase, ISelectHandler, IPointerClickHandler
     {
-        [SerializeField] private Toggle _toggle;
-        [SerializeField] private Selectable _selectable;
-        [Space]
+        [Header("General")]
         [SerializeField] private TextMeshProUGUI _titleText;
         [SerializeField] private TextMeshProUGUI _infoText;
+        
+        [Header("Components")]
+        [SerializeField] private Toggle _toggle;
+        [SerializeField] private Selectable _selectable;
         
         [Header("References")]
         [SerializeField] private KPinnedInfoBlock _pinnedInfoBlockPrefab;

@@ -6,16 +6,34 @@ using UnityEngine.UI;
 
 namespace KDebugger.Tabs.SystemData.Blocks
 {
-    public sealed class KPinnedInfoBlock : KBlockBase, IPointerDownHandler, IPointerClickHandler, IPointerUpHandler
+    public sealed class KPinnedInfoBlock : KBlockBase, IPointerDownHandler
     {
-        [SerializeField] private Image _background;
+        [Header("General")]
         [SerializeField] private TextMeshProUGUI _titleText;
         [SerializeField] private TextMeshProUGUI _infoText;
-        [SerializeField] private Image _lockIcon;
-        [SerializeField] private KDraggable _draggable;
 
+        [Header("Components")]
+        [SerializeField] private LayoutElement _layoutElement;
+        [SerializeField] private Graphic _raycastTarget;
+        [SerializeField] private KDraggable _draggable;
+        [Space]
+        [SerializeField] private Button _pinButton;
+        [SerializeField] private Button _lockButton;
+        
+        [Header("Visual")]
+        [SerializeField] private Image _background;
+        [Space]
+        [SerializeField] private Image _pinIcon;
+        [SerializeField] private Sprite _pinnedSprite;
+        [SerializeField] private Sprite _unpinnedSprite;
+        [Space]
+        [SerializeField] private Image _lockIcon;
+        [SerializeField] private Sprite _lockedSprite;
+        [SerializeField] private Sprite _unlockedSprite;
+        
         private KInfoBlock _connectedBlock;
-        private bool _isLocked = true;
+        private bool _isPinned;
+        private bool _isLocked;
 
         private void Update()
         {
@@ -29,37 +47,9 @@ namespace KDebugger.Tabs.SystemData.Blocks
 
         public void OnPointerDown(PointerEventData eventData)
         {
-#if UNITY_STANDALONE || UNITY_WEBGL
-            switch (eventData.button)
-            {
-                case PointerEventData.InputButton.Left:
-                    transform.SetAsLastSibling();
-                    break;
-                case PointerEventData.InputButton.Middle:
-                    if (!_isLocked) transform.SetAsLastSibling();
-                    break;
-            }
-#endif
-        }
+            if (!_layoutElement.ignoreLayout) return;
 
-        public void OnPointerUp(PointerEventData eventData)
-        {
-#if UNITY_ANDROID || UNITY_IOS
-            if (eventData.clickTime >= 1f)
-            {
-                ToggleLock();
-            }
-#endif
-        }
-
-        public void OnPointerClick(PointerEventData eventData)
-        {
-#if UNITY_STANDALONE || UNITY_WEBGL
-            if (eventData.button == PointerEventData.InputButton.Middle)
-            {
-                ToggleLock();
-            }
-#endif
+            Focus();
         }
 
         public void Setup(KInfoBlock connectedBlock, string title, string info)
@@ -67,7 +57,11 @@ namespace KDebugger.Tabs.SystemData.Blocks
             _connectedBlock = connectedBlock;
             _titleText.SetText(title);
             _infoText.SetText(info);
-            
+
+            _pinButton.onClick.AddListener(ToggleIgnoreLayout);
+            _lockButton.onClick.AddListener(ToggleLock);
+
+            ToggleIgnoreLayout(false);
             ToggleLock(true);
 
             if (_connectedBlock.RefreshTime > 0)
@@ -80,6 +74,9 @@ namespace KDebugger.Tabs.SystemData.Blocks
         {
             _connectedBlock = null;
             
+            _pinButton.onClick.RemoveListener(ToggleIgnoreLayout);
+            _lockButton.onClick.RemoveListener(ToggleLock);
+
             CancelInvoke(nameof(Refresh));
         }
 
@@ -88,17 +85,40 @@ namespace KDebugger.Tabs.SystemData.Blocks
             _infoText.SetText(_connectedBlock.GetUpdatedText());
         }
 
-        private void ToggleLock() => ToggleLock(!_isLocked);
-        private void ToggleLock(bool isLock)
+        public void Focus()
+        {
+            transform.SetAsLastSibling();
+        }
+
+        public void ToggleIgnoreLayout() => ToggleIgnoreLayout(!_layoutElement.ignoreLayout);
+        public void ToggleIgnoreLayout(bool ignore)
+        {
+            _isPinned = !ignore;
+
+            _layoutElement.ignoreLayout = ignore;
+
+            _pinIcon.sprite = ignore ? _unpinnedSprite : _pinnedSprite;
+            
+            _pinButton.interactable = !(_isPinned && _isLocked);
+        }
+
+        public void ToggleLock() => ToggleLock(!_isLocked);
+        public void ToggleLock(bool isLock)
         {
             _isLocked = isLock;
-            
+
             _draggable.Interactable = !isLock;
-            _lockIcon.gameObject.SetActive(isLock);
+
+            _lockIcon.sprite = isLock ? _lockedSprite : _unlockedSprite;
+
+            _raycastTarget.raycastTarget = !isLock;
+
             _background.CrossFadeAlpha(isLock
                 ? KDebug.Tabs.GetSystem().Settings.PinnedLockedAlpha / 255
                 : KDebug.Tabs.GetSystem().Settings.PinnedNormalAlpha / 255, 
                 0.25f, true);
+
+            _pinButton.interactable = !(_isPinned && _isLocked);
         }
     }
 }

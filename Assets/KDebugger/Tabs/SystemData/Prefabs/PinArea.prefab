@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8957586234619489763}
   - component: {fileID: 6024899860508876429}
   - component: {fileID: 8739598832955700074}
-  - component: {fileID: 7990768661258699728}
+  - component: {fileID: 3365834762730540030}
   m_Layer: 0
   m_Name: PinArea
   m_TagString: Untagged
@@ -102,7 +102,7 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &7990768661258699728
+--- !u!114 &3365834762730540030
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
