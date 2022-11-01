@@ -68,6 +68,11 @@ namespace KDebugger.Tabs.SystemData.Blocks
             {
                 InvokeRepeating(nameof(Refresh), 0, _connectedBlock.RefreshTime);
             }
+
+            if (KDebug.Tabs.GetSystem().Settings.PinnedStrict)
+            {
+                _draggable.Restriction = KDraggable.DraggableRestriction.Strict;
+            }
         }
 
         public void Reset()

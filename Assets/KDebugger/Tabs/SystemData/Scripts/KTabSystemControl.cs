@@ -102,8 +102,8 @@ namespace KDebugger.Tabs.SystemData
             {
                 var container = Instantiate(_pinAreaPrefab, KDebug.Container, true);
 
-                _pinContainer = container.transform as RectTransform;
-                
+                _pinContainer = container.GetChild(0) as RectTransform;
+
                 _pinContainer.SetAnchor(AnchorPresets.StretchAll);
             }
 
@@ -190,11 +190,13 @@ namespace KDebugger.Tabs.SystemData
             [SerializeField] private DefaultInfoBlocks _infoBlocks = (DefaultInfoBlocks) uint.MaxValue;
 
             [Header("Visual")]
+            [SerializeField] private bool _pinnedStrict;
             [SerializeField, Range(0, 255)] private float _pinnedNormalAlpha;
             [SerializeField, Range(0, 255)] private float _pinnedLockedAlpha;
 
             public int DefaultSortOrder => _defaultSortOrder;
             public DefaultInfoBlocks InfoBlocks => _infoBlocks;
+            public bool PinnedStrict => _pinnedStrict;
             public float PinnedNormalAlpha => _pinnedNormalAlpha;
             public float PinnedLockedAlpha => _pinnedLockedAlpha;
         }

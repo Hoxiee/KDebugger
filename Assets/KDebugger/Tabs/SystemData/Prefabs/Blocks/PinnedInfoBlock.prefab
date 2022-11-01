@@ -646,13 +646,14 @@ GameObject:
   m_Component:
   - component: {fileID: 8074074386135579246}
   - component: {fileID: 2048776828171947288}
+  - component: {fileID: 6376373470122468190}
   - component: {fileID: 1776574874957085978}
+  - component: {fileID: 9125655457621198171}
   - component: {fileID: 7238230147521855565}
   - component: {fileID: 4955721496503046781}
   - component: {fileID: 6373924106853149538}
   - component: {fileID: 7434473827657708666}
   - component: {fileID: 4505266535506594559}
-  - component: {fileID: 6376373470122468190}
   m_Layer: 0
   m_Name: PinnedInfoBlock
   m_TagString: Untagged
@@ -709,6 +710,26 @@ MonoBehaviour:
   _lockIcon: {fileID: 1989989007232043523}
   _lockedSprite: {fileID: 21300000, guid: f957bcaa278d40b489e744a11951f900, type: 3}
   _unlockedSprite: {fileID: 21300000, guid: 0e7e772f82d601f418355f34eacb213b, type: 3}
+--- !u!114 &6376373470122468190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8074074386135579247}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreLayout: 0
+  m_MinWidth: -1
+  m_MinHeight: -1
+  m_PreferredWidth: -1
+  m_PreferredHeight: -1
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1
 --- !u!114 &1776574874957085978
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -735,6 +756,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &9125655457621198171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8074074386135579247}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f5b9f0eed8a4873a043782e05b42c9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _segmentCount: 3
+  _container: {fileID: 0}
 --- !u!114 &7238230147521855565
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -784,7 +819,19 @@ MonoBehaviour:
       m_Calls: []
   _onEndDragEvent:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 9125655457621198171}
+        m_TargetAssemblyTypeName: KDebugger.UI.Components.UI.KAnchorSnap, KDebugger
+        m_MethodName: Snap
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6373924106853149538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -827,26 +874,6 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &6376373470122468190
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8074074386135579247}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_IgnoreLayout: 0
-  m_MinWidth: -1
-  m_MinHeight: -1
-  m_PreferredWidth: -1
-  m_PreferredHeight: -1
-  m_FlexibleWidth: -1
-  m_FlexibleHeight: -1
-  m_LayoutPriority: 1
 --- !u!1 &8084155511597444855
 GameObject:
   m_ObjectHideFlags: 0
