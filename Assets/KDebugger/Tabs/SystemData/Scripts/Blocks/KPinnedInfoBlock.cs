@@ -90,6 +90,7 @@ namespace KDebugger.Tabs.SystemData.Blocks
             transform.SetAsLastSibling();
         }
 
+        
         public void ToggleIgnoreLayout() => ToggleIgnoreLayout(!_layoutElement.ignoreLayout);
         public void ToggleIgnoreLayout(bool ignore)
         {

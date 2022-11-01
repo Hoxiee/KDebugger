@@ -155,7 +155,7 @@ MonoBehaviour:
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0.5
+  m_MatchWidthOrHeight: 1
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -1386,10 +1386,10 @@ RectTransform:
   m_Father: {fileID: 2839322006111799670}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 1152.4601, y: -20}
+  m_SizeDelta: {x: 807.08, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2839322005660692198
 MonoBehaviour:
@@ -1536,10 +1536,10 @@ RectTransform:
   m_Father: {fileID: 2839322006111799670}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 362.46002, y: -20}
+  m_SizeDelta: {x: 724.92004, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2839322005741059175
 MonoBehaviour:
@@ -3736,6 +3736,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4981117716246069025}
   - component: {fileID: 8467349649289260328}
+  - component: {fileID: 1778987849531494688}
   - component: {fileID: 480169379799633702}
   - component: {fileID: 1073078370087477206}
   - component: {fileID: 4556988844771489692}
@@ -3768,7 +3769,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 40, y: -40}
+  m_AnchoredPosition: {x: 32, y: -32}
   m_SizeDelta: {x: 64, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8467349649289260328
@@ -3815,6 +3816,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1778987849531494688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5527345473866032064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f5b9f0eed8a4873a043782e05b42c9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _segmentCount: 3
+  _container: {fileID: 3982788612144607644}
 --- !u!114 &480169379799633702
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3829,8 +3844,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _interactable: 1
   _restriction: 1
-  _target: {fileID: 0}
-  _handle: {fileID: 0}
+  _target: {fileID: 4981117716246069025}
+  _handle: {fileID: 4981117716246069025}
 --- !u!114 &1073078370087477206
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3868,6 +3883,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: UnityEngine.UI.Selectable, UnityEngine.UI
         m_MethodName: set_interactable
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1778987849531494688}
+        m_TargetAssemblyTypeName: KDebugger.UI.Components.UI.KAnchorSnap, KDebugger
+        m_MethodName: Snap
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -5569,7 +5596,7 @@ PrefabInstance:
     - target: {fileID: 446841947178566993, guid: 126c0b0dbfdbc6d4c9dfb87656c6a308,
         type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 446841947178566993, guid: 126c0b0dbfdbc6d4c9dfb87656c6a308,
         type: 3}
@@ -5579,17 +5606,17 @@ PrefabInstance:
     - target: {fileID: 446841947178566993, guid: 126c0b0dbfdbc6d4c9dfb87656c6a308,
         type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 446841947178566993, guid: 126c0b0dbfdbc6d4c9dfb87656c6a308,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 446841947178566993, guid: 126c0b0dbfdbc6d4c9dfb87656c6a308,
         type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 446841947178566993, guid: 126c0b0dbfdbc6d4c9dfb87656c6a308,
         type: 3}
@@ -5629,12 +5656,12 @@ PrefabInstance:
     - target: {fileID: 446841947178566993, guid: 126c0b0dbfdbc6d4c9dfb87656c6a308,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 1600
       objectReference: {fileID: 0}
     - target: {fileID: 446841947178566993, guid: 126c0b0dbfdbc6d4c9dfb87656c6a308,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -20
       objectReference: {fileID: 0}
     - target: {fileID: 446841947178566993, guid: 126c0b0dbfdbc6d4c9dfb87656c6a308,
         type: 3}

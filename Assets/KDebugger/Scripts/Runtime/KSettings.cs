@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using KDebugger.DebugPanel.TabSystem.Tab;
 using KDebugger.DebugPanel.UI.Panel;
-using NaughtyAttributes;
 using UnityEngine;
 
 namespace KDebugger
@@ -13,12 +12,12 @@ namespace KDebugger
         public static KSettings Instance => GetOrCreateInstance();
 
         [Header("General")]
-        [SerializeField] private bool _useThisSettingsProfile = false;
+        [SerializeField] private bool _useThisSettingsProfile;
         [SerializeField] private bool _autoInitialize = true;
 
         [Header("Additionally")]
         [SerializeField] private bool _autoGenEventSystem = true;
-        [SerializeField] private bool _enableExamples = false;
+        [SerializeField] private bool _enableExamples;
         [Space]
         #if UNITY_2019
         [NaughtyAttributes.ReorderableList]
@@ -26,14 +25,14 @@ namespace KDebugger
         [SerializeField] private KTab[] _enabledTabs = new KTab[0];
         [Space]
         [SerializeField] private UISettings _ui = new UISettings();
-        
+
         public bool UseThisSettingsProfile => _useThisSettingsProfile;
         public bool AutoInitialize => _autoInitialize;
-        
+
         public bool AutoGenEventSystem => _autoGenEventSystem;
         public bool EnableExamples => _enableExamples;
-        
-        public IEnumerable<KTab> EnabledTabs => _enabledTabs;
+
+        public IReadOnlyList<KTab> EnabledTabs => _enabledTabs;
         public UISettings UI => _ui;
 
         private void Awake() => GetOrCreateInstance();
@@ -60,7 +59,7 @@ namespace KDebugger
             [SerializeField] private OpenButtonSettings _openButton = new OpenButtonSettings();
             [Space]
             [SerializeField] private InfoBarSettings _infoBar = new InfoBarSettings();
-            
+
             public bool ShowVersion => _showVersion;
             public float ScrollSensitivity => _scrollSensitivity;
             public OpenButtonSettings OpenButton => _openButton;
@@ -73,7 +72,7 @@ namespace KDebugger
                 [SerializeField] private bool _autoEnableOnMobile = true;
                 [Space]
                 [SerializeField] private bool _draggable = true;
-                [SerializeField, ShowIf("_draggable")] private bool _strict = true;
+                [SerializeField] private bool _strict = true;
                 
                 [Header("Visual")]
                 [SerializeField] private ButtonPosition _alignment = ButtonPosition.TopLeft;
@@ -120,6 +119,7 @@ namespace KDebugger
             TopRight,
             
             MiddleLeft,
+            MiddleCenter,
             MiddleRight,
             
             BottomLeft,

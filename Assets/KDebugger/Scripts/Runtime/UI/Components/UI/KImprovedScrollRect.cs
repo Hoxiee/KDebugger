@@ -1,8 +1,11 @@
-﻿using UnityEngine.EventSystems;
+﻿using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace KDebugger.UI.Components.UI
 {
+    [DisallowMultipleComponent]
+    [AddComponentMenu("KDebugger/UI/K Improved ScrollRect")]
     public sealed class KImprovedScrollRect : ScrollRect
     {
         // [SerializeField] private bool _smoothScrolling = true;
