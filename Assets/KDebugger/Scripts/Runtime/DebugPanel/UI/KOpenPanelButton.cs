@@ -43,7 +43,7 @@ namespace KDebugger.DebugPanel.UI
             RectTransform.offsetMax =
                 new Vector2(-KSettings.Instance.UI.OpenButton.Indent, -KSettings.Instance.UI.OpenButton.Indent);
 
-            var half = new Vector2(_container.sizeDelta.x, _container.sizeDelta.y);
+            var half = new Vector2(_container.sizeDelta.x, _container.sizeDelta.y) / 2;
             switch (KSettings.Instance.UI.OpenButton.Alignment)
             {
                 case KSettings.ButtonPosition.TopLeft:
