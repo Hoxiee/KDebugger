@@ -30,7 +30,7 @@ MonoBehaviour:
       _draggable: 1
       _strict: 1
       _alignment: 0
-      _indent: 32
+      _indent: 24
       _alpha: 0.85
     _infoBar:
       _enabled: 1
