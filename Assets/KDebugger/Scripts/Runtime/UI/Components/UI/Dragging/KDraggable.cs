@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
 namespace KDebugger.UI.Components.UI.Dragging
@@ -26,6 +28,10 @@ namespace KDebugger.UI.Components.UI.Dragging
         private RectTransform RectTransform => _rectTransform
             ? _rectTransform
             : _rectTransform = transform as RectTransform;
+        
+        [SerializeField] public DraggableEvent OnBeginDrag = new DraggableEvent(); 
+        [SerializeField] public DraggableEvent OnDrag = new DraggableEvent();
+        [SerializeField] public DraggableEvent OnEndDrag = new DraggableEvent();
         
         public Vector3 StartPosition { get; private set; }
 
@@ -63,19 +69,21 @@ namespace KDebugger.UI.Components.UI.Dragging
         {
             RemoveListeners();
         }
-        
+
         public override bool IsActive()
         {
             return base.IsActive() && Interactable;
         }
-        
+
         public void BeginDrag(PointerEventData eventData)
         {
             if (!IsActive()) return;
 
             _isDrag = true;
-            
+
             StartPosition = Target.localPosition;
+
+            OnBeginDrag.Invoke(this);
         }
 
         public void Drag(PointerEventData eventData)
@@ -91,6 +99,8 @@ namespace KDebugger.UI.Components.UI.Dragging
                 Target, eventData.pressPosition, eventData.pressEventCamera, out var originalPoint);
 
             Drag(currentPoint - originalPoint);
+            
+            OnDrag.Invoke(this);
         }
 
         public void Drag(Vector2 delta)
@@ -118,6 +128,8 @@ namespace KDebugger.UI.Components.UI.Dragging
             Drag(eventData);
 
             _isDrag = false;
+            
+            OnEndDrag.Invoke(this);
         }
 
         private void SetTarget(RectTransform target)
@@ -133,16 +145,17 @@ namespace KDebugger.UI.Components.UI.Dragging
 
         private void SetHandle(RectTransform handle)
         {
-            if (handle != null)
+            if (_handle != null)
             {
                 RemoveListeners();
                 
                 Destroy(_dragHandle);
             }
 
-            _dragHandle = handle.TryGetComponent<KDragHandle>(out var dragHandle) 
+            _handle = handle;
+            _dragHandle = _handle.TryGetComponent<KDragHandle>(out var dragHandle) 
                 ? dragHandle 
-                : handle.gameObject.AddComponent<KDragHandle>();
+                : _handle.gameObject.AddComponent<KDragHandle>();
 
             AddListeners();
         }
@@ -164,7 +177,7 @@ namespace KDebugger.UI.Components.UI.Dragging
 
             EndDrag(null);
         }
-        
+
         private void AddListeners()
         {
             if (_dragHandle == null) return;
@@ -187,7 +200,7 @@ namespace KDebugger.UI.Components.UI.Dragging
         {
             var parent = Target.parent as RectTransform;
 
-            if (!parent) return position;
+            if (parent == null) return position;
 
             var parentSize = parent.rect.size;
             var parentPivot = parent.pivot;
@@ -222,6 +235,11 @@ namespace KDebugger.UI.Components.UI.Dragging
         {
             None = 0,
             Strict = 1,
+        }
+        
+        [Serializable]
+        public class DraggableEvent : UnityEvent<KDraggable>
+        {
         }
     }
 }

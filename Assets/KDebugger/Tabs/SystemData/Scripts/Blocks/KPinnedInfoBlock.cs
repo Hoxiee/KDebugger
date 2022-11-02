@@ -9,6 +9,7 @@ namespace KDebugger.Tabs.SystemData.Blocks
     public sealed class KPinnedInfoBlock : KBlockBase, IPointerDownHandler
     {
         [Header("General")]
+        [SerializeField] private RectTransform _title;
         [SerializeField] private TextMeshProUGUI _titleText;
         [SerializeField] private TextMeshProUGUI _infoText;
 
@@ -19,6 +20,7 @@ namespace KDebugger.Tabs.SystemData.Blocks
         [Space]
         [SerializeField] private Button _pinButton;
         [SerializeField] private Button _lockButton;
+        [SerializeField] private Button _lockButtonOnInfo;
         
         [Header("Visual")]
         [SerializeField] private Image _background;
@@ -65,12 +67,14 @@ namespace KDebugger.Tabs.SystemData.Blocks
 
             if (title.StartsWith("__"))
             {
-                _pinButton.gameObject.SetActive(false);
-                _titleText.SetText(string.Empty);
+                _title.gameObject.SetActive(false);
+                _lockButtonOnInfo.enabled = true;
             }
             else
             {
+                _title.gameObject.SetActive(true);
                 _titleText.SetText(title);
+                _lockButtonOnInfo.enabled = false;
             }
 
             if (_connectedBlock.RefreshTime > 0)

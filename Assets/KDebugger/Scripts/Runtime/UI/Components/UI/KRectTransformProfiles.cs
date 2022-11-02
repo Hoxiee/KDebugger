@@ -9,9 +9,7 @@ namespace KDebugger.UI.Components.UI
     [AddComponentMenu("KDebugger/UI/K RectTransform Profiles")]
     public sealed class KRectTransformProfiles : MonoBehaviour
     {
-        #if UNITY_EDITOR
         [NaughtyAttributes.Dropdown("GetProfileIds")]
-        #endif
         [SerializeField] private byte _currentProfileId;
         [Space]
         #if UNITY_2019

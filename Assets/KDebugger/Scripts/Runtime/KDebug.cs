@@ -63,7 +63,7 @@ public static class KDebug
     private static void Initialize_Examples()
     {
         if (!KSettings.Instance.EnableExamples) return;
-
+        
         var examplesContainer = new GameObject("Examples");
         examplesContainer.transform.SetParent(Container);
 

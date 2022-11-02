@@ -4,9 +4,8 @@ using UnityEngine.UI;
 namespace KDebugger.UI.Components.Layout
 {
     [ExecuteAlways]
-    [DisallowMultipleComponent]
-    [AddComponentMenu("KDebugger/Layout/K Fit Size For Target")]
-    public sealed class KFitSizeForTarget : MonoBehaviour
+    [AddComponentMenu("KDebugger/Layout/K Copy Size From Target")]
+    public sealed class KCopySizeFromTarget : MonoBehaviour
     {
         [SerializeField] private RectTransform _target;
         [SerializeField] private bool _width;
@@ -23,7 +22,7 @@ namespace KDebugger.UI.Components.Layout
         {
             if (!Application.isPlaying) return;
             
-            _layoutElement = _target.GetComponent<LayoutElement>();
+            _layoutElement = GetComponent<LayoutElement>();
         }
 
         private void Update()
@@ -34,12 +33,12 @@ namespace KDebugger.UI.Components.Layout
             {
                 if (_layoutElement)
                 {
-                    _layoutElement.minWidth = RectTransform.sizeDelta.x;
-                    _layoutElement.preferredWidth = RectTransform.sizeDelta.x;
+                    _layoutElement.minWidth = _target.sizeDelta.x;
+                    _layoutElement.preferredWidth = _target.sizeDelta.x;
                 }
                 else
                 {
-                    _target.sizeDelta = new Vector2(RectTransform.sizeDelta.x, _target.sizeDelta.y);
+                    RectTransform.sizeDelta = new Vector2(_target.sizeDelta.x, RectTransform.sizeDelta.y);
                 }
             }
 
@@ -47,12 +46,12 @@ namespace KDebugger.UI.Components.Layout
             {
                 if (_layoutElement)
                 {
-                    _layoutElement.minHeight = RectTransform.sizeDelta.y;
-                    _layoutElement.preferredHeight = RectTransform.sizeDelta.y;
+                    _layoutElement.minHeight = _target.sizeDelta.y;
+                    _layoutElement.preferredHeight = _target.sizeDelta.y;
                 }
                 else
                 {
-                    _target.sizeDelta = new Vector2(_target.sizeDelta.x, RectTransform.sizeDelta.y);
+                    RectTransform.sizeDelta = new Vector2(RectTransform.sizeDelta.x, _target.sizeDelta.y);
                 }
                 
             }
@@ -66,9 +65,9 @@ namespace KDebugger.UI.Components.Layout
 #if UNITY_EDITOR
         private void OnValidate()
         {
-            if (!_target || _layoutElement) return;
+            if (_layoutElement) return;
             
-            _layoutElement = _target.GetComponent<LayoutElement>();
+            _layoutElement = GetComponent<LayoutElement>();
         }
 #endif
     }
