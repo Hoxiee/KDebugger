@@ -648,10 +648,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbbc5aff32de496faefeb01f4d4407de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _titleText: {fileID: 8074074385996072605}
+  _separator: {fileID: 8074074386531301297}
+  _infoText: {fileID: 8074074385769063947}
   _toggle: {fileID: 6593889567535547646}
   _selectable: {fileID: 2323028458403546770}
-  _titleText: {fileID: 8074074385996072605}
-  _infoText: {fileID: 8074074385769063947}
   _pinnedInfoBlockPrefab: {fileID: 2048776828171947288, guid: acd1e07f0d784bc439909a2dc9f3135c,
     type: 3}
 --- !u!114 &8074074386135579245

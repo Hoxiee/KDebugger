@@ -6,14 +6,18 @@ namespace KDebugger.Tabs.SystemData.DefaultBlocks
 {
     public sealed class KProfilingBlocks
     {
-        private int _sortOrder = KDebug.Tabs.GetSystem().Settings.DefaultSortOrder + 100;
+        private int _sortOrder;
 
-        public KProfilingBlocks()
+        public KProfilingBlocks(KTabSystemControl tab)
         {
-            var tab = KDebug.Tabs.GetSystem();
+            _sortOrder = tab.Settings.DefaultSortOrder + 300;
+
+            tab.gameObject.AddComponent<KProfilerStatsRecorder>();
 
             tab.AddLabel("Profiling", _sortOrder++);
             
+            _sortOrder += 10;
+
             Setup_RamUsage(tab);
             Setup_CpuUsage(tab);
             Setup_ObjectStatistics(tab);
@@ -47,7 +51,7 @@ namespace KDebugger.Tabs.SystemData.DefaultBlocks
             var entries = new List<KInfoEntry>
             {
 #if UNITY_2020_2_OR_NEWER
-                KInfoEntry.Field("CPU", "")
+                KInfoEntry.Field("CPU", "null")
 #endif
             };
             

@@ -20,7 +20,7 @@ namespace KDebugger.Tabs.SystemData.DefaultBlocks.Profiling
             AddStat(ProfilerCategory.Render, "Triangles Count");
             AddStat(ProfilerCategory.Render, "SetPass Calls Count");
         }
-        
+
         private void OnDestroy()
         {
             foreach (var (_, value) in Stats)
@@ -67,15 +67,6 @@ namespace KDebugger.Tabs.SystemData.DefaultBlocks.Profiling
             Stats.Remove(stat.Name);
         }
 #endif
-
-//         public static string Get_CPU_Cpu()
-//         {
-// #if UNITY_2020_2_OR_NEWER
-//             return _cpu.GetFormattedValue();
-// #else
-//             return "Not supported";
-// #endif
-//         }
     }
 
 #if UNITY_2020_2_OR_NEWER

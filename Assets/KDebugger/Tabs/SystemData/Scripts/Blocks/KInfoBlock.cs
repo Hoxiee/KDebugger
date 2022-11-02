@@ -12,6 +12,7 @@ namespace KDebugger.Tabs.SystemData.Blocks
     {
         [Header("General")]
         [SerializeField] private TextMeshProUGUI _titleText;
+        [SerializeField] private RectTransform _separator;
         [SerializeField] private TextMeshProUGUI _infoText;
         
         [Header("Components")]
@@ -50,12 +51,12 @@ namespace KDebugger.Tabs.SystemData.Blocks
         {
             _toggle.isOn = false;
             
-            _toggle.onValueChanged.AddListener(OnPinned);
+            _toggle.onValueChanged.AddListener(OnPin);
         }
 
         private void OnDestroy()
         {
-            _toggle.onValueChanged.RemoveListener(OnPinned);
+            _toggle.onValueChanged.RemoveListener(OnPin);
             
             if (_pinnedInfoBlock) Destroy(_pinnedInfoBlock.gameObject);
         }
@@ -106,8 +107,14 @@ namespace KDebugger.Tabs.SystemData.Blocks
         {
             SortIndex = sortOrder;
             RefreshTime = refreshTime;
-            
+
             _titleText.SetText(title);
+            
+            if (title.StartsWith("__"))
+            {
+                _titleText.gameObject.SetActive(false);
+                _separator.gameObject.SetActive(false);
+            }
             
             Info = entries;
             
@@ -140,10 +147,15 @@ namespace KDebugger.Tabs.SystemData.Blocks
 
         public void Refresh()
         {
-            _infoText.SetText(GetUpdatedText());
+            _infoText.SetText(GetValueString());
+
+            if (_pinnedInfoBlock)
+            {
+                _pinnedInfoBlock.Refresh();
+            }
         }
 
-        public string GetUpdatedText()
+        public string GetValueString()
         {
             var sb = new StringBuilder();
 
@@ -178,7 +190,7 @@ namespace KDebugger.Tabs.SystemData.Blocks
             return sb.ToString();
         }
 
-        private void OnPinned(bool pinned)
+        private void OnPin(bool pinned)
         {
             if (pinned)
             {

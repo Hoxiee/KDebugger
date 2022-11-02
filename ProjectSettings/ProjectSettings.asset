@@ -680,6 +680,7 @@ PlayerSettings:
   webGLPowerPreference: 2
   scriptingDefineSymbols:
     Android: KDebugger
+    EmbeddedLinux: KDebugger
     GameCoreScarlett: KDebugger
     GameCoreXboxOne: KDebugger
     LinuxHeadlessSimulation: KDebugger
@@ -687,8 +688,9 @@ PlayerSettings:
     Nintendo Switch: KDebugger
     PS4: KDebugger
     PS5: KDebugger
+    QNX: KDebugger
     Stadia: KDebugger
-    Standalone: KDebugger;JAHRO_DEBUG
+    Standalone: JAHRO_DEBUG;KDebugger
     WebGL: KDebugger
     Windows Store Apps: KDebugger
     XboxOne: KDebugger

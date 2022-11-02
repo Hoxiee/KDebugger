@@ -9,7 +9,10 @@ namespace KDebugger
     [CreateAssetMenu(menuName = "KDebugger/K Settings", fileName = "Settings", order = 51)]
     public sealed class KSettings : ScriptableObject
     {
-        public static KSettings Instance => GetOrCreateInstance();
+        private static KSettings _instance;
+        public static KSettings Instance => _instance 
+            ? _instance 
+            : _instance = GetOrCreateInstance();
 
         [Header("General")]
         [SerializeField] private bool _useThisSettingsProfile;
@@ -24,6 +27,8 @@ namespace KDebugger
         #endif
         [SerializeField] private KTab[] _enabledTabs = new KTab[0];
         [Space]
+        [SerializeField] private ExtraSettings _extra = new ExtraSettings();
+        [Space]
         [SerializeField] private UISettings _ui = new UISettings();
 
         public bool UseThisSettingsProfile => _useThisSettingsProfile;
@@ -32,16 +37,15 @@ namespace KDebugger
         public bool AutoGenEventSystem => _autoGenEventSystem;
         public bool EnableExamples => _enableExamples;
 
-        public IReadOnlyList<KTab> EnabledTabs => _enabledTabs;
+        public IEnumerable<KTab> EnabledTabs => _enabledTabs;
+        public ExtraSettings Extra => _extra;
         public UISettings UI => _ui;
-
-        private void Awake() => GetOrCreateInstance();
 
         private static KSettings GetOrCreateInstance()
         {
             var instance = Resources.Load<KSettings>(KDebugConst.SettingsPath);
 
-            if (instance == null)
+            if (!instance)
             {
                 instance = CreateInstance<KSettings>();
                 instance.name = "Default Settings";
@@ -51,42 +55,29 @@ namespace KDebugger
         }
 
         [Serializable]
+        public class ExtraSettings
+        {
+            [SerializeField] private float _fpsCounterPollingTime = 0.5f;
+
+            public float FpsCounterPollingTime => _fpsCounterPollingTime;
+        }
+
+        [Serializable]
         public class UISettings
         {
             [SerializeField] private bool _showVersion = true;
             [SerializeField] private float _scrollSensitivity = 15;
-            [Space]
-            [SerializeField] private OpenButtonSettings _openButton = new OpenButtonSettings();
+            [SerializeField] private bool _enableAnimations = true;
             [Space]
             [SerializeField] private InfoBarSettings _infoBar = new InfoBarSettings();
+            [Space]
+            [SerializeField] private OpenButtonSettings _openButton = new OpenButtonSettings();
 
             public bool ShowVersion => _showVersion;
             public float ScrollSensitivity => _scrollSensitivity;
-            public OpenButtonSettings OpenButton => _openButton;
+            public bool EnableAnimations => _enableAnimations;
             public InfoBarSettings InfoBar => _infoBar;
-
-            [Serializable]
-            public class OpenButtonSettings
-            {
-                [SerializeField] private bool _enable = true;
-                [SerializeField] private bool _autoEnableOnMobile = true;
-                [Space]
-                [SerializeField] private bool _draggable = true;
-                [SerializeField] private bool _strict = true;
-                
-                [Header("Visual")]
-                [SerializeField] private ButtonPosition _alignment = ButtonPosition.TopLeft;
-                [SerializeField, Range(0, 100)] private float _indent = 8f;
-                [SerializeField, Range(0, 1)] private float _alpha = 1f;
-
-                public bool AutoEnableOnMobile => _autoEnableOnMobile;
-                public bool Enable => _enable;
-                public bool Draggable => _draggable;
-                public bool Strict => _strict;
-                public ButtonPosition Alignment => _alignment;
-                public float Indent => _indent;
-                public float Alpha => _alpha;
-            }
+            public OpenButtonSettings OpenButton => _openButton;
 
             [Serializable]
             public class InfoBarSettings
@@ -110,21 +101,44 @@ namespace KDebugger
                     public KPanelInfoBar.DefaultInfoBarElements Default;
                 }
             }
-        }
-        
-        public enum ButtonPosition
-        {
-            TopLeft,
-            TopCenter,
-            TopRight,
+
+            [Serializable]
+            public class OpenButtonSettings
+            {
+                [SerializeField] private bool _enable = true;
+                [SerializeField] private bool _autoEnableOnMobile = true;
+                [Space]
+                [SerializeField] private bool _draggable = true;
+                [SerializeField] private bool _strict = true;
+                
+                [Header("Visual")]
+                [SerializeField] private ButtonPosition _alignment = ButtonPosition.TopLeft;
+                [SerializeField, Range(0, 100)] private float _indent = 16f;
+                [SerializeField, Range(0, 1)] private float _alpha = 1f;
+
+                public bool AutoEnableOnMobile => _autoEnableOnMobile;
+                public bool Enable => _enable;
+                public bool Draggable => _draggable;
+                public bool Strict => _strict;
+                public ButtonPosition Alignment => _alignment;
+                public float Indent => _indent;
+                public float Alpha => _alpha;
+                
+                public enum ButtonPosition
+                {
+                    TopLeft,
+                    TopCenter,
+                    TopRight,
             
-            MiddleLeft,
-            MiddleCenter,
-            MiddleRight,
+                    MiddleLeft,
+                    MiddleCenter,
+                    MiddleRight,
             
-            BottomLeft,
-            BottomCenter,
-            BottomRight,
+                    BottomLeft,
+                    BottomCenter,
+                    BottomRight,
+                }
+            }
         }
     }
 }

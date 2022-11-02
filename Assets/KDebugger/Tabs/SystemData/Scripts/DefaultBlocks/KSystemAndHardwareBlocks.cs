@@ -7,18 +7,22 @@ namespace KDebugger.Tabs.SystemData.DefaultBlocks
 {
     public sealed class KSystemAndHardwareBlocks
     {
-        private int _sortOrder = KDebug.Tabs.GetSystem().Settings.DefaultSortOrder + 200;
+        private int _sortOrder;
 
-        public KSystemAndHardwareBlocks()
+        public KSystemAndHardwareBlocks(KTabSystemControl tab)
         {
-            var tab = KDebug.Tabs.GetSystem();
-
+            _sortOrder = tab.Settings.DefaultSortOrder + 400;
+            
             tab.AddLabel("System & Hardware", _sortOrder++);
+            
+            _sortOrder += 10;
             
             Setup_System(tab);
             Setup_Memory(tab);
             Setup_Cpu(tab);
             Setup_Gpu(tab);
+            Setup_Display(tab);
+            Setup_Battery(tab);
             Setup_Storage(tab);
             Setup_iOS(tab);
             Setup_Unity(tab);
@@ -62,6 +66,27 @@ namespace KDebugger.Tabs.SystemData.DefaultBlocks
                 KInfoEntry.Field("Device Version", SystemInfo.graphicsDeviceVersion),
                 KInfoEntry.Field("Graphics Memory", () => KSizeFormatter.FromMegabytes(SystemInfo.graphicsMemorySize)),
             }, _sortOrder++);
+        }
+
+        private void Setup_Display(KTabSystemControl tab)
+        {
+            tab.AddInfoBlock("Display", new[]
+            {
+                KInfoEntry.Field("Resolution", () => $"{Screen.width}x{Screen.height}@{Screen.currentResolution.refreshRate}"),
+                KInfoEntry.Field("DPI", () => Screen.dpi),
+                KInfoEntry.Field("Fullscreen Mode", () => Screen.fullScreenMode),
+                KInfoEntry.Field("Fullscreen", () => Screen.fullScreen),
+                KInfoEntry.Field("Orientation", () => Screen.orientation),
+            }, _sortOrder++);
+        }
+
+        private void Setup_Battery(KTabSystemControl tab)
+        {
+            tab.AddInfoBlock("Battery", new[]
+            {
+                KInfoEntry.Field("Status", () => SystemInfo.batteryStatus),
+                KInfoEntry.Field("Charge", () => $"{((byte) (SystemInfo.batteryLevel * 100)).ToString()}%"),
+            }, _sortOrder++, 10f);
         }
 
         private void Setup_Storage(KTabSystemControl tab)

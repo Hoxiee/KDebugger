@@ -94,9 +94,11 @@ namespace KDebugger.Tabs.SystemData
             SortBlocks();
         }
 
-        public void AddInfoBlock(string category, IList<KInfoEntry> infoEntries, int sortOrder = -1, float refreshTime = -1)
+        public KInfoBlock AddInfoBlock(string category, IList<KInfoEntry> infoEntries, int sortOrder = -1, float refreshTime = -1)
         {
-            if (_infoBlocks.ContainsKey(category.ToLower())) return;
+            var categoryKey = category.ToLower();
+            
+            if (_infoBlocks.ContainsKey(categoryKey)) return _infoBlocks[categoryKey];
 
             if (!_pinContainer)
             {
@@ -112,18 +114,22 @@ namespace KDebugger.Tabs.SystemData
             infoBlock.Setup(category, infoEntries, sortOrder, refreshTime);
             infoBlock.SetPinContainer(_pinContainer);
 
-            _infoBlocks.Add(category.ToLower(), infoBlock);
+            _infoBlocks.Add(categoryKey, infoBlock);
 
             SortBlocks();
+
+            return _infoBlocks[categoryKey];
         }
 
         public void RemoveInfoBlock(string category)
         {
-            if (!_infoBlocks.ContainsKey(category.ToLower())) return;
+            var categoryKey = category.ToLower();
+            
+            if (!_infoBlocks.ContainsKey(categoryKey)) return;
 
-            Destroy(_infoBlocks[category].gameObject);
+            Destroy(_infoBlocks[categoryKey].gameObject);
 
-            _infoBlocks.Remove(category);
+            _infoBlocks.Remove(categoryKey);
 
             SortBlocks();
         }
@@ -148,24 +154,29 @@ namespace KDebugger.Tabs.SystemData
         {
             if (Settings.InfoBlocks == DefaultInfoBlocks.None) return;
 
-            if ((Settings.InfoBlocks & DefaultInfoBlocks.Data) != 0)
+            if ((Settings.InfoBlocks & DefaultInfoBlocks.Counters) != 0)
             {
-                var dataBlocks = new KDataBlocks();
+                var counterBlocks = new KCountersBlocks(this);
+            }
+
+            if ((Settings.InfoBlocks & DefaultInfoBlocks.Runtime) != 0)
+            {
+                var runtimeBlocks = new KRuntimeBlocks(this);
             }
 
             if ((Settings.InfoBlocks & DefaultInfoBlocks.Profiling) != 0)
             {
-                var profilingBlocks = new KProfilingBlocks();
+                var profilingBlocks = new KProfilingBlocks(this);
             }
 
             if ((Settings.InfoBlocks & DefaultInfoBlocks.SystemAndHardware) != 0)
             {
-                var systemAndHardwareBlocks = new KSystemAndHardwareBlocks();
+                var systemAndHardwareBlocks = new KSystemAndHardwareBlocks(this);
             }
 
             if ((Settings.InfoBlocks & DefaultInfoBlocks.Features) != 0)
             {
-                var featuresBlocks = new KFeaturesBlocks();
+                var featuresBlocks = new KFeaturesBlocks(this);
             }
 
             SortBlocks();
@@ -205,10 +216,11 @@ namespace KDebugger.Tabs.SystemData
         public enum DefaultInfoBlocks : uint
         {
             None = 0,
-            Data = 1,
-            Profiling = 1 << 1,
-            SystemAndHardware = 1 << 2,
-            Features = 1 << 3,
+            Counters = 1,
+            Runtime = 1 << 1,
+            Profiling = 1 << 2,
+            SystemAndHardware = 1 << 3,
+            Features = 1 << 4,
         }
     }
 }

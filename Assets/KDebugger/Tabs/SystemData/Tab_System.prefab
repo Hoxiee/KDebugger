@@ -207,7 +207,6 @@ GameObject:
   - component: {fileID: 6778357329810604026}
   - component: {fileID: 1500296181340075837}
   - component: {fileID: 2305616626398221300}
-  - component: {fileID: 3329154751236133753}
   m_Layer: 0
   m_Name: Tab_System
   m_TagString: Untagged
@@ -324,18 +323,6 @@ MonoBehaviour:
   inertiaStandalone: 1
   _movementTypeMobile: 1
   inertiaMobile: 1
---- !u!114 &3329154751236133753
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4378534216751420695}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f23cf406ac4f404a9268ef2c8e794c85, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &6871657821731134868
 PrefabInstance:
   m_ObjectHideFlags: 0

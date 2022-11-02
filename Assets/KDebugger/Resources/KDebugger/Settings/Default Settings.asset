@@ -21,17 +21,11 @@ MonoBehaviour:
   - {fileID: 5513236449959502501, guid: 5d233de0fb692024fab9c2785f188a06, type: 3}
   - {fileID: 4927523970170316982, guid: a4891095dcac46b4098b32d2517b4b1e, type: 3}
   - {fileID: 5761112188074664618, guid: 6403a2c1497406d4698ef4f106c40077, type: 3}
+  _extra:
+    _fpsCounterPollingTime: 0.5
   _ui:
     _showVersion: 1
     _scrollSensitivity: 30
-    _openButton:
-      _enable: 1
-      _autoEnableOnMobile: 1
-      _draggable: 1
-      _strict: 1
-      _alignment: 0
-      _indent: 24
-      _alpha: 0.85
     _infoBar:
       _enabled: 1
       _updateRate: 0.25
@@ -40,3 +34,11 @@ MonoBehaviour:
         Time: 1
         Battery: 1
         Default: -1
+    _openButton:
+      _enable: 1
+      _autoEnableOnMobile: 1
+      _draggable: 1
+      _strict: 1
+      _alignment: 0
+      _indent: 24
+      _alpha: 0.85

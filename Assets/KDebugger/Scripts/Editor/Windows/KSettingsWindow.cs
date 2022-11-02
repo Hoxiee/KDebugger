@@ -4,12 +4,10 @@ namespace KDebugger.Editor.Windows
 {
     public sealed class KSettingsWindow : EditorWindow
     {
-        [MenuItem("KDebugger/Settings")]
+        // [MenuItem("KDebugger/Settings")]
         public static void Init()
         {
-            var window = GetWindow<KSettingsWindow>(true, "KDebugger Settings", true);
-            
-            window.Show();
+            GetWindow<KSettingsWindow>(true, "KDebugger Settings", true);
         }
 
         private void CreateGUI()

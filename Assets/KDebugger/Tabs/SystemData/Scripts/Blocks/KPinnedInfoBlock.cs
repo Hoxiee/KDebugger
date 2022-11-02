@@ -55,7 +55,6 @@ namespace KDebugger.Tabs.SystemData.Blocks
         public void Setup(KInfoBlock connectedBlock, string title, string info)
         {
             _connectedBlock = connectedBlock;
-            _titleText.SetText(title);
             _infoText.SetText(info);
 
             _pinButton.onClick.AddListener(ToggleIgnoreLayout);
@@ -63,6 +62,16 @@ namespace KDebugger.Tabs.SystemData.Blocks
 
             ToggleIgnoreLayout(false);
             ToggleLock(true);
+
+            if (title.StartsWith("__"))
+            {
+                _pinButton.gameObject.SetActive(false);
+                _titleText.SetText(string.Empty);
+            }
+            else
+            {
+                _titleText.SetText(title);
+            }
 
             if (_connectedBlock.RefreshTime > 0)
             {
@@ -87,7 +96,7 @@ namespace KDebugger.Tabs.SystemData.Blocks
 
         public void Refresh()
         {
-            _infoText.SetText(_connectedBlock.GetUpdatedText());
+            _infoText.SetText(_connectedBlock.GetValueString());
         }
 
         public void Focus()

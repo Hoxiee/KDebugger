@@ -4,14 +4,22 @@ namespace KDebugger.Tabs.SystemData.DefaultBlocks
 {
     public sealed class KFeaturesBlocks
     {
-        private readonly int _sortOrder = KDebug.Tabs.GetSystem().Settings.DefaultSortOrder + 300;
+        private int _sortOrder;
         
-        public KFeaturesBlocks()
+        public KFeaturesBlocks(KTabSystemControl tab)
         {
-            var tab = KDebug.Tabs.GetSystem();
-
+            _sortOrder = tab.Settings.DefaultSortOrder + 500;
+        
             tab.AddLabel("Features", _sortOrder++);
 
+            _sortOrder += 10;
+
+            Setup_DeviceFeatures(tab);
+            Setup_GraphicsFeatures(tab);
+        }
+
+        private void Setup_DeviceFeatures(KTabSystemControl tab)
+        {
             tab.AddInfoBlock("Device Features", new[]
             {
                 KInfoEntry.Field("Audio", SystemInfo.supportsAudio),
@@ -20,7 +28,10 @@ namespace KDebugger.Tabs.SystemData.DefaultBlocks
                 KInfoEntry.Field("Gyroscope", SystemInfo.supportsGyroscope),
                 KInfoEntry.Field("Vibration", SystemInfo.supportsVibration),
             }, _sortOrder++);
+        }
 
+        private void Setup_GraphicsFeatures(KTabSystemControl tab)
+        {
             tab.AddInfoBlock("Graphics Features", new[]
             {
                 KInfoEntry.Field("UV Starts at top", SystemInfo.graphicsUVStartsAtTop),

@@ -46,39 +46,39 @@ namespace KDebugger.DebugPanel.UI
             var half = new Vector2(_container.sizeDelta.x, _container.sizeDelta.y) / 2;
             switch (KSettings.Instance.UI.OpenButton.Alignment)
             {
-                case KSettings.ButtonPosition.TopLeft:
+                case KSettings.UISettings.OpenButtonSettings.ButtonPosition.TopLeft:
                     _container.SetAnchor(AnchorPresets.TopLeft);
                     _container.anchoredPosition = new Vector2(half.x, -half.y);
                     break;
-                case KSettings.ButtonPosition.TopCenter:
+                case KSettings.UISettings.OpenButtonSettings.ButtonPosition.TopCenter:
                     _container.SetAnchor(AnchorPresets.TopCenter);
                     _container.anchoredPosition = new Vector2(0, -half.y);
                     break;
-                case KSettings.ButtonPosition.TopRight:
+                case KSettings.UISettings.OpenButtonSettings.ButtonPosition.TopRight:
                     _container.SetAnchor(AnchorPresets.TopRight);
                     _container.anchoredPosition = new Vector2(-half.x, -half.y);
                     break;
-                case KSettings.ButtonPosition.MiddleLeft:
+                case KSettings.UISettings.OpenButtonSettings.ButtonPosition.MiddleLeft:
                     _container.SetAnchor(AnchorPresets.MiddleLeft);
                     _container.anchoredPosition = new Vector2(half.x, 0);
                     break;
-                case KSettings.ButtonPosition.MiddleCenter:
+                case KSettings.UISettings.OpenButtonSettings.ButtonPosition.MiddleCenter:
                     _container.SetAnchor(AnchorPresets.MiddleCenter);
                     _container.anchoredPosition = Vector2.zero;
                     break;
-                case KSettings.ButtonPosition.MiddleRight:
+                case KSettings.UISettings.OpenButtonSettings.ButtonPosition.MiddleRight:
                     _container.SetAnchor(AnchorPresets.MiddleRight);
                     _container.anchoredPosition = new Vector2(-half.x, 0);
                     break;
-                case KSettings.ButtonPosition.BottomLeft:
+                case KSettings.UISettings.OpenButtonSettings.ButtonPosition.BottomLeft:
                     _container.SetAnchor(AnchorPresets.BottomLeft);
                     _container.anchoredPosition = new Vector2(half.x, half.y); 
                     break;
-                case KSettings.ButtonPosition.BottomCenter:
+                case KSettings.UISettings.OpenButtonSettings.ButtonPosition.BottomCenter:
                     _container.SetAnchor(AnchorPresets.BottomCenter);
                     _container.anchoredPosition = new Vector2(0, half.y);
                     break;
-                case KSettings.ButtonPosition.BottomRight:
+                case KSettings.UISettings.OpenButtonSettings.ButtonPosition.BottomRight:
                     _container.SetAnchor(AnchorPresets.BottomRight);
                     _container.anchoredPosition = new Vector2(-half.x, half.y);
                     break;
