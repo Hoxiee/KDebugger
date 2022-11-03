@@ -6,8 +6,8 @@ namespace KDebugger.UI.Components.UI
     [ExecuteInEditMode]
     [DisallowMultipleComponent]
     [RequireComponent(typeof(KRectTransformProfiles))]
-    [AddComponentMenu("KDebugger/UI/K RectTransform Profile Changer (orientation based)")]
-    public sealed class KRectTransformProfileChangerOrientationBased : MonoBehaviour
+    [AddComponentMenu("KDebugger/UI/K RectTransform Profile Changer (Use orientation)")]
+    public sealed class KRectTransformProfileChangerUseOrientation : MonoBehaviour
     {
         [SerializeField] private bool _invert;
 
