@@ -267,9 +267,9 @@ MonoBehaviour:
   _settings:
     _defaultSortOrder: 99
     _infoBlocks: 4294967295
-    _pinnedStrict: 1
+    _pinnedStrict: 0
     _pinnedNormalAlpha: 192
-    _pinnedLockedAlpha: 96
+    _pinnedLockedAlpha: 64
   _pinAreaPrefab: {fileID: 4422303366001007373, guid: 023225c698eb01443a745fe6557afca4,
     type: 3}
   _labelPrefab: {fileID: -8122022787270091678, guid: 916cc6693f03a7f4a9f6863920b35a9e,

@@ -15,36 +15,26 @@ namespace KDebugger.UI.Components.Responsive
         {
             var isLandscape = KScreenUtility.IsLandscape();
             var isPortrait = KScreenUtility.IsPortrait();
-
-            if (_landscape.GameObjects != null)
+            
+            Enable(_landscape, isLandscape);
+            Enable(_portrait, isPortrait);
+        }
+        
+        private void Enable(Entry entry, bool condition)
+        {
+            if (entry.GameObjects != null)
             {
-                foreach (var obj in _landscape.GameObjects)
+                foreach (var obj in entry.GameObjects)
                 {
-                    if (obj) obj.SetActive(isLandscape);
+                    if (obj) obj.SetActive(condition);
                 }
             }
-
-            if (_landscape.Components != null)
+            
+            if (entry.Components != null)
             {
-                foreach (var component in _landscape.Components)
+                foreach (var component in entry.Components)
                 {
-                    if (component) component.enabled = isLandscape;
-                }
-            }
-
-            if (_portrait.GameObjects != null)
-            {
-                foreach (var obj in _portrait.GameObjects)
-                {
-                    if (obj) obj.SetActive(isPortrait);
-                }
-            }
-
-            if (_portrait.Components != null)
-            {
-                foreach (var component in _portrait.Components)
-                {
-                    if (component) component.enabled = isPortrait;
+                    if (component) component.enabled = condition;
                 }
             }
         }

@@ -77,6 +77,10 @@ namespace KDebugger.UI.Components.UI.Dragging
 
         public void BeginDrag(PointerEventData eventData)
         {
+#if UNITY_STANDALONE
+            if (eventData.button != PointerEventData.InputButton.Left) return;
+#endif
+            
             if (!IsActive()) return;
 
             _isDrag = true;
@@ -88,6 +92,10 @@ namespace KDebugger.UI.Components.UI.Dragging
 
         public void Drag(PointerEventData eventData)
         {
+#if UNITY_STANDALONE
+            if (eventData.button != PointerEventData.InputButton.Left) return;
+#endif
+            
             if (!_isDrag) return;
             if (eventData.used) return;
 
@@ -123,6 +131,10 @@ namespace KDebugger.UI.Components.UI.Dragging
 
         public void EndDrag(PointerEventData eventData)
         {
+#if UNITY_STANDALONE
+            if (eventData.button != PointerEventData.InputButton.Left) return;
+#endif
+            
             if (!_isDrag) return;
             
             Drag(eventData);

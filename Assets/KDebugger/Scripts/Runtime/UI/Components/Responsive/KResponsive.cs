@@ -8,7 +8,7 @@ namespace KDebugger.UI.Components.Responsive
     {
         protected RectTransform RectTransform => (RectTransform) transform;
 
-        private bool _refresh = false;
+        private bool _refresh;
 
         private void OnEnable() => _refresh = true;
         private void OnRectTransformDimensionsChange() => _refresh = true;

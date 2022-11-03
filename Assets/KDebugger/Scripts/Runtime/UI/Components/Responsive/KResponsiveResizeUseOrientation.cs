@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using KDebugger.Utility;
 using UnityEngine;
 using UnityEngine.UI;
@@ -17,37 +18,49 @@ namespace KDebugger.UI.Components.Responsive
         [NaughtyAttributes.ReorderableList]
         #endif
         [SerializeField] private Element[] _portrait = new Element[0];
-        
+
         protected override void Refresh()
         {
             var isLandscape = KScreenUtility.IsLandscape();
             var isPortrait = KScreenUtility.IsPortrait();
-            
-            foreach (var element in _landscape)
+
+            Resize(_landscape, isLandscape);
+            Resize(_portrait, isPortrait);
+        }
+
+        private void Resize(IEnumerable<Element> elements, bool condition)
+        {
+            if (!condition) return;
+
+            foreach (var element in elements)
             {
-                if (isPortrait) break;
-                
                 if (!element.Target) continue;
                 
-                element.Target.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, element.Width);
-                
-                if (TryGetComponent<LayoutElement>(out var layoutElement))
+                if (element.Target.TryGetComponent<LayoutElement>(out var layoutElement))
                 {
-                    layoutElement.preferredWidth = element.Width;
+                    if (element.Width > 0)
+                    {
+                        layoutElement.minWidth = element.Width;
+                        layoutElement.preferredWidth = element.Width;
+                    }
+
+                    if (element.Height > 0)
+                    {
+                        layoutElement.minHeight = element.Height;
+                        layoutElement.preferredHeight = element.Height;
+                    }
                 }
-            }
-            
-            foreach (var element in _portrait)
-            {
-                if (isLandscape) break;
-                
-                if (!element.Target) continue;
-                
-                element.Target.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, element.Width);
-                
-                if (TryGetComponent<LayoutElement>(out var layoutElement))
+                else
                 {
-                    layoutElement.preferredWidth = element.Width;
+                    if (element.Width > 0)
+                    {
+                        element.Target.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, element.Width);
+                    }
+
+                    if (element.Height > 0)
+                    {
+                        element.Target.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, element.Height);
+                    }
                 }
             }
         }
@@ -57,9 +70,11 @@ namespace KDebugger.UI.Components.Responsive
         {
             [SerializeField] private RectTransform _target;
             [SerializeField] private float _width;
+            [SerializeField] private float _height;
 
             public RectTransform Target => _target;
             public float Width => _width;
+            public float Height => _height;
         }
     }
 }
