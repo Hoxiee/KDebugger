@@ -14,18 +14,18 @@ namespace KDebugger.Tabs.SystemData.Blocks
         [SerializeField] private TextMeshProUGUI _titleText;
         [SerializeField] private RectTransform _separator;
         [SerializeField] private TextMeshProUGUI _infoText;
-        
+
         [Header("Components")]
         [SerializeField] private Toggle _toggle;
         [SerializeField] private Selectable _selectable;
-        
+
         [Header("References")]
         [SerializeField] private KPinnedInfoBlock _pinnedInfoBlockPrefab;
 
         private float _refreshTime;
         private RectTransform _container;
         private KPinnedInfoBlock _pinnedInfoBlock;
-        
+
         public IList<KInfoEntry> Info { get; private set; } = new List<KInfoEntry>();
 
         public float RefreshTime
@@ -61,15 +61,6 @@ namespace KDebugger.Tabs.SystemData.Blocks
             if (_pinnedInfoBlock) Destroy(_pinnedInfoBlock.gameObject);
         }
 
-        private void Start()
-        {
-#if UNITY_STANDALONE || UNITY_ANDROID || UNITY_IOS
-            _selectable.interactable = false;
-#else
-            _selectable.interactable = true;
-#endif
-        }
-
         private void OnEnable()
         {
             if (RefreshTime <= 0) return;
@@ -97,10 +88,21 @@ namespace KDebugger.Tabs.SystemData.Blocks
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (eventData.clickCount == 2)
+            var input = eventData.currentInputModule.input;
+
+            if (input.mousePresent && input.GetMouseButtonUp(0))
             {
-                _toggle.isOn = !_toggle.isOn;
+                if (eventData.clickCount == 2)
+                {
+                    Toggle();
+                }
             }
+            else if (input.touchSupported && input.touchCount == 1)
+            {
+                Toggle();
+            }
+
+            void Toggle() => _toggle.isOn = !_toggle.isOn;
         }
 
         public void Setup(string title, IList<KInfoEntry> entries, int sortOrder = -1, float refreshTime = -1)

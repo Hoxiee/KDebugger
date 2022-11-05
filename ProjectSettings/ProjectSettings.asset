@@ -159,6 +159,7 @@ PlayerSettings:
   androidSupportedAspectRatio: 1
   androidMaxAspectRatio: 2.1
   applicationIdentifier:
+    Android: com.Kato.KDebugger
     Standalone: com.Kato.KDebugger
   buildNumber:
     Standalone: 0
