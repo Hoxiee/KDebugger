@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace KDebugger.Tabs.SystemData.Blocks
 {
-    public sealed class KInfoBlock : KBlockBase, ISelectHandler, IPointerClickHandler
+    public sealed class KInfoBlock : KBlockBase, ISelectHandler, IPointerClickHandler, ISubmitHandler
     {
         [Header("General")]
         [SerializeField] private TextMeshProUGUI _titleText;
@@ -85,7 +85,12 @@ namespace KDebugger.Tabs.SystemData.Blocks
         {
             _selectable.targetGraphic = _toggle.targetGraphic;
         }
-
+        
+        public void OnSubmit(BaseEventData eventData)
+        {
+            Toggle();
+        }
+        
         public void OnPointerClick(PointerEventData eventData)
         {
             var input = eventData.currentInputModule.input;
@@ -101,8 +106,6 @@ namespace KDebugger.Tabs.SystemData.Blocks
             {
                 Toggle();
             }
-
-            void Toggle() => _toggle.isOn = !_toggle.isOn;
         }
 
         public void Setup(string title, IList<KInfoEntry> entries, int sortOrder = -1, float refreshTime = -1)
@@ -191,6 +194,8 @@ namespace KDebugger.Tabs.SystemData.Blocks
 
             return sb.ToString();
         }
+        
+        private void Toggle() => _toggle.isOn = !_toggle.isOn;
 
         private void OnPin(bool pinned)
         {
