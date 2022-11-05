@@ -90,7 +90,7 @@ namespace KDebugger.Tabs.SystemData.Blocks
         {
             var input = eventData.currentInputModule.input;
 
-            if (input.mousePresent && input.GetMouseButtonUp(0))
+            if (input.mousePresent && input.GetMouseButtonUp(0) && input.touchCount == 0)
             {
                 if (eventData.clickCount == 2)
                 {
