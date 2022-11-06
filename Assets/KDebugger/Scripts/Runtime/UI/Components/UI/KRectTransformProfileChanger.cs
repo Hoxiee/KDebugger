@@ -1,35 +1,30 @@
 ﻿using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace KDebugger.UI.Components.UI
 {
     [ExecuteInEditMode]
     [DisallowMultipleComponent]
-    [AddComponentMenu("KDebugger/UI/K RectTransform Profiles")]
-    public sealed class KRectTransformProfiles : MonoBehaviour
+    [AddComponentMenu("KDebugger/UI/K RectTransform Profile Changer")]
+    public sealed class KRectTransformProfileChanger : MonoBehaviour
     {
-        [NaughtyAttributes.Dropdown("GetProfileIds")]
         [SerializeField] private byte _currentProfileId;
         [Space]
-        #if UNITY_2019
-        [NaughtyAttributes.ReorderableList]
-        #endif
-        [SerializeField] private RectTransformProfile[] _profiles = new RectTransformProfile[0];
+        [SerializeField] private RectTransformProfile[] _profiles = Array.Empty<RectTransformProfile>();
 
         public void UseProfile(byte profileId)
         {
             if (profileId >= _profiles.Length) return;
             if (profileId == _currentProfileId) return;
 
-            UpdateProfile(_profiles[profileId]);
+            UpdateProfile(profileId);
 
             _currentProfileId = profileId;
         }
 
-        private void UpdateProfile(RectTransformProfile profile)
+        private void UpdateProfile(int id)
         {
-            foreach (var entry in profile.Entries)
+            foreach (var entry in _profiles[id].Entries)
             {
                 foreach (var target in entry.Targets)
                 {
@@ -44,43 +39,26 @@ namespace KDebugger.UI.Components.UI
         }
 
 #if UNITY_EDITOR
-        private List<byte> GetProfileIds
-        {
-            get
-            {
-                if (_profiles.Length == 0) return new List<byte> {0};
-                
-                var list = new List<byte>();
-
-                for (byte i = 0; i < _profiles.Length; i++)
-                {
-                    list.Add(i);
-                }
-
-                return list;
-            }
-        }
-
         private void Update()
         {
             if (_profiles.Length == 0) return;
             if (_currentProfileId >= _profiles.Length) return;
 
-            UpdateProfile(_profiles[_currentProfileId]);
+            UpdateProfile(_currentProfileId);
         }
 #endif
 
         [Serializable]
         public sealed class RectTransformProfile
         {
-            [SerializeField] private ProfileEntry[] _entries = new ProfileEntry[0];
+            [SerializeField] private ProfileEntry[] _entries = Array.Empty<ProfileEntry>();
 
             public ProfileEntry[] Entries => _entries;
 
             [Serializable]
             public sealed class ProfileEntry
             {
-                [SerializeField] private RectTransform[] _targets = new RectTransform[0];
+                [SerializeField] private RectTransform[] _targets = Array.Empty<RectTransform>();
                 [Space]
                 [SerializeField] private Vector2 _anchorMin = NegativeVector2;
                 [SerializeField] private Vector2 _anchorMax = NegativeVector2;

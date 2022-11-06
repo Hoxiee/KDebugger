@@ -22,9 +22,6 @@ namespace KDebugger
         [SerializeField] private bool _autoGenEventSystem = true;
         [SerializeField] private bool _enableExamples;
         [Space]
-        #if UNITY_2019
-        [NaughtyAttributes.ReorderableList]
-        #endif
         [SerializeField] private KTab[] _enabledTabs = new KTab[0];
         [Space]
         [SerializeField] private ExtraSettings _extra = new ExtraSettings();
@@ -86,7 +83,7 @@ namespace KDebugger
                 [SerializeField] private float _updateRate = 0.25f;
                 [Space]
                 [SerializeField] private InfoBarElements _elements = new InfoBarElements();
-                
+
                 public bool Enabled => _enabled;
                 public float UpdateRate => _updateRate;
                 public InfoBarElements Elements => _elements;

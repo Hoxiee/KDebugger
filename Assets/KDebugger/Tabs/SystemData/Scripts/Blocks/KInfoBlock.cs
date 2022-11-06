@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using KDebugger.Utility.Extensions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -89,25 +90,18 @@ namespace KDebugger.Tabs.SystemData.Blocks
         public void OnSubmit(BaseEventData eventData)
         {
             Toggle();
-
-            if (EventSystem.current == null) return;
-
-            EventSystem.current.SetSelectedGameObject(null);
-            _selectable.Select();
         }
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            var input = eventData.currentInputModule.input;
-
-            if (input.mousePresent && input.GetMouseButtonUp(0) && input.touchCount == 0)
+            if (eventData.IsMouseClick(0))
             {
                 if (eventData.clickCount == 2)
                 {
                     Toggle();
                 }
             }
-            else if (input.touchSupported && input.touchCount == 1)
+            else if (eventData.IsTouch(1))
             {
                 Toggle();
             }
@@ -199,8 +193,13 @@ namespace KDebugger.Tabs.SystemData.Blocks
 
             return sb.ToString();
         }
-        
-        private void Toggle() => _toggle.isOn = !_toggle.isOn;
+
+        private void Toggle()
+        {
+            _toggle.isOn = !_toggle.isOn;
+            
+            _selectable.Reselect();
+        }
 
         private void OnPin(bool pinned)
         {

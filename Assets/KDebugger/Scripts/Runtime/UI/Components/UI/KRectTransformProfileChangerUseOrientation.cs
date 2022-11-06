@@ -5,7 +5,7 @@ namespace KDebugger.UI.Components.UI
 {
     [ExecuteInEditMode]
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(KRectTransformProfiles))]
+    [RequireComponent(typeof(KRectTransformProfileChanger))]
     [AddComponentMenu("KDebugger/UI/K RectTransform Profile Changer (Use orientation)")]
     public sealed class KRectTransformProfileChangerUseOrientation : MonoBehaviour
     {
@@ -22,10 +22,10 @@ namespace KDebugger.UI.Components.UI
             }
         }
 
-        private KRectTransformProfiles _rectTransformProfiles;
-        private KRectTransformProfiles RectTransformProfiles => _rectTransformProfiles
-            ? _rectTransformProfiles
-            : _rectTransformProfiles = GetComponent<KRectTransformProfiles>();
+        private KRectTransformProfileChanger _rectTransformProfileChanger;
+        private KRectTransformProfileChanger RectTransformProfileChanger => _rectTransformProfileChanger
+            ? _rectTransformProfileChanger
+            : _rectTransformProfileChanger = GetComponent<KRectTransformProfileChanger>();
 
         private void OnRectTransformDimensionsChange()
         {
@@ -36,13 +36,13 @@ namespace KDebugger.UI.Components.UI
         {
             if (_invert)
             {
-                RectTransformProfiles.UseProfile(KScreenUtility.IsLandscape()
+                RectTransformProfileChanger.UseProfile(KScreenUtility.IsLandscape()
                     ? (byte) 1
                     : (byte) 0);
             }
             else
             {
-                RectTransformProfiles.UseProfile(KScreenUtility.IsLandscape()
+                RectTransformProfileChanger.UseProfile(KScreenUtility.IsLandscape()
                     ? (byte) 0
                     : (byte) 1);
             }
