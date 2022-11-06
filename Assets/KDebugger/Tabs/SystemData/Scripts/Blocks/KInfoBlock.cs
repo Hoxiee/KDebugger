@@ -85,12 +85,15 @@ namespace KDebugger.Tabs.SystemData.Blocks
         {
             _selectable.targetGraphic = _toggle.targetGraphic;
         }
-        
+
         public void OnSubmit(BaseEventData eventData)
         {
             Toggle();
+            
+            EventSystem.current.SetSelectedGameObject(null);
+            _selectable.Select();
         }
-        
+
         public void OnPointerClick(PointerEventData eventData)
         {
             var input = eventData.currentInputModule.input;
