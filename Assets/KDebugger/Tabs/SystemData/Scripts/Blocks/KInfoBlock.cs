@@ -89,7 +89,9 @@ namespace KDebugger.Tabs.SystemData.Blocks
         public void OnSubmit(BaseEventData eventData)
         {
             Toggle();
-            
+
+            if (EventSystem.current == null) return;
+
             EventSystem.current.SetSelectedGameObject(null);
             _selectable.Select();
         }
