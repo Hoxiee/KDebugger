@@ -88,7 +88,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _id: kdebugger.bug_reports
-  _sortIndex: 1
+  _sortIndex: 2
   _title: But Reports
   _icon: {fileID: 21300000, guid: fdffceda70e0bc74cbc9cbd02f0966b5, type: 3}
 --- !u!114 &-1047951805881880171

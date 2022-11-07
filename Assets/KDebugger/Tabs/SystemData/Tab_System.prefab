@@ -249,7 +249,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _id: kdebugger.system
-  _sortIndex: 2
+  _sortIndex: 1
   _title: System
   _icon: {fileID: 21300000, guid: b4569e6acb8b53d48a6ac7b9f53912f2, type: 3}
 --- !u!114 &6778357329810604026
