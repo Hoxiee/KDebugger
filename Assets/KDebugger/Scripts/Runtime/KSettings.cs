@@ -195,7 +195,7 @@ namespace KDebugger
                 public bool Ctrl => _ctrl;
                 public bool Shift => _shift;
                 public KeyCode Key => _key;
-                
+
 #if ENABLE_INPUT_SYSTEM
                 private Key _newInputSystemKey; 
                 public Key NewInputSystemKey

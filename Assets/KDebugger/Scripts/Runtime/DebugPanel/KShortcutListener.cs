@@ -11,11 +11,11 @@ namespace KDebugger.DebugPanel
 {
     public sealed class KShortcutListener : MonoBehaviour
     {
-        private KSettings.ShortcutSettings.KeyboardShortcut[] _openTabShortcuts;
-        
+        private KSettings.ShortcutSettings.KeyboardShortcut[] _shortcuts;
+
         private void Awake()
         {
-            _openTabShortcuts = KSettings.Instance.Shortcuts.TabOpenShortcuts;
+            _shortcuts = KSettings.Instance.Shortcuts.TabOpenShortcuts;
         }
 
         private void Update()
@@ -42,6 +42,7 @@ namespace KDebugger.DebugPanel
 #endif
         }
 
+#if ENABLE_INPUT_SYSTEM
         private void UpdateNewInputSystem()
         {
             var keyboard = Keyboard.current;
@@ -55,10 +56,12 @@ namespace KDebugger.DebugPanel
             var ctrl = keyboard.leftCtrlKey.isPressed || keyboard.rightCtrlKey.isPressed;
             var shift = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
             
-            HandleReleasedShortcut(_openTabShortcuts, alt, ctrl, shift, shortcut => 
+            HandleReleasedShortcut(_shortcuts, alt, ctrl, shift, shortcut => 
                 Keyboard.current[shortcut.NewInputSystemKey].wasPressedThisFrame);
         }
+#endif
 
+#if ENABLE_LEGACY_INPUT_MANAGER
         private void UpdateLegacyInputSystem()
         {
             if (KSettings.Instance.Shortcuts.CloseOnEscape && Input.GetKeyDown(KeyCode.Escape) && KDebug.DebugPanel.IsVisible)
@@ -70,9 +73,10 @@ namespace KDebugger.DebugPanel
             var ctrl = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
             var shift = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
             
-            HandleReleasedShortcut(_openTabShortcuts, alt, ctrl, shift, shortcut => 
+            HandleReleasedShortcut(_shortcuts, alt, ctrl, shift, shortcut => 
                 Input.GetKeyDown(shortcut.Key));
         }
+#endif
 
         private void HandleReleasedShortcut(IEnumerable<KSettings.ShortcutSettings.KeyboardShortcut> shortcuts, 
             bool alt, bool ctrl, bool shift, Func<KSettings.ShortcutSettings.KeyboardShortcut, bool> key)
@@ -90,48 +94,6 @@ namespace KDebugger.DebugPanel
                 break;
             }
         }
-
-//         private void UpdateInputSystem()
-//         {
-// #if ENABLE_INPUT_SYSTEM
-//             var keyboard = Keyboard.current;
-//             
-//             if (KSettings.Instance.Shortcuts.CloseOnEscape && Keyboard.current.escapeKey.isPressed && KDebug.DebugPanel.IsVisible)
-//             {
-//                 KDebug.DebugPanel.Hide();
-//             }
-//             
-//             var alt = keyboard.leftAltKey.isPressed || keyboard.rightAltKey.isPressed;
-//             var ctrl = keyboard.leftCtrlKey.isPressed || keyboard.rightCtrlKey.isPressed;
-//             var shift = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
-// #elif ENABLE_LEGACY_INPUT_MANAGER
-//             if (KSettings.Instance.Shortcuts.CloseOnEscape && Input.GetKeyDown(KeyCode.Escape) && KDebug.DebugPanel.IsVisible)
-//             {
-//                 KDebug.DebugPanel.Hide();
-//             }
-//             
-//             var alt = Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt);
-//             var ctrl = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
-//             var shift = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
-// #endif
-//             
-//             foreach (var shortcut in KSettings.Instance.Shortcuts.TabOpenShortcuts)
-//             {
-//                 if ((shortcut.Alt && !alt) || (!shortcut.Alt && alt)) continue;
-//                 if ((shortcut.Ctrl && !ctrl) || (!shortcut.Ctrl && ctrl)) continue;
-//                 if ((shortcut.Shift && !shift) || (!shortcut.Shift && shift)) continue;
-//                 
-// #if ENABLE_INPUT_SYSTEM
-//                 if (!keyboard[shortcut.Key].wasPressedThisFrame) continue;
-// #elif ENABLE_LEGACY_INPUT_MANAGER
-//                 if (!Input.GetKeyDown(shortcut.Key)) continue;
-// #endif
-//                 
-//                 ExecuteTabOpenShortcut(shortcut);
-//                 
-//                 break;
-//             }
-//         }
 
         private void ExecuteTabOpenShortcut(KSettings.ShortcutSettings.KeyboardShortcut shortcut)
         {
