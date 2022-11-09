@@ -4,6 +4,11 @@ using KDebugger.DebugPanel.TabSystem.Tab;
 using KDebugger.DebugPanel.UI.Panel;
 using UnityEngine;
 
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
+#endif
+
 namespace KDebugger
 {
     [CreateAssetMenu(menuName = "KDebugger/K Settings", fileName = "Settings", order = 51)]
@@ -13,31 +18,32 @@ namespace KDebugger
         public static KSettings Instance => _instance 
             ? _instance 
             : _instance = GetOrCreateInstance();
-
+        
         [Header("General")]
         [SerializeField] private bool _useThisSettingsProfile;
         [SerializeField] private bool _autoInitialize = true;
-
-        [Header("Additionally")]
-        [SerializeField] private bool _autoGenEventSystem = true;
+        
+        [Header("Extra")]
         [SerializeField] private bool _enableExamples;
         [Space]
-        [SerializeField] private KTab[] _enabledTabs = new KTab[0];
+        [SerializeField] private KTab[] _enabledTabs = Array.Empty<KTab>();
         [Space]
         [SerializeField] private ExtraSettings _extra = new ExtraSettings();
         [Space]
+        [SerializeField] private ShortcutSettings _shortcuts = new ShortcutSettings();
+        [Space]
         [SerializeField] private UISettings _ui = new UISettings();
-
+        
         public bool UseThisSettingsProfile => _useThisSettingsProfile;
         public bool AutoInitialize => _autoInitialize;
-
-        public bool AutoGenEventSystem => _autoGenEventSystem;
+        
         public bool EnableExamples => _enableExamples;
-
+        
         public IEnumerable<KTab> EnabledTabs => _enabledTabs;
         public ExtraSettings Extra => _extra;
+        public ShortcutSettings Shortcuts => _shortcuts;
         public UISettings UI => _ui;
-
+        
         private static KSettings GetOrCreateInstance()
         {
             var instance = Resources.Load<KSettings>(KDebugConst.SettingsPath);
@@ -62,22 +68,40 @@ namespace KDebugger
         [Serializable]
         public class UISettings
         {
-            [SerializeField] private bool _showVersion = true;
+            [Header("General")]
+            [SerializeField] private bool _autoShowCursor = true;
+            [SerializeField] private bool _autoGenEventSystem = true;
+            [SerializeField] private InputSystemType _generatedInputSystemType =
+#if ENABLE_INPUT_SYSTEM
+                InputSystemType.NewInputSystem;
+#else
+                InputSystemType.LegacyInputSystem;
+#endif
+            
+            [Header("Config")]
             [SerializeField] private float _scrollSensitivity = 15;
+            
+            [Header("Extra")]
+            [SerializeField] private bool _showVersion = true;
             [SerializeField] private bool _enableAnimations = true;
             [Space]
             [SerializeField] private InfoBarSettings _infoBar = new InfoBarSettings();
             [Space]
             [SerializeField] private OpenButtonSettings _openButton = new OpenButtonSettings();
 
-            public bool ShowVersion => _showVersion;
+            public bool AutoShowCursor => _autoShowCursor;
+            public bool AutoGenEventSystem => _autoGenEventSystem;
+            public InputSystemType GeneratedInputSystemType => _generatedInputSystemType;
+            
             public float ScrollSensitivity => _scrollSensitivity;
+            
+            public bool ShowVersion => _showVersion;
             public bool EnableAnimations => _enableAnimations;
             public InfoBarSettings InfoBar => _infoBar;
             public OpenButtonSettings OpenButton => _openButton;
 
             [Serializable]
-            public class InfoBarSettings
+            public sealed class InfoBarSettings
             {
                 [SerializeField] private bool _enabled = true;
                 [SerializeField] private float _updateRate = 0.25f;
@@ -100,8 +124,9 @@ namespace KDebugger
             }
 
             [Serializable]
-            public class OpenButtonSettings
+            public sealed class OpenButtonSettings
             {
+                [Header("General")]
                 [SerializeField] private bool _enable = true;
                 [SerializeField] private bool _autoEnableOnMobile = true;
                 [Space]
@@ -113,10 +138,11 @@ namespace KDebugger
                 [SerializeField, Range(0, 100)] private float _indent = 16f;
                 [SerializeField, Range(0, 1)] private float _alpha = 1f;
 
-                public bool AutoEnableOnMobile => _autoEnableOnMobile;
                 public bool Enable => _enable;
+                public bool AutoEnableOnMobile => _autoEnableOnMobile;
                 public bool Draggable => _draggable;
                 public bool Strict => _strict;
+                
                 public ButtonPosition Alignment => _alignment;
                 public float Indent => _indent;
                 public float Alpha => _alpha;
@@ -135,6 +161,71 @@ namespace KDebugger
                     BottomCenter,
                     BottomRight,
                 }
+            }
+            
+            public enum InputSystemType
+            {
+                NewInputSystem,
+                LegacyInputSystem
+            }
+        }
+
+        [Serializable]
+        public sealed class ShortcutSettings
+        {
+            [SerializeField] private bool _enable;
+            [SerializeField] private bool _closeOnEscape;
+            [SerializeField] private KeyboardShortcut[] _tabOpenShortcuts;
+            
+            public bool Enable => _enable;
+            public bool CloseOnEscape => _closeOnEscape;
+            public KeyboardShortcut[] TabOpenShortcuts => _tabOpenShortcuts;
+            
+            [Serializable]
+            public class KeyboardShortcut
+            {
+                [SerializeField] private string _action;
+                [SerializeField] private bool _alt;
+                [SerializeField] private bool _ctrl;
+                [SerializeField] private bool _shift;
+                [SerializeField] private KeyCode _key;
+
+                public string Action => _action;
+                public bool Alt => _alt;
+                public bool Ctrl => _ctrl;
+                public bool Shift => _shift;
+                public KeyCode Key => _key;
+                
+#if ENABLE_INPUT_SYSTEM
+                private Key _newInputSystemKey; 
+                public Key NewInputSystemKey
+                {
+                    get
+                    {
+                        if (_newInputSystemKey != UnityEngine.InputSystem.Key.None) return _newInputSystemKey;
+                        
+                        var keyControl = Keyboard.current[Key.ToString()] as KeyControl;
+                        
+                        if (keyControl == null)
+                        {
+                            _newInputSystemKey = UnityEngine.InputSystem.Key.None;
+                        }
+                        else
+                        {
+                            for (var i = 0; i < Keyboard.current.allKeys.Count; i++)
+                            {
+                                if (Keyboard.current.allKeys[i] != keyControl) continue;
+                                
+                                _newInputSystemKey = (Key) (i + 1);
+                                    
+                                break;
+                            }
+                        }
+
+                        return _newInputSystemKey;
+                    }
+                }
+#endif
             }
         }
     }

@@ -7,7 +7,7 @@ namespace KDebugger.DebugPanel.TabSystem.Tab
     public abstract class KTabBase : MonoBehaviour
     {
         [SerializeField] private string _id;
-        [SerializeField] private int _sortIndex = 0;
+        [SerializeField] private int _sortIndex;
         [Space]
         [SerializeField] private string _title = string.Empty;
 
@@ -34,10 +34,8 @@ namespace KDebugger.DebugPanel.TabSystem.Tab
             ? _tabControl
             : _tabControl = GetComponent<KTabControl>();
 
-        public T GetTabControl<T>() where T : KTabControl
-        {
-            return (T) TabControl;
-        }
+        internal abstract void Setup(KTabController tabController);
+        internal abstract void Uninstall();
 
         internal virtual void OnTabEnter()
         {
@@ -46,8 +44,5 @@ namespace KDebugger.DebugPanel.TabSystem.Tab
         internal virtual void OnTabExit()
         {
         }
-        
-        internal abstract void Setup(KTabController tabController);
-        internal abstract void Uninstall();
     }
 }

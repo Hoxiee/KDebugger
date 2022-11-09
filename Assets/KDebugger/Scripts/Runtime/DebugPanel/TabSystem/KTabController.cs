@@ -39,6 +39,30 @@ namespace KDebugger.DebugPanel.TabSystem
                 ShowTab(tabs.First(t => t.SortIndex == tabs.Min(kt => kt.SortIndex)));
             }
         }
+        
+        public bool HasTab<T>(string id) where T : KTabBase
+        {
+            return (bool) GetTab<T>(id);
+        }
+
+        public bool HasTab(string id)
+        {
+            return (bool) GetTab(id);
+        }
+        
+        public bool TryGetTab<T>(string id, out T tab) where T : KTabBase
+        {
+            tab = GetTab<T>(id);
+
+            return (bool) tab;
+        }
+        
+        public bool TryGetTab(string id, out KTabBase tab)
+        {
+            tab = GetTab(id);
+
+            return (bool) tab;
+        }
 
         public T GetTab<T>(string id) where T : KTabBase
         {
@@ -48,11 +72,6 @@ namespace KDebugger.DebugPanel.TabSystem
         public KTabBase GetTab(string id)
         {
             return Tabs.FirstOrDefault(t => string.Equals(t.Id, id, StringComparison.CurrentCultureIgnoreCase));
-        }
-
-        public bool HasTab(string id)
-        {
-            return GetTab(id);
         }
 
         public void AddTab(KTabBase tab, bool isPrefab = true)

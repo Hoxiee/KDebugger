@@ -24,9 +24,24 @@ MonoBehaviour:
   - {fileID: 5761112188074664618, guid: 6403a2c1497406d4698ef4f106c40077, type: 3}
   _extra:
     _fpsCounterPollingTime: 0.5
+  _shortcuts:
+    _enable: 1
+    _closeOnEscape: 1
+    _tabOpenShortcuts:
+    - _action: kdebugger.system
+      _alt: 0
+      _ctrl: 0
+      _shift: 0
+      _key: 41
+    - _action: kdebugger.console
+      _alt: 0
+      _ctrl: 1
+      _shift: 0
+      _key: 42
   _ui:
     _showVersion: 1
     _scrollSensitivity: 30
+    _autoShowCursor: 1
     _enableAnimations: 1
     _infoBar:
       _enabled: 1

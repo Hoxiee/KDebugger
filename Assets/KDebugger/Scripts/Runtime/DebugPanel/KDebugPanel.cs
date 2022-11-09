@@ -19,24 +19,28 @@ namespace KDebugger.DebugPanel
         [SerializeField] private RectTransform _blocker;
         [SerializeField] private Button _closeButton;
 
+        public bool IsVisible => _container.gameObject.activeSelf;
         public KTabController TabController => _tabController;
         public KPanelInfoBar InfoBar => _infoBar;
 
         public event Action DebugPanelOpen;
         public event Action DebugPanelClose;
+        
+        private bool? _cursorVisible;
+        private CursorLockMode? _cursorLockMode;
 
         private void Start()
         {
-            Close();
+            Hide();
         }
 
         private void Awake()
         {
-            _closeButton.onClick.AddListener(Close);
+            _closeButton.onClick.AddListener(Hide);
         }
 
-        public void Open() => SetVisibility(true);
-        public void Close() => SetVisibility(false);
+        public void Show() => SetVisibility(true);
+        public void Hide() => SetVisibility(false);
         public void Toggle() => SetVisibility(!_container.gameObject.activeSelf);
         
         public void SetVisibility(bool active)
@@ -46,10 +50,34 @@ namespace KDebugger.DebugPanel
 
             if (active)
             {
+                if (KSettings.Instance.UI.AutoShowCursor)
+                {
+                    _cursorVisible = Cursor.visible;
+                    _cursorLockMode = Cursor.lockState;
+
+                    Cursor.visible = true;
+                    Cursor.lockState = CursorLockMode.None;
+                }
+
                 DebugPanelOpen?.Invoke();
             }
             else
             {
+                if (KSettings.Instance.UI.AutoShowCursor)
+                {
+                    if (_cursorVisible.HasValue)
+                    {
+                        Cursor.visible = _cursorVisible.Value;
+                        _cursorVisible = null;
+                    }
+                    
+                    if (_cursorLockMode.HasValue)
+                    {
+                        Cursor.lockState = _cursorLockMode.Value;
+                        _cursorLockMode = null;
+                    }
+                }
+
                 DebugPanelClose?.Invoke();
             }
         }

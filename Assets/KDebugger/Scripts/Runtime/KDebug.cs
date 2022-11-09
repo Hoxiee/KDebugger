@@ -33,16 +33,40 @@ public static class KDebug
 
     public static bool HasTabControl<T>(string tabId) where T : KTabControl
     {
-        return GetTabControl<T>(tabId);
+        return (bool) GetTabControl<T>(tabId);
+    }
+    
+    public static bool HasTabControl(string tabId)
+    {
+        return (bool) GetTabControl(tabId);
+    }
+    
+    public static bool TryGetTabControl<T>(string tabId, out T tabControl) where T : KTabControl
+    {
+        tabControl = GetTabControl<T>(tabId);
+
+        return (bool) tabControl;
+    }
+    
+    public static bool TryGetTabControl(string tabId, out KTabControl tabControl)
+    {
+        tabControl = GetTabControl(tabId);
+
+        return (bool) tabControl;
     }
 
     public static T GetTabControl<T>(string tabId) where T : KTabControl
+    {
+        return (T)GetTabControl(tabId);
+    }
+
+    public static KTabControl GetTabControl(string tabId)
     {
         if (!DebugPanel) return null;
         
         var tab = DebugPanel.TabController.GetTab(tabId);
 
-        return tab ? tab.GetTabControl<T>() : null;
+        return tab ? tab.TabControl : null;
     }
 
     private static void Initialize_DebugPanel()
@@ -53,7 +77,7 @@ public static class KDebug
 
     private static void Initialize_EventSystem()
     {
-        if (!KSettings.Instance.AutoGenEventSystem) return;
+        if (!KSettings.Instance.UI.AutoGenEventSystem) return;
 
         KDebuggerUtility.EnsureEventSystem();
 

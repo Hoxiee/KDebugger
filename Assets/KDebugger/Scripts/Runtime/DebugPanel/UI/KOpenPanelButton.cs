@@ -87,7 +87,7 @@ namespace KDebugger.DebugPanel.UI
 
         private void Start()
         {
-            _button.onClick.AddListener(() => KDebug.DebugPanel.Open());
+            _button.onClick.AddListener(() => KDebug.DebugPanel.Show());
 
             KDebug.DebugPanel.DebugPanelOpen += OnOpenDebugPanel;
             KDebug.DebugPanel.DebugPanelClose += OnCloseDebugPanel;
