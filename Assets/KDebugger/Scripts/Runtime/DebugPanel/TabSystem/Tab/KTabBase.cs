@@ -16,7 +16,7 @@ namespace KDebugger.DebugPanel.TabSystem.Tab
             get => _id;
             protected set => _id = value.ToLower();
         }
-        
+
         public int SortIndex
         {
             get => _sortIndex;
