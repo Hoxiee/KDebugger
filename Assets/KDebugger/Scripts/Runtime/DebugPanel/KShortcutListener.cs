@@ -15,7 +15,7 @@ namespace KDebugger.DebugPanel
 
         private void Awake()
         {
-            _shortcuts = KSettings.Instance.Shortcuts.AllShortcuts;
+            _shortcuts = KDebug.Settings.Shortcuts.AllShortcuts;
         }
 
         private void Update()
@@ -26,7 +26,7 @@ namespace KDebugger.DebugPanel
         private void UpdateSuitableInputSystem()
         {
 #if ENABLE_INPUT_SYSTEM && ENABLE_LEGACY_INPUT_MANAGER
-            switch (KSettings.Instance.UI.GeneratedInputSystemType)
+            switch (KDebug.Settings.UI.GeneratedInputSystemType)
             {
                 case KSettings.UISettings.InputSystemType.NewInputSystem:
                     UpdateNewInputSystem();
@@ -47,7 +47,7 @@ namespace KDebugger.DebugPanel
         {
             var keyboard = Keyboard.current;
             
-            if (KSettings.Instance.Shortcuts.CloseOnEscape && Keyboard.current.escapeKey.isPressed && KDebug.DebugPanel.IsVisible)
+            if (KDebug.Settings.Shortcuts.CloseOnEscape && Keyboard.current.escapeKey.isPressed && KDebug.DebugPanel.IsVisible)
             {
                 KDebug.DebugPanel.Hide();
             }
@@ -64,7 +64,7 @@ namespace KDebugger.DebugPanel
 #if ENABLE_LEGACY_INPUT_MANAGER
         private void UpdateLegacyInputSystem()
         {
-            if (KSettings.Instance.Shortcuts.CloseOnEscape && Input.GetKeyDown(KeyCode.Escape) && KDebug.DebugPanel.IsVisible)
+            if (KDebug.Settings.Shortcuts.CloseOnEscape && Input.GetKeyDown(KeyCode.Escape) && KDebug.DebugPanel.IsVisible)
             {
                 KDebug.DebugPanel.Hide();
             }
@@ -97,7 +97,7 @@ namespace KDebugger.DebugPanel
 
         private void ExecuteShortcut(KSettings.ShortcutSettings.KeyboardShortcut shortcut)
         {
-            if (!KSettings.Instance.Shortcuts.AllShortcuts.Contains(shortcut)) return;
+            if (!KDebug.Settings.Shortcuts.AllShortcuts.Contains(shortcut)) return;
 
             switch (shortcut.ActionType)
             {

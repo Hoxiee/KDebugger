@@ -25,7 +25,7 @@ namespace KDebugger.Extra
             }
 
             _instance = this;
-            _pollingTime = KSettings.Instance.Extra.FpsCounterPollingTime;
+            _pollingTime = KDebug.Settings.Extra.FpsCounterPollingTime;
         }
 
         private void Update()

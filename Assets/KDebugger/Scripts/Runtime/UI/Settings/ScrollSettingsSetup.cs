@@ -20,7 +20,7 @@ namespace KDebugger.UI.Settings
         {
             var scrollRect = GetComponent<ScrollRect>();
 
-            scrollRect.scrollSensitivity = KSettings.Instance.UI.ScrollSensitivity;
+            scrollRect.scrollSensitivity = KDebug.Settings.UI.ScrollSensitivity;
 
             if (KDebuggerUtility.IsMobilePlatform())
             {

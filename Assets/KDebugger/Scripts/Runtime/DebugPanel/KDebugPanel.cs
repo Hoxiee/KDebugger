@@ -29,14 +29,16 @@ namespace KDebugger.DebugPanel
         private bool? _cursorVisible;
         private CursorLockMode? _cursorLockMode;
 
-        private void Start()
-        {
-            Hide();
-        }
-
         private void Awake()
         {
             _closeButton.onClick.AddListener(Hide);
+            
+            TabController.Setup(KDebug.Settings.EnabledTabs);
+        }
+
+        private void Start()
+        {
+            Hide();
         }
 
         public void Show() => SetVisibility(true);
@@ -50,7 +52,7 @@ namespace KDebugger.DebugPanel
 
             if (active)
             {
-                if (KSettings.Instance.UI.AutoShowCursor)
+                if (KDebug.Settings.UI.AutoShowCursor)
                 {
                     _cursorVisible = Cursor.visible;
                     _cursorLockMode = Cursor.lockState;
@@ -63,7 +65,7 @@ namespace KDebugger.DebugPanel
             }
             else
             {
-                if (KSettings.Instance.UI.AutoShowCursor)
+                if (KDebug.Settings.UI.AutoShowCursor)
                 {
                     if (_cursorVisible.HasValue)
                     {

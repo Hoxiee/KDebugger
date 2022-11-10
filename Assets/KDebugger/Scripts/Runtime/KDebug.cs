@@ -12,10 +12,16 @@ public static class KDebug
     public static KDebugPanelTabs Tabs { get; private set; } = new KDebugPanelTabs();
 
     public static bool Initialized { get; private set; }
-
+    
+    public static KSettings Settings { get; private set; }
     public static KCommandHolder Commands { get; private set; }
     public static KDebugPanel DebugPanel { get; private set; }
     public static Transform Container { get; private set; }
+
+    private static KInternalSettings _internalSettings;
+    private static KInternalSettings InternalSettings => _internalSettings
+        ? _internalSettings
+        : _internalSettings = Resources.Load<KInternalSettings>(KDebugConst.InternalSettingsPath);
 
     public static void Initialize()
     {
@@ -25,6 +31,7 @@ public static class KDebug
 
         Object.DontDestroyOnLoad(Container.gameObject);
 
+        Initialize_Settings();
         Initialize_Systems();
         Initialize_DebugPanel();
         Initialize_EventSystem();
@@ -33,9 +40,23 @@ public static class KDebug
         Initialized = true;
     }
 
+    private static void Initialize_Settings()
+    {
+        Settings = InternalSettings.CurrentSettings;
+    }
+
     private static void Initialize_Systems()
     {
         Commands = new KCommandHolder();
+    }
+
+    private static void Initialize_EventSystem()
+    {
+        if (!Settings.UI.AutoGenEventSystem) return;
+
+        KDebuggerUtility.EnsureEventSystem();
+
+        SceneManager.sceneLoaded += (_, _) => KDebuggerUtility.EnsureEventSystem();
     }
 
     private static void Initialize_DebugPanel()
@@ -48,18 +69,9 @@ public static class KDebug
         Commands.Add("DebugPanel.Toggle", DebugPanel.Toggle);
     }
 
-    private static void Initialize_EventSystem()
-    {
-        if (!KSettings.Instance.UI.AutoGenEventSystem) return;
-
-        KDebuggerUtility.EnsureEventSystem();
-
-        SceneManager.sceneLoaded += (_, _) => KDebuggerUtility.EnsureEventSystem();
-    }
-
     private static void Initialize_Examples()
     {
-        if (!KSettings.Instance.EnableExamples) return;
+        if (!Settings.EnableExamples) return;
         
         var examplesContainer = new GameObject("Examples");
         examplesContainer.transform.SetParent(Container);
@@ -72,15 +84,15 @@ public static class KDebug
 
                 var example = (KExample) examplesContainer.AddComponent(type);
 
-                try
-                {
+                // try
+                // {
                     example.Initialize();
-                }
-                catch (Exception e)
-                {
-                    Object.Destroy(example);
-                    Debug.LogError($"[KDebugger][Examples] Cannot create {example.name} example\n{e.Message}\n({e.Source})");
-                }
+                // }
+                // catch (Exception e)
+                // {
+                    // Object.Destroy(example);
+                    // Debug.LogError($"[KDebugger][Examples] Cannot create {example.name} example\n{e.Message}\n({e.Source})");
+                // }
             }
         }
     }
@@ -88,7 +100,7 @@ public static class KDebug
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void AutoInitializeDebugPanel()
     {
-        if (KSettings.Instance.AutoInitialize)
+        if (InternalSettings.AutoInitialize)
         {
             Initialize();
         }

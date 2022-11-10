@@ -22,29 +22,29 @@ namespace KDebugger.DebugPanel.UI
         {
             if (Application.isMobilePlatform)
             {
-                _container.gameObject.SetActive(KSettings.Instance.UI.OpenButton.AutoEnableOnMobile || 
-                                                KSettings.Instance.UI.OpenButton.Enable);
+                _container.gameObject.SetActive(
+                    KDebug.Settings.UI.OpenButton.AutoEnableOnMobile || KDebug.Settings.UI.OpenButton.Enable);
             }
             else
             {
-                _container.gameObject.SetActive(KSettings.Instance.UI.OpenButton.Enable);
+                _container.gameObject.SetActive(KDebug.Settings.UI.OpenButton.Enable);
                 
-                if (!KSettings.Instance.UI.OpenButton.Enable) return;
+                if (!KDebug.Settings.UI.OpenButton.Enable) return;
             }
 
-            _canvasGroup.alpha = KSettings.Instance.UI.OpenButton.Alpha;
-            _draggable.Interactable = KSettings.Instance.UI.OpenButton.Draggable;
-            _draggable.Restriction = KSettings.Instance.UI.OpenButton.Strict
+            _canvasGroup.alpha = KDebug.Settings.UI.OpenButton.Alpha;
+            _draggable.Interactable = KDebug.Settings.UI.OpenButton.Draggable;
+            _draggable.Restriction = KDebug.Settings.UI.OpenButton.Strict
                 ? KDraggable.DraggableRestriction.Strict
                 : KDraggable.DraggableRestriction.None;
 
             RectTransform.offsetMin = 
-                new Vector2(KSettings.Instance.UI.OpenButton.Indent, KSettings.Instance.UI.OpenButton.Indent);
+                new Vector2(KDebug.Settings.UI.OpenButton.Indent, KDebug.Settings.UI.OpenButton.Indent);
             RectTransform.offsetMax =
-                new Vector2(-KSettings.Instance.UI.OpenButton.Indent, -KSettings.Instance.UI.OpenButton.Indent);
+                new Vector2(-KDebug.Settings.UI.OpenButton.Indent, -KDebug.Settings.UI.OpenButton.Indent);
 
             var half = new Vector2(_container.sizeDelta.x, _container.sizeDelta.y) / 2;
-            switch (KSettings.Instance.UI.OpenButton.Alignment)
+            switch (KDebug.Settings.UI.OpenButton.Alignment)
             {
                 case KSettings.UISettings.OpenButtonSettings.ButtonPosition.TopLeft:
                     _container.SetAnchor(AnchorPresets.TopLeft);
@@ -89,12 +89,16 @@ namespace KDebugger.DebugPanel.UI
         {
             _button.onClick.AddListener(() => KDebug.DebugPanel.Show());
 
+            if (!KDebug.Settings.UI.OpenButton.Enable) return;
+            
             KDebug.DebugPanel.DebugPanelOpen += OnOpenDebugPanel;
             KDebug.DebugPanel.DebugPanelClose += OnCloseDebugPanel;
         }
 
         private void OnDestroy()
         {
+            if (!KDebug.Settings.UI.OpenButton.Enable) return;
+            
             KDebug.DebugPanel.DebugPanelOpen -= OnOpenDebugPanel;
             KDebug.DebugPanel.DebugPanelClose -= OnCloseDebugPanel;
         }

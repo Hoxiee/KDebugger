@@ -26,10 +26,15 @@ namespace KDebugger.Systems.TabSystem
 
         private void Awake()
         {
-            foreach (var tab in KSettings.Instance.EnabledTabs)
+            // Setup(KDebug.Settings.EnabledTabs);
+        }
+
+        public void Setup(IEnumerable<KTab> enabledTabs)
+        {
+            foreach (var tab in enabledTabs)
             {
                 if (tab == null) continue;
-                
+
                 AddTab(tab);
             }
 

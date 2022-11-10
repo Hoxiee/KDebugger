@@ -28,14 +28,14 @@ namespace KDebugger.DebugPanel.UI.Panel
 
         private void OnEnable()
         {
-            if (!KSettings.Instance.UI.InfoBar.Enabled) return;
+            if (!KDebug.Settings.UI.InfoBar.Enabled) return;
             
-            InvokeRepeating(nameof(Refresh), 0, KSettings.Instance.UI.InfoBar.UpdateRate);
+            InvokeRepeating(nameof(Refresh), 0, KDebug.Settings.UI.InfoBar.UpdateRate);
         }
 
         private void OnDisable()
         {
-            if (!KSettings.Instance.UI.InfoBar.Enabled) return;
+            if (!KDebug.Settings.UI.InfoBar.Enabled) return;
             
             CancelInvoke(nameof(Refresh));
         }
@@ -66,17 +66,17 @@ namespace KDebugger.DebugPanel.UI.Panel
                 }
             }
 
-            if (KSettings.Instance.UI.InfoBar.Elements.Date)
+            if (KDebug.Settings.UI.InfoBar.Elements.Date)
             {
                 infoString.Append($"{GetDateString()}  ");
             }
 
-            if (KSettings.Instance.UI.InfoBar.Elements.Time)
+            if (KDebug.Settings.UI.InfoBar.Elements.Time)
             {
                 infoString.Append($"{GetTimeString()}  ");
             }
 
-            if (KSettings.Instance.UI.InfoBar.Elements.Battery && SystemInfo.batteryStatus != BatteryStatus.Unknown)
+            if (KDebug.Settings.UI.InfoBar.Elements.Battery && SystemInfo.batteryStatus != BatteryStatus.Unknown)
             {
                 infoString.Append(GetBatteryString());
             }
@@ -88,14 +88,14 @@ namespace KDebugger.DebugPanel.UI.Panel
 
         private void AddDefaultElements()
         {
-            if (KSettings.Instance.UI.InfoBar.Elements.Default == 0) return;
+            if (KDebug.Settings.UI.InfoBar.Elements.Default == 0) return;
 
-            if (KSettings.Instance.UI.InfoBar.Elements.Default.HasFlag(DefaultInfoBarElements.InGame))
+            if (KDebug.Settings.UI.InfoBar.Elements.Default.HasFlag(DefaultInfoBarElements.InGame))
             {
                 AddElement("IN GAME", () => $"{TimeSpan.FromSeconds(Time.realtimeSinceStartup).ToString("hh':'mm':'ss")}");
             }
             
-            if (KSettings.Instance.UI.InfoBar.Elements.Default.HasFlag(DefaultInfoBarElements.Memory))
+            if (KDebug.Settings.UI.InfoBar.Elements.Default.HasFlag(DefaultInfoBarElements.Memory))
             {
                 AddElement("MEMORY", () => $"{(Profiler.GetTotalAllocatedMemoryLong() / 1048576D).ToString("0.00")} MB");
             }

@@ -17,7 +17,7 @@ namespace KDebugger.Utility
 
         internal static void EnsureEventSystem()
         {
-            if (!KSettings.Instance.UI.AutoGenEventSystem) return;
+            if (!KDebug.Settings.UI.AutoGenEventSystem) return;
             if (EventSystem.current) return;
 
             var eventSystem = Object.FindObjectOfType<EventSystem>();
@@ -37,7 +37,7 @@ namespace KDebugger.Utility
         private static void AddSuitableInputModule(EventSystem eventSystem)
         {
 #if ENABLE_INPUT_SYSTEM && ENABLE_LEGACY_INPUT_MANAGER
-            switch (KSettings.Instance.UI.GeneratedInputSystemType)
+            switch (KDebug.Settings.UI.GeneratedInputSystemType)
             {
                 case KSettings.UISettings.InputSystemType.NewInputSystem:
                     AddNewInputModule(eventSystem);

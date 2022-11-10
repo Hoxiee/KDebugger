@@ -14,15 +14,6 @@ namespace KDebugger
     [CreateAssetMenu(menuName = "KDebugger/K Settings", fileName = "Settings", order = 51)]
     public sealed class KSettings : ScriptableObject
     {
-        private static KSettings _instance;
-        public static KSettings Instance => _instance 
-            ? _instance 
-            : _instance = GetOrCreateInstance();
-        
-        [Header("General")]
-        [SerializeField] private bool _useThisSettingsProfile;
-        [SerializeField] private bool _autoInitialize = true;
-        
         [Header("Extra")]
         [SerializeField] private bool _enableExamples;
         [Space]
@@ -33,10 +24,7 @@ namespace KDebugger
         [SerializeField] private ShortcutSettings _shortcuts = new ShortcutSettings();
         [Space]
         [SerializeField] private UISettings _ui = new UISettings();
-        
-        public bool UseThisSettingsProfile => _useThisSettingsProfile;
-        public bool AutoInitialize => _autoInitialize;
-        
+
         public bool EnableExamples => _enableExamples;
         
         public IEnumerable<KTab> EnabledTabs => _enabledTabs;
@@ -44,19 +32,6 @@ namespace KDebugger
         public ShortcutSettings Shortcuts => _shortcuts;
         public UISettings UI => _ui;
         
-        private static KSettings GetOrCreateInstance()
-        {
-            var instance = Resources.Load<KSettings>(KDebugConst.SettingsPath);
-
-            if (!instance)
-            {
-                instance = CreateInstance<KSettings>();
-                instance.name = "Default Settings";
-            }
-
-            return instance;
-        }
-
         [Serializable]
         public class ExtraSettings
         {
@@ -64,7 +39,7 @@ namespace KDebugger
 
             public float FpsCounterPollingTime => _fpsCounterPollingTime;
         }
-
+        
         [Serializable]
         public class UISettings
         {
