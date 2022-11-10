@@ -6,9 +6,9 @@ namespace KDebugger
     {
         #region General
 
-        internal const string InternalSettingsPath = "KDebugger/Internal/InternalDebugSettings";
-        internal const string DebugPanelPath = "KDebugger/DebugPanel";
-        internal const string TabButtonPath = "KDebugger/TabButton";
+        internal const string InternalSettingsPath = "KDebugger/Internal/InternalSettings";
+        internal const string DebugPanelPath = "KDebugger/Internal/Panel/DebugPanel";
+        internal const string TabButtonPath = "KDebugger/Internal/Panel/TabButton";
 
         internal const string InfoBarLabelColor = "#9A9A9A";
 

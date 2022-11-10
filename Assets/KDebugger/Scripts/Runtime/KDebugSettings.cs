@@ -2,8 +2,8 @@
 
 namespace KDebugger
 {
-    [CreateAssetMenu(menuName = "KDebugger/Internal/Internal Debug Settings")]
-    public sealed class KInternalSettings : ScriptableObject
+    [CreateAssetMenu(menuName = "KDebugger/Internal/Internal Settings")]
+    public sealed class KDebugSettings : ScriptableObject
     {
         [Header("Config")]
         [SerializeField] private bool _autoInitialize = true;
@@ -12,7 +12,7 @@ namespace KDebugger
         [SerializeField] private KSettings _currentSettings;
 
         public bool AutoInitialize => _autoInitialize;
-        
+
         public KSettings CurrentSettings => _currentSettings;
     }
 }

@@ -11,12 +11,13 @@ using UnityEngine.InputSystem.Controls;
 
 namespace KDebugger
 {
-    [CreateAssetMenu(menuName = "KDebugger/K Settings", fileName = "Settings", order = 51)]
+    [CreateAssetMenu(menuName = "KDebugger/Settings Profile", fileName = "New Settings", order = 51)]
     public sealed class KSettings : ScriptableObject
     {
         [Header("Extra")]
         [SerializeField] private bool _enableExamples;
-        [Space]
+        
+        [Header("Categories")]
         [SerializeField] private KTab[] _enabledTabs = Array.Empty<KTab>();
         [Space]
         [SerializeField] private ExtraSettings _extra = new ExtraSettings();

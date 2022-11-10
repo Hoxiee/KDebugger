@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3d56a19f68e84e46a30f16d68b826531, type: 3}
-  m_Name: InternalDebugSettings
+  m_Name: InternalSettings
   m_EditorClassIdentifier: 
   _autoInitialize: 1
   _currentSettings: {fileID: 11400000, guid: 32f5e9cd8fe97a241b2547d2e1b49bd2, type: 2}
