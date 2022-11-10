@@ -13,26 +13,26 @@ namespace KDebugger.Editor
         private static IEnumerable<string> ResourcesDisabledDirectories => 
             Directory.GetDirectories(RootPath, "Resources_DISABLED~", SearchOption.AllDirectories);
 
-        [MenuItem("KDebugger/Test Enable Resources")]
         private static void EnableResources()
         {
             foreach (var resource in ResourcesDisabledDirectories)
             {
                 var fullPathToResource = Path.GetFullPath(resource);
-
+                
                 AssetDatabase.MoveAsset($"{fullPathToResource}", fullPathToResource);
                 
                 Debug.Log("<color=green>" + Path.GetFullPath(resource) + "</color>");
+                
                 AssetDatabase.RenameAsset(resource, "Resources");
             }
         }
 
-        [MenuItem("KDebugger/Test Disable Resources")]
         private static void DisableResources()
         {
             foreach (var resource in ResourcesEnableDirectories)
             {
                 Debug.Log("<color=red>" + Path.GetFullPath(resource) + "</color>");
+                
                 AssetDatabase.RenameAsset(resource, "Resources_DISABLED~");
             }
         }
