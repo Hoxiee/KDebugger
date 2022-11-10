@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using UnityEngine.EventSystems;
 using Object = UnityEngine.Object;
 
@@ -44,6 +45,8 @@ namespace KDebugger.Utility
                 case KSettings.UISettings.InputSystemType.LegacyInputSystem:
                     AddLegacyInputModule(eventSystem);
                     break;
+                default:
+                    throw new ArgumentOutOfRangeException();
             }
 #elif ENABLE_INPUT_SYSTEM
             AddNewInputModule(eventSystem);
