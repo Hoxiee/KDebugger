@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using KDebugger.DebugPanel.TabSystem;
+using KDebugger.Systems.TabSystem;
 using KDebugger.Tabs.SystemData;
 using KDebugger.Tabs.SystemData.Blocks;
 using KDebugger.Tabs.SystemData.DefaultBlocks;
@@ -229,6 +229,6 @@ public static partial class KDebugTabExtension
 {
     public static KTabSystemControl GetSystem(this KDebug.KDebugPanelTabs _)
     {
-        return KDebug.GetTabControl<KTabSystemControl>(KTabSystemControl.TabId);
+        return KDebug.DebugPanel.TabController.GetTabControl<KTabSystemControl>(KTabSystemControl.TabId);
     }
 }

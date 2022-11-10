@@ -1,6 +1,6 @@
 ﻿using UnityEngine.UI;
 
-namespace KDebugger.DebugPanel.TabSystem.Tab
+namespace KDebugger.Systems.TabSystem.Tab
 {
     public sealed class KTabExtra : KTabBase
     {

@@ -1,5 +1,5 @@
 ﻿using System;
-using KDebugger.DebugPanel.TabSystem;
+using KDebugger.Systems.TabSystem;
 using KDebugger.Tabs.Console;
 using UnityEngine;
 
@@ -75,6 +75,6 @@ public static partial class KDebugTabExtension
 {
     public static KTabConsoleControl GetConsole(this KDebug.KDebugPanelTabs _)
     {
-        return KDebug.GetTabControl<KTabConsoleControl>(KTabConsoleControl.TabId);
+        return KDebug.DebugPanel.TabController.GetTabControl<KTabConsoleControl>(KTabConsoleControl.TabId);
     }
 }

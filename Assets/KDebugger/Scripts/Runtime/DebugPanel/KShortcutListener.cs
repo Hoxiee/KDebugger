@@ -15,7 +15,7 @@ namespace KDebugger.DebugPanel
 
         private void Awake()
         {
-            _shortcuts = KSettings.Instance.Shortcuts.TabOpenShortcuts;
+            _shortcuts = KSettings.Instance.Shortcuts.AllShortcuts;
         }
 
         private void Update()
@@ -89,34 +89,49 @@ namespace KDebugger.DebugPanel
                 
                 if (!key.Invoke(shortcut)) continue;
                 
-                ExecuteTabOpenShortcut(shortcut);
+                ExecuteShortcut(shortcut);
                 
                 break;
             }
         }
 
-        private void ExecuteTabOpenShortcut(KSettings.ShortcutSettings.KeyboardShortcut shortcut)
+        private void ExecuteShortcut(KSettings.ShortcutSettings.KeyboardShortcut shortcut)
         {
-            if (!KSettings.Instance.Shortcuts.TabOpenShortcuts.Contains(shortcut)) return;
-            if (!KDebug.DebugPanel.TabController.TryGetTab(shortcut.Action, out var tab)) return;
-            
-            var activeTab = KDebug.DebugPanel.TabController.ActiveTab;
-            
-            if (KDebug.DebugPanel.IsVisible)
+            if (!KSettings.Instance.Shortcuts.AllShortcuts.Contains(shortcut)) return;
+
+            switch (shortcut.ActionType)
             {
-                if (activeTab && activeTab == tab)
+                case KSettings.ShortcutSettings.KeyboardShortcut.ShortcutActionType.Command:
                 {
-                    KDebug.DebugPanel.Hide();
+                    KDebug.Commands.TryExecute(shortcut.Action);
+                    
+                    return;
                 }
-                else
+                case KSettings.ShortcutSettings.KeyboardShortcut.ShortcutActionType.TabOpening:
                 {
-                    KDebug.DebugPanel.TabController.ShowTab(tab);
+                    if (!KDebug.DebugPanel.TabController.TryGetTab(shortcut.Action, out var tab)) return;
+            
+                    var activeTab = KDebug.DebugPanel.TabController.ActiveTab;
+            
+                    if (KDebug.DebugPanel.IsVisible)
+                    {
+                        if (activeTab && activeTab == tab)
+                        {
+                            KDebug.DebugPanel.Hide();
+                        }
+                        else
+                        {
+                            KDebug.DebugPanel.TabController.ShowTab(tab);
+                        }
+                    }
+                    else
+                    {
+                        KDebug.DebugPanel.TabController.ShowTab(tab);
+                        KDebug.DebugPanel.Show();
+                    }
+                    
+                    return;
                 }
-            }
-            else
-            {
-                KDebug.DebugPanel.TabController.ShowTab(tab);
-                KDebug.DebugPanel.Show();
             }
         }
     }

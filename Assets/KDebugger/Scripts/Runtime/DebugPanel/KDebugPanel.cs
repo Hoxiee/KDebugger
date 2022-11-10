@@ -1,6 +1,6 @@
 ﻿using System;
-using KDebugger.DebugPanel.TabSystem;
 using KDebugger.DebugPanel.UI.Panel;
+using KDebugger.Systems.TabSystem;
 using UnityEngine;
 using UnityEngine.UI;
 

@@ -1,5 +1,5 @@
 ﻿using System;
-using KDebugger.DebugPanel.TabSystem;
+using KDebugger.Systems.TabSystem;
 using UnityEngine;
 
 namespace KDebugger.Tabs.BugReports
@@ -25,7 +25,7 @@ namespace KDebugger.Tabs.BugReports
     {
         public static KTabBugReportsControl GetBugReports(this KDebug.KDebugPanelTabs _)
         {
-            return KDebug.GetTabControl<KTabBugReportsControl>(KTabBugReportsControl.TabId);
+            return KDebug.DebugPanel.TabController.GetTabControl<KTabBugReportsControl>(KTabBugReportsControl.TabId);
         }
     }
 }

@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _useThisSettingsProfile: 1
   _autoInitialize: 1
-  _autoGenEventSystem: 1
   _enableExamples: 1
   _enabledTabs:
   - {fileID: 3346168845650606461, guid: a154ae9b1bf2a024fbbe0c64ebfd3e44, type: 3}
@@ -30,18 +29,20 @@ MonoBehaviour:
     _tabOpenShortcuts:
     - _action: kdebugger.system
       _alt: 0
-      _ctrl: 0
-      _shift: 0
-      _key: 41
+      _ctrl: 1
+      _shift: 1
+      _key: 282
     - _action: kdebugger.console
       _alt: 0
       _ctrl: 1
-      _shift: 0
-      _key: 42
+      _shift: 1
+      _key: 283
   _ui:
-    _showVersion: 1
-    _scrollSensitivity: 30
     _autoShowCursor: 1
+    _autoGenEventSystem: 1
+    _generatedInputSystemType: 0
+    _scrollSensitivity: 30
+    _showVersion: 1
     _enableAnimations: 1
     _infoBar:
       _enabled: 1

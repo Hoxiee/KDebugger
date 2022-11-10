@@ -1,9 +1,9 @@
-using KDebugger.DebugPanel.TabSystem.Tab;
+using KDebugger.Systems.TabSystem.Tab;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace KDebugger.DebugPanel.TabSystem
+namespace KDebugger.Systems.TabSystem
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(RectTransform))]

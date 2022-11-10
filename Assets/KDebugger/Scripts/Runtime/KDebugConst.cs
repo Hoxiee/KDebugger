@@ -12,9 +12,7 @@ namespace KDebugger
 
         internal const string InfoBarLabelColor = "#9A9A9A";
 
-        public static readonly CultureInfo UsedCulture = CultureInfo.InvariantCulture;
-        
-        public static readonly NumberFormatInfo UsedNumberFormat = new NumberFormatInfo
+        public static readonly NumberFormatInfo NumberFormat = new NumberFormatInfo
         {
             NumberDecimalSeparator = ",",
             NumberGroupSeparator = " ",

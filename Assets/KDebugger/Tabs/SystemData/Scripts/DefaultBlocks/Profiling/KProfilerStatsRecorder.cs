@@ -79,7 +79,7 @@ namespace KDebugger.Tabs.SystemData.DefaultBlocks.Profiling
         
         public static string GetFormattedValue(this ProfilerRecorder recorder)
         {
-            return recorder.Valid ? recorder.LastValue.ToString("N0", KDebugConst.UsedNumberFormat) : "Not valid";
+            return recorder.Valid ? recorder.LastValue.ToString("N0", KDebugConst.NumberFormat) : "Not valid";
         }
         
         public static string GetFormattedValueWithCaching(this ProfilerRecorder recorder, ref long cachedValue)
@@ -87,7 +87,7 @@ namespace KDebugger.Tabs.SystemData.DefaultBlocks.Profiling
             var value = recorder.GetRawValue();
             cachedValue = value == 0 || value == cachedValue * 2 ? cachedValue : value;
             
-            return recorder.Valid ? cachedValue.ToString("N0", KDebugConst.UsedNumberFormat) : "Not valid";
+            return recorder.Valid ? cachedValue.ToString("N0", KDebugConst.NumberFormat) : "Not valid";
         }
     }
 #endif

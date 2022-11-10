@@ -1,5 +1,5 @@
 ﻿using System;
-using KDebugger.DebugPanel.TabSystem;
+using KDebugger.Systems.TabSystem;
 using KDebugger.Tabs.PlayerPrefs;
 using KDebugger.Tabs.PlayerPrefs.Accessor;
 using KDebugger.Tabs.PlayerPrefs.Containers;
@@ -101,6 +101,6 @@ public static partial class KDebugTabExtension
 {
     public static KTabPlayerPrefsControl GetPlayerPrefs(this KDebug.KDebugPanelTabs _)
     {
-        return KDebug.GetTabControl<KTabPlayerPrefsControl>(KTabPlayerPrefsControl.TabId);
+        return KDebug.DebugPanel.TabController.GetTabControl<KTabPlayerPrefsControl>(KTabPlayerPrefsControl.TabId);
     }
 }

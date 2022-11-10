@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using KDebugger.DebugPanel.TabSystem;
+using KDebugger.Systems.TabSystem;
 using KDebugger.Tabs.Commands;
 using UnityEngine;
 
@@ -91,6 +91,6 @@ public static partial class KDebugTabExtension
 {
     public static KTabCommandsControl GetCommands(this KDebug.KDebugPanelTabs _)
     {
-        return KDebug.GetTabControl<KTabCommandsControl>(KTabCommandsControl.TabId);
+        return KDebug.DebugPanel.TabController.GetTabControl<KTabCommandsControl>(KTabCommandsControl.TabId);
     }
 }

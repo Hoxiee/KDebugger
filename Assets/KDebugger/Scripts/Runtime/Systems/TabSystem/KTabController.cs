@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using KDebugger.DebugPanel.TabSystem.Tab;
+using KDebugger.Systems.TabSystem.Tab;
 using TMPro;
 using UnityEngine;
 
-namespace KDebugger.DebugPanel.TabSystem
+namespace KDebugger.Systems.TabSystem
 {
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-31999)]
@@ -39,7 +39,7 @@ namespace KDebugger.DebugPanel.TabSystem
                 ShowTab(tabs.First(t => t.SortIndex == tabs.Min(kt => kt.SortIndex)));
             }
         }
-        
+
         public bool HasTab<T>(string id) where T : KTabBase
         {
             return (bool) GetTab<T>(id);
@@ -50,18 +50,42 @@ namespace KDebugger.DebugPanel.TabSystem
             return (bool) GetTab(id);
         }
         
+        public bool HasTabControl<T>(string tabId) where T : KTabControl
+        {
+            return (bool) GetTabControl<T>(tabId);
+        }
+
+        public bool HasTabControl(string tabId)
+        {
+            return (bool) GetTabControl(tabId);
+        }
+
         public bool TryGetTab<T>(string id, out T tab) where T : KTabBase
         {
             tab = GetTab<T>(id);
 
             return (bool) tab;
         }
-        
+
         public bool TryGetTab(string id, out KTabBase tab)
         {
             tab = GetTab(id);
 
             return (bool) tab;
+        }
+        
+        public bool TryGetTabControl<T>(string tabId, out T tabControl) where T : KTabControl
+        {
+            tabControl = GetTabControl<T>(tabId);
+
+            return (bool) tabControl;
+        }
+
+        public bool TryGetTabControl(string tabId, out KTabControl tabControl)
+        {
+            tabControl = GetTabControl(tabId);
+
+            return (bool) tabControl;
         }
 
         public T GetTab<T>(string id) where T : KTabBase
@@ -72,6 +96,18 @@ namespace KDebugger.DebugPanel.TabSystem
         public KTabBase GetTab(string id)
         {
             return Tabs.FirstOrDefault(t => string.Equals(t.Id, id, StringComparison.CurrentCultureIgnoreCase));
+        }
+
+        public T GetTabControl<T>(string tabId) where T : KTabControl
+        {
+            return (T) GetTabControl(tabId);
+        }
+
+        public KTabControl GetTabControl(string tabId)
+        {
+            var tab = GetTab(tabId);
+
+            return tab ? tab.TabControl : null;
         }
 
         public void AddTab(KTabBase tab, bool isPrefab = true)

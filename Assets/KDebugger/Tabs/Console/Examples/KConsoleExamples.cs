@@ -37,7 +37,7 @@ namespace KDebugger.Tabs.Console.Examples
         
         public override void Initialize()
         {
-            if (!KDebug.HasTabControl<KTabCommandsControl>(KTabCommandsControl.TabId)) return;
+            if (!KDebug.DebugPanel.TabController.HasTabControl("kdebugger.commands")) return;
 
             var cmdTestConsole =
                 KCmdEntry.FromMethod("Test Console", this, nameof(Cmd_TestConsole), ConsoleGroup, ConsoleSortOrder);
@@ -100,18 +100,18 @@ namespace KDebugger.Tabs.Console.Examples
 
         public void Cmd_TestLongMessage()
         {
-            var m = SampleLogs[0];
+            var l = SampleLogs[0];
 
             for (var i = 0; i < 2; ++i)
             {
-                m += m;
+                l += l;
             }
 
-            var s = m;
+            var s = l;
 
             for (var i = 0; i < 13; ++i)
             {
-                s = s + "\n" + m;
+                s = s + "\n" + l;
             }
 
             Debug.Log(s);
@@ -134,8 +134,7 @@ namespace KDebugger.Tabs.Console.Examples
 
         public void Cmd_TestRichText()
         {
-            Debug.Log(
-                "<b>Rich text</b> is <i>supported</i> in the <b><i>console</i></b>. <color=#7fc97a>Color tags, too!</color>");
+            Debug.Log("[KDebugger][Example][Console] <b>Example</b> <color=orange>Rich</color> <color=yellow>text</color> <b><i>usage</i></b> in console");
         }
 
         private void Cmd_ThrowException()

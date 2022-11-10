@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace KDebugger.DebugPanel.TabSystem.Tab
+namespace KDebugger.Systems.TabSystem.Tab
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(RectTransform))]

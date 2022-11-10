@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using KDebugger.DebugPanel.TabSystem.Tab;
 using KDebugger.DebugPanel.UI.Panel;
+using KDebugger.Systems.TabSystem.Tab;
 using UnityEngine;
 
 #if ENABLE_INPUT_SYSTEM
@@ -175,21 +175,23 @@ namespace KDebugger
         {
             [SerializeField] private bool _enable;
             [SerializeField] private bool _closeOnEscape;
-            [SerializeField] private KeyboardShortcut[] _tabOpenShortcuts;
+            [SerializeField] private KeyboardShortcut[] _allShortcuts;
             
             public bool Enable => _enable;
             public bool CloseOnEscape => _closeOnEscape;
-            public KeyboardShortcut[] TabOpenShortcuts => _tabOpenShortcuts;
+            public KeyboardShortcut[] AllShortcuts => _allShortcuts;
             
             [Serializable]
             public class KeyboardShortcut
             {
+                [SerializeField] private ShortcutActionType _actionType;
                 [SerializeField] private string _action;
                 [SerializeField] private bool _alt;
                 [SerializeField] private bool _ctrl;
                 [SerializeField] private bool _shift;
                 [SerializeField] private KeyCode _key;
 
+                public ShortcutActionType ActionType => _actionType;
                 public string Action => _action;
                 public bool Alt => _alt;
                 public bool Ctrl => _ctrl;
@@ -226,6 +228,12 @@ namespace KDebugger
                     }
                 }
 #endif
+                
+                public enum ShortcutActionType
+                {
+                    Command,
+                    TabOpening,
+                }
             }
         }
     }

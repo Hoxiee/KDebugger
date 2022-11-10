@@ -1,7 +1,7 @@
-﻿using KDebugger.DebugPanel.TabSystem.Tab;
+﻿using KDebugger.Systems.TabSystem.Tab;
 using UnityEngine;
 
-namespace KDebugger.DebugPanel.TabSystem
+namespace KDebugger.Systems.TabSystem
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(KTab))]

@@ -1,7 +1,7 @@
 using System;
 using KDebugger;
 using KDebugger.DebugPanel;
-using KDebugger.DebugPanel.TabSystem;
+using KDebugger.Systems.CommandSystem;
 using KDebugger.Utility;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -11,10 +11,11 @@ public static class KDebug
 {
     public static KDebugPanelTabs Tabs { get; private set; } = new KDebugPanelTabs();
 
-    public static bool Initialized { get; private set; } = false;
+    public static bool Initialized { get; private set; }
 
-    public static Transform Container { get; private set; }
+    public static KCommandHolder Commands { get; private set; }
     public static KDebugPanel DebugPanel { get; private set; }
+    public static Transform Container { get; private set; }
 
     public static void Initialize()
     {
@@ -24,6 +25,7 @@ public static class KDebug
 
         Object.DontDestroyOnLoad(Container.gameObject);
 
+        Initialize_Systems();
         Initialize_DebugPanel();
         Initialize_EventSystem();
         Initialize_Examples();
@@ -31,48 +33,19 @@ public static class KDebug
         Initialized = true;
     }
 
-    public static bool HasTabControl<T>(string tabId) where T : KTabControl
+    private static void Initialize_Systems()
     {
-        return (bool) GetTabControl<T>(tabId);
-    }
-    
-    public static bool HasTabControl(string tabId)
-    {
-        return (bool) GetTabControl(tabId);
-    }
-    
-    public static bool TryGetTabControl<T>(string tabId, out T tabControl) where T : KTabControl
-    {
-        tabControl = GetTabControl<T>(tabId);
-
-        return (bool) tabControl;
-    }
-    
-    public static bool TryGetTabControl(string tabId, out KTabControl tabControl)
-    {
-        tabControl = GetTabControl(tabId);
-
-        return (bool) tabControl;
-    }
-
-    public static T GetTabControl<T>(string tabId) where T : KTabControl
-    {
-        return (T)GetTabControl(tabId);
-    }
-
-    public static KTabControl GetTabControl(string tabId)
-    {
-        if (!DebugPanel) return null;
-        
-        var tab = DebugPanel.TabController.GetTab(tabId);
-
-        return tab ? tab.TabControl : null;
+        Commands = new KCommandHolder();
     }
 
     private static void Initialize_DebugPanel()
     {
         DebugPanel = Object.Instantiate(Resources.Load<KDebugPanel>(KDebugConst.DebugPanelPath), Container);
         DebugPanel.name = "Debug Panel";
+
+        Commands.Add("DebugPanel.Show", DebugPanel.Show);
+        Commands.Add("DebugPanel.Hide", DebugPanel.Hide);
+        Commands.Add("DebugPanel.Toggle", DebugPanel.Toggle);
     }
 
     private static void Initialize_EventSystem()
@@ -81,7 +54,7 @@ public static class KDebug
 
         KDebuggerUtility.EnsureEventSystem();
 
-        SceneManager.sceneLoaded += delegate { KDebuggerUtility.EnsureEventSystem(); };
+        SceneManager.sceneLoaded += (_, _) => KDebuggerUtility.EnsureEventSystem();
     }
 
     private static void Initialize_Examples()
