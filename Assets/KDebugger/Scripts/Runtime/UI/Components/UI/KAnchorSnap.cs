@@ -69,7 +69,9 @@ namespace KDebugger.UI.Components.UI
             
             foreach (var segment in _segments)
             {
-                if (!segment.Rect.Contains(localPosition)) continue;
+                var rect = segment.Rect;
+                
+                if (!rect.Contains(localPosition)) continue;
                 
                 RectTransform.anchorMin = segment.Anchor;
                 RectTransform.anchorMax = segment.Anchor;
