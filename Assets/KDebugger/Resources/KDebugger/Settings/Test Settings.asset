@@ -15,9 +15,12 @@ MonoBehaviour:
   _useThisSettingsProfile: 0
   _autoInitialize: 1
   _enableExamples: 0
-  _enabledTabs: []
+  _enabledTabs:
+  - {fileID: 3346168845650606461, guid: a154ae9b1bf2a024fbbe0c64ebfd3e44, type: 3}
+  - {fileID: 4927523970170316982, guid: a4891095dcac46b4098b32d2517b4b1e, type: 3}
+  - {fileID: 5513236449959502501, guid: 5d233de0fb692024fab9c2785f188a06, type: 3}
   _extra:
-    _fpsCounterPollingTime: 0.5
+    _fpsCounterPollingTime: 1
   _shortcuts:
     _enable: 0
     _closeOnEscape: 0
@@ -36,7 +39,7 @@ MonoBehaviour:
     _showVersion: 0
     _enableAnimations: 0
     _infoBar:
-      _enabled: 1
+      _enabled: 0
       _updateRate: 0.25
       _elements:
         Date: 1
@@ -44,7 +47,7 @@ MonoBehaviour:
         Battery: 1
         Default: 0
     _openButton:
-      _enable: 1
+      _enable: 0
       _autoEnableOnMobile: 1
       _draggable: 1
       _strict: 1

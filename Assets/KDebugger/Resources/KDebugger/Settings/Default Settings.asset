@@ -26,17 +26,31 @@ MonoBehaviour:
   _shortcuts:
     _enable: 1
     _closeOnEscape: 1
-    _tabOpenShortcuts:
-    - _action: kdebugger.system
+    _allShortcuts:
+    - _actionType: 0
+      _action: DebugPanel.Toggle
+      _alt: 0
+      _ctrl: 0
+      _shift: 0
+      _key: 96
+    - _actionType: 1
+      _action: kdebugger.system
       _alt: 0
       _ctrl: 1
       _shift: 1
       _key: 282
-    - _action: kdebugger.console
+    - _actionType: 1
+      _action: kdebugger.bug_reports
       _alt: 0
       _ctrl: 1
       _shift: 1
       _key: 283
+    - _actionType: 1
+      _action: kdebugger.console
+      _alt: 0
+      _ctrl: 1
+      _shift: 1
+      _key: 284
   _ui:
     _autoShowCursor: 1
     _autoGenEventSystem: 1
