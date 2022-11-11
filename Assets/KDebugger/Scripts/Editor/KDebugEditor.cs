@@ -66,12 +66,12 @@ namespace KDebugger.Editor
             if (enable)
             {
                 AddDefine(CompilerDefine);
-                EnableResources();
+                SetEnableResources(true);
             }
             else
             {
                 RemoveDefine(CompilerDefine);
-                DisableResources();
+                SetEnableResources(false);
             }
             
             Recompile();
