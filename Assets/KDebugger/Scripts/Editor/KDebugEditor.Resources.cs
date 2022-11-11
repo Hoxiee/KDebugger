@@ -75,17 +75,17 @@ namespace KDebugger.Editor
         }
         
         // !  
-        [MenuItem("KDebugger/Resources/Enable")]
-        private static void Test_Enable()
-        {
-            SetEnableResources(true);
-        }
-        
-        [MenuItem("KDebugger/Resources/Disable")]
-        private static void Test_Disable()
-        {
-            SetEnableResources(false);
-        }
+        // [MenuItem("KDebugger/Resources/Enable")]
+        // private static void Test_Enable()
+        // {
+        //     SetEnableResources(true);
+        // }
+        //
+        // [MenuItem("KDebugger/Resources/Disable")]
+        // private static void Test_Disable()
+        // {
+        //     SetEnableResources(false);
+        // }
         // !  
 
         private static void SetEnableResources(bool enable)
