@@ -14,7 +14,6 @@ namespace KDebugger.Editor
         private static readonly string[] ResourcesToDisable = new string[]
         {
             "internal:Resources**",
-            "internal:Prefabs**",
             "KDebuggerContent**",
         };
 
@@ -74,19 +73,19 @@ namespace KDebugger.Editor
             }
         }
         
-        // !  
-        // [MenuItem("KDebugger/Resources/Enable")]
-        // private static void Test_Enable()
-        // {
-        //     SetEnableResources(true);
-        // }
-        //
-        // [MenuItem("KDebugger/Resources/Disable")]
-        // private static void Test_Disable()
-        // {
-        //     SetEnableResources(false);
-        // }
-        // !  
+        // ! 
+        [MenuItem("KDebugger/Testing/Resources Enable")]
+        private static void Test_Enable()
+        {
+            SetEnableResources(true);
+        }
+        
+        [MenuItem("KDebugger/Testing/Resources Disable")]
+        private static void Test_Disable()
+        {
+            SetEnableResources(false);
+        }
+        // ! 
 
         private static void SetEnableResources(bool enable)
         {
