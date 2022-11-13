@@ -7,9 +7,6 @@ namespace KDebugger.UI.Components.Responsive
     [AddComponentMenu("KDebugger/Responsive/K Responsive Resize")]
     public sealed class KResponsiveResize : KResponsive
     {
-        #if UNITY_2019
-        [NaughtyAttributes.ReorderableList]
-        #endif
         [SerializeField] private Element[] _elements = new Element[0];
         
         protected override void Refresh()
@@ -45,9 +42,6 @@ namespace KDebugger.UI.Components.Responsive
         [Serializable]
         public struct Element
         {
-            #if UNITY_2019
-            [NaughtyAttributes.BoxGroup("1")]
-            #endif
             [SerializeField] private SizeDefinition[] _sizeDefinitions;
             [SerializeField] private RectTransform _target;
             

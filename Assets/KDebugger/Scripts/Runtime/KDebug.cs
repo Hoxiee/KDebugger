@@ -84,15 +84,15 @@ public static class KDebug
 
                 var example = (KExample) examplesContainer.AddComponent(type);
 
-                // try
-                // {
+                try
+                {
                     example.Initialize();
-                // }
-                // catch (Exception e)
-                // {
-                    // Object.Destroy(example);
-                    // Debug.LogError($"[KDebugger][Examples] Cannot create {example.name} example\n{e.Message}\n({e.Source})");
-                // }
+                }
+                catch (Exception e)
+                {
+                    Object.Destroy(example);
+                    Debug.LogException(e);
+                }
             }
         }
     }

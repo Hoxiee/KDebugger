@@ -8,14 +8,8 @@ namespace KDebugger.UI.Components.Responsive
     [AddComponentMenu("KDebugger/Responsive/K Responsive Swap Container (Use Orientation)")]
     public sealed class KResponsiveSwapContainerUseOrientation : KResponsive
     {
-        #if UNITY_2019
-        [NaughtyAttributes.ReorderableList]
-        #endif
         [SerializeField] private Entry[] _landscape = new Entry[0];
         [Space]
-        #if UNITY_2019
-        [NaughtyAttributes.ReorderableList]
-        #endif
         [SerializeField] private Entry[] _portrait = new Entry[0];
 
         protected override void Refresh()

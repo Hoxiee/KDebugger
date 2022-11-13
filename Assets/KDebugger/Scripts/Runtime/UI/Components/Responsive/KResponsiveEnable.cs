@@ -6,9 +6,6 @@ namespace KDebugger.UI.Components.Responsive
     [AddComponentMenu("KDebugger/Responsive/K Responsive Enable")]
     public sealed class KResponsiveEnable : KResponsive
     {
-        #if UNITY_2019
-        [NaughtyAttributes.ReorderableList]
-        #endif
         [SerializeField] private Entry[] _entries = new Entry[0];
 
         protected override void Refresh()
