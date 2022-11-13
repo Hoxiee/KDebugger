@@ -8,9 +8,9 @@ namespace KDebugger.UI.Components.Responsive
     [AddComponentMenu("KDebugger/Responsive/K Responsive Swap Container (Use Orientation)")]
     public sealed class KResponsiveSwapContainerUseOrientation : KResponsive
     {
-        [SerializeField] private Entry[] _landscape = new Entry[0];
+        [SerializeField] private Entry[] _landscape = Array.Empty<Entry>();
         [Space]
-        [SerializeField] private Entry[] _portrait = new Entry[0];
+        [SerializeField] private Entry[] _portrait = Array.Empty<Entry>();
 
         protected override void Refresh()
         {

@@ -395,7 +395,7 @@ namespace KDebugger.Utility
         {
             if (IsEmpty)
             {
-                return new ArraySegment<T>(new T[0]);
+                return new ArraySegment<T>(Array.Empty<T>());
             }
             else if (_start < _end)
             {
@@ -411,7 +411,7 @@ namespace KDebugger.Utility
         {
             if (IsEmpty)
             {
-                return new ArraySegment<T>(new T[0]);
+                return new ArraySegment<T>(Array.Empty<T>());
             }
             else if (_start < _end)
             {

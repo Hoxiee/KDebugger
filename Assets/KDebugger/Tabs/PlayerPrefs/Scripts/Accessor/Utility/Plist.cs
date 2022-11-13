@@ -562,7 +562,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Accessor.Utility
                     return value;
 
                 default:
-                    return new byte[0];
+                    return Array.Empty<byte>();
             }
         }
 

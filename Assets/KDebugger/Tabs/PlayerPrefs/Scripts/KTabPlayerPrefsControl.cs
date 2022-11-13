@@ -82,7 +82,7 @@ namespace KDebugger.Tabs.PlayerPrefs
         public class TabSettings : KTabSettings
         {
             [SerializeField] private bool _hideUnnecessaryPrefs = true;
-            [SerializeField] private string[] _hiddenPlayerPrefs = new string[0];
+            [SerializeField] private string[] _hiddenPlayerPrefs = Array.Empty<string>();
 
             public bool HideUnnecessaryPrefs => _hideUnnecessaryPrefs;
             public string[] HiddenPlayerPrefs => _hiddenPlayerPrefs;

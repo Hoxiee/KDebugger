@@ -9,9 +9,9 @@ namespace KDebugger.UI.Components.Responsive
     [AddComponentMenu("KDebugger/Responsive/K Responsive Resize (Use Orientation)")]
     public sealed class KResponsiveResizeUseOrientation : KResponsive
     {
-        [SerializeField] private Element[] _landscape = new Element[0];
+        [SerializeField] private Element[] _landscape = Array.Empty<Element>();
         [Space]
-        [SerializeField] private Element[] _portrait = new Element[0];
+        [SerializeField] private Element[] _portrait = Array.Empty<Element>();
 
         protected override void Refresh()
         {

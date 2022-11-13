@@ -7,7 +7,7 @@ namespace KDebugger.DebugPanel.UI.Panel.SideBar
 {
     public sealed class KPanelSideExtraBar : MonoBehaviour
     {
-        [SerializeField] private ExtraTabDefinition[] _tabs = new ExtraTabDefinition[0];
+        [SerializeField] private ExtraTabDefinition[] _tabs = Array.Empty<ExtraTabDefinition>();
 
         [Header("Another Buttons")]
         [SerializeField] private Button _shutdownButton;

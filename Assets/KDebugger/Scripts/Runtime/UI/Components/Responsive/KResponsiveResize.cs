@@ -7,7 +7,7 @@ namespace KDebugger.UI.Components.Responsive
     [AddComponentMenu("KDebugger/Responsive/K Responsive Resize")]
     public sealed class KResponsiveResize : KResponsive
     {
-        [SerializeField] private Element[] _elements = new Element[0];
+        [SerializeField] private Element[] _elements = Array.Empty<Element>();
         
         protected override void Refresh()
         {
