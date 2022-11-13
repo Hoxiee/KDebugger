@@ -108,7 +108,7 @@ namespace KDebugger
                 [Space]
                 [SerializeField] private bool _draggable = true;
                 [SerializeField] private bool _strict = true;
-                
+
                 [Header("Visual")]
                 [SerializeField] private ButtonPosition _alignment = ButtonPosition.TopLeft;
                 [SerializeField, Range(0, 100)] private float _indent = 16f;
@@ -118,11 +118,11 @@ namespace KDebugger
                 public bool AutoEnableOnMobile => _autoEnableOnMobile;
                 public bool Draggable => _draggable;
                 public bool Strict => _strict;
-                
+
                 public ButtonPosition Alignment => _alignment;
                 public float Indent => _indent;
                 public float Alpha => _alpha;
-                
+
                 public enum ButtonPosition
                 {
                     TopLeft,
