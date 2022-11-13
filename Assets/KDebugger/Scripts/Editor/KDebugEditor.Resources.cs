@@ -11,65 +11,102 @@ namespace KDebugger.Editor
     {
         private const string DisabledResourcePrefix = "_disabled~";
 
-        private static readonly string[] ResourcesToDisable = new string[]
+        private static readonly string[] DefaultResourcesToDisable = new string[]
         {
-            "internal:Resources**",
+            "internal:Resources",
+            "internal:Tabs",
             "KDebuggerContent**",
         };
 
         private static List<ResourceDefinition> GetResourceDefinitions()
         {
             var resources = new List<ResourceDefinition>();
-            
-            foreach (var resource in ResourcesToDisable)
-            {
-                var path = "Assets";
-                var pattern = resource;
 
+            var userDefinedResources = AssetDatabase.LoadAssetAtPath<KEditorDebugSettings>(
+                Path.Combine(RootPath, "Settings", "Editor", "Editor Debug Settings.asset"));
+
+            AddResources(DefaultResourcesToDisable);
+            AddResources(userDefinedResources.DirectoriesToDisable);
+
+            return resources;
+
+            void AddResources(string[] resourceDirs)
+            {
+                foreach (var resource in resourceDirs)
+                {
+                    UseResourcePrefix(resource, out var path, out var pattern);
+                    
+                    if (pattern.EndsWith("**"))
+                    {
+                        pattern = pattern.Substring(0, pattern.Length - 2);
+                        
+                        var patternElements = pattern.Split('/', '\\', StringSplitOptions.RemoveEmptyEntries);
+                        if (patternElements.Length == 1)
+                        {
+                            pattern = patternElements[0];
+                        }
+                        else if (patternElements.Length > 1)
+                        {
+                            path = Path.Combine(path, Path.Combine(patternElements.SkipLast(1).ToArray()));
+                            pattern = patternElements.Last();
+                        }
+
+                        var enabled = 
+                            Directory.GetDirectories(path, pattern, SearchOption.AllDirectories);
+                        var disabled = 
+                            Directory.GetDirectories(path, $"{pattern}{DisabledResourcePrefix}", SearchOption.AllDirectories);
+
+                        for (var i = 0; i < disabled.Length; i++)
+                        {
+                            if (disabled[i].EndsWith(DisabledResourcePrefix))
+                            {
+                                disabled[i] = disabled[i].Split(DisabledResourcePrefix)[0];
+                            }
+                        }
+                    
+                        var joinedResources = JoinResources(enabled, disabled);
+
+                        foreach (var directory in joinedResources)
+                        {
+                            AddResource(directory);
+                        }
+                    }
+                    else
+                    {
+                        AddResource(string.IsNullOrEmpty(path) ? pattern : Path.Combine(path, pattern));
+                    }
+                }
+            }
+
+            void AddResource(string path)
+            {
+                resources.Add(new ResourceDefinition(path, DisabledResourcePrefix));
+            }
+
+            IEnumerable<string> JoinResources(params string[][] resourcesToJoin)
+            {
+                var directories = new List<string>();
+
+                foreach (var res in resourcesToJoin)
+                {
+                    directories.AddRange(res);
+                }
+
+                return directories.Distinct();
+            }
+
+            void UseResourcePrefix(string resource, out string path, out string pattern)
+            {
                 if (resource.StartsWith("internal:"))
                 {
                     path = RootPath;
                     pattern = resource.Remove(0, 9);
                 }
-
-                if (pattern.EndsWith("**"))
-                {
-                    pattern = pattern.Substring(0, pattern.Length - 2);
-
-                    var enabledDirectories = 
-                        Directory.GetDirectories(path, pattern, SearchOption.AllDirectories);
-                    var disabledDirectories = 
-                        Directory.GetDirectories(path, $"{pattern}{DisabledResourcePrefix}", SearchOption.AllDirectories);
-
-                    var directories = new List<string>();
-                    
-                    directories.AddRange(enabledDirectories);
-                    directories.AddRange(disabledDirectories);
-                    for (var i = 0; i < directories.Count; i++)
-                    {
-                        if (directories[i].EndsWith(DisabledResourcePrefix))
-                        {
-                            directories[i] = directories[i].Split(DisabledResourcePrefix)[0];
-                        }
-                    }
-                    directories = directories.Distinct().ToList();
-                    
-                    foreach (var directory in directories)
-                    {
-                        AddResource(directory);
-                    }
-                }
                 else
                 {
-                    AddResource(string.IsNullOrEmpty(path) ? pattern : Path.Combine(path, pattern));
+                    path = "Assets";
+                    pattern = resource;
                 }
-            }
-
-            return resources;
-
-            void AddResource(string path)
-            {
-                resources.Add(new ResourceDefinition(path, DisabledResourcePrefix));
             }
         }
         
