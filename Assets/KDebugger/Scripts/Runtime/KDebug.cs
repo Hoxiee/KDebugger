@@ -12,7 +12,7 @@ public static class KDebug
     public static KDebugPanelTabs Tabs { get; private set; } = new KDebugPanelTabs();
 
     public static bool Initialized { get; private set; }
-    
+
     public static KSettings Settings { get; private set; }
     public static KCommandHolder Commands { get; private set; }
     public static KDebugPanel DebugPanel { get; private set; }

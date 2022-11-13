@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d56a19f68e84e46a30f16d68b826531, type: 3}
+  m_Name: Debug Settings
+  m_EditorClassIdentifier: 
+  _autoInitialize: 1
+  _globalSettings: {fileID: 11400000, guid: 32f5e9cd8fe97a241b2547d2e1b49bd2, type: 2}
+  _override: 1
+  _overrideSettings:
+    _editorSettings: {fileID: 11400000, guid: 32f5e9cd8fe97a241b2547d2e1b49bd2, type: 2}
+    _windowsSettings: {fileID: 11400000, guid: 753119b9658382d40851d7ab21549c10, type: 2}
+    _osxSettings: {fileID: 11400000, guid: 753119b9658382d40851d7ab21549c10, type: 2}
+    _linuxSettings: {fileID: 11400000, guid: 753119b9658382d40851d7ab21549c10, type: 2}
+    _webglSettings: {fileID: 11400000, guid: 753119b9658382d40851d7ab21549c10, type: 2}
+    _androidSettings: {fileID: 11400000, guid: 652d4df60852aab498bc25d3ba24b533, type: 2}
+    _iosSettings: {fileID: 11400000, guid: 652d4df60852aab498bc25d3ba24b533, type: 2}
