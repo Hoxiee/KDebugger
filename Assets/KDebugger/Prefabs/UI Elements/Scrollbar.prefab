@@ -10,8 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1430691660689528253}
   - component: {fileID: 1228609751355395402}
-  - component: {fileID: 5628513118905605519}
-  - component: {fileID: 8239419726962008961}
+  - component: {fileID: 3962520202701594889}
   - component: {fileID: 8201036755598985830}
   m_Layer: 0
   m_Name: Scrollbar
@@ -34,7 +33,7 @@ RectTransform:
   m_Children:
   - {fileID: 4467676508749624920}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -49,7 +48,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6637820723673092420}
   m_CullTransparentMesh: 1
---- !u!114 &5628513118905605519
+--- !u!114 &3962520202701594889
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -58,7 +57,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6637820723673092420}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 293c84aab0cd4910a6196066b92cee7c, type: 3}
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
@@ -69,8 +68,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 16256b5f1c780a2449fc60bce4bd912c, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -78,21 +77,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
-  _falloffDistance: 0.5
-  _borderWidth: 0
---- !u!114 &8239419726962008961
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6637820723673092420}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d764414258da4c2f9f16bdbd796fe377, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_PixelsPerUnitMultiplier: 2
 --- !u!114 &8201036755598985830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -133,7 +118,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 5628513118905605519}
+  m_TargetGraphic: {fileID: 3962520202701594889}
   m_HandleRect: {fileID: 9159032953025887718}
   m_Direction: 2
   m_Value: 0
@@ -189,8 +174,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9159032953025887718}
   - component: {fileID: 1137280046245305929}
-  - component: {fileID: 8787887318682761059}
-  - component: {fileID: 4098688070967493142}
+  - component: {fileID: 4248180072941429895}
   m_Layer: 0
   m_Name: Handle
   m_TagString: Untagged
@@ -226,7 +210,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8997364850980457909}
   m_CullTransparentMesh: 1
---- !u!114 &8787887318682761059
+--- !u!114 &4248180072941429895
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -235,7 +219,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8997364850980457909}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 293c84aab0cd4910a6196066b92cee7c, type: 3}
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
@@ -246,8 +230,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 16256b5f1c780a2449fc60bce4bd912c, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -255,18 +239,4 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
-  _falloffDistance: 0.5
-  _borderWidth: 0
---- !u!114 &4098688070967493142
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8997364850980457909}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d764414258da4c2f9f16bdbd796fe377, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_PixelsPerUnitMultiplier: 4

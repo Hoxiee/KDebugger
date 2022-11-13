@@ -29,16 +29,18 @@ namespace KDebugger.UI.Components.Layout
         {
             if (!_target) return;
 
+            var rectTransformSizeDelta = RectTransform.sizeDelta;
+
             if (_width)
             {
                 if (_layoutElement)
                 {
-                    _layoutElement.minWidth = RectTransform.sizeDelta.x;
-                    _layoutElement.preferredWidth = RectTransform.sizeDelta.x;
+                    _layoutElement.minWidth = rectTransformSizeDelta.x;
+                    _layoutElement.preferredWidth = rectTransformSizeDelta.x;
                 }
                 else
                 {
-                    _target.sizeDelta = new Vector2(RectTransform.sizeDelta.x, _target.sizeDelta.y);
+                    _target.sizeDelta = new Vector2(rectTransformSizeDelta.x, _target.sizeDelta.y);
                 }
             }
 
@@ -46,12 +48,12 @@ namespace KDebugger.UI.Components.Layout
             {
                 if (_layoutElement)
                 {
-                    _layoutElement.minHeight = RectTransform.sizeDelta.y;
-                    _layoutElement.preferredHeight = RectTransform.sizeDelta.y;
+                    _layoutElement.minHeight = rectTransformSizeDelta.y;
+                    _layoutElement.preferredHeight = rectTransformSizeDelta.y;
                 }
                 else
                 {
-                    _target.sizeDelta = new Vector2(_target.sizeDelta.x, RectTransform.sizeDelta.y);
+                    _target.sizeDelta = new Vector2(_target.sizeDelta.x, rectTransformSizeDelta.y);
                 }
                 
             }

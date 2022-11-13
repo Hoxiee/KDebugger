@@ -50,7 +50,7 @@ GameObject:
   - component: {fileID: 5316674819415680410}
   - component: {fileID: 2734601486668322556}
   m_Layer: 0
-  m_Name: Toggle
+  m_Name: Switch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -22,23 +22,25 @@ namespace KDebugger.UI.Components.Layout
         {
             if (!Application.isPlaying) return;
             
-            _layoutElement = GetComponent<LayoutElement>();
+            _layoutElement = RectTransform.GetComponent<LayoutElement>();
         }
 
         private void Update()
         {
             if (!_target) return;
+            
+            var targetSizeDelta = _target.sizeDelta;
 
             if (_width)
             {
                 if (_layoutElement)
                 {
-                    _layoutElement.minWidth = _target.sizeDelta.x;
-                    _layoutElement.preferredWidth = _target.sizeDelta.x;
+                    _layoutElement.minWidth = targetSizeDelta.x;
+                    _layoutElement.preferredWidth = targetSizeDelta.x;
                 }
                 else
                 {
-                    RectTransform.sizeDelta = new Vector2(_target.sizeDelta.x, RectTransform.sizeDelta.y);
+                    RectTransform.sizeDelta = new Vector2(targetSizeDelta.x, RectTransform.sizeDelta.y);
                 }
             }
 
@@ -46,12 +48,12 @@ namespace KDebugger.UI.Components.Layout
             {
                 if (_layoutElement)
                 {
-                    _layoutElement.minHeight = _target.sizeDelta.y;
-                    _layoutElement.preferredHeight = _target.sizeDelta.y;
+                    _layoutElement.minHeight = targetSizeDelta.y;
+                    _layoutElement.preferredHeight = targetSizeDelta.y;
                 }
                 else
                 {
-                    RectTransform.sizeDelta = new Vector2(RectTransform.sizeDelta.x, _target.sizeDelta.y);
+                    RectTransform.sizeDelta = new Vector2(RectTransform.sizeDelta.x, targetSizeDelta.y);
                 }
                 
             }

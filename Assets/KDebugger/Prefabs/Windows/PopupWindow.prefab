@@ -586,7 +586,6 @@ GameObject:
   - component: {fileID: 5271027466551370542}
   - component: {fileID: 7706811191452731029}
   - component: {fileID: 7945211388966144699}
-  - component: {fileID: 8727880837723137682}
   m_Layer: 0
   m_Name: Container
   m_TagString: Untagged
@@ -667,31 +666,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_ShowMaskGraphic: 1
---- !u!114 &8727880837723137682
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6513619262532939391}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8eea155b57dc4821a0a4ccf2c373610e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _interactable: 1
-  _restriction: 1
-  _target: {fileID: 1922561798359726670}
-  _handle: {fileID: 7835228108308406661}
-  OnBeginDrag:
-    m_PersistentCalls:
-      m_Calls: []
-  OnDrag:
-    m_PersistentCalls:
-      m_Calls: []
-  OnEndDrag:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1001 &5216607162906825569
 PrefabInstance:
   m_ObjectHideFlags: 0
