@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace KDebugger
 {
-    [CreateAssetMenu(menuName = "KDebugger/Internal/Internal Settings")]
+    [CreateAssetMenu(menuName = "KDebugger/Internal/Debug Settings")]
     public sealed class KDebugSettings : ScriptableObject
     {
         [Header("Config")]
