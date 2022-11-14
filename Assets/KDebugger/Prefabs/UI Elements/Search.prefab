@@ -469,7 +469,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Padding:
-    m_Left: 16
+    m_Left: 12
     m_Right: 0
     m_Top: 0
     m_Bottom: 0
@@ -662,6 +662,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8046763536597881220}
   - component: {fileID: 750449854553191179}
+  - component: {fileID: 3777560904740855524}
   m_Layer: 0
   m_Name: Text Area
   m_TagString: Untagged
@@ -711,6 +712,20 @@ MonoBehaviour:
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &3777560904740855524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6606214482894801767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding: {x: 0, y: 0, z: 0, w: 0}
+  m_Softness: {x: 0, y: 0}
 --- !u!1 &8135015781082593865
 GameObject:
   m_ObjectHideFlags: 0
@@ -722,7 +737,7 @@ GameObject:
   - component: {fileID: 8125754862847874221}
   - component: {fileID: 8052900213855396705}
   - component: {fileID: 1605071623083250444}
-  - component: {fileID: 6082736531409164724}
+  - component: {fileID: 4533790122817611094}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -848,7 +863,7 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &6082736531409164724
+--- !u!114 &4533790122817611094
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -857,8 +872,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 8135015781082593865}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Padding: {x: -8, y: -5, z: -8, w: -5}
-  m_Softness: {x: 0, y: 0}
+  m_IgnoreLayout: 1
+  m_MinWidth: -1
+  m_MinHeight: -1
+  m_PreferredWidth: -1
+  m_PreferredHeight: -1
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1
