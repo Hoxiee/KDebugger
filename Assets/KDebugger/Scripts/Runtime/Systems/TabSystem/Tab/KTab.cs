@@ -10,16 +10,11 @@ namespace KDebugger.Systems.TabSystem.Tab
 
         public KTabButton AttachedButton { get; private set; }
 
-        private static KTabButton _tabButtonPrefab;
-        private static KTabButton TabButtonPrefab => _tabButtonPrefab
-            ? _tabButtonPrefab
-            : _tabButtonPrefab = Resources.Load<KTabButton>(KDebugConst.TabButtonPath);
-
         internal override void Setup(KTabController tabController)
         {
             gameObject.SetActive(false);
 
-            var button = Instantiate(TabButtonPrefab, tabController.TabButtonsContainer, false);
+            var button = Instantiate(tabController.TabButtonPrefab, tabController.TabButtonsContainer, false);
 
             button.Setup(this, Title, Icon);
 

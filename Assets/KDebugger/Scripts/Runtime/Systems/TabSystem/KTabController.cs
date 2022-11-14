@@ -11,11 +11,15 @@ namespace KDebugger.Systems.TabSystem
     [DefaultExecutionOrder(-31999)]
     public sealed class KTabController : MonoBehaviour
     {
+        [Header("Prefabs")]
+        [SerializeField] private KTabButton _tabButtonPrefab;
+
         [Header("Components")]
         [SerializeField] private RectTransform _tabButtonsContainer;
         [SerializeField] private RectTransform _tabContainer;
         [SerializeField] private TextMeshProUGUI _tabTitleText;
 
+        public KTabButton TabButtonPrefab => _tabButtonPrefab;
         public RectTransform TabContainer => _tabContainer;
         public RectTransform TabButtonsContainer => _tabButtonsContainer;
 
