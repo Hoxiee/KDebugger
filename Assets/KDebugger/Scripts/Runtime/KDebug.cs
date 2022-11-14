@@ -91,6 +91,7 @@ public static class KDebug
                 catch (Exception e)
                 {
                     Object.Destroy(example);
+                    
                     Debug.LogException(e);
                 }
             }
