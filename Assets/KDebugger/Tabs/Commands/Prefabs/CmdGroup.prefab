@@ -9,10 +9,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9015761800571528129}
-  - component: {fileID: 5297161876922460053}
   - component: {fileID: 9015761800571528131}
   - component: {fileID: 9015761800571528130}
   - component: {fileID: 9015761800571528190}
+  - component: {fileID: 118880840655987167}
   - component: {fileID: 9015761800571528189}
   - component: {fileID: 27970092565748211}
   m_Layer: 0
@@ -44,20 +44,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &5297161876922460053
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9015761800571528128}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5beb4ed33b2a42698be30e2ab18ed00b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _content: {fileID: 9015761802355723278}
-  _arrow: {fileID: 9015761801524949454}
 --- !u!114 &9015761800571528131
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -148,6 +134,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &118880840655987167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9015761800571528128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c280b0b34f195544b6c429cb02c40dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _collapseByDefault: 0
+  _content: {fileID: 9015761802355723278}
+  _arrow: {fileID: 9015761801524949454}
 --- !u!222 &9015761800571528189
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -223,7 +224,7 @@ RectTransform:
   - {fileID: 9015761800571528129}
   - {fileID: 9015761802355723278}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -244,6 +245,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _titleText: {fileID: 9015761801940497133}
   _commandContent: {fileID: 9015761802355723278}
+  _groupCollapse: {fileID: 118880840655987167}
 --- !u!114 &9015761800826629160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -484,7 +486,8 @@ MonoBehaviour:
   m_text: '#TITLE'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0d49e2cdc8249b4590e876de817907a, type: 2}
-  m_sharedMaterial: {fileID: 934808336596622054, guid: b0d49e2cdc8249b4590e876de817907a, type: 2}
+  m_sharedMaterial: {fileID: 934808336596622054, guid: b0d49e2cdc8249b4590e876de817907a,
+    type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

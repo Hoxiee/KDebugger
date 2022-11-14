@@ -1,8 +1,9 @@
 ﻿using System;
 using KDebugger.Systems.TabSystem;
 using KDebugger.Tabs.PlayerPrefs;
-using KDebugger.Tabs.PlayerPrefs.Accessor;
-using KDebugger.Tabs.PlayerPrefs.Containers;
+using Kato.PlayerPrefs.Accessor;
+using KDebugger.Tabs.PlayerPrefs.View.PrefsInfoView;
+using KDebugger.Tabs.PlayerPrefs.View.PrefsView;
 using KDebugger.UI.Windows.Popup;
 using UnityEngine;
 
@@ -13,15 +14,15 @@ namespace KDebugger.Tabs.PlayerPrefs
         [SerializeField] private TabSettings _settings = new TabSettings();
 
         [Header("Containers")]
-        [SerializeField] private KPlayerPrefsViewer _playerPrefsViewer;
-        [SerializeField] private KPlayerPrefsInfoViewer _playerPrefsInfoViewer;
+        [SerializeField] private KPlayerPrefsView _playerPrefsView;
+        [SerializeField] private KPlayerPrefsInfoView _playerPrefsInfoView;
         [SerializeField] private RectTransform _notSupportedMessage;
         [SerializeField] private KPopupWindow _addPrefsPopupWindow;
 
         public TabSettings Settings => _settings;
 
-        internal KPlayerPrefsViewer PlayerPrefsViewer => _playerPrefsViewer;
-        internal KPlayerPrefsInfoViewer PlayerPrefsInfoViewer => _playerPrefsInfoViewer;
+        internal KPlayerPrefsView PlayerPrefsView => _playerPrefsView;
+        internal KPlayerPrefsInfoView PlayerPrefsInfoView => _playerPrefsInfoView;
 
         public override string Id => TabId;
 
@@ -61,20 +62,20 @@ namespace KDebugger.Tabs.PlayerPrefs
         {
             Open(PlayerPrefsViewers.Viewer);
             
-            _playerPrefsViewer.Refresh();
+            _playerPrefsView.Refresh();
         }
 
         internal void OpenInfoViewer(PlayerPrefsEntry entry)
         {
             Open(PlayerPrefsViewers.InfoViewer);
             
-            _playerPrefsInfoViewer.Setup(entry);
+            _playerPrefsInfoView.Setup(entry);
         }
 
         private void Open(PlayerPrefsViewers viewer)
         {
-            _playerPrefsViewer.gameObject.SetActive(viewer == PlayerPrefsViewers.Viewer);
-            _playerPrefsInfoViewer.gameObject.SetActive(viewer == PlayerPrefsViewers.InfoViewer);
+            _playerPrefsView.gameObject.SetActive(viewer == PlayerPrefsViewers.Viewer);
+            _playerPrefsInfoView.gameObject.SetActive(viewer == PlayerPrefsViewers.InfoViewer);
             _notSupportedMessage.gameObject.SetActive(viewer == PlayerPrefsViewers.NotSupportedMessage);
         }
 
@@ -99,7 +100,7 @@ namespace KDebugger.Tabs.PlayerPrefs
 
 public static partial class KDebugTabExtension
 {
-    public static KTabPlayerPrefsControl GetPlayerPrefs(this KDebug.KDebugPanelTabs _)
+    internal static KTabPlayerPrefsControl GetPlayerPrefs(this KDebug.KDebugPanelTabs _)
     {
         return KDebug.DebugPanel.TabController.GetTabControl<KTabPlayerPrefsControl>(KTabPlayerPrefsControl.TabId);
     }

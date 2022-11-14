@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using KDebugger.Tabs.PlayerPrefs.Accessor.PlatformSpecificAccessors;
+using Kato.PlayerPrefs.Accessor.PlatformSpecific;
 
-namespace KDebugger.Tabs.PlayerPrefs.Accessor
+namespace Kato.PlayerPrefs.Accessor
 {
     public static class PlayerPrefsAccessor
     {
@@ -10,44 +10,44 @@ namespace KDebugger.Tabs.PlayerPrefs.Accessor
 
         private static bool? _supportedOnCurrentPlatform;
         public static bool SupportedOnCurrentPlatform => 
-            _supportedOnCurrentPlatform ?? (bool) (_supportedOnCurrentPlatform = CheckSupportOfCurrentPlatform());
+            _supportedOnCurrentPlatform ?? (bool) (_supportedOnCurrentPlatform = CheckSupportOnCurrentPlatform());
 
         static PlayerPrefsAccessor()
         {
             PlayerPrefsAccessorInstance =
 #if UNITY_EDITOR_WIN
-                new WindowsPlayerPrefsAccessor();
+                new WindowsAccessor();
 #elif UNITY_EDITOR_OSX
-                new MacOsPlayerPrefsAccessor();
+                new OSXAccessor();
 #elif UNITY_EDITOR_LINUX
-                new LinuxPlayerPrefsAccessor();
+                new LinuxAccessor();
 #elif UNITY_STANDALONE_WIN
-                new WindowsPlayerPrefsAccessor();
+                new WindowsAccessor();
 #elif UNITY_STANDALONE_OSX
-                new MacOsPlayerPrefsAccessor();
+                new OSXAccessor();
 #elif UNITY_STANDALONE_LINUX
-                new LinuxPlayerPrefsAccessor();
+                new LinuxAccessor();
 #elif UNITY_WSA
-                new WsaPlayerPrefsAccessor();
+                new WsaAccessor();
 #elif UNITY_ANDROID
-                new AndroidPlayerPrefsAccessor();
+                new AndroidAccessor();
 #elif UNITY_IOS
-                new IosPlayerPrefsAccessor();
+                new IosAccessor();
 #elif UNITY_WEBGL
-                new WebGLPlayerPrefsAccessor();
+                new WebGLAccessor();
 #endif
         }
 
-        public static List<PlayerPrefsEntry> RetrieveUseCurrentPlatformAccessor()
+        public static List<PlayerPrefsEntry> RetrieveUsingCurrentPlatformAccessor()
         {
             return PlayerPrefsAccessorInstance.Retrieve();
         }
 
-        private static bool CheckSupportOfCurrentPlatform()
+        private static bool CheckSupportOnCurrentPlatform()
         {
             try
             {
-                RetrieveUseCurrentPlatformAccessor();
+                RetrieveUsingCurrentPlatformAccessor();
 
                 return true;
             }

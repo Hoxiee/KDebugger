@@ -24,11 +24,6 @@ namespace KDebugger.Systems.TabSystem
 
         public event Action<KTabBase> ActiveTabChanged;
 
-        private void Awake()
-        {
-            // Setup(KDebug.Settings.EnabledTabs);
-        }
-
         public void Setup(IEnumerable<KTab> enabledTabs)
         {
             foreach (var tab in enabledTabs)

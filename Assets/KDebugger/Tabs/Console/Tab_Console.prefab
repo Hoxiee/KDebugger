@@ -2096,16 +2096,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Collapse
       objectReference: {fileID: 0}
-    - target: {fileID: 7159621492982670994, guid: ef892ddd02890e145810cd69aafff58b,
-        type: 3}
-      propertyPath: _onDisplay
-      value: 
-      objectReference: {fileID: 2668350074739341792}
-    - target: {fileID: 7159621492982670994, guid: ef892ddd02890e145810cd69aafff58b,
-        type: 3}
-      propertyPath: _offDisplay
-      value: 
-      objectReference: {fileID: 5651887660425929038}
     - target: {fileID: 8386751760812162519, guid: ef892ddd02890e145810cd69aafff58b,
         type: 3}
       propertyPath: m_IsActive
@@ -2124,7 +2114,7 @@ MonoBehaviour:
     type: 3}
   m_PrefabInstance: {fileID: 1373115548993448555}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 6380156448899784102}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
@@ -2142,6 +2132,28 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 1373115548993448555}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6380156448899784102 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5441640471602870221, guid: ef892ddd02890e145810cd69aafff58b,
+    type: 3}
+  m_PrefabInstance: {fileID: 1373115548993448555}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3722314421199430167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6380156448899784102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2e7f51a6cb64e7b974256c826caef6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _subscribe: 1
+  _changeTargetGraphic: 0
+  _onDisplay: {fileID: 2668350074739341792}
+  _offDisplay: {fileID: 5651887660425929038}
 --- !u!1001 &4151917337499637928
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2357,12 +2369,12 @@ PrefabInstance:
     - target: {fileID: 2216254808186275611, guid: 1c0f2120b3fc2f843837832253c9697a,
         type: 3}
       propertyPath: m_MinWidth
-      value: 31
+      value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 2216254808186275611, guid: 1c0f2120b3fc2f843837832253c9697a,
         type: 3}
       propertyPath: m_PreferredWidth
-      value: 31
+      value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 4330009185361107771, guid: 1c0f2120b3fc2f843837832253c9697a,
         type: 3}

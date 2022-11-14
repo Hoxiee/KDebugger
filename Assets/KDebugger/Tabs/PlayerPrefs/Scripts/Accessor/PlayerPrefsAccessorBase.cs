@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace KDebugger.Tabs.PlayerPrefs.Accessor
+namespace Kato.PlayerPrefs.Accessor
 {
     public abstract class PlayerPrefsAccessorBase
     {

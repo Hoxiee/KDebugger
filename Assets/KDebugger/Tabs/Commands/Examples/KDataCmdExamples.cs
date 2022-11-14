@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using KDebugger.Tabs.Commands.View.Commands.Cmd.Base;
+using UnityEngine;
 
 namespace KDebugger.Tabs.Commands.Examples
 {

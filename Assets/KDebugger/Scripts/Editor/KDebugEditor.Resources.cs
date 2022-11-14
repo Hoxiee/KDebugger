@@ -13,8 +13,13 @@ namespace KDebugger.Editor
 
         private static readonly string[] DefaultResourcesToDisable = new string[]
         {
+            "internal:Art",
+            "internal:Plugins",
+            "internal:Prefabs",
             "internal:Resources",
             "internal:Tabs",
+            "internal:Settings/User",
+            
             "KDebuggerContent**",
         };
 
@@ -55,7 +60,7 @@ namespace KDebugger.Editor
                             Directory.GetDirectories(path, pattern, SearchOption.AllDirectories);
                         var disabled = 
                             Directory.GetDirectories(path, $"{pattern}{DisabledResourcePrefix}", SearchOption.AllDirectories);
-
+                        
                         for (var i = 0; i < disabled.Length; i++)
                         {
                             if (disabled[i].EndsWith(DisabledResourcePrefix))
@@ -63,7 +68,7 @@ namespace KDebugger.Editor
                                 disabled[i] = disabled[i].Split(DisabledResourcePrefix)[0];
                             }
                         }
-                    
+                        
                         var joinedResources = JoinResources(enabled, disabled);
 
                         foreach (var directory in joinedResources)

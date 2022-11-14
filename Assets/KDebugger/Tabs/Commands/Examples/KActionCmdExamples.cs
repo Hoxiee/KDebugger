@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Linq;
+using KDebugger.Tabs.Commands.View.Commands.Cmd.Base;
 using UnityEngine;
 
 namespace KDebugger.Tabs.Commands.Examples

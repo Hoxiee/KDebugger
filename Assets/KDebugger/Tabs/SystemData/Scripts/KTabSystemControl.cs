@@ -1,11 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using KDebugger.Systems.TabSystem;
 using KDebugger.Tabs.SystemData;
 using KDebugger.Tabs.SystemData.Blocks;
-using KDebugger.Tabs.SystemData.DefaultBlocks;
-using KDebugger.Utility.Extensions;
+using KDebugger.Tabs.SystemData.View.SystemData;
 using UnityEngine;
 
 namespace KDebugger.Tabs.SystemData
@@ -14,13 +12,8 @@ namespace KDebugger.Tabs.SystemData
     {
         [SerializeField] private TabSettings _settings = new TabSettings();
 
-        [Header("Prefabs")]
-        [SerializeField] private RectTransform _pinAreaPrefab;
-        [SerializeField] private KLabelBlock _labelPrefab;
-        [SerializeField] private KInfoBlock _infoBlockPrefab;
-
-        [Header("References")]
-        [SerializeField] private RectTransform _infoBlocksContainer;
+        [Header("Views")]
+        [SerializeField] private KSystemView _system;
 
         public TabSettings Settings => _settings;
 
@@ -28,170 +21,54 @@ namespace KDebugger.Tabs.SystemData
 
         public override string Id => TabId;
 
-        private List<KBlockBase> AllBlocks => new List<KBlockBase>()
-            .Concat(_labelBlocks.Values)
-            .Concat(_infoBlocks.Values)
-            .ToList();
-
-        private readonly Dictionary<string, KInfoBlock> _infoBlocks = new Dictionary<string, KInfoBlock>();
-        private readonly Dictionary<string, KLabelBlock> _labelBlocks = new Dictionary<string, KLabelBlock>();
-
-        private RectTransform _pinContainer;
-
-        private void OnDestroy()
-        {
-            if (_pinContainer) Destroy(_pinContainer.gameObject);
-        }
-
         protected override void OnTabInit()
         {
-            SetupDefaultInfoBlocks();
+            _system.SetupDefaultInfoBlocks();
         }
 
         protected override void OnTabEnter()
         {
-            foreach (var block in _infoBlocks)
-            {
-                block.Value.Refresh();
-            }
+            _system.RefreshAllInfoBlocks();
         }
 
         public void ShowInfoBlock(string category)
         {
-            if (!_infoBlocks.ContainsKey(category.ToLower())) return;
-
-            _infoBlocks[category].gameObject.SetActive(true);
+            _system.ShowInfoBlock(category);
         }
 
         public void HideInfoBlock(string category)
         {
-            if (!_infoBlocks.ContainsKey(category.ToLower())) return;
-
-            _infoBlocks[category].gameObject.SetActive(false);
+            _system.HideInfoBlock(category);
         }
 
         public void AddLabel(string title, int sortOrder = -1)
         {
-            if (_labelBlocks.ContainsKey(title.ToLower())) return;
-            
-            var label = Instantiate(_labelPrefab, _infoBlocksContainer, false);
-            
-            label.Setup(title, sortOrder);
-            
-            _labelBlocks.Add(title.ToLower(), label);
-            
-            SortBlocks();
+            _system.AddLabel(title, sortOrder);
         }
 
         public void RemoveLabel(string title)
         {
-            if (!_labelBlocks.ContainsKey(title.ToLower())) return;
-
-            Destroy(_labelBlocks[title].gameObject);
-
-            _labelBlocks.Remove(title);
-
-            SortBlocks();
+            _system.RemoveLabel(title);
         }
 
         public KInfoBlock AddInfoBlock(string category, IList<KInfoEntry> infoEntries, int sortOrder = -1, float refreshTime = -1)
         {
-            var categoryKey = category.ToLower();
-            
-            if (_infoBlocks.ContainsKey(categoryKey)) return _infoBlocks[categoryKey];
-
-            if (!_pinContainer)
-            {
-                var container = Instantiate(_pinAreaPrefab, KDebug.Container, true);
-
-                _pinContainer = container.GetChild(0) as RectTransform;
-
-                _pinContainer.SetAnchor(AnchorPresets.StretchAll);
-            }
-
-            var infoBlock = Instantiate(_infoBlockPrefab, _infoBlocksContainer, false);
-
-            infoBlock.Setup(category, infoEntries, sortOrder, refreshTime);
-            infoBlock.SetPinContainer(_pinContainer);
-
-            _infoBlocks.Add(categoryKey, infoBlock);
-
-            SortBlocks();
-
-            return _infoBlocks[categoryKey];
+            return _system.AddInfoBlock(category, infoEntries, sortOrder, refreshTime);
         }
 
         public void RemoveInfoBlock(string category)
         {
-            var categoryKey = category.ToLower();
-            
-            if (!_infoBlocks.ContainsKey(categoryKey)) return;
-
-            Destroy(_infoBlocks[categoryKey].gameObject);
-
-            _infoBlocks.Remove(categoryKey);
-
-            SortBlocks();
+            _system.RemoveInfoBlock(category);
         }
 
         public void RefreshInfoBlock(string category)
         {
-            if (_infoBlocks.ContainsKey(category))
-            {
-                _infoBlocks[category].Refresh();
-            }
+            _system.RefreshInfoBlock(category);
         }
 
         public void RefreshAllInfoBlocks()
         {
-            foreach (var block in _infoBlocks)
-            {
-                block.Value.Refresh();
-            }
-        }
-
-        private void SetupDefaultInfoBlocks()
-        {
-            if (Settings.InfoBlocks == DefaultInfoBlocks.None) return;
-
-            if ((Settings.InfoBlocks & DefaultInfoBlocks.Counters) != 0)
-            {
-                var counterBlocks = new KCountersBlocks(this);
-            }
-
-            if ((Settings.InfoBlocks & DefaultInfoBlocks.Runtime) != 0)
-            {
-                var runtimeBlocks = new KRuntimeBlocks(this);
-            }
-
-            if ((Settings.InfoBlocks & DefaultInfoBlocks.Profiling) != 0)
-            {
-                var profilingBlocks = new KProfilingBlocks(this);
-            }
-
-            if ((Settings.InfoBlocks & DefaultInfoBlocks.SystemAndHardware) != 0)
-            {
-                var systemAndHardwareBlocks = new KSystemAndHardwareBlocks(this);
-            }
-
-            if ((Settings.InfoBlocks & DefaultInfoBlocks.Features) != 0)
-            {
-                var featuresBlocks = new KFeaturesBlocks(this);
-            }
-
-            SortBlocks();
-        }
-
-        private void SortBlocks()
-        {
-            var blocks = AllBlocks;
-
-            blocks.Sort((block1, block2) => block1.SortIndex.CompareTo(block2.SortIndex));
-
-            for (var i = 0; i < blocks.Count; i++)
-            {
-                blocks[i].transform.SetSiblingIndex(i);
-            }
+            _system.RefreshAllInfoBlocks();
         }
 
         [Serializable]
