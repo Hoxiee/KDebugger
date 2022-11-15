@@ -27,11 +27,8 @@ namespace KDebugger.Editor
         {
             var resources = new List<ResourceDefinition>();
 
-            var userDefinedResources = AssetDatabase.LoadAssetAtPath<KEditorDebugSettings>(
-                Path.Combine(RootPath, "Settings", "Editor", "Editor Debug Settings.asset"));
-
             AddResources(DefaultResourcesToDisable);
-            AddResources(userDefinedResources.DirectoriesToDisable);
+            AddResources(KEditorDebugSettings.Instance.DirectoriesToDisable);
 
             return resources;
 
