@@ -1,4 +1,4 @@
-﻿using KDebugger.Extra;
+﻿using KDebugger.Other;
 
 namespace KDebugger.Tabs.SystemData.View.SystemData.DefaultBlocks
 {

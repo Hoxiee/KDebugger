@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace KDebugger.Extra
+namespace KDebugger.Other
 {
     public sealed class KFrameRateCounter : MonoBehaviour
     {
