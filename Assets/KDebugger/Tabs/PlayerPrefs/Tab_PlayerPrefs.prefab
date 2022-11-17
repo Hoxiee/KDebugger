@@ -1827,6 +1827,11 @@ PrefabInstance:
     serializedVersion: 2
     m_TransformParent: {fileID: 8541564655643412043}
     m_Modifications:
+    - target: {fileID: 1759964512516046716, guid: aa391f61d5e617e4da20e2ff2aafc865,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3873501815447014991, guid: aa391f61d5e617e4da20e2ff2aafc865,
         type: 3}
       propertyPath: m_GlobalPointSize
