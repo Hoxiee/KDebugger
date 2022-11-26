@@ -12,7 +12,7 @@ namespace KDebugger.Editor
         public static KEditorDebugSettings Instance => _instance
             ? _instance
             : _instance = AssetDatabase.LoadAssetAtPath<KEditorDebugSettings>(
-                Path.Combine(KDebugEditor.RootPath, "Settings", "Editor", "Editor Debug Settings.asset"));
+                Path.Combine(KDebugEditor.RootPath, "Settings/Editor/Editor Debug Settings.asset"));
 
         [SerializeField] private string[] _directoriesToDisable;
 
