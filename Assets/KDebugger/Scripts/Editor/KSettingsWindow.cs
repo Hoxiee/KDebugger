@@ -1,16 +1,36 @@
-﻿namespace KDebugger.Editor
+﻿using UnityEditor;
+using UnityEngine;
+
+namespace KDebugger.Editor
 {
-    // [CustomEditor(typeof(KSettings))]
-    public sealed class KSettingsEditor : UnityEditor.Editor
+    public sealed class KSettingsWindow : EditorWindow
     {
         private void OnEnable()
         {
-            
+            GetWindowWithRect<KSettingsWindow>(new Rect(0, 0, 485, 550), true, "KDebugger Settings");
         }
 
-        public override void OnInspectorGUI()
+        private void OnGUI()
+        {
+#if KDebugger
+            Render_EnabledGUI();
+#else
+            Render_DisabledGUI();
+#endif
+        }
+
+#if KDebugger
+        private void Render_EnabledGUI()
         {
             
         }
+#endif
+
+#if !KDebugger
+        private void Render_DisabledGUI()
+        {
+            
+        }
+#endif
     }
 }
