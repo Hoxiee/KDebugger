@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0f1175061b24ea1881963910db22b19, type: 3}
   m_Name: Parameter Holder
   m_EditorClassIdentifier: 
-  _fallbackParameter: {fileID: 0}
+  _fallbackParameter: {fileID: 8918564704012335534, guid: e463d345523c01545abe8a17c8150269,
+    type: 3}
   _parameters:
   - {fileID: 5872973700930175451, guid: 661808fbc05034b48b90a3b0b6c84682, type: 3}
   - {fileID: 178859622990561245, guid: 983b61ce5f8121846954d760a320c29f, type: 3}
