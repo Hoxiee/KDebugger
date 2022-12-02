@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using KDebugger.Systems.ParameterSystem.Parameters;
+using KDebugger.Systems.ParameterSystem.Parameters.Base;
 using KDebugger.Tabs.PlayerPrefs.View.PrefsView;
-using KDebugger.UI.Parameters;
-using KDebugger.UI.Parameters.Base;
 using KDebugger.UI.Windows.Popup;
 using UnityEngine;
 using UnityEngine.UI;
@@ -27,7 +27,7 @@ namespace KDebugger.Tabs.PlayerPrefs.View.AddPrefPopupWindow
         [SerializeField] private KStringParameter _stringParameter;
         [SerializeField] private KNumberParameter _numberParameter;
 
-        private KBaseParameter _valueInput;
+        private KParameterBase _valueInput;
 
         private void Awake()
         {
@@ -48,7 +48,7 @@ namespace KDebugger.Tabs.PlayerPrefs.View.AddPrefPopupWindow
             _popupWindow.WindowOpen += ChangeSaveButtonStatus;
             _popupWindow.WindowClose += Reset;
             _typeParameter.ValueChanged += ChangeParameterType;
-            _keyParameter.ValueChanged += o => ChangeSaveButtonStatus();
+            _keyParameter.ValueChanged += _ => ChangeSaveButtonStatus();
 
             _saveButton.onClick.AddListener(Save);
         }
@@ -82,45 +82,43 @@ namespace KDebugger.Tabs.PlayerPrefs.View.AddPrefPopupWindow
                 Destroy(_valueInput.gameObject);
             }
             
-            switch (type.ToString())
+            switch (type.ToString().ToLower())
             {
-                case "String":
+                case "string":
                     var stringParameter = Instantiate(_stringParameter, _content);
-                    stringParameter.SetInputType(typeof(string));
-                    stringParameter.Setup(string.Empty);
+                    stringParameter.Setup(string.Empty, typeof(string));
 
                     _valueInput = stringParameter;
+                    _valueInput.LabelText = "Value (string)";
                     break;
-                case "Float":
+                case "float":
                     var floatParameter = Instantiate(_numberParameter, _content);
-                    floatParameter.SetInputType<float>();
-                    floatParameter.Setup(0.0f);
+                    floatParameter.Setup(0.0f, typeof(float));
 
                     _valueInput = floatParameter;
+                    _valueInput.LabelText = "Value (float)";
                     break;
-                case "Int":
+                case "int":
                     var intParameter = Instantiate(_numberParameter, _content);
-                    intParameter.SetInputType<int>();
-                    intParameter.Setup(0);
+                    intParameter.Setup(0, typeof(int));
 
                     _valueInput = intParameter;
+                    _valueInput.LabelText = "Value (int)";
                     break;
             }
-            
-            _valueInput.LabelText = "Value";
         }
 
         private void Save()
         {
-            switch (_typeParameter.GetValue().ToString())
+            switch (_typeParameter.GetValue().ToString().ToLower())
             {
-                case "String":
+                case "string":
                     UnityEngine.PlayerPrefs.SetString(_keyParameter.GetValue().ToString(), Convert.ToString(_valueInput.GetValue()));
                     break;
-                case "Float":
+                case "float":
                     UnityEngine.PlayerPrefs.SetFloat(_keyParameter.GetValue().ToString(), Convert.ToSingle(_valueInput.GetValue()));
                     break;
-                case "Int":
+                case "int":
                     UnityEngine.PlayerPrefs.SetInt(_keyParameter.GetValue().ToString(), Convert.ToInt32(_valueInput.GetValue()));
                     break;
             }

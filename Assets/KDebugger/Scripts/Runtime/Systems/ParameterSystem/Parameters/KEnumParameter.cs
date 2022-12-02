@@ -1,18 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using KDebugger.UI.Parameters.Base;
+using KDebugger.Systems.ParameterSystem.Parameters.Base;
 using TMPro;
 using UnityEngine;
 
-namespace KDebugger.UI.Parameters
+namespace KDebugger.Systems.ParameterSystem.Parameters
 {
-    public sealed class KEnumParameter : KBaseParameter
+    public sealed class KEnumParameter : KParameterBase
     {
         [Header("Components")]
         [SerializeField] private TMP_Dropdown _dropdown;
-
-        public override event Action<object> ValueChanged;
 
         private string[] _enumNames;
         private Type _enumType;
@@ -22,7 +20,8 @@ namespace KDebugger.UI.Parameters
         /// <remarks>Value must be an <b>Enum</b></remarks>
         /// </summary>
         /// <param name="defaultValue"></param>
-        public override void Setup(object defaultValue)
+        /// <param name="type"></param>
+        public override void Setup(object defaultValue, Type type = null)
         {
             if (_enumNames == null || _enumNames.Length == 0) return;
 
@@ -32,10 +31,20 @@ namespace KDebugger.UI.Parameters
                     ? _enumNames.ToList().FindIndex(t => t == value.ToString()) 
                     : 0;
 
-                ValueChanged?.Invoke(GetValue());
+                OnValueChanged();
             }
             
-            _dropdown.onValueChanged.AddListener(val => ValueChanged?.Invoke(GetValue()));
+            _dropdown.onValueChanged.AddListener(_ => OnValueChanged());
+        }
+
+        /// <summary>
+        /// Checking for the possibility of binding
+        /// </summary>
+        /// <param name="type"></param>
+        /// <returns></returns>
+        public override bool CanBind(Type type)
+        {
+            return type.IsEnum;
         }
 
         /// <summary>
@@ -52,14 +61,17 @@ namespace KDebugger.UI.Parameters
         }
 
         /// <summary>
-        /// Set Enum element value for dropdown
+        /// Enum <b>SetValue()</b> implementation
         /// </summary>
-        /// <param name="value"></param>
-        public void SetValue(Enum value)
+        /// <param name="newValue">Enum item</param>
+        public override void SetValue(object newValue)
         {
-            _dropdown.value = Array.IndexOf(_enumNames, value.ToString());
+            if (newValue.GetType().IsEnum)
+            {
+                _dropdown.value = Array.IndexOf(_enumNames, newValue.ToString());
 
-            ValueChanged?.Invoke(GetValue());
+                OnValueChanged();
+            }
         }
 
         /// <summary>

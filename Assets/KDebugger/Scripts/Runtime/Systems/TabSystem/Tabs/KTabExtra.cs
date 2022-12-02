@@ -1,6 +1,7 @@
-﻿using UnityEngine.UI;
+﻿using KDebugger.Systems.TabSystem.Tabs.Base;
+using UnityEngine.UI;
 
-namespace KDebugger.Systems.TabSystem.Tab
+namespace KDebugger.Systems.TabSystem.Tabs
 {
     public sealed class KTabExtra : KTabBase
     {

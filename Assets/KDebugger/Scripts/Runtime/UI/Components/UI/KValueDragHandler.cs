@@ -11,8 +11,8 @@ namespace KDebugger.UI.Components.UI
     {
         [SerializeField] private Selectable _slider;
 
-        public event Action<float> OnDragValueChanged;
         public event Action OnDragValueApply;
+        public event Action<float> OnDragValueChanged;
 
         private void Awake()
         {
@@ -24,21 +24,26 @@ namespace KDebugger.UI.Components.UI
             };
             pointerUp.callback.AddListener(OnPointerUp);
 
-            var pointerDown = new EventTrigger.Entry
-            {
-                eventID = EventTriggerType.PointerDown
-            };
-            pointerDown.callback.AddListener(OnPointerDown);
-
             var pointerDrag = new EventTrigger.Entry
             {
                 eventID = EventTriggerType.Drag
             };
             pointerDrag.callback.AddListener(OnPointerDrag);
+
+            var pointerDown = new EventTrigger.Entry
+            {
+                eventID = EventTriggerType.PointerDown
+            };
+            pointerDown.callback.AddListener(OnPointerDown);
             
             eventTrigger.triggers.Add(pointerUp);
-            eventTrigger.triggers.Add(pointerDown);
             eventTrigger.triggers.Add(pointerDrag);
+            eventTrigger.triggers.Add(pointerDown);
+        }
+
+        private void OnPointerUp(BaseEventData arg0)
+        {
+            OnDragValueApply?.Invoke();
         }
 
         private void OnPointerDrag(BaseEventData arg0)
@@ -49,11 +54,6 @@ namespace KDebugger.UI.Components.UI
         }
 
         private void OnPointerDown(BaseEventData arg0)
-        {
-            OnDragValueApply?.Invoke();
-        }
-
-        private void OnPointerUp(BaseEventData arg0)
         {
             OnDragValueApply?.Invoke();
         }

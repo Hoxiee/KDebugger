@@ -1,6 +1,6 @@
 ﻿#if KDebugger
 using KDebugger.Systems.TabSystem;
-using KDebugger.Systems.TabSystem.Tab;
+using KDebugger.Systems.TabSystem.Tabs;
 using UnityEditor;
 using UnityEngine;
 

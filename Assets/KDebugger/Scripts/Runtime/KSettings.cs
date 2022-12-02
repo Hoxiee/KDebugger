@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using KDebugger.DebugPanel.UI.Panel;
-using KDebugger.Systems.TabSystem.Tab;
+using KDebugger.Systems.TabSystem.Tabs;
 using UnityEngine;
 
 #if ENABLE_INPUT_SYSTEM

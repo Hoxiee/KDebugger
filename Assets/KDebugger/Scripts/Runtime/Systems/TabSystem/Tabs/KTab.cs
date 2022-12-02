@@ -1,6 +1,7 @@
+using KDebugger.Systems.TabSystem.Tabs.Base;
 using UnityEngine;
 
-namespace KDebugger.Systems.TabSystem.Tab
+namespace KDebugger.Systems.TabSystem.Tabs
 {
     public sealed class KTab : KTabBase
     {

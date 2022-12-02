@@ -1,0 +1,35 @@
+﻿using System;
+using TMPro;
+using UnityEngine;
+
+namespace KDebugger.Systems.ParameterSystem.Parameters.Base
+{
+    [DisallowMultipleComponent]
+    public abstract class KParameterBase : MonoBehaviour
+    {
+        [SerializeField] private TextMeshProUGUI _labelText;
+
+        public event Action<object> ValueChanged;
+
+        public string LabelText
+        {
+            get => _labelText.text;
+            set => _labelText.SetText(value);
+        }
+
+        public abstract void Setup(object defaultValue, Type type = null);
+        public abstract bool CanBind(Type type);
+        public abstract object GetValue();
+        public abstract void SetValue(object newValue);
+
+        protected virtual void OnValueChanged()
+        {
+            ValueChanged?.Invoke(GetValue());
+        }
+
+        protected virtual void OnValueChanged(object value)
+        {
+            ValueChanged?.Invoke(value);
+        }
+    }
+}

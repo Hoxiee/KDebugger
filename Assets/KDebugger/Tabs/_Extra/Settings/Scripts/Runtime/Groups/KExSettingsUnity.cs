@@ -1,5 +1,5 @@
 ﻿using System.Linq;
-using KDebugger.UI.Parameters;
+using KDebugger.Systems.ParameterSystem.Parameters;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -73,11 +73,9 @@ namespace KDebugger.Tabs._Extra.Settings.Groups
         
         private void Setup_General()
         {
-            _targetFrameRate.SetInputType<int>();
-            _targetFrameRate.Setup(Application.targetFrameRate);
+            _targetFrameRate.Setup(Application.targetFrameRate, typeof(sbyte));
             
-            _timeScale.SetInputType<float>();
-            _timeScale.Setup(Time.timeScale);
+            _timeScale.Setup(Time.timeScale, typeof(float));
         }
 
         private void Save_General()
@@ -98,8 +96,9 @@ namespace KDebugger.Tabs._Extra.Settings.Groups
             
             if (_useCustomResolutionSelector)
             {
-                _customResolution.SetInputType<Vector2Int>();
-                _customResolution.Setup(new Vector2Int(Screen.currentResolution.width, Screen.currentResolution.height));
+                _customResolution.Setup(
+                    new Vector2Int(Screen.currentResolution.width, Screen.currentResolution.height), 
+                    typeof(Vector2Int));
             }
             else
             {
@@ -110,7 +109,7 @@ namespace KDebugger.Tabs._Extra.Settings.Groups
             }
             
             _fullscreenMode.SetEnum<FullScreenMode>();
-            _fullscreenMode.Setup(Screen.fullScreenMode);
+            _fullscreenMode.Setup(Screen.fullScreenMode, typeof(FullScreenMode));
 #else
             Destroy(_resolution.transform.parent.gameObject);
             Destroy(_customResolution.transform.parent.gameObject);
@@ -153,8 +152,7 @@ namespace KDebugger.Tabs._Extra.Settings.Groups
 
         private void Setup_Physics2D()
         {
-            _gravity2d.SetInputType<Vector2>();
-            _gravity2d.Setup(Physics2D.gravity);
+            _gravity2d.Setup(Physics2D.gravity, typeof(Vector2));
         }
 
         private void Save_Physics2D()
@@ -168,8 +166,7 @@ namespace KDebugger.Tabs._Extra.Settings.Groups
 
         private void Setup_Physics3D()
         {
-            // _gravity3d.SetInputType<float>();
-            _gravity3d.Setup(Physics.gravity);
+            _gravity3d.Setup(Physics.gravity, typeof(Vector3));
         }
 
         private void Save_Physics3D()

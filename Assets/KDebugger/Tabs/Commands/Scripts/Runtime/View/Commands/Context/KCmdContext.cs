@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using KDebugger.Utility.Extensions;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -14,7 +15,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
         public readonly Stack<KCmdParam> Params = new Stack<KCmdParam>();
 
         private bool _inContext;
-        
+
         private KCmdParam _cmdParamPrefab;
         private KCmdParam CmdParamPrefab => _cmdParamPrefab
             ? _cmdParamPrefab
@@ -33,11 +34,10 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
         private void Update()
         {
             if (_inContext) return;
-        
-            var input = EventSystem.current.currentInputModule.input;
 
-            if ((input.mousePresent && input.GetMouseButton(0) || input.GetMouseButton(1)) ||
-                (input.touchSupported && input.touchCount != 0))
+            var eventSystem = EventSystem.current;
+
+            if (eventSystem.IsMouseClick(0) || eventSystem.IsMouseClick(1) || eventSystem.IsTouch())
             {
                 Hide();
             }

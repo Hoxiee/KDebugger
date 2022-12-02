@@ -1,5 +1,5 @@
 ﻿using System;
-using KDebugger.Systems.TabSystem.Tab;
+using KDebugger.Systems.TabSystem.Tabs;
 using UnityEngine;
 using UnityEngine.UI;
 
