@@ -19,7 +19,7 @@ public static class KDebug
     public static Transform Container { get; private set; }
 
     private static KDebugSettings _internalSettings;
-    private static KDebugSettings InternalSettings => _internalSettings
+    internal static KDebugSettings InternalSettings => _internalSettings
         ? _internalSettings
         : _internalSettings = Resources.Load<KDebugSettings>(KDebugConst.InternalSettingsPath);
 

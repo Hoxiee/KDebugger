@@ -73,7 +73,8 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         /// Vector4 <b>SetValue()</b> implementation
         /// </summary>
         /// <param name="newValue">Object with <b>Vector4</b> type</param>
-        public override void SetValue(object newValue)
+        /// <param name="silent"></param>
+        public override void SetValue(object newValue, bool silent = false)
         {
             if (newValue is Vector4 value)
             {
@@ -87,7 +88,7 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
                 return;
             }
             
-            OnValueChanged();
+            if (!silent) OnValueChanged();
         }
 
         private void OnApplyValue()

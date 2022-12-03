@@ -17,31 +17,31 @@ namespace KDebugger.UI.Components.UI
         private void Awake()
         {
             var eventTrigger = _slider.gameObject.AddComponent<EventTrigger>();
-
-            var pointerUp = new EventTrigger.Entry
-            {
-                eventID = EventTriggerType.PointerUp
-            };
-            pointerUp.callback.AddListener(OnPointerUp);
-
-            var pointerDrag = new EventTrigger.Entry
-            {
-                eventID = EventTriggerType.Drag
-            };
-            pointerDrag.callback.AddListener(OnPointerDrag);
-
+            
             var pointerDown = new EventTrigger.Entry
             {
                 eventID = EventTriggerType.PointerDown
             };
             pointerDown.callback.AddListener(OnPointerDown);
             
-            eventTrigger.triggers.Add(pointerUp);
-            eventTrigger.triggers.Add(pointerDrag);
+            var pointerDrag = new EventTrigger.Entry
+            {
+                eventID = EventTriggerType.Drag
+            };
+            pointerDrag.callback.AddListener(OnPointerDrag);
+
+            var pointerUp = new EventTrigger.Entry
+            {
+                eventID = EventTriggerType.PointerUp
+            };
+            pointerUp.callback.AddListener(OnPointerUp);
+            
             eventTrigger.triggers.Add(pointerDown);
+            eventTrigger.triggers.Add(pointerDrag);
+            eventTrigger.triggers.Add(pointerUp);
         }
 
-        private void OnPointerUp(BaseEventData arg0)
+        private void OnPointerDown(BaseEventData arg0)
         {
             OnDragValueApply?.Invoke();
         }
@@ -53,7 +53,7 @@ namespace KDebugger.UI.Components.UI
             OnDragValueChanged?.Invoke(data.position.x - data.pressPosition.x);
         }
 
-        private void OnPointerDown(BaseEventData arg0)
+        private void OnPointerUp(BaseEventData arg0)
         {
             OnDragValueApply?.Invoke();
         }

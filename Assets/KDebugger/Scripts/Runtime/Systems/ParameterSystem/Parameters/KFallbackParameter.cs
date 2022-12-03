@@ -3,7 +3,7 @@ using KDebugger.Systems.ParameterSystem.Parameters.Base;
 
 namespace KDebugger.Systems.ParameterSystem.Parameters
 {
-    public sealed class KUnknownParameter : KParameterBase
+    public sealed class KFallbackParameter : KParameterBase
     {
         public override void Setup(object defaultValue = null, Type type = null)
         {
@@ -20,7 +20,7 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
             return null;
         }
 
-        public override void SetValue(object newValue)
+        public override void SetValue(object newValue, bool silent = false)
         {
             
         }

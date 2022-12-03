@@ -260,7 +260,6 @@ GameObject:
   - component: {fileID: 6685702576573906624}
   - component: {fileID: 8918564704012335534}
   - component: {fileID: 5966302917428765593}
-  - component: {fileID: 3473641674400952924}
   m_Layer: 0
   m_Name: UnknownParameter
   m_TagString: Untagged
@@ -315,6 +314,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f108d4ab1909f8441a22f3de1707e6ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _useScreenOrientation: 1
+  _invert: 1
   _currentProfileId: 0
   _profiles:
   - _entries:
@@ -343,16 +344,3 @@ MonoBehaviour:
       _anchorMax: {x: 1, y: 1}
       _anchoredPosition: {x: -1, y: -1}
       _sizeDelta: {x: 0, y: 0}
---- !u!114 &3473641674400952924
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8549444624458465643}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bed5caa9802b3a14d9932546e56eea7a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _invert: 1

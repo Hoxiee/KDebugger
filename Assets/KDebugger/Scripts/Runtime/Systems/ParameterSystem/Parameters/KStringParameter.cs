@@ -26,8 +26,8 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
             defaultValue = defaultValue is char || defaultValue is string ? defaultValue : string.Empty;
             _type = type != null && type == typeof(char) ? typeof(char) : typeof(string);
 
-            _isString = type == typeof(string);
-            _isChar = type == typeof(char);
+            _isString = _type == typeof(string);
+            _isChar = _type == typeof(char);
             
             if (_isString)
             {
@@ -43,7 +43,7 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
 
             OnValueChanged();
 
-            _inputField.onValueChanged.AddListener(SetValue);
+            _inputField.onValueChanged.AddListener(v => SetValue(v));
         }
 
         /// <summary>
@@ -69,11 +69,12 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         /// String <b>SetValue()</b> implementation
         /// </summary>
         /// <param name="newValue">Object with the <b>String</b> type</param>
-        public override void SetValue(object newValue)
+        /// <param name="silent"></param>
+        public override void SetValue(object newValue, bool silent = false)
         {
             _inputField.text = newValue.ToString();
             
-            OnValueChanged();
+            if (!silent) OnValueChanged();
         }
     }
 }

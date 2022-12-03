@@ -48,7 +48,7 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
 
             _valueDragField.ValueDragHandler.OnDragValueApply += OnApplyValue;
             _valueDragField.ValueDragHandler.OnDragValueChanged += OnValueChange;
-            _valueDragField.InputField.onValueChanged.AddListener(OnValueChanged);
+            _valueDragField.InputField.onValueChanged.AddListener(v => OnValueChanged(v));
             _valueDragField.InputField.onEndEdit.AddListener(_ => ValidateInput());
         }
 
@@ -75,7 +75,7 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         /// Number <b>SetValue()</b> implementation
         /// </summary>
         /// <param name="newValue">Object with <b>Integer</b> or <b>Decimal</b> number type</param>
-        public override void SetValue(object newValue)
+        public override void SetValue(object newValue, bool silent = false)
         {
             if (KNumberTypesUtility.IsNumber(newValue.GetType()))
             {
@@ -96,7 +96,8 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
             }
 
             OnApplyValue();
-            OnValueChanged();
+            
+            if (!silent) OnValueChanged();
         }
 
         private void OnApplyValue()

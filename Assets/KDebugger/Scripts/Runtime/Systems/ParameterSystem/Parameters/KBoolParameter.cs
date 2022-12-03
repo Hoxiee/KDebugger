@@ -55,13 +55,14 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         /// Bool <b>SetValue()</b> implementation
         /// </summary>
         /// <param name="newValue">Object with the <b>bool</b> type</param>
-        public override void SetValue(object newValue)
+        /// <param name="silent"></param>
+        public override void SetValue(object newValue, bool silent = false)
         {
             if (newValue is bool value)
             {
                 _toggle.isOn = value;
                 
-                OnValueChanged();
+                if (!silent) OnValueChanged();
             }
         }
     }

@@ -1,19 +1,21 @@
 ﻿using System;
+using KDebugger.Systems.ParameterSystem.Parameters.Base;
 using KDebugger.Tabs.Commands.View.Commands.Cmd.Base;
-using KDebugger.Tabs.Commands.View.Commands.Context;
 using UnityEngine;
 
 namespace KDebugger.Tabs.Commands.View.Commands.Cmd
 {
     public sealed class KVector2Cmd : KDataBoundCmd
     {
-        private KCmdParam _paramX;
-        private KCmdParam _paramY;
+        private KParameterBase _parameterX;
+        private KParameterBase _parameterY;
 
         protected override void OnBind(Type type)
         {
-            _paramX = Context.AddParam("X", typeof(float));
-            _paramY = Context.AddParam("Y", typeof(float));
+            var value = Property.GetValue();
+            
+            _parameterX = Context.AddParameter(Convert.ChangeType(value, type), "X", type);
+            _parameterY = Context.AddParameter(Convert.ChangeType(value, type), "Y", type);
         }
 
         protected override void OnValueUpdated(object newValue)

@@ -24,7 +24,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
             ? _context
             : (_context = GetComponentInChildren<KCmdContext>()) != null
                 ? _context
-                : _context = Instantiate(ContextPrefab);
+                : _context = Instantiate(ContextPrefab, transform);
 
         protected virtual void Awake()
         {

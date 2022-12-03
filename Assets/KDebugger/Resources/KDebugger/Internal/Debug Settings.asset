@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: Debug Settings
   m_EditorClassIdentifier: 
   _autoInitialize: 1
+  _parameterHolder: {fileID: 11400000, guid: 0db4ab23ae9656648abb761570e3f8dc, type: 2}
+  _overrideSettings: 0
   _globalSettings: {fileID: 11400000, guid: 32f5e9cd8fe97a241b2547d2e1b49bd2, type: 2}
-  _override: 1
-  _overrideSettings:
-    _editorSettings: {fileID: 11400000, guid: 32f5e9cd8fe97a241b2547d2e1b49bd2, type: 2}
-    _windowsSettings: {fileID: 11400000, guid: 753119b9658382d40851d7ab21549c10, type: 2}
-    _osxSettings: {fileID: 11400000, guid: 753119b9658382d40851d7ab21549c10, type: 2}
-    _linuxSettings: {fileID: 11400000, guid: 753119b9658382d40851d7ab21549c10, type: 2}
-    _webglSettings: {fileID: 11400000, guid: 753119b9658382d40851d7ab21549c10, type: 2}
-    _androidSettings: {fileID: 11400000, guid: 652d4df60852aab498bc25d3ba24b533, type: 2}
-    _iosSettings: {fileID: 11400000, guid: 652d4df60852aab498bc25d3ba24b533, type: 2}
+  _overrides:
+    _editorSettings: {fileID: 0}
+    _windowsSettings: {fileID: 0}
+    _osxSettings: {fileID: 0}
+    _linuxSettings: {fileID: 0}
+    _webglSettings: {fileID: 0}
+    _androidSettings: {fileID: 0}
+    _iosSettings: {fileID: 0}

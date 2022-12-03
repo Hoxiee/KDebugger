@@ -62,7 +62,8 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         /// Dropdown <b>SetValue()</b> implementation
         /// </summary>
         /// <param name="newValue">Item (string) or Index (int) of item from dropdown</param>
-        public override void SetValue(object newValue)
+        /// <param name="silent"></param>
+        public override void SetValue(object newValue, bool silent = false)
         {
             if (newValue is string value)
             {
@@ -70,7 +71,7 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
 
                 _dropdown.value = _dropdown.options.FindIndex(t => t.text == value);
                 
-                OnValueChanged();
+                if (!silent) OnValueChanged();
             }
             else if (KNumberTypesUtility.IsInteger(newValue.GetType()))
             {
@@ -81,7 +82,7 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
 
                 _dropdown.value = index;
                 
-                OnValueChanged();
+                if (!silent) OnValueChanged();
             }
         }
 

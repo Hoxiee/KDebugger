@@ -1,27 +1,29 @@
 ﻿using System;
+using KDebugger.Systems.ParameterSystem.Parameters.Base;
 using KDebugger.Tabs.Commands.View.Commands.Cmd.Base;
-using KDebugger.Tabs.Commands.View.Commands.Context;
 
 namespace KDebugger.Tabs.Commands.View.Commands.Cmd
 {
     public sealed class KStringCmd : KDataBoundCmd
     {
-        private KCmdParam _paramValue;
-        private string _prevValue;
+        private KParameterBase _parameterValue;
+
+        private Type _type;
+        private object _prevValue;
 
         private void StringUpdate(string text)
         {
-            if (text == _prevValue) return;
+            if (text == _prevValue.ToString()) return;
 
             UpdateValue(text);
         }
 
         protected override void OnBind(Type type)
         {
-            _paramValue = Context.AddParam("Value", type);
+            _parameterValue = Context.AddParameter(Property.GetValue(), type.Name, type);
 
-            _paramValue.ValueChanged += StringUpdate;
-            _prevValue = _paramValue.Value;
+            _parameterValue.ValueChanged += v => StringUpdate(v.ToString());
+            _prevValue = _parameterValue.GetValue();
         }
 
         protected override void OnValueUpdated(object newValue)

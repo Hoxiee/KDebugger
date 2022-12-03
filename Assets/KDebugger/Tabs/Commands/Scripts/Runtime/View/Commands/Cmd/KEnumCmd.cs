@@ -15,6 +15,9 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
             
         }
 
-        public override bool CanBind(Type type) => type.IsEnum;
+        public override bool CanBind(Type type)
+        {
+            return type.IsEnum;
+        }
     }
 }

@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using KDebugger.Systems.ParameterSystem;
+using KDebugger.Systems.ParameterSystem.Parameters.Base;
 using KDebugger.Utility.Extensions;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -12,18 +14,15 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
     {
         [SerializeField] private Button _button;
 
-        public readonly Stack<KCmdParam> Params = new Stack<KCmdParam>();
+        public readonly Stack<KParameterBase> Parameters = new Stack<KParameterBase>();
 
         private bool _inContext;
 
-        private KCmdParam _cmdParamPrefab;
-        private KCmdParam CmdParamPrefab => _cmdParamPrefab
-            ? _cmdParamPrefab
-            : _cmdParamPrefab = Resources.Load<KCmdParam>(KTabCommandsConst.CmdParamPath);
+        private KParameterHolder ParameterHolder => KDebug.InternalSettings.ParameterHolder;
 
         private void Awake()
         {
-            _button.onClick.AddListener(ToggleContextVisibility);
+            _button.onClick.AddListener(ToggleVisibility);
         }
 
         private void Start()
@@ -46,29 +45,31 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
         public void OnPointerEnter(PointerEventData eventData) => _inContext = true;
         public void OnPointerExit(PointerEventData eventData) => _inContext = false;
 
-        public KCmdParam AddParam(string paramName, Type type)
+        public KParameterBase AddParameter(object defaultValue, string parameterName, Type type)
         {
-            var param = Instantiate(CmdParamPrefab, transform);
+            var parameter = Instantiate(ParameterHolder.GetSuitableParameter(type), transform);
 
-            param.Setup(paramName, type);
+            parameter.Setup(defaultValue, type);
+            parameter.Label = parameterName;
+            ((RectTransform) parameter.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 40);
 
-            Params.Push(param);
+            Parameters.Push(parameter);
 
-            return param;
+            return parameter;
         }
 
-        public void RemoveParam()
+        public void RemoveParameter()
         {
-            if (Params.Count > 0)
+            if (Parameters.Count > 0)
             {
-                Destroy(Params.Pop().gameObject);
+                Destroy(Parameters.Pop().gameObject);
             }
         }
 
         public void Show() => gameObject.SetActive(true);
         public void Hide() => gameObject.SetActive(false);
 
-        private void ToggleContextVisibility()
+        private void ToggleVisibility()
         {
             gameObject.SetActive(!gameObject.activeSelf);
         }

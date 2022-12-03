@@ -55,14 +55,15 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         /// Color <b>SetValue()</b> implementation
         /// </summary>
         /// <param name="newValue">Object with a <b>Color</b> type</param>
-        public override void SetValue(object newValue)
+        /// <param name="silent"></param>
+        public override void SetValue(object newValue, bool silent = false)
         {
             if (newValue is Color || newValue is Color32)
             {
                 _colorSelector.color = (Color) newValue;
                 _colorValueText.SetText(ColorUtility.ToHtmlStringRGBA(_colorSelector.color));
                 
-                OnValueChanged();
+                if (!silent) OnValueChanged();
             }
         }
     }

@@ -89,21 +89,21 @@ namespace KDebugger.Tabs.PlayerPrefs.View.AddPrefPopupWindow
                     stringParameter.Setup(string.Empty, typeof(string));
 
                     _valueInput = stringParameter;
-                    _valueInput.LabelText = "Value (string)";
+                    _valueInput.Label = "Value (string)";
                     break;
                 case "float":
                     var floatParameter = Instantiate(_numberParameter, _content);
                     floatParameter.Setup(0.0f, typeof(float));
 
                     _valueInput = floatParameter;
-                    _valueInput.LabelText = "Value (float)";
+                    _valueInput.Label = "Value (float)";
                     break;
                 case "int":
                     var intParameter = Instantiate(_numberParameter, _content);
                     intParameter.Setup(0, typeof(int));
 
                     _valueInput = intParameter;
-                    _valueInput.LabelText = "Value (int)";
+                    _valueInput.Label = "Value (int)";
                     break;
             }
         }

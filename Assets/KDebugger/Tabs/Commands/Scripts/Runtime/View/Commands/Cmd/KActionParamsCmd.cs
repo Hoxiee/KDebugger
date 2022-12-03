@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
+using KDebugger.Systems.ParameterSystem.Parameters.Base;
 using KDebugger.Tabs.Commands.Helpers;
 using KDebugger.Tabs.Commands.View.Commands.Cmd.Base;
-using KDebugger.Tabs.Commands.View.Commands.Context;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,7 +14,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
         [Header("Components")]
         [SerializeField] private Button _button;
 
-        private readonly List<KCmdParam> _params = new List<KCmdParam>();
+        private readonly List<KParameterBase> _parameters = new List<KParameterBase>();
 
         private KMethod _method;
 
@@ -27,20 +26,21 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
 
             foreach (var parameterInfo in _method.Parameters)
             {
-                var param = Context.AddParam(parameterInfo.Name, parameterInfo.ParameterType);
-
-                if (parameterInfo.HasDefaultValue)
-                {
-                    param.Value = parameterInfo.DefaultValue?.ToString();
-                }
+                var parameter = Context.AddParameter(parameterInfo.HasDefaultValue ? parameterInfo.DefaultValue : null, 
+                    parameterInfo.Name, parameterInfo.ParameterType);
                 
-                _params.Add(param);
+                _parameters.Add(parameter);
             }
         }
 
         private void Button_OnClick()
         {
-            var args = _params.Select(cmd => Convert.ChangeType(cmd.Value, cmd.ParamType, CultureInfo.InvariantCulture));
+            var args = _parameters.Select(parameter =>
+            {
+                var value = parameter.GetValue();
+
+                return Convert.ChangeType(value, value.GetType());
+            });
 
             try
             {

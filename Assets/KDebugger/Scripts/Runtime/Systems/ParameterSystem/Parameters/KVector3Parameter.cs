@@ -97,12 +97,13 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
 
             return Vector3.zero;
         }
-        
+
         /// <summary>
         /// Vector2 <b>SetValue()</b> implementation
         /// </summary>
         /// <param name="newValue">Object with <b>Vector2</b> or <b>Vector2Int</b> type</param>
-        public override void SetValue(object newValue)
+        /// <param name="silent"></param>
+        public override void SetValue(object newValue, bool silent = false)
         {
             switch (newValue)
             {
@@ -122,7 +123,7 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
                     return;
             }
             
-            OnValueChanged();
+            if (!silent) OnValueChanged();
         }
 
         private void OnApplyValue()

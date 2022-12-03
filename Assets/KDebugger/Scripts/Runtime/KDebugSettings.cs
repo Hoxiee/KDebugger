@@ -1,4 +1,5 @@
 ﻿using System;
+using KDebugger.Systems.ParameterSystem;
 using UnityEngine;
 
 namespace KDebugger
@@ -6,17 +7,18 @@ namespace KDebugger
     [CreateAssetMenu(menuName = "KDebugger/Internal/Debug Settings")]
     public sealed class KDebugSettings : ScriptableObject
     {
-        [Header("Config")]
-        [SerializeField] private bool _autoInitialize = true;
-
         [Header("General")]
-        [SerializeField] private KSettings _globalSettings;
+        [SerializeField] private bool _autoInitialize = true;
+        [SerializeField] private KParameterHolder _parameterHolder;
 
-        [Header("Overrides")]
-        [SerializeField] private bool _override;
-        [SerializeField] private SettingsOverride _overrideSettings;
+        [Header("Settings Profiles")]
+        [SerializeField] private bool _overrideSettings;
+        [Space]
+        [SerializeField] private KSettings _globalSettings;
+        [SerializeField] private OverriderProfile _overrides;
 
         public bool AutoInitialize => _autoInitialize;
+        public KParameterHolder ParameterHolder => _parameterHolder;
 
         private KSettings _currentSettings;
         public KSettings CurrentSettings => _currentSettings
@@ -25,22 +27,22 @@ namespace KDebugger
 
         private KSettings GetCurrentSettings()
         {
-            if (!_override) return _globalSettings;
+            if (!_overrideSettings) return _globalSettings;
             
 #if UNITY_EDITOR
-            return TryGetSettings(_overrideSettings.EditorSettings);
+            return TryGetSettings(_overrides.EditorSettings);
 #elif UNITY_STANDALONE_WIN
-            return TryGetSettings(_overrideSettings.WindowsSettings);
+            return TryGetSettings(_overrides.WindowsSettings);
 #elif UNITY_STANDALONE_OSX
-            return TryGetSettings(_overrideSettings.OSXSettings);
+            return TryGetSettings(_overrides.OSXSettings);
 #elif UNITY_STANDALONE_LINUX
-            return TryGetSettings(_overrideSettings.LinuxSettings);
+            return TryGetSettings(_overrides.LinuxSettings);
 #elif UNITY_WEBGL
-            return TryGetSettings(_overrideSettings.WebglSettings);
+            return TryGetSettings(_overrides.WebglSettings);
 #elif UNITY_ANDROID
-            return TryGetSettings(_overrideSettings.AndroidSettings);
+            return TryGetSettings(_overrides.AndroidSettings);
 #elif UNITY_IOS
-            return TryGetSettings(_overrideSettings.IOSSettings);
+            return TryGetSettings(_overrides.IOSSettings);
 #else
             return _globalSettings;
 #endif
@@ -52,7 +54,7 @@ namespace KDebugger
         }
 
         [Serializable]
-        public class SettingsOverride
+        public class OverriderProfile
         {
             [SerializeField] private KSettings _editorSettings;
             [SerializeField] private KSettings _windowsSettings;

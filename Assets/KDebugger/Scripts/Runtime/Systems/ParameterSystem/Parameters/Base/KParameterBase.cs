@@ -11,7 +11,7 @@ namespace KDebugger.Systems.ParameterSystem.Parameters.Base
 
         public event Action<object> ValueChanged;
 
-        public string LabelText
+        public string Label
         {
             get => _labelText.text;
             set => _labelText.SetText(value);
@@ -20,16 +20,16 @@ namespace KDebugger.Systems.ParameterSystem.Parameters.Base
         public abstract void Setup(object defaultValue, Type type = null);
         public abstract bool CanBind(Type type);
         public abstract object GetValue();
-        public abstract void SetValue(object newValue);
+        public abstract void SetValue(object newValue, bool silent = false);
 
-        protected virtual void OnValueChanged()
+        protected virtual void OnValueChanged(bool silent = false)
         {
-            ValueChanged?.Invoke(GetValue());
+            if (!silent) ValueChanged?.Invoke(GetValue());
         }
 
-        protected virtual void OnValueChanged(object value)
+        protected virtual void OnValueChanged(object value, bool silent = false)
         {
-            ValueChanged?.Invoke(value);
+            if (!silent) ValueChanged?.Invoke(value);
         }
     }
 }

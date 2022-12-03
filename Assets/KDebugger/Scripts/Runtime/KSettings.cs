@@ -14,12 +14,11 @@ namespace KDebugger
     [CreateAssetMenu(menuName = "KDebugger/Settings Profile", fileName = "New Settings", order = 51)]
     public sealed class KSettings : ScriptableObject
     {
-        [Header("Extra")]
+        [Header("General")]
         [SerializeField] private bool _enableExamples;
-        
-        [Header("Categories")]
         [SerializeField] private KTab[] _enabledTabs = Array.Empty<KTab>();
-        [Space]
+
+        [Header("Categories")]
         [SerializeField] private ExtraSettings _extra = new ExtraSettings();
         [Space]
         [SerializeField] private ShortcutSettings _shortcuts = new ShortcutSettings();

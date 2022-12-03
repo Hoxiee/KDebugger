@@ -64,13 +64,13 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         /// Enum <b>SetValue()</b> implementation
         /// </summary>
         /// <param name="newValue">Enum item</param>
-        public override void SetValue(object newValue)
+        public override void SetValue(object newValue, bool silent = false)
         {
             if (newValue.GetType().IsEnum)
             {
                 _dropdown.value = Array.IndexOf(_enumNames, newValue.ToString());
 
-                OnValueChanged();
+                if (!silent) OnValueChanged();
             }
         }
 

@@ -40,6 +40,9 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
             _prevColor = color;
         }
 
-        public override bool CanBind(Type type) => type == typeof(Color) || type == typeof(Color32);
+        public override bool CanBind(Type type)
+        {
+            return type == typeof(Color) || type == typeof(Color32);
+        }
     }
 }

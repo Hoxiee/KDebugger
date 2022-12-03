@@ -1,4 +1,5 @@
 ﻿using System;
+using KDebugger.Utility;
 using UnityEngine;
 
 namespace KDebugger.UI.Components.UI
@@ -8,11 +9,60 @@ namespace KDebugger.UI.Components.UI
     [AddComponentMenu("KDebugger/UI/K RectTransform Profile Changer")]
     public sealed class KRectTransformProfileChanger : MonoBehaviour
     {
-        [SerializeField] private byte _currentProfileId;
+        [Header("Config - Screen Orientation")]
+        [SerializeField] private bool _useScreenOrientation = false;
+        [SerializeField] private bool _invert = false;
+
+        [Header("Config - Profiles")]
+        [SerializeField] private int _defaultProfileId = 0;
+        [SerializeField] private int _currentProfileId = 0;
         [Space]
         [SerializeField] private RectTransformProfile[] _profiles = Array.Empty<RectTransformProfile>();
 
-        public void UseProfile(byte profileId)
+        public bool UseScreenOrientation
+        {
+            get => _useScreenOrientation;
+            set
+            {
+                _useScreenOrientation = value;
+
+                if (!value)
+                {
+                    UseProfile(_defaultProfileId);
+                }
+                else
+                {
+                    OnRectTransformDimensionsChange();
+                }
+            }
+        }
+
+        public bool Invert
+        {
+            get => _invert;
+            set
+            {
+                _invert = value;
+                
+                OnRectTransformDimensionsChange();
+            }
+        }
+        
+        private void OnRectTransformDimensionsChange()
+        {
+            if (!UseScreenOrientation) return;
+            
+            if (Invert)
+            {
+                UseProfile(KScreenUtility.IsLandscape() ? 1 : 0);
+            }
+            else
+            {
+                UseProfile(KScreenUtility.IsLandscape() ? 0 : 1);
+            }
+        }
+
+        public void UseProfile(int profileId)
         {
             if (profileId >= _profiles.Length) return;
             if (profileId == _currentProfileId) return;
