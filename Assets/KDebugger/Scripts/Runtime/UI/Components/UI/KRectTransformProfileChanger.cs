@@ -32,7 +32,7 @@ namespace KDebugger.UI.Components.UI
                 }
                 else
                 {
-                    OnRectTransformDimensionsChange();
+                    Refresh();
                 }
             }
         }
@@ -44,21 +44,41 @@ namespace KDebugger.UI.Components.UI
             {
                 _invert = value;
                 
-                OnRectTransformDimensionsChange();
+                Refresh();
             }
         }
-        
-        private void OnRectTransformDimensionsChange()
+
+        private void Start()
+        {
+            KScreenUtility.OrientationChanged += Refresh;
+        }
+
+        private void OnDestroy()
+        {
+            KScreenUtility.OrientationChanged -= Refresh;
+        }
+
+        private void OnEnable()
+        {
+            Refresh();
+        }
+
+        private void Refresh(KScreenUtility.Orientation orientation)
+        {
+            Refresh();
+        }
+
+        private void Refresh()
         {
             if (!UseScreenOrientation) return;
             
             if (Invert)
             {
-                UseProfile(KScreenUtility.IsLandscape() ? 1 : 0);
+                UseProfile(KScreenUtility.IsLandscape ? 1 : 0);
             }
             else
             {
-                UseProfile(KScreenUtility.IsLandscape() ? 0 : 1);
+                UseProfile(KScreenUtility.IsLandscape ? 0 : 1);
             }
         }
 

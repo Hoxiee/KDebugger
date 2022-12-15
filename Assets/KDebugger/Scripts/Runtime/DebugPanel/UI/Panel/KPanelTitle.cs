@@ -5,7 +5,7 @@ namespace KDebugger.DebugPanel.UI.Panel
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(TextMeshProUGUI))]
-    public sealed class KPanelTitle : MonoBehaviour
+    public sealed class KPanelTitle : KMonoBehaviour
     {
         [SerializeField] private int _versionTextSize = 16;
         

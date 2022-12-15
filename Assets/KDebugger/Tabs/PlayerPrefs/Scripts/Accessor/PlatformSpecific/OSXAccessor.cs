@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-
+using KDebugger.Tabs.PlayerPrefs.View.PrefsView;
 #if UNITY_STANDALONE_OSX
 using System.Globalization;
 using System.IO;
@@ -8,7 +8,7 @@ using Kato.PlayerPrefs.Accessor.Utility;
 using UnityEngine;
 #endif
 
-namespace Kato.PlayerPrefs.Accessor.PlatformSpecific
+namespace KDebugger.Tabs.PlayerPrefs.Accessor.PlatformSpecific
 {
     public sealed class OSXAccessor : PlayerPrefsAccessorBase
     {

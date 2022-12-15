@@ -11,13 +11,13 @@ namespace KDebugger.Systems.ParameterSystem.Parameters.Base
 
         public event Action<object> ValueChanged;
 
-        public string Label
+        protected string Label
         {
             get => _labelText.text;
             set => _labelText.SetText(value);
         }
 
-        public abstract void Setup(object defaultValue, Type type = null);
+        public abstract void Setup(object defaultValue, Type type = null, string label = null);
         public abstract bool CanBind(Type type);
         public abstract object GetValue();
         public abstract void SetValue(object newValue, bool silent = false);

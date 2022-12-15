@@ -5,7 +5,7 @@
         internal const string CmdContextPath = "KDebugger/Commands/Base/CmdContext";
 
         private const string CmdBasePath = "KDebugger/Commands/Cmd";
-        internal const string CmdActionsPath = CmdBasePath + "/Actions";
+        internal const string CmdActionsPath = CmdBasePath + "/Action";
         internal const string CmdDataPath = CmdBasePath + "/Data";
 
         internal const string DefaultCmdCategory = "Default";

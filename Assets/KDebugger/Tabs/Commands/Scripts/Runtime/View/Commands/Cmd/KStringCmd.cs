@@ -1,12 +1,14 @@
 ﻿using System;
 using KDebugger.Systems.ParameterSystem.Parameters.Base;
 using KDebugger.Tabs.Commands.View.Commands.Cmd.Base;
+using UnityEngine;
 
 namespace KDebugger.Tabs.Commands.View.Commands.Cmd
 {
     public sealed class KStringCmd : KDataBoundCmd
     {
-        private KParameterBase _parameterValue;
+        [Header("Parameters")]
+        [SerializeField] private KParameterBase _parameterValue;
 
         private Type _type;
         private object _prevValue;
@@ -20,7 +22,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
 
         protected override void OnBind(Type type)
         {
-            _parameterValue = Context.AddParameter(Property.GetValue(), type.Name, type);
+            Context.AddParameter(ref _parameterValue, Property.GetValue(), type, type.Name);
 
             _parameterValue.ValueChanged += v => StringUpdate(v.ToString());
             _prevValue = _parameterValue.GetValue();

@@ -4,21 +4,21 @@ using System.Linq;
 
 namespace KDebugger.Utility
 {
-    internal static class KNumberTypesUtility
+    public static class KNumberTypesUtility
     {
-        internal static readonly Type[] Integer =
+        public static readonly Type[] Integer =
         {
             typeof(sbyte), typeof(byte), typeof(short),
             typeof(ushort), typeof(int), typeof(uint),
             typeof(long), typeof(ulong),
         };
 
-        internal static readonly Type[] Decimal =
+        public static readonly Type[] Decimal =
         {
             typeof(float), typeof(double),
         };
 
-        internal static readonly IReadOnlyDictionary<Type, ValueRange> ValueRanges = new Dictionary<Type, ValueRange>
+        public static readonly IReadOnlyDictionary<Type, ValueRange> ValueRanges = new Dictionary<Type, ValueRange>
         {
             { typeof(sbyte), new ValueRange(sbyte.MinValue, sbyte.MaxValue) },
             { typeof(byte), new ValueRange(byte.MinValue, byte.MaxValue) },
@@ -31,34 +31,34 @@ namespace KDebugger.Utility
             { typeof(float), new ValueRange(float.MinValue, float.MaxValue) },
             { typeof(double), new ValueRange(double.MinValue, double.MaxValue) },
         };
-        
+
         /// <summary>
         /// Return true if the value is a number
         /// </summary>
         /// <param name="type"></param>
         /// <returns></returns>
-        internal static bool IsNumber(Type type) => IsInteger(type) || IsDecimal(type);
-        
+        public static bool IsNumber(Type type) => IsInteger(type) || IsDecimal(type);
+
         /// <summary>
         /// Return true if the value is a integer
         /// </summary>
         /// <param name="type"></param>
         /// <returns></returns>
-        internal static bool IsInteger(Type type) => Integer.Any(t => t == type);
+        public static bool IsInteger(Type type) => Integer.Any(t => t == type);
         
         /// <summary>
         /// Return true if the value is a decimal
         /// </summary>
         /// <param name="type"></param>
         /// <returns></returns>
-        internal static bool IsDecimal(Type type) => Decimal.Any(t => t == type);
+        public static bool IsDecimal(Type type) => Decimal.Any(t => t == type);
         
-        internal readonly struct ValueRange
+        public readonly struct ValueRange
         {
-            internal readonly double MinValue;
-            internal readonly double MaxValue;
+            public readonly double MinValue;
+            public readonly double MaxValue;
 
-            internal ValueRange(double minValue, double maxValue)
+            public ValueRange(double minValue, double maxValue)
             {
                 MaxValue = maxValue;
                 MinValue = minValue;

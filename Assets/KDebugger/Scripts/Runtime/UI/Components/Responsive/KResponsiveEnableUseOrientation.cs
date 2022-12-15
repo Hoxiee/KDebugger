@@ -13,8 +13,8 @@ namespace KDebugger.UI.Components.Responsive
         
         protected override void Refresh()
         {
-            var isLandscape = KScreenUtility.IsLandscape();
-            var isPortrait = KScreenUtility.IsPortrait();
+            var isLandscape = KScreenUtility.IsLandscape;
+            var isPortrait = KScreenUtility.IsPortrait;
             
             Enable(_landscape, isLandscape);
             Enable(_portrait, isPortrait);

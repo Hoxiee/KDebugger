@@ -24,7 +24,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3498387342714390685}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -32,7 +32,7 @@ RectTransform:
   - {fileID: 1608048620178936924}
   - {fileID: 2808541874924366811}
   - {fileID: 5106762203313523008}
-  m_Father: {fileID: 7231196854075961289}
+  m_Father: {fileID: 919052134290696621}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -77,7 +77,7 @@ PrefabInstance:
     - target: {fileID: 5966302917428765593, guid: f11339962b077ff40bb7279369c58bea,
         type: 3}
       propertyPath: _currentProfileId
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6604546627306563643, guid: f11339962b077ff40bb7279369c58bea,
         type: 3}
@@ -201,11 +201,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 8290220936658364538, guid: f11339962b077ff40bb7279369c58bea,
+    - targetCorrespondingSourceObject: {fileID: 1988258106260303390, guid: f11339962b077ff40bb7279369c58bea,
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 333283275186632349}
   m_SourcePrefab: {fileID: 100100000, guid: f11339962b077ff40bb7279369c58bea, type: 3}
+--- !u!224 &919052134290696621 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 1988258106260303390, guid: f11339962b077ff40bb7279369c58bea,
+    type: 3}
+  m_PrefabInstance: {fileID: 1681697800646657971}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &2020804304641419872 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 819023959518539219, guid: f11339962b077ff40bb7279369c58bea,
@@ -240,12 +246,6 @@ MonoBehaviour:
   _valueDragFieldX: {fileID: 4495738744344089250}
   _valueDragFieldY: {fileID: 1066522803230518565}
   _valueDragFieldZ: {fileID: 7992235707456376766}
---- !u!224 &7231196854075961289 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 8290220936658364538, guid: f11339962b077ff40bb7279369c58bea,
-    type: 3}
-  m_PrefabInstance: {fileID: 1681697800646657971}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2368547040251816205
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -17,6 +17,7 @@ namespace KDebugger.Tabs.Commands.Examples
         private Vector2 _vector2;
         private Vector3 _vector3;
         private Vector4 _vector4;
+        private Quaternion _quaternion;
         private Color _color = Color.cyan;
         private FullScreenMode _enumFullScreen;
 
@@ -132,7 +133,7 @@ namespace KDebugger.Tabs.Commands.Examples
                 KCmdEntry.FromProperty("Int", this, nameof(KInt), DataGroup, DataSortOrder);
             
             var cmdDataUlong =
-                KCmdEntry.FromField("ULong", this, nameof(_ulong), DataGroup, DataSortOrder);
+                KCmdEntry.FromProperty("ULong", this, nameof(_ulong), DataGroup, DataSortOrder);
             
             var cmdDataFloat = 
                 KCmdEntry.FromProperty("Float", () => KFloat, v => KFloat = v, DataGroup, DataSortOrder);
@@ -149,6 +150,9 @@ namespace KDebugger.Tabs.Commands.Examples
             var cmdDataVector4 = 
                 KCmdEntry.FromProperty("Vector 4", () => KVector4, v => KVector4 = v, DataGroup, DataSortOrder);
             
+            var cmdDataQuaternion = 
+                KCmdEntry.FromProperty("Quaternion", () => _quaternion, v => _quaternion = v, DataGroup, DataSortOrder);
+            
             var cmdColor = 
                 KCmdEntry.FromProperty("Color", () => KColor, v => KColor = v, DataGroup, DataSortOrder);
             
@@ -164,8 +168,11 @@ namespace KDebugger.Tabs.Commands.Examples
             KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataVector2);
             KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataVector3);
             KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataVector4);
+            KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataQuaternion);
             KDebug.Tabs.GetCommands().AddCmdEntry(cmdColor);
             KDebug.Tabs.GetCommands().AddCmdEntry(enumFullScreen);
+            
+            KDebug.Tabs.GetCommands().AddCmdEntry(KCmdEntry.FromProperty("Action with very very very very very very very very very long title", () => KVector4, v => KVector4 = v, DataGroup, DataSortOrder));
         }
         
         private static void OnValueUpdated(string title, object value)

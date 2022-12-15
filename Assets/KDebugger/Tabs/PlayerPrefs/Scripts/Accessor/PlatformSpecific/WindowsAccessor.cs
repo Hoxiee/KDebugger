@@ -1,12 +1,13 @@
 ﻿using System.Collections.Generic;
-
-#if (UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN) && !(NET_STANDARD || NET_STANDARD_2_0 || NET_STANDARD_2_1)
+using KDebugger.Tabs.PlayerPrefs.View.PrefsView;
 using UnityEngine;
+#if (UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN) && !(NET_STANDARD || NET_STANDARD_2_0 || NET_STANDARD_2_1)
+
 #else
 using System;
 #endif
 
-namespace Kato.PlayerPrefs.Accessor.PlatformSpecific
+namespace KDebugger.Tabs.PlayerPrefs.Accessor.PlatformSpecific
 {
     public sealed class WindowsAccessor : PlayerPrefsAccessorBase
     {

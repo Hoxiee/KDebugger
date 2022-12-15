@@ -21,8 +21,14 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         /// </summary>
         /// <param name="defaultValue"></param>
         /// <param name="type"></param>
-        public override void Setup(object defaultValue, Type type = null)
+        /// <param name="label"></param>
+        public override void Setup(object defaultValue, Type type = null, string label = null)
         {
+            if (!string.IsNullOrEmpty(label))
+            {
+                Label = label;
+            }
+            
             defaultValue = defaultValue is char || defaultValue is string ? defaultValue : string.Empty;
             _type = type != null && type == typeof(char) ? typeof(char) : typeof(string);
 
@@ -41,9 +47,9 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
 
             _inputField.text = defaultValue.ToString();
 
-            OnValueChanged();
+            SetValue(defaultValue, true);
 
-            _inputField.onValueChanged.AddListener(v => SetValue(v));
+            _inputField.onEndEdit.AddListener(v => SetValue(v));
         }
 
         /// <summary>

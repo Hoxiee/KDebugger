@@ -16,8 +16,14 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         /// </summary>
         /// <param name="defaultValue"></param>
         /// <param name="type"></param>
-        public override void Setup(object defaultValue, Type type = null)
+        /// <param name="label"></param>
+        public override void Setup(object defaultValue, Type type = null, string label = null)
         {
+            if (!string.IsNullOrEmpty(label))
+            {
+                Label = label;
+            }
+            
             if (defaultValue is bool value)
             {
                 _toggle.isOn = value;
@@ -27,7 +33,7 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
                 _toggle.isOn = false;
             }
             
-            OnValueChanged();
+            SetValue(defaultValue, true);
 
             _toggle.onValueChanged.AddListener(val => SetValue(val));
         }

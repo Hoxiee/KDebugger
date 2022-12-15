@@ -8,7 +8,7 @@ namespace KDebugger.DebugPanel
 {
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-32000)]
-    public sealed class KDebugPanel : MonoBehaviour
+    public sealed class KDebugPanel : KMonoBehaviour
     {
         [Header("References")]
         [SerializeField] private KTabController _tabController;

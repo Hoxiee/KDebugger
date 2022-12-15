@@ -1,7 +1,6 @@
 ﻿using System;
-using Kato.PlayerPrefs.Accessor;
 using KDebugger.Systems.TabSystem;
-using KDebugger.Tabs.PlayerPrefs;
+using KDebugger.Tabs.PlayerPrefs.Accessor;
 using KDebugger.Tabs.PlayerPrefs.View.PrefsInfoView;
 using KDebugger.Tabs.PlayerPrefs.View.PrefsView;
 using KDebugger.UI.Windows.Popup;
@@ -96,12 +95,12 @@ namespace KDebugger.Tabs.PlayerPrefs
             NotSupportedMessage,
         }
     }
-}
 
-public static partial class KDebugTabExtension
-{
-    internal static KTabPlayerPrefsControl GetPlayerPrefs(this KDebug.KDebugPanelTabs _)
+    public static partial class KDebugTabExtension
     {
-        return KDebug.DebugPanel.TabController.GetTabControl<KTabPlayerPrefsControl>(KTabPlayerPrefsControl.TabId);
+        internal static KTabPlayerPrefsControl GetPlayerPrefs(this KDebug.KDebugPanelTabs _)
+        {
+            return KDebug.DebugPanel.TabController.GetTabControl<KTabPlayerPrefsControl>(KTabPlayerPrefsControl.TabId);
+        }
     }
 }

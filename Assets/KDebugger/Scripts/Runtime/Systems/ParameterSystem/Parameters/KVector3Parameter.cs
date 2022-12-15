@@ -20,8 +20,17 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         private Vector3 _vectorValue;
         private Vector3Int _vectorIntValue;
 
-        public override void Setup(object defaultValue, Type type = null)
+        public KValueDragField ValueDragFieldX => _valueDragFieldX;
+        public KValueDragField ValueDragFieldY => _valueDragFieldY;
+        public KValueDragField ValueDragFieldZ => _valueDragFieldZ;
+
+        public override void Setup(object defaultValue, Type type = null, string label = null)
         {
+            if (!string.IsNullOrEmpty(label))
+            {
+                Label = label;
+            }
+            
             defaultValue = defaultValue is Vector3 || defaultValue is Vector3Int ? defaultValue : Vector3.zero;
             _type = type != null && type == typeof(Vector3Int) ? typeof(Vector3Int) : typeof(Vector3);
             
@@ -50,13 +59,11 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
             _valueDragFieldY.InputField.characterLimit = characterLimitValue;
             _valueDragFieldZ.InputField.characterLimit = characterLimitValue;
 
-            SetValue(defaultValue);
+            SetValue(defaultValue, true);
 
-            // OnValueChanged();
-
-            _valueDragFieldX.ValueDragHandler.OnDragValueApply += OnApplyValue;
-            _valueDragFieldY.ValueDragHandler.OnDragValueApply += OnApplyValue;
-            _valueDragFieldZ.ValueDragHandler.OnDragValueApply += OnApplyValue;
+            _valueDragFieldX.ValueDragHandler.OnDragEnd += OnApplyValue;
+            _valueDragFieldY.ValueDragHandler.OnDragEnd += OnApplyValue;
+            _valueDragFieldZ.ValueDragHandler.OnDragEnd += OnApplyValue;
 
             _valueDragFieldX.ValueDragHandler.OnDragValueChanged += OnValueChangedX;
             _valueDragFieldY.ValueDragHandler.OnDragValueChanged += OnValueChangedY;

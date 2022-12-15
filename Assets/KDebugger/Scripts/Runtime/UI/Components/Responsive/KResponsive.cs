@@ -8,10 +8,10 @@ namespace KDebugger.UI.Components.Responsive
     {
         protected RectTransform RectTransform => (RectTransform) transform;
 
-        private bool _refresh;
+        private bool _dirty;
 
-        private void OnEnable() => _refresh = true;
-        private void OnRectTransformDimensionsChange() => _refresh = true;
+        private void OnEnable() => _dirty = true;
+        private void OnRectTransformDimensionsChange() => _dirty = true;
 
         private void Update()
         {
@@ -24,11 +24,11 @@ namespace KDebugger.UI.Components.Responsive
             }
 #endif
 
-            if (!_refresh) return;
+            if (!_dirty) return;
             
             Refresh();
 
-            _refresh = false;
+            _dirty = false;
         }
 
         protected abstract void Refresh();

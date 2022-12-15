@@ -5,9 +5,12 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
 {
     public sealed class KFallbackParameter : KParameterBase
     {
-        public override void Setup(object defaultValue = null, Type type = null)
+        public override void Setup(object defaultValue = null, Type type = null, string label = null)
         {
-            
+            if (!string.IsNullOrEmpty(label))
+            {
+                Label = label;
+            }
         }
 
         public override bool CanBind(Type type)

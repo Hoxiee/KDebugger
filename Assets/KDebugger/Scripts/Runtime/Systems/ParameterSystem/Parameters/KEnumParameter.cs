@@ -21,18 +21,29 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         /// </summary>
         /// <param name="defaultValue"></param>
         /// <param name="type"></param>
-        public override void Setup(object defaultValue, Type type = null)
+        /// <param name="label"></param>
+        public override void Setup(object defaultValue, Type type = null, string label = null)
         {
-            if (_enumNames == null || _enumNames.Length == 0) return;
+            if (!string.IsNullOrEmpty(label))
+            {
+                Label = label;
+            }
+
+            if (_enumNames == null || _enumNames.Length == 0)
+            {
+                //
+                
+                return;
+            }
 
             if (defaultValue is Enum value)
             {
                 _dropdown.value = _enumNames.Contains(value.ToString()) 
                     ? _enumNames.ToList().FindIndex(t => t == value.ToString()) 
                     : 0;
-
-                OnValueChanged();
             }
+            
+            SetValue(defaultValue, true);
             
             _dropdown.onValueChanged.AddListener(_ => OnValueChanged());
         }

@@ -1,6 +1,5 @@
 ﻿using System;
 using KDebugger.Systems.TabSystem;
-using KDebugger.Tabs.Console;
 using KDebugger.Tabs.Console.View.Console;
 using KDebugger.Tabs.Console.View.Console.Log;
 using KDebugger.Tabs.Console.View.StackTrace;
@@ -72,12 +71,12 @@ namespace KDebugger.Tabs.Console
             public int ConsoleEntries => _consoleEntries;
         }
     }
-}
 
-public static partial class KDebugTabExtension
-{
-    public static KTabConsoleControl GetConsole(this KDebug.KDebugPanelTabs _)
+    public static partial class KDebugTabExtension
     {
-        return KDebug.DebugPanel.TabController.GetTabControl<KTabConsoleControl>(KTabConsoleControl.TabId);
+        public static KTabConsoleControl GetConsole(this KDebug.KDebugPanelTabs _)
+        {
+            return KDebug.DebugPanel.TabController.GetTabControl<KTabConsoleControl>(KTabConsoleControl.TabId);
+        }
     }
 }

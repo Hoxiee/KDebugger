@@ -1,4 +1,4 @@
-﻿namespace Kato.PlayerPrefs.Accessor
+﻿namespace KDebugger.Tabs.PlayerPrefs.View.PrefsView
 {
     public readonly struct PlayerPrefsEntry
     {

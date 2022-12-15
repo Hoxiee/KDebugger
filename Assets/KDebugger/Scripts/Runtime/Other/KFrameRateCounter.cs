@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace KDebugger.Other
 {
-    public sealed class KFrameRateCounter : MonoBehaviour
+    public sealed class KFrameRateCounter : KMonoBehaviour
     {
         private static KFrameRateCounter _instance;
 

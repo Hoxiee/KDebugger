@@ -19,11 +19,17 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         /// </summary>
         /// <param name="defaultValue"></param>
         /// <param name="type"></param>
-        public override void Setup(object defaultValue, Type type = null)
+        /// <param name="label"></param>
+        public override void Setup(object defaultValue, Type type = null, string label = null)
         {
+            if (!string.IsNullOrEmpty(label))
+            {
+                Label = label;
+            }
+
             defaultValue = defaultValue is Color || defaultValue is Color32 ? defaultValue : Color.clear;
 
-            SetValue(defaultValue);
+            SetValue(defaultValue, true);
 
             _openColorSelector.onClick.AddListener(() =>
             {

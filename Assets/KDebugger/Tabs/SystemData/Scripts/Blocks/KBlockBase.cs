@@ -3,7 +3,7 @@
 namespace KDebugger.Tabs.SystemData.Blocks
 {
     [DisallowMultipleComponent]
-    public abstract class KBlockBase : MonoBehaviour
+    public abstract class KBlockBase : KMonoBehaviour
     {
         public int SortIndex { get; protected set; }
     }

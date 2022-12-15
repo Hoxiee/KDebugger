@@ -7,17 +7,19 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
 {
     public sealed class KVector3Cmd : KDataBoundCmd
     {
-        private KParameterBase _parameterX;
-        private KParameterBase _parameterY;
-        private KParameterBase _parameterZ;
+        [Header("Parameters")]
+        [SerializeField] private KParameterBase _parameterX;
+        [SerializeField] private KParameterBase _parameterY;
+        [SerializeField] private KParameterBase _parameterZ;
 
         protected override void OnBind(Type type)
         {
-            var value = Property.GetValue();
-            
-            _parameterX = Context.AddParameter(Convert.ChangeType(value, type), "X", type);
-            _parameterY = Context.AddParameter(Convert.ChangeType(value, type), "Y", type);
-            _parameterZ = Context.AddParameter(Convert.ChangeType(value, type), "Z", type);
+            var value = Convert.ChangeType(Property.GetValue(), type);
+            var parameterType = type == typeof(Vector2Int) ? typeof(int) : typeof(float);
+
+            Context.AddParameter(ref _parameterX, value, parameterType, "X");
+            Context.AddParameter(ref _parameterY, value, parameterType, "Y");
+            Context.AddParameter(ref _parameterZ, value, parameterType, "Z");
         }
 
         protected override void OnValueUpdated(object newValue)

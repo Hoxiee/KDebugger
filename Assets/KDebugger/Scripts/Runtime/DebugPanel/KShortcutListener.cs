@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 
 namespace KDebugger.DebugPanel
 {
-    public sealed class KShortcutListener : MonoBehaviour
+    public sealed class KShortcutListener : KMonoBehaviour
     {
         private KSettings.ShortcutSettings.KeyboardShortcut[] _shortcuts;
 
@@ -29,25 +29,26 @@ namespace KDebugger.DebugPanel
             switch (KDebug.Settings.UI.GeneratedInputSystemType)
             {
                 case KSettings.UISettings.InputSystemType.NewInputSystem:
-                    UpdateNewInputSystem();
+                    UpdateInput();
                     break;
                 case KSettings.UISettings.InputSystemType.LegacyInputSystem:
-                    UpdateLegacyInputSystem();
+                    UpdateLegacyInput();
                     break;
             }
 #elif ENABLE_INPUT_SYSTEM
-            UpdateNewInputSystem();
+            UpdateNewInput();
 #elif ENABLE_LEGACY_INPUT_MANAGER
-            UpdateLegacyInputSystem();
+            UpdateLegacyInput();
 #endif
         }
 
 #if ENABLE_INPUT_SYSTEM
-        private void UpdateNewInputSystem()
+        private void UpdateInput()
         {
             var keyboard = Keyboard.current;
             
-            if (KDebug.Settings.Shortcuts.CloseOnEscape && Keyboard.current.escapeKey.isPressed && KDebug.DebugPanel.IsVisible)
+            if (KDebug.Settings.Shortcuts.CloseOnEscape && KDebug.Settings.Shortcuts.CanCloseOnEscape && 
+                Keyboard.current.escapeKey.isPressed && KDebug.DebugPanel.IsVisible)
             {
                 KDebug.DebugPanel.Hide();
             }
@@ -57,14 +58,15 @@ namespace KDebugger.DebugPanel
             var shift = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
             
             HandleReleasedShortcut(_shortcuts, alt, ctrl, shift, shortcut => 
-                Keyboard.current[shortcut.NewInputSystemKey].wasPressedThisFrame);
+                Keyboard.current[shortcut.InputSystemKey].wasPressedThisFrame);
         }
 #endif
 
 #if ENABLE_LEGACY_INPUT_MANAGER
-        private void UpdateLegacyInputSystem()
+        private void UpdateLegacyInput()
         {
-            if (KDebug.Settings.Shortcuts.CloseOnEscape && Input.GetKeyDown(KeyCode.Escape) && KDebug.DebugPanel.IsVisible)
+            if (KDebug.Settings.Shortcuts.CloseOnEscape && KDebug.Settings.Shortcuts.CanCloseOnEscape && 
+                Input.GetKeyDown(KeyCode.Escape) && KDebug.DebugPanel.IsVisible)
             {
                 KDebug.DebugPanel.Hide();
             }

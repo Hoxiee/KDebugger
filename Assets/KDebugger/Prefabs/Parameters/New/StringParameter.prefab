@@ -11,7 +11,7 @@ PrefabInstance:
     - target: {fileID: 5966302917428765593, guid: f11339962b077ff40bb7279369c58bea,
         type: 3}
       propertyPath: _currentProfileId
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6604546627306563643, guid: f11339962b077ff40bb7279369c58bea,
         type: 3}
@@ -135,7 +135,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 8290220936658364538, guid: f11339962b077ff40bb7279369c58bea,
+    - targetCorrespondingSourceObject: {fileID: 1988258106260303390, guid: f11339962b077ff40bb7279369c58bea,
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 3728264563885257174}
@@ -160,12 +160,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _labelText: {fileID: 4943366683651306957}
   _inputField: {fileID: 7487088734863587772}
---- !u!224 &4380687670014947428 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 8290220936658364538, guid: f11339962b077ff40bb7279369c58bea,
-    type: 3}
-  m_PrefabInstance: {fileID: 5748735236983461918}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &4943366683651306957 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 819023959518539219, guid: f11339962b077ff40bb7279369c58bea,
@@ -178,13 +172,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!224 &6075402127499605504 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 1988258106260303390, guid: f11339962b077ff40bb7279369c58bea,
+    type: 3}
+  m_PrefabInstance: {fileID: 5748735236983461918}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5919430759723284467
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 2
-    m_TransformParent: {fileID: 4380687670014947428}
+    m_TransformParent: {fileID: 6075402127499605504}
     m_Modifications:
     - target: {fileID: 3873501815447014991, guid: aa391f61d5e617e4da20e2ff2aafc865,
         type: 3}

@@ -1,6 +1,5 @@
 ﻿using System;
 using KDebugger.Systems.TabSystem;
-using KDebugger.Tabs.BugReports;
 using UnityEngine;
 
 namespace KDebugger.Tabs.BugReports
@@ -21,12 +20,12 @@ namespace KDebugger.Tabs.BugReports
             
         }
     }
-}
 
-public static partial class KDebugTabExtension
-{
-    internal static KTabBugReportsControl GetBugReports(this KDebug.KDebugPanelTabs _)
+    public static partial class KDebugTabExtension
     {
-        return KDebug.DebugPanel.TabController.GetTabControl<KTabBugReportsControl>(KTabBugReportsControl.TabId);
+        internal static KTabBugReportsControl GetBugReports(this KDebug.KDebugPanelTabs _)
+        {
+            return KDebug.DebugPanel.TabController.GetTabControl<KTabBugReportsControl>(KTabBugReportsControl.TabId);
+        }
     }
 }

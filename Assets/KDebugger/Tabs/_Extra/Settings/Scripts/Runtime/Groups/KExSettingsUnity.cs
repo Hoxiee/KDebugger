@@ -11,7 +11,7 @@ using UnityEngine.UI;
 
 namespace KDebugger.Tabs._Extra.Settings.Groups
 {
-    public sealed class KExSettingsUnity: MonoBehaviour
+    public sealed class KExSettingsUnity : KMonoBehaviour
     {
         [Header("Settings")]
         [SerializeField] private bool _useCustomResolutionSelector;

@@ -1,4 +1,4 @@
-﻿using Kato.PlayerPrefs.Accessor;
+﻿using KDebugger.Tabs.PlayerPrefs.View.PrefsView;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;

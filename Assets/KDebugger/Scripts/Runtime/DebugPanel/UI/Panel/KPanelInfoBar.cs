@@ -11,7 +11,7 @@ namespace KDebugger.DebugPanel.UI.Panel
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(TextMeshProUGUI))]
-    public sealed class KPanelInfoBar : MonoBehaviour
+    public sealed class KPanelInfoBar : KMonoBehaviour
     {
         private readonly List<Func<string>> _stringGetters = new List<Func<string>>();
 
@@ -54,7 +54,7 @@ namespace KDebugger.DebugPanel.UI.Panel
         {
             var infoString = new StringBuilder();
             
-            if (KScreenUtility.IsLandscape())
+            if (KScreenUtility.IsLandscape)
             {
                 for (var index = _stringGetters.Count - 1; index >= 0; index--)
                 {

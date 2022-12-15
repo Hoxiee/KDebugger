@@ -1,8 +1,6 @@
-﻿using UnityEngine;
-
-namespace KDebugger
+﻿namespace KDebugger
 {
-    public abstract class KExample : MonoBehaviour
+    public abstract class KExample : KMonoBehaviour
     {
         public abstract void Initialize();
 

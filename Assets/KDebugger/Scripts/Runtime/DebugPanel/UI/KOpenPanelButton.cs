@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace KDebugger.DebugPanel.UI
 {
     [DisallowMultipleComponent]
-    public sealed class KOpenPanelButton : MonoBehaviour
+    public sealed class KOpenPanelButton : KMonoBehaviour
     {
         [SerializeField] private RectTransform _container;
         [SerializeField] private Button _button;

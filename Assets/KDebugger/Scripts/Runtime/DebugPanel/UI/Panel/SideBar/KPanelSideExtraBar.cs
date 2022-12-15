@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace KDebugger.DebugPanel.UI.Panel.SideBar
 {
-    public sealed class KPanelSideExtraBar : MonoBehaviour
+    public sealed class KPanelSideExtraBar : KMonoBehaviour
     {
         [SerializeField] private ExtraTabDefinition[] _tabs = Array.Empty<ExtraTabDefinition>();
 

@@ -32,7 +32,7 @@ using System.IO;
 using System.Text;
 using System.Xml;
 
-namespace Kato.PlayerPrefs.Accessor.Utility
+namespace KDebugger.Tabs.PlayerPrefs.Accessor.Utility
 {
     public static class Plist
     {

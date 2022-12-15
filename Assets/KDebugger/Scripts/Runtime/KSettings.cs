@@ -148,14 +148,19 @@ namespace KDebugger
         [Serializable]
         public sealed class ShortcutSettings
         {
+            [HideInInspector] public bool CanCloseOnEscape = true;
+            
             [SerializeField] private bool _enable;
             [SerializeField] private bool _closeOnEscape;
             [SerializeField] private KeyboardShortcut[] _allShortcuts;
-            
+                
             public bool Enable => _enable;
             public bool CloseOnEscape => _closeOnEscape;
             public KeyboardShortcut[] AllShortcuts => _allShortcuts;
-            
+
+            public void EnableCanCloseOnEscape() => CanCloseOnEscape = true;
+            public void DisableCanCloseOnEscape() => CanCloseOnEscape = false;
+
             [Serializable]
             public class KeyboardShortcut
             {
@@ -174,18 +179,18 @@ namespace KDebugger
                 public KeyCode Key => _key;
 
 #if ENABLE_INPUT_SYSTEM
-                private Key _newInputSystemKey; 
-                public Key NewInputSystemKey
+                private Key _inputSystemKey; 
+                public Key InputSystemKey
                 {
                     get
                     {
-                        if (_newInputSystemKey != UnityEngine.InputSystem.Key.None) return _newInputSystemKey;
+                        if (_inputSystemKey != UnityEngine.InputSystem.Key.None) return _inputSystemKey;
                         
                         var keyControl = Keyboard.current[Key.ToString()] as KeyControl;
                         
                         if (keyControl == null)
                         {
-                            _newInputSystemKey = UnityEngine.InputSystem.Key.None;
+                            _inputSystemKey = UnityEngine.InputSystem.Key.None;
                         }
                         else
                         {
@@ -193,13 +198,13 @@ namespace KDebugger
                             {
                                 if (Keyboard.current.allKeys[i] != keyControl) continue;
                                 
-                                _newInputSystemKey = (Key) (i + 1);
+                                _inputSystemKey = (Key) (i + 1);
                                     
                                 break;
                             }
                         }
 
-                        return _newInputSystemKey;
+                        return _inputSystemKey;
                     }
                 }
 #endif

@@ -1,9 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Kato.PlayerPrefs.Accessor;
+using KDebugger.Tabs.PlayerPrefs.Accessor;
 using KDebugger.Tabs.PlayerPrefs.View.AddPrefPopupWindow;
-using KDebugger.Tabs.PlayerPrefs.View.PrefsView.Elements;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

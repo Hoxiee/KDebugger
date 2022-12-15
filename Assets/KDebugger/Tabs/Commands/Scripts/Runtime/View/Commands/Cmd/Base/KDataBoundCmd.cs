@@ -46,9 +46,24 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
             Property = property;
 
             property.ValueChanged += Refresh;
-            
+
             OnBind(Property.PropertyType);
-            Refresh();
+            
+            var value = Property.GetValue();
+            
+            if (value != _prevValue)
+            {
+                try
+                {
+                    OnValueUpdated(value);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogException(e);
+                }
+            }
+
+            _prevValue = value;
         }
 
         protected void UpdateValue(object value)

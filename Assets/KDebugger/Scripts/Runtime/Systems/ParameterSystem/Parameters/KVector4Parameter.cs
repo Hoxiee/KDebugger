@@ -16,9 +16,19 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         [SerializeField] private KValueDragField _valueDragFieldW;
 
         private Vector4 _value;
+        
+        public KValueDragField ValueDragFieldX => _valueDragFieldX;
+        public KValueDragField ValueDragFieldY => _valueDragFieldY;
+        public KValueDragField ValueDragFieldZ => _valueDragFieldZ;
+        public KValueDragField ValueDragFieldW => _valueDragFieldW;
 
-        public override void Setup(object defaultValue, Type type = null)
+        public override void Setup(object defaultValue, Type type = null, string label = null)
         {
+            if (!string.IsNullOrEmpty(label))
+            {
+                Label = label;
+            }
+            
             defaultValue = defaultValue is Vector4 ? defaultValue : Vector4.zero;
             
             var characterLimitValue = float.MaxValue.ToString(CultureInfo.CurrentCulture).Length + 1;
@@ -33,12 +43,12 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
             _valueDragFieldZ.InputField.characterLimit = characterLimitValue;
             _valueDragFieldW.InputField.characterLimit = characterLimitValue;
             
-            SetValue(defaultValue);
+            SetValue(defaultValue, true);
             
-            _valueDragFieldX.ValueDragHandler.OnDragValueApply += OnApplyValue;
-            _valueDragFieldY.ValueDragHandler.OnDragValueApply += OnApplyValue;
-            _valueDragFieldZ.ValueDragHandler.OnDragValueApply += OnApplyValue;
-            _valueDragFieldW.ValueDragHandler.OnDragValueApply += OnApplyValue;
+            _valueDragFieldX.ValueDragHandler.OnDragEnd += OnApplyValue;
+            _valueDragFieldY.ValueDragHandler.OnDragEnd += OnApplyValue;
+            _valueDragFieldZ.ValueDragHandler.OnDragEnd += OnApplyValue;
+            _valueDragFieldW.ValueDragHandler.OnDragEnd += OnApplyValue;
             
             _valueDragFieldX.ValueDragHandler.OnDragValueChanged += OnValueChangedX;
             _valueDragFieldY.ValueDragHandler.OnDragValueChanged += OnValueChangedY;

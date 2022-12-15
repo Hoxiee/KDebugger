@@ -11,8 +11,12 @@ namespace KDebugger.UI.Components.UI
     {
         [SerializeField] private Selectable _slider;
 
-        public event Action OnDragValueApply;
+        public event Action OnDragBegin;
+        public event Action OnDragEnd;
         public event Action<float> OnDragValueChanged;
+
+        private bool _dragBegin;
+        private bool _dragging;
 
         private void Awake()
         {
@@ -41,21 +45,50 @@ namespace KDebugger.UI.Components.UI
             eventTrigger.triggers.Add(pointerUp);
         }
 
+        private void Update()
+        {
+            if (!_dragBegin || !_dragging) return;
+            
+#if ENABLE_INPUT_SYSTEM
+            var escapeIsPressed = UnityEngine.InputSystem.Keyboard.current.escapeKey.isPressed;
+#else
+            var escapeIsPressed = Input.GetKeyDown(KeyCode.Escape);
+#endif
+
+            if (escapeIsPressed)
+            {
+                
+            }
+        }
+
         private void OnPointerDown(BaseEventData arg0)
         {
-            OnDragValueApply?.Invoke();
+            _dragBegin = true;
         }
 
         private void OnPointerDrag(BaseEventData arg0)
         {
-            var data = (PointerEventData) arg0;
+            _dragging = true;
             
+            if (_dragBegin)
+            {
+                OnDragBegin?.Invoke();
+            }
+            
+            var data = (PointerEventData) arg0;
+
             OnDragValueChanged?.Invoke(data.position.x - data.pressPosition.x);
         }
 
         private void OnPointerUp(BaseEventData arg0)
         {
-            OnDragValueApply?.Invoke();
+            if (_dragBegin && _dragging)
+            {
+                OnDragEnd?.Invoke();
+            }
+
+            _dragBegin = false;
+            _dragging = false;
         }
     }
 }

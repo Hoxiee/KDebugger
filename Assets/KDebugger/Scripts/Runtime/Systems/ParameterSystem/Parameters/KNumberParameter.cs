@@ -18,14 +18,22 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         private bool _isDecimal;
         private double _value;
 
+        public KValueDragField ValueDragField => _valueDragField;
+
         /// <summary>
         /// Setup parameter with default value
         /// <remarks>Value must be a <b>Integer</b> or <b>Decimal</b> number</remarks>
         /// </summary>
         /// <param name="defaultValue">Value during initialization</param>
         /// <param name="type">Select input value type. Default value is <b>Single</b></param>
-        public override void Setup(object defaultValue, Type type = null)
+        /// <param name="label"></param>
+        public override void Setup(object defaultValue, Type type = null, string label = null)
         {
+            if (!string.IsNullOrEmpty(label))
+            {
+                Label = label;
+            }
+            
             defaultValue = KNumberTypesUtility.IsNumber(defaultValue.GetType()) ? defaultValue : 0.0f;
             _type = type != null && KNumberTypesUtility.IsNumber(type) ? type : defaultValue.GetType();
             
@@ -44,12 +52,11 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
             _valueDragField.InputField.characterLimit = (KNumberTypesUtility.ValueRanges[_type].MaxValue + 1)
                 .ToString(CultureInfo.CurrentCulture).Length;
 
-            SetValue(defaultValue);
+            SetValue(defaultValue, true);
 
-            _valueDragField.ValueDragHandler.OnDragValueApply += OnApplyValue;
+            _valueDragField.ValueDragHandler.OnDragEnd += OnApplyValue;
             _valueDragField.ValueDragHandler.OnDragValueChanged += OnValueChange;
-            _valueDragField.InputField.onValueChanged.AddListener(v => OnValueChanged(v));
-            _valueDragField.InputField.onEndEdit.AddListener(_ => ValidateInput());
+            _valueDragField.InputField.onEndEdit.AddListener(_ => OnApplyValue());
         }
 
         /// <summary>
@@ -75,6 +82,7 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         /// Number <b>SetValue()</b> implementation
         /// </summary>
         /// <param name="newValue">Object with <b>Integer</b> or <b>Decimal</b> number type</param>
+        /// <param name="silent"></param>
         public override void SetValue(object newValue, bool silent = false)
         {
             if (KNumberTypesUtility.IsNumber(newValue.GetType()))
@@ -94,15 +102,17 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
             {
                 _valueDragField.Value = _value.ToString(_type == typeof(double) ? "0.0000" : "0.00");
             }
-
-            OnApplyValue();
             
-            if (!silent) OnValueChanged();
+            ValidateInput();
+            
+            OnValueChanged(silent);
         }
 
         private void OnApplyValue()
         {
             _value = double.Parse(_valueDragField.Value);
+            
+            OnValueChanged();
         }
 
         private void OnValueChange(float delta)
@@ -154,8 +164,6 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
             {
                 _valueDragField.Value = range.MaxValue.ToString(CultureInfo.CurrentCulture);
             }
-            
-            OnApplyValue();
         }
     }
 }

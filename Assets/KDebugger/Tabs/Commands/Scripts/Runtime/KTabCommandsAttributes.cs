@@ -1,19 +1,21 @@
 ﻿using System;
-using KDebugger.Tabs.Commands;
 
-[AttributeUsage(AttributeTargets.Field | AttributeTargets.Method | AttributeTargets.Property, AllowMultiple = true)]
-public sealed class KCommandAttribute : Attribute
+namespace KDebugger.Tabs.Commands
 {
-    public string Title { get; }
-    public string Category { get; }
-    public int SortOrder { get; }
-    
-    public KCommandAttribute(string title, 
-        string category = KTabCommandsConst.DefaultCmdCategory, 
-        int sortOrder = KTabCommandsConst.DefaultCmdSortOrder)
+    [AttributeUsage(AttributeTargets.Field | AttributeTargets.Method | AttributeTargets.Property, AllowMultiple = true)]
+    public sealed class KCommandAttribute : Attribute
     {
-        Title = title;
-        Category = category;
-        SortOrder = sortOrder;
+        public string Title { get; }
+        public string Category { get; }
+        public int SortOrder { get; }
+    
+        public KCommandAttribute(string title, 
+            string category = KTabCommandsConst.DefaultCmdCategory, 
+            int sortOrder = KTabCommandsConst.DefaultCmdSortOrder)
+        {
+            Title = title;
+            Category = category;
+            SortOrder = sortOrder;
+        }
     }
 }

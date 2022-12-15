@@ -15,6 +15,9 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
 
         public bool IsMethod => Method != null;
         public bool IsProperty => Property != null;
+        
+        private const BindingFlags DefaultBindingFlags = 
+            BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
 
         private KCmdEntry(string title, string group, int sortOrder) : this()
         {
@@ -62,10 +65,13 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
             string group = KTabCommandsConst.DefaultCmdCategory,
             int sortOrder = KTabCommandsConst.DefaultCmdSortOrder)
         {
-            var method = target.GetType().GetMethod(methodName,
-                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance);
-        
-            return new KCmdEntry(title, new KMethod(target, method), group, sortOrder);
+            var method = target.GetType().GetMethod(methodName, DefaultBindingFlags);
+            if (method != null)
+            {
+                return new KCmdEntry(title, new KMethod(target, method), group, sortOrder);
+            }
+
+            return new KCmdEntry($"<s>{title}</s>", new KMethod(null, null), group, sortOrder);
         }
 
         public static KCmdEntry FromProperty(string title, KProperty property, 
@@ -86,31 +92,21 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
             string group = KTabCommandsConst.DefaultCmdCategory,
             int sortOrder = KTabCommandsConst.DefaultCmdSortOrder)
         {
-            var property = target.GetType().GetProperty(propertyName, 
-                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance);
+            var property = target.GetType().GetProperty(propertyName, DefaultBindingFlags);
+            if (property != null)
+            {
+                return new KCmdEntry(title, new KProperty(target, property), group, sortOrder);
+            }
             
-            return new KCmdEntry(title, new KProperty(target, property), group, sortOrder);
-        }
-
-        public static KCmdEntry FromField<T>(string title, Func<T> getter, Action<T> setter, 
-            string group = KTabCommandsConst.DefaultCmdCategory,
-            int sortOrder = KTabCommandsConst.DefaultCmdSortOrder)
-        {
-            return new KCmdEntry(title, KProperty.FromLambda(getter, setter), group, sortOrder);
-        }
-
-        public static KCmdEntry FromField(string title, object target, string fieldName, 
-            string group = KTabCommandsConst.DefaultCmdCategory,
-            int sortOrder = KTabCommandsConst.DefaultCmdSortOrder)
-        {
-            var field = target.GetType().GetField(fieldName,
-                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance);
-
-            return field == null
-                ? default
-                : new KCmdEntry(title, 
-                    new KProperty(field.FieldType, () => field.GetValue(target), obj => field.SetValue(target, obj)),
-                    group, sortOrder);
+            var field = target.GetType().GetField(propertyName, DefaultBindingFlags);
+            if (field != null)
+            {
+                return new KCmdEntry(title, new KProperty(field.FieldType, 
+                    () => field.GetValue(target), 
+                    v => field.SetValue(target, v)), group, sortOrder);
+            }
+            
+            return new KCmdEntry($"<s>{title}</s>", new KMethod(null, null), group, sortOrder);
         }
 
         #endregion

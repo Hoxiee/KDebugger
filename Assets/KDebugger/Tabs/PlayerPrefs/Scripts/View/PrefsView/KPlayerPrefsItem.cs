@@ -1,10 +1,9 @@
-﻿using Kato.PlayerPrefs.Accessor;
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using VirtualList;
 
-namespace KDebugger.Tabs.PlayerPrefs.View.PrefsView.Elements
+namespace KDebugger.Tabs.PlayerPrefs.View.PrefsView
 {
     [DisallowMultipleComponent]
     public sealed class KPlayerPrefsItem : MonoBehaviour, IViewFor<PlayerPrefsEntry>

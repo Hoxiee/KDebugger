@@ -21,8 +21,14 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         /// </summary>
         /// <param name="defaultValue"></param>
         /// <param name="type"></param>
-        public override void Setup(object defaultValue, Type type = null)
+        /// <param name="label"></param>
+        public override void Setup(object defaultValue, Type type = null, string label = null)
         {
+            if (!string.IsNullOrEmpty(label))
+            {
+                Label = label;
+            }
+            
             if (_values == null || _values.Length == 0) return;
 
             if (defaultValue is string)
@@ -30,9 +36,9 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
                 _dropdown.value = _values.Contains(defaultValue.ToString()) 
                     ? _values.ToList().FindIndex(t => t == defaultValue.ToString()) 
                     : 0;
-
-                OnValueChanged();
             }
+            
+            SetValue(defaultValue, true);
             
             _dropdown.onValueChanged.AddListener(_ => OnValueChanged());
         }
