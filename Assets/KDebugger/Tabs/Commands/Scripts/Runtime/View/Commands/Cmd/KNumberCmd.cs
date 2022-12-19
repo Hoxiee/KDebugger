@@ -33,6 +33,8 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
         {
             var value = Convert.ChangeType(newValue, _type);
             
+            if (_prevValue.ToString() == value.ToString()) return;
+            
             _parameterValue.SetValue(_prevValue);
             _prevValue = value;
         }

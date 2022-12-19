@@ -51,17 +51,17 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
             
             var value = Property.GetValue();
             
-            if (value != _prevValue)
-            {
-                try
-                {
-                    OnValueUpdated(value);
-                }
-                catch (Exception e)
-                {
-                    Debug.LogException(e);
-                }
-            }
+            // if (value != _prevValue)
+            // {
+            //     try
+            //     {
+            //         OnValueUpdated(value);
+            //     }
+            //     catch (Exception e)
+            //     {
+            //         Debug.LogException(e);
+            //     }
+            // }
 
             _prevValue = value;
         }

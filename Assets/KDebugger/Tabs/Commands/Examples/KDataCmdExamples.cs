@@ -134,7 +134,10 @@ namespace KDebugger.Tabs.Commands.Examples
             
             var cmdDataUlong =
                 KCmdEntry.FromProperty("ULong", this, nameof(_ulong), DataGroup, DataSortOrder);
-            
+
+            var cmdDataUlongValue =
+                KCmdEntry.FromMethod("Show ULong Value", () => Debug.Log("ULong value: " + _ulong), DataGroup, DataSortOrder);
+
             var cmdDataFloat = 
                 KCmdEntry.FromProperty("Float", () => KFloat, v => KFloat = v, DataGroup, DataSortOrder);
             
@@ -163,6 +166,7 @@ namespace KDebugger.Tabs.Commands.Examples
             KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataByte);
             KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataInt);
             KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataUlong);
+            KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataUlongValue);
             KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataFloat);
             KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataString);
             KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataVector2);
