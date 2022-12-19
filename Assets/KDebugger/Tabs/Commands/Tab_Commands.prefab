@@ -156,9 +156,6 @@ MonoBehaviour:
   _settings:
     _collapseGroupsByDefault: 0
   _commands: {fileID: 920608928948675094}
-  _cmdGroupPrefab: {fileID: 6824799601394211948, guid: 4c6ad0135f634d2dbe7c2f94c02e06df,
-    type: 3}
-  _cmdGroupContainer: {fileID: 4085393563378876398}
 --- !u!1 &1258720432966754129
 GameObject:
   m_ObjectHideFlags: 0
