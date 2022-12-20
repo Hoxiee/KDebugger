@@ -7,6 +7,7 @@ using KDebugger.UI.Components.UI;
 using KDebugger.Utility;
 using KDebugger.Utility.Extensions;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -23,6 +24,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
         public readonly Stack<KParameterBase> Parameters = new Stack<KParameterBase>();
 
         private bool _inContext;
+        private UnityAction<Vector2> _hideOnScrollRectValueChanged;
         private Action<KScreenUtility.Orientation> _hideOnOrientationChanged;
 
         private KParameterHolder ParameterHolder => KDebug.InternalSettings.ParameterHolder;
@@ -41,7 +43,19 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
         {
             _button.onClick.AddListener(ToggleVisibility);
 
-            _hideOnOrientationChanged = _ => Hide();
+            _hideOnScrollRectValueChanged = _ =>
+            {
+                ResetPositionAndSize();
+                
+                AdjustPositionAndSize();
+            };
+            
+            _hideOnOrientationChanged = _ =>
+            {
+                ResetPositionAndSize();
+                
+                AdjustPositionAndSize();
+            };
         }
 
         private void Start()
@@ -54,11 +68,15 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
         private void OnEnable()
         {
             KScreenUtility.OrientationChanged += _hideOnOrientationChanged;
+            
+            ContextScrollRect.onValueChanged.AddListener(_hideOnScrollRectValueChanged);
         }
 
         private void OnDisable()
         {
             KScreenUtility.OrientationChanged -= _hideOnOrientationChanged;
+            
+            ContextScrollRect.onValueChanged.RemoveListener(_hideOnScrollRectValueChanged);
         }
 
         private void Update()
