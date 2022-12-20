@@ -5,7 +5,7 @@ using UnityEngine;
 namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
 {
     [DisallowMultipleComponent]
-    public abstract class KCmd : MonoBehaviour
+    public abstract class KCmdBase : MonoBehaviour
     {
         [Header("Cmd")]
         [SerializeField] private TextMeshProUGUI _title;
@@ -14,8 +14,8 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
 
         public TextMeshProUGUI Title => _title;
 
-        private KCmdContext _contextPrefab;
-        private KCmdContext ContextPrefab => _contextPrefab 
+        private static KCmdContext _contextPrefab;
+        private static KCmdContext ContextPrefab => _contextPrefab 
             ? _contextPrefab 
             : _contextPrefab = Resources.Load<KCmdContext>(KTabCommandsConst.CmdContextPath);
 

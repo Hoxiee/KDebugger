@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace KDebugger.Tabs.Commands.View.Commands.Cmd
 {
-    public sealed class KActionCmd : KCmd
+    public sealed class KActionCmd : KCmdBase
     {
         [Header("Components")]
         [SerializeField] private Button _button;

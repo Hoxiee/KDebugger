@@ -7,7 +7,6 @@ using KDebugger.UI.Components.UI;
 using KDebugger.Utility;
 using KDebugger.Utility.Extensions;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -18,14 +17,13 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
     public sealed class KCmdContext : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         [SerializeField] private Button _button;
+        [SerializeField] private float _contextYOffset = 2;
         [SerializeField] private float _contextStretchOffset = -96;
 
         public bool LockContext;
         public readonly Stack<KParameterBase> Parameters = new Stack<KParameterBase>();
 
         private bool _inContext;
-        private UnityAction<Vector2> _hideOnScrollRectValueChanged;
-        private Action<KScreenUtility.Orientation> _hideOnOrientationChanged;
 
         private KParameterHolder ParameterHolder => KDebug.InternalSettings.ParameterHolder;
 
@@ -42,20 +40,6 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
         private void Awake()
         {
             _button.onClick.AddListener(ToggleVisibility);
-
-            _hideOnScrollRectValueChanged = _ =>
-            {
-                ResetPositionAndSize();
-                
-                AdjustPositionAndSize();
-            };
-            
-            _hideOnOrientationChanged = _ =>
-            {
-                ResetPositionAndSize();
-                
-                AdjustPositionAndSize();
-            };
         }
 
         private void Start()
@@ -67,16 +51,16 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
 
         private void OnEnable()
         {
-            KScreenUtility.OrientationChanged += _hideOnOrientationChanged;
+            KScreenUtility.OrientationChanged += ReadjustPositionAndSize;
             
-            ContextScrollRect.onValueChanged.AddListener(_hideOnScrollRectValueChanged);
+            ContextScrollRect.onValueChanged.AddListener(ReadjustPositionAndSize);
         }
 
         private void OnDisable()
         {
-            KScreenUtility.OrientationChanged -= _hideOnOrientationChanged;
+            KScreenUtility.OrientationChanged -= ReadjustPositionAndSize;
             
-            ContextScrollRect.onValueChanged.RemoveListener(_hideOnScrollRectValueChanged);
+            ContextScrollRect.onValueChanged.RemoveListener(ReadjustPositionAndSize);
         }
 
         private void Update()
@@ -155,6 +139,16 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
             }
         }
 
+        private void ReadjustPositionAndSize(KScreenUtility.Orientation obj) => ReadjustPositionAndSize();
+        private void ReadjustPositionAndSize(Vector2 obj) => ReadjustPositionAndSize();
+
+        private void ReadjustPositionAndSize()
+        {
+            ResetPositionAndSize();
+            
+            AdjustPositionAndSize();
+        }
+
         private void AdjustPositionAndSize()
         {
             var contextCorners = new Vector3[4];
@@ -178,7 +172,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
                 RectTransform.SetAnchor(AnchorPresets.HorStretchTop);
                 RectTransform.SetPivot(PivotPresets.BottomCenter);
                 
-                RectTransform.anchoredPosition = new Vector2(RectTransform.anchoredPosition.x, 2);
+                RectTransform.anchoredPosition = new Vector2(RectTransform.anchoredPosition.x, _contextYOffset);
             }
         }
 
@@ -212,7 +206,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
             RectTransform.SetAnchor(AnchorPresets.HorStretchBottom);
             RectTransform.SetPivot(PivotPresets.TopCenter);
             
-            RectTransform.anchoredPosition = new Vector2(RectTransform.anchoredPosition.x, -2);
+            RectTransform.anchoredPosition = new Vector2(RectTransform.anchoredPosition.x, -_contextYOffset);
         }
 
         private void ResetSize()

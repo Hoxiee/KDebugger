@@ -13,13 +13,9 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
 
         private Color _prevColor;
 
-        private void UpdateColor(Color color)
+        public override bool CanBind(Type type)
         {
-            if (color == _prevColor) return;
-            
-            UpdateValue(color);
-            
-            Refresh();
+            return type == typeof(Color) || type == typeof(Color32);
         }
 
         protected override void OnBind(Type type)
@@ -32,17 +28,22 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
             });
         }
 
-        protected override void OnValueUpdated(object newValue)
+        protected override void OnValueChanged(object newValue)
         {
             var color = (Color) newValue;
 
             _colorVisualize.color = color;
+            
             _prevColor = color;
         }
 
-        public override bool CanBind(Type type)
+        private void UpdateColor(Color color)
         {
-            return type == typeof(Color) || type == typeof(Color32);
+            if (color == _prevColor) return;
+            
+            SetValue(color);
+            
+            // Refresh();
         }
     }
 }

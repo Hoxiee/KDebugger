@@ -15,61 +15,60 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
 
         private Vector4 _prevValue;
 
+        public override bool CanBind(Type type)
+        {
+            return type == typeof(Vector4);
+        }
+
         protected override void OnBind(Type type)
         {
-            var value = (Vector4)Property.GetValue();
+            var value = (Vector4) Property.GetValue();
             var parameterType = typeof(float);
-            
+
             Context.AddParameter(ref _parameterX, value.x, parameterType, "X");
             Context.AddParameter(ref _parameterY, value.y, parameterType, "Y");
             Context.AddParameter(ref _parameterZ, value.z, parameterType, "Z");
             Context.AddParameter(ref _parameterW, value.w, parameterType, "W");
 
-            _parameterX.ValueChanged += v => UpdateVector();
-            _parameterY.ValueChanged += v => UpdateVector();
-            _parameterZ.ValueChanged += v => UpdateVector();
-            _parameterW.ValueChanged += v => UpdateVector();
+            _parameterX.ValueChanged += UpdateValue;
+            _parameterY.ValueChanged += UpdateValue;
+            _parameterZ.ValueChanged += UpdateValue;
+            _parameterW.ValueChanged += UpdateValue;
 
-            _prevValue = GetVector4Value();
+            _prevValue = value;
         }
 
-        protected override void OnValueUpdated(object newValue)
+        protected override void OnValueChanged(object newValue)
         {
             var value = (Vector4)newValue;
-
-            Debug.Log($"{value.ToString()}   ///   {_prevValue.ToString()}");
             
             if (value.ToString() == _prevValue.ToString()) return;
             
             _parameterX.SetValue(value.x);
             _parameterY.SetValue(value.y);
             _parameterZ.SetValue(value.z);
-            _parameterW.SetValue(value.w);
+            _parameterZ.SetValue(value.w);
+        }
+
+        private void UpdateValue(object newValue)
+        {
+            var value = GetVectorValueFromParameters();
+            
+            if (value.ToString() == _prevValue.ToString()) return;
+            
+            SetValue(value);
             
             _prevValue = value;
         }
 
-        public override bool CanBind(Type type)
+        private Vector4 GetVectorValueFromParameters()
         {
-            return type == typeof(Vector4);
-        }
-
-        private void UpdateVector()
-        {
-            var value = GetVector4Value();
+            var x = Convert.ToSingle(_parameterX.GetValue());
+            var y = Convert.ToSingle(_parameterY.GetValue());
+            var z = Convert.ToSingle(_parameterZ.GetValue());
+            var w = Convert.ToSingle(_parameterW.GetValue());
             
-            if (value.ToString() == _prevValue.ToString()) return;
-            
-            UpdateValue(value);
-        }
-
-        private Vector4 GetVector4Value()
-        {
-            return new Vector4(
-                Convert.ToSingle(_parameterX.GetValue()), 
-                Convert.ToSingle(_parameterY.GetValue()),
-                Convert.ToSingle(_parameterZ.GetValue()),
-                Convert.ToSingle(_parameterW.GetValue()));
+            return new Vector4(x, y, z, w);
         }
     }
 }

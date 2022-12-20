@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
 {
-    public abstract class KDataBoundCmd : KCmd
+    public abstract class KDataBoundCmd : KCmdBase
     {
         private object _prevValue;
         private bool _alreadyStarted;
@@ -49,24 +49,10 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
 
             OnBind(Property.PropertyType);
             
-            var value = Property.GetValue();
-            
-            // if (value != _prevValue)
-            // {
-            //     try
-            //     {
-            //         OnValueUpdated(value);
-            //     }
-            //     catch (Exception e)
-            //     {
-            //         Debug.LogException(e);
-            //     }
-            // }
-
-            _prevValue = value;
+            _prevValue = Property.GetValue();
         }
 
-        protected void UpdateValue(object value)
+        protected void SetValue(object value)
         {
             if (value == _prevValue) return;
 
@@ -85,7 +71,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
             {
                 try
                 {
-                    OnValueUpdated(value);
+                    OnValueChanged(value);
                 }
                 catch (Exception e)
                 {
@@ -98,9 +84,9 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
 
         private void Refresh(KProperty property) => Refresh();
 
-        protected abstract void OnBind(Type type);
-        protected abstract void OnValueUpdated(object newValue);
-        
         public abstract bool CanBind(Type type);
+        
+        protected abstract void OnBind(Type type);
+        protected abstract void OnValueChanged(object newValue);
     }
 }

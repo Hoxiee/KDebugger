@@ -18,43 +18,48 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
         private Type _type;
         private object _prevValue;
 
-        protected override void OnBind(Type type)
-        {
-            _type = type;
-
-            Context.AddParameter(ref _parameterValue, Property.GetValue(), type, type.Name);
-
-            _parameterValue.ValueChanged += v => UpdateNumber(Convert.ChangeType(v, _type));
-
-            _prevValue = _parameterValue.GetValue();
-        }
-
-        protected override void OnValueUpdated(object newValue)
-        {
-            var value = Convert.ChangeType(newValue, _type);
-            
-            if (_prevValue.ToString() == value.ToString()) return;
-            
-            _parameterValue.SetValue(_prevValue);
-            _prevValue = value;
-        }
-
         public override bool CanBind(Type type)
         {
             return KNumberTypesUtility.IsNumber(type);
         }
 
-        private void UpdateNumber(object newValue)
+        protected override void OnBind(Type type)
+        {
+            _type = type;
+
+            var value = Property.GetValue();
+            
+            Context.AddParameter(ref _parameterValue, value, type, type.Name);
+
+            _prevValue = value;
+
+            _parameterValue.ValueChanged += UpdateValue;
+        }
+
+        protected override void OnValueChanged(object newValue)
+        {
+            var value = Convert.ChangeType(newValue, _type);
+            
+            if (value.ToString() == _prevValue.ToString()) return;
+            
+            _parameterValue.SetValue(_prevValue);
+            
+            _prevValue = value;
+        }
+
+        private void UpdateValue(object newValue)
         {
             if (!KNumberTypesUtility.IsNumber(newValue.GetType())) return;
-
+            
             try
             {
-                var number = Convert.ChangeType(newValue, _type);
+                var value = Convert.ChangeType(newValue, _type);
                 
-                UpdateValue(number);
+                if (value.ToString() == _prevValue.ToString()) return;
                 
-                _prevValue = number;
+                SetValue(value);
+                
+                _prevValue = value;
             }
             catch
             {

@@ -2,7 +2,7 @@
 using System.Reflection;
 using KDebugger.Tabs.Commands.Helpers;
 
-namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
+namespace KDebugger.Tabs.Commands.View.Commands
 {
     public readonly struct KCmdEntry
     {

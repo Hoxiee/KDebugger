@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using KDebugger.Tabs.Commands;
+using KDebugger.Tabs.Commands.View.Commands;
 using KDebugger.Tabs.Commands.View.Commands.Cmd.Base;
 using Debug = UnityEngine.Debug;
 using Random = UnityEngine.Random;

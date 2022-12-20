@@ -14,56 +14,61 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
         [SerializeField] private KParameterBase _parameterW;
         
         private Quaternion _prevValue;
-        
-        protected override void OnBind(Type type)
-        {
-            var value = (Quaternion)Property.GetValue();
-            var parameterType = typeof(float);
-            
-            Context.AddParameter(ref _parameterX, value.x, parameterType, "X");
-            Context.AddParameter(ref _parameterY, value.y, parameterType, "Y");
-            Context.AddParameter(ref _parameterZ, value.z, parameterType, "Z");
-            Context.AddParameter(ref _parameterW, value.w, parameterType, "W");
-            
-            _parameterX.ValueChanged += v => UpdateQuaternion();
-            _parameterY.ValueChanged += v => UpdateQuaternion();
-            _parameterZ.ValueChanged += v => UpdateQuaternion();
-            _parameterW.ValueChanged += v => UpdateQuaternion();
 
-            _prevValue = GetQuaternionValue();
-        }
-        
-        protected override void OnValueUpdated(object newValue)
-        {
-            var value = (Quaternion)newValue;
-            
-            if (value.ToString() == _prevValue.ToString()) return;
-            
-            _parameterX.SetValue(value.x);
-            _parameterY.SetValue(value.y);
-            _parameterZ.SetValue(value.z);
-            _parameterW.SetValue(value.w);
-            
-            _prevValue = value;
-        }
-        
         public override bool CanBind(Type type)
         {
             return type == typeof(Quaternion);
         }
-        
-        private void UpdateQuaternion()
+
+        protected override void OnBind(Type type)
         {
-            UpdateValue(GetQuaternionValue());
+            var value = (Quaternion) Property.GetValue();
+            var parameterType = typeof(float);
+
+            Context.AddParameter(ref _parameterX, value.x, parameterType, "X");
+            Context.AddParameter(ref _parameterY, value.y, parameterType, "Y");
+            Context.AddParameter(ref _parameterZ, value.z, parameterType, "Z");
+            Context.AddParameter(ref _parameterW, value.w, parameterType, "W");
+
+            _parameterX.ValueChanged += UpdateValue;
+            _parameterY.ValueChanged += UpdateValue;
+            _parameterZ.ValueChanged += UpdateValue;
+            _parameterW.ValueChanged += UpdateValue;
+
+            _prevValue = value;
         }
-        
-        private Quaternion GetQuaternionValue()
+
+        protected override void OnValueChanged(object newValue)
         {
-            return new Quaternion(
-                Convert.ToSingle(_parameterX.GetValue()), 
-                Convert.ToSingle(_parameterY.GetValue()),
-                Convert.ToSingle(_parameterZ.GetValue()),
-                Convert.ToSingle(_parameterW.GetValue()));
+            var value = (Quaternion)newValue;
+            
+            if (value.ToString() == _prevValue.ToString()) return;
+
+            _parameterX.SetValue(value.x);
+            _parameterY.SetValue(value.y);
+            _parameterZ.SetValue(value.z);
+            _parameterZ.SetValue(value.w);
+        }
+
+        private void UpdateValue(object newValue)
+        {
+            var value = GetQuaternionValueFromParameters();
+            
+            if (value.ToString() == _prevValue.ToString()) return;
+            
+            SetValue(value);
+            
+            _prevValue = value;
+        }
+
+        private Quaternion GetQuaternionValueFromParameters()
+        {
+            var x = Convert.ToSingle(_parameterX.GetValue());
+            var y = Convert.ToSingle(_parameterY.GetValue());
+            var z = Convert.ToSingle(_parameterZ.GetValue());
+            var w = Convert.ToSingle(_parameterW.GetValue());
+            
+            return new Quaternion(x, y, z, w);
         }
     }
 }

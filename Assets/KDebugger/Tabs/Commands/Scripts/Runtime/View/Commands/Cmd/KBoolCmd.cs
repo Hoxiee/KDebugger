@@ -10,26 +10,21 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
         [Header("Components")]
         [SerializeField] private Toggle _toggle;
 
-        private void UpdateBool(bool isOn)
+        public override bool CanBind(Type type)
         {
-            UpdateValue(isOn);
+            return type == typeof(bool);
         }
 
         protected override void OnBind(Type type)
         {
             _toggle.isOn = (bool) Property.GetValue();
             
-            _toggle.onValueChanged.AddListener(UpdateBool);
+            _toggle.onValueChanged.AddListener(v => SetValue(v));
         }
 
-        protected override void OnValueUpdated(object newValue)
+        protected override void OnValueChanged(object newValue)
         {
             _toggle.isOn = (bool) newValue;
-        }
-
-        public override bool CanBind(Type type)
-        {
-            return type == typeof(bool);
         }
     }
 }

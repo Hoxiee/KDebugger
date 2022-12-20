@@ -1,4 +1,5 @@
-﻿using KDebugger.Tabs.Commands.View.Commands.Cmd.Base;
+﻿using KDebugger.Tabs.Commands.View.Commands;
+using KDebugger.Tabs.Commands.View.Commands.Cmd.Base;
 using UnityEngine;
 
 namespace KDebugger.Tabs.Commands.Examples
@@ -14,8 +15,8 @@ namespace KDebugger.Tabs.Commands.Examples
         private ulong _ulong;
         private float _float;
         private string _string;
-        private Vector2 _vector2 = Vector2.one * 1337;
-        private Vector3 _vector3 = Vector3.forward;
+        private Vector2 _vector2 = new Vector2(12512.562f, -3333);
+        private Vector3 _vector3 = Vector3.forward * 1337;
         private Vector4 _vector4 = new Vector4(1.5f, 779, 26.657f, 0.02f);
         private Quaternion _quaternion;
         private Color _color = Color.cyan;

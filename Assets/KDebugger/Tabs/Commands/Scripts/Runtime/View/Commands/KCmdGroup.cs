@@ -15,7 +15,7 @@ namespace KDebugger.Tabs.Commands.View.Commands
         [SerializeField] private RectTransform _commandContent;
         [SerializeField] private KGroupCollapse _groupCollapse;
 
-        public IList<KCmd> Commands { get; private set; } = new List<KCmd>();
+        public IList<KCmdBase> Commands { get; private set; } = new List<KCmdBase>();
 
         private KActionParamsCmd _actionParamsCmd;
         
@@ -47,9 +47,9 @@ namespace KDebugger.Tabs.Commands.View.Commands
 
             var cmd = entry.IsMethod
                 ? entry.Method.HasParameters
-                    ? (KCmd) CreateActionParamsCmd(entry)
-                    : (KCmd) CreateActionCmd(entry)
-                : (KCmd) CreateDataCmd(entry);
+                    ? (KCmdBase) CreateActionParamsCmd(entry)
+                    : (KCmdBase) CreateActionCmd(entry)
+                : (KCmdBase) CreateDataCmd(entry);
 
             if (!cmd)
             {

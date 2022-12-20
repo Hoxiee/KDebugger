@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 namespace KDebugger.Tabs.Commands.View.Commands.Cmd
 {
-    public sealed class KActionParamsCmd : KCmd
+    public sealed class KActionParamsCmd : KCmdBase
     {
         [Header("Components")]
         [SerializeField] private Button _button;
