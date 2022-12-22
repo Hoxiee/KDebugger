@@ -14,9 +14,11 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(RectTransform))]
-    public sealed class KCmdContext : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    public sealed class KCmdContext : KMonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         [SerializeField] private Button _button;
+        
+        [Header("Offset config")]
         [SerializeField] private float _contextYOffset = 2;
         [SerializeField] private float _contextStretchOffset = -96;
 
@@ -26,11 +28,6 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
         private bool _inContext;
 
         private KParameterHolder ParameterHolder => KDebug.InternalSettings.ParameterHolder;
-
-        private RectTransform _rectTransform;
-        private RectTransform RectTransform => _rectTransform
-            ? _rectTransform
-            : _rectTransform = (RectTransform)transform;
 
         private ScrollRect _contextScrollRect;
         public ScrollRect ContextScrollRect => _contextScrollRect
@@ -44,6 +41,8 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
 
         private void Start()
         {
+            this.RebuildLayout();
+            
             LockContextSetup();
 
             Hide();
@@ -115,15 +114,13 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
 
         public void Show()
         {
-            AdjustPositionAndSize();
+            ReadjustPositionAndSize();
             
             gameObject.SetActive(true);
         }
 
         public void Hide()
         {
-            ResetPositionAndSize();
-            
             gameObject.SetActive(false);
         }
 
