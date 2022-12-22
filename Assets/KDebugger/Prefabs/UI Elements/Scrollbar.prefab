@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3962520202701594889}
   - component: {fileID: 8201036755598985830}
   m_Layer: 0
-  m_Name: Scrollbar_With_Border
+  m_Name: Scrollbar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
