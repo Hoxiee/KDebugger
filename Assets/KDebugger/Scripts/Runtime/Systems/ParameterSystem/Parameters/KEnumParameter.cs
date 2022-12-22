@@ -75,6 +75,7 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         /// Enum <b>SetValue()</b> implementation
         /// </summary>
         /// <param name="newValue">Enum item</param>
+        /// <param name="silent"></param>
         public override void SetValue(object newValue, bool silent = false)
         {
             if (newValue.GetType().IsEnum)
@@ -95,11 +96,11 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
             
             _enumType = enumType;
             _enumNames = Enum.GetNames(_enumType);
-                
+            
             var names = new List<string>();
             names.AddRange(_enumNames);
-                
-            _dropdown.AddOptions(names);   
+            
+            _dropdown.AddOptions(names);
         }
 
         /// <summary>

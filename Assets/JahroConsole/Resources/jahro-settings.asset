@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50a6b7e146ec546c08a75188a787c3ca, type: 3}
   m_Name: jahro-settings
   m_EditorClassIdentifier: 
-  JahroEnabled: 1
+  JahroEnabled: 0
   ShowLaunchButton: 1
   UseLaunchKeyboardShortcut: 0
   UseLaunchTapArea: 1
@@ -43,3 +43,4 @@ MonoBehaviour:
   - Unity.Services.Core.Threading
   - Unity.Services.Core.Networking
   - Unity.Services.Core.Configuration
+  - TESTASMDEF

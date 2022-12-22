@@ -55,6 +55,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _title: {fileID: 8717604212079905759}
+  _dropdown: {fileID: 6112009978659769031}
 --- !u!114 &8717604210736104329
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -598,3 +599,15 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: 1
   m_LayoutPriority: 1
+--- !u!114 &6112009978659769031 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8268133350297853505, guid: 78b3be2ad16d25d48881a3805681352a,
+    type: 3}
+  m_PrefabInstance: {fileID: 2768719574449312902}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6112009978659769026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b743370ac3e4ec2a1668f5455a8ef8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

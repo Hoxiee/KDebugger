@@ -26,9 +26,14 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
             
             Context.AddParameter(ref _parameterValue, value, type, type.Name);
 
+            if (type == typeof(char))
+            {
+                // _parameterValue.
+            }
+
             _prevValue = value;
             
-            _parameterValue.ValueChanged += UpdateValue;
+            _parameterValue.ValueChanged += v => UpdateValue(v.ToString());
         }
 
         protected override void OnValueChanged(object newValue)
@@ -42,13 +47,11 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
             _prevValue = value;
         }
 
-        private void UpdateValue(object newValue)
+        private void UpdateValue(string newValue)
         {
-            var value = newValue.ToString();
+            if (newValue == _prevValue) return;
             
-            if (value == _prevValue) return;
-            
-            SetValue(value);
+            SetValue(newValue);
         }
     }
 }
