@@ -13,11 +13,6 @@ namespace KDebugger.DebugPanel.UI
         [SerializeField] private CanvasGroup _canvasGroup;
         [SerializeField] private KDraggable _draggable;
 
-        private RectTransform _rectTransform;
-        private RectTransform RectTransform => _rectTransform
-            ? _rectTransform
-            : _rectTransform = transform as RectTransform;
-
         public void Awake()
         {
             if (Application.isMobilePlatform)
