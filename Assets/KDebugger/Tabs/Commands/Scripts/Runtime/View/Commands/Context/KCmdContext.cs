@@ -67,7 +67,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
             if (_inContext) return;
 
             var eventSystem = EventSystem.current;
-            var isClicked = eventSystem.IsMouseClick(0) || eventSystem.IsMouseClick(1) || eventSystem.IsTouch();
+            var isClicked = eventSystem.IsMouseClick(0) || eventSystem.IsMouseClick(1) || eventSystem.IsTouch(TouchPhase.Ended);
 
             if (isClicked && !LockContext)
             {
