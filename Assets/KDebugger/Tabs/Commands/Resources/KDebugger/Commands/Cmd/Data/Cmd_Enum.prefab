@@ -379,7 +379,57 @@ PrefabInstance:
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1499833359130708974, guid: 78b3be2ad16d25d48881a3805681352a,
+        type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 44
+      objectReference: {fileID: 0}
+    - target: {fileID: 1755950778633892456, guid: 78b3be2ad16d25d48881a3805681352a,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2496407353086810310, guid: 78b3be2ad16d25d48881a3805681352a,
+        type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2496407353086810310, guid: 78b3be2ad16d25d48881a3805681352a,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2496407353086810310, guid: 78b3be2ad16d25d48881a3805681352a,
+        type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -3
+      objectReference: {fileID: 0}
     - target: {fileID: 2993735290316861063, guid: 78b3be2ad16d25d48881a3805681352a,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3697580404699786256, guid: 78b3be2ad16d25d48881a3805681352a,
+        type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3697580404699786256, guid: 78b3be2ad16d25d48881a3805681352a,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432937598310243216, guid: 78b3be2ad16d25d48881a3805681352a,
+        type: 3}
+      propertyPath: m_Size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4931897424591917784, guid: 78b3be2ad16d25d48881a3805681352a,
+        type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 52
+      objectReference: {fileID: 0}
+    - target: {fileID: 4931897424591917784, guid: 78b3be2ad16d25d48881a3805681352a,
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
