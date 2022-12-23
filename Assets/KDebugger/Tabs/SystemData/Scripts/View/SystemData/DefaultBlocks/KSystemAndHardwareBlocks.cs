@@ -77,7 +77,7 @@ namespace KDebugger.Tabs.SystemData.View.SystemData.DefaultBlocks
                 KInfoEntry.Field("Fullscreen Mode", () => Screen.fullScreenMode),
                 KInfoEntry.Field("Fullscreen", () => Screen.fullScreen),
                 KInfoEntry.Field("Orientation", () => Screen.orientation),
-            }, _sortOrder++);
+            }, _sortOrder++, 5f);
         }
 
         private void Setup_Battery(KTabSystemControl tab)
