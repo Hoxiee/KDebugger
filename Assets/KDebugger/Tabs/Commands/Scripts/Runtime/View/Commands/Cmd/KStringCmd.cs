@@ -22,7 +22,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
         {
             _type = type;
             
-            var value = Property.GetValue().ToString();
+            var value = Property.GetValue()?.ToString();
 
             Context.AddParameter(ref _parameterValue, value, _type, type.Name);
 
