@@ -16,6 +16,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
             base.Start();
         
             Refresh();
+            
             _alreadyStarted = true;
         }
 
@@ -45,7 +46,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
             Title.SetText(title);
             Property = property;
 
-            property.ValueChanged += Refresh;
+            Property.ValueChanged += Refresh;
 
             OnBind(Property.PropertyType);
             
@@ -55,7 +56,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
         protected void SetValue(object value)
         {
             if (value == _prevValue) return;
-
+            
             Property.SetValue(value);
             
             _prevValue = value;
@@ -66,7 +67,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
             if (Property == null) return;
 
             var value = Property.GetValue();
-            
+
             if (value != _prevValue)
             {
                 try

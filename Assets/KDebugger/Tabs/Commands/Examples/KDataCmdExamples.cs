@@ -19,7 +19,7 @@ namespace KDebugger.Tabs.Commands.Examples
         private Vector4 _vector4 = new Vector4(1.5f, 779, 26.657f, 0.02f);
         private Quaternion _quaternion;
         private Color _color = Color.cyan;
-        private FullScreenMode _enumFullScreen;
+        private FullScreenMode _enumFullScreen = FullScreenMode.MaximizedWindow;
 
         public bool KBool
         {

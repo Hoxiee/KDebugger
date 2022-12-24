@@ -1,6 +1,7 @@
 ﻿using System;
 using KDebugger.Systems.ParameterSystem.Parameters.Base;
 using KDebugger.Tabs.Commands.View.Commands.Cmd.Base;
+using TMPro;
 using UnityEngine;
 
 namespace KDebugger.Tabs.Commands.View.Commands.Cmd
@@ -22,14 +23,9 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
         {
             _type = type;
             
-            var value = Property.GetValue()?.ToString();
-            
-            Context.AddParameter(ref _parameterValue, value, type, type.Name);
+            var value = Property.GetValue().ToString();
 
-            if (type == typeof(char))
-            {
-                // _parameterValue.
-            }
+            Context.AddParameter(ref _parameterValue, value, _type, type.Name);
 
             _prevValue = value;
             

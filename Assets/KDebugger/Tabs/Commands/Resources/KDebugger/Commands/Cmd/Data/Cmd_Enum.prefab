@@ -474,6 +474,26 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8268133350297853505, guid: 78b3be2ad16d25d48881a3805681352a,
+        type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8268133350297853505, guid: 78b3be2ad16d25d48881a3805681352a,
+        type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8268133350297853505, guid: 78b3be2ad16d25d48881a3805681352a,
+        type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8717604210736104374}
+    - target: {fileID: 8268133350297853505, guid: 78b3be2ad16d25d48881a3805681352a,
+        type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8268133350297853508, guid: 78b3be2ad16d25d48881a3805681352a,
         type: 3}
       propertyPath: m_Name
@@ -582,6 +602,16 @@ PrefabInstance:
     - target: {fileID: 8268133350297853511, guid: 78b3be2ad16d25d48881a3805681352a,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8268133350571228708, guid: 78b3be2ad16d25d48881a3805681352a,
+        type: 3}
+      propertyPath: m_text
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8268133350571228708, guid: 78b3be2ad16d25d48881a3805681352a,
+        type: 3}
+      propertyPath: m_enableKerning
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8268133350571228709, guid: 78b3be2ad16d25d48881a3805681352a,

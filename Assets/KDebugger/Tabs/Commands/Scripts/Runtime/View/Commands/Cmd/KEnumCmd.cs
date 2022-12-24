@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using System.Text;
 using KDebugger.Tabs.Commands.View.Commands.Cmd.Base;
 using TMPro;
 using UnityEngine;
@@ -10,44 +11,84 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
     {
         [Header("Components")]
         [SerializeField] private TMP_Dropdown _dropdown;
-        
+
+        private Action<TMP_TextInfo> _onPreRenderTextAction;
         private string[] _enumNames;
         private Type _enumType;
-        private int _prevValue;
-        
+        private int _maxNameLength;
+        private string _prevValue;
+
         public override bool CanBind(Type type)
         {
             return type.IsEnum;
         }
-        
+
         protected override void OnBind(Type type)
         {
-            _dropdown.ClearOptions();
-            
             _enumType = type;
             _enumNames = Enum.GetNames(_enumType);
             
+            _maxNameLength = _enumNames
+                .Select(@enum => @enum.Length)
+                .Prepend(0).Max();
+            
+            _dropdown.ClearOptions();
             _dropdown.AddOptions(_enumNames.ToList());
             
-            _dropdown.value = Convert.ToInt32(Property.GetValue());
+            var value = Property.GetValue().ToString();
+            var valueIndex = _enumNames.ToList().FindIndex(t => t == value);
+            
+            _dropdown.SetValueWithoutNotify(valueIndex);
+            
+            AdjustCaptionText();
+            
+            _prevValue = value;
+            
+            _onPreRenderTextAction = _ =>
+            {
+                AdjustCaptionText();
+
+                _dropdown.captionText.OnPreRenderText -= _onPreRenderTextAction;
+            };
+
+            _dropdown.captionText.OnPreRenderText += _onPreRenderTextAction;
             
             _dropdown.onValueChanged.AddListener(UpdateValue);
         }
-        
+
         protected override void OnValueChanged(object newValue)
         {
-            var index = Convert.ToInt32(newValue);
-            
-            if (index == _prevValue) return;
-            
+            var index = Array.IndexOf(_enumNames, newValue.ToString());
+            var value = newValue.ToString();
+
+            if (value == _prevValue) return;
+
             _dropdown.value = index;
-        }
-        
-        private void UpdateValue(int newValue)
-        {
-            if (newValue == _prevValue) return;
             
-            SetValue(newValue);
+            AdjustCaptionText();
+
+            _prevValue = value;
+        }
+
+        private void UpdateValue(int index)
+        {
+            if (_enumNames[index] == _prevValue) return;
+
+            SetValue(Enum.Parse(_enumType, _enumNames[index]));
+            
+            AdjustCaptionText();
+            
+            _prevValue = _enumNames[index];
+        }
+
+        private void AdjustCaptionText()
+        {
+            var @enum = _enumNames[_dropdown.value];
+            var adjustedName = new StringBuilder()
+                .Append('\u00A0', _maxNameLength - @enum.Length)
+                .Append(@enum);
+            
+            _dropdown.captionText.SetText(adjustedName.ToString());
         }
     }
 }

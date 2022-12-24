@@ -57,6 +57,8 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
 
         private void OnDisable()
         {
+            Hide();
+            
             KScreenUtility.OrientationChanged -= ReadjustPositionAndSize;
             
             ContextScrollRect.onValueChanged.RemoveListener(ReadjustPositionAndSize);
