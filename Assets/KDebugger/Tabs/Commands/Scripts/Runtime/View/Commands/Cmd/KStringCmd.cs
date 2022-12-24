@@ -1,7 +1,6 @@
 ﻿using System;
 using KDebugger.Systems.ParameterSystem.Parameters.Base;
 using KDebugger.Tabs.Commands.View.Commands.Cmd.Base;
-using TMPro;
 using UnityEngine;
 
 namespace KDebugger.Tabs.Commands.View.Commands.Cmd
