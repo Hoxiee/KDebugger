@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using ElRaccoone.Tweens;
 using KDebugger.Systems.ParameterSystem;
 using KDebugger.Systems.ParameterSystem.Parameters;
 using KDebugger.Systems.ParameterSystem.Parameters.Base;
@@ -17,53 +18,57 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
     public sealed class KCmdContext : KMonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         [SerializeField] private Button _button;
-        
+
         [Header("Offset config")]
+        [SerializeField] private float _fadeDuration = 0.1f;
         [SerializeField] private float _contextYOffset = 2;
         [SerializeField] private float _contextStretchOffset = -96;
-
+        
         public bool LockContext;
         public readonly Stack<KParameterBase> Parameters = new Stack<KParameterBase>();
 
+        private CanvasGroup _canvasGroup;
         private bool _inContext;
-
-        private KParameterHolder ParameterHolder => KDebug.InternalSettings.ParameterHolder;
-
+        
+        private static KParameterHolder ParameterHolder => KDebug.InternalSettings.ParameterHolder;
+        
         private ScrollRect _contextScrollRect;
         public ScrollRect ContextScrollRect => _contextScrollRect
             ? _contextScrollRect
             : _contextScrollRect = GetComponentInParent<ScrollRect>();
-
+        
         private void Awake()
         {
+            _canvasGroup = GetComponent<CanvasGroup>();
+            
             _button.onClick.AddListener(ToggleVisibility);
         }
-
+        
         private void Start()
         {
             this.RebuildLayout();
             
             LockContextSetup();
 
-            Hide();
+            HideWithoutAnimation();
         }
-
+        
         private void OnEnable()
         {
             KScreenUtility.OrientationChanged += ReadjustPositionAndSize;
             
             ContextScrollRect.onValueChanged.AddListener(ReadjustPositionAndSize);
         }
-
+        
         private void OnDisable()
         {
-            Hide();
+            HideWithoutAnimation();
             
             KScreenUtility.OrientationChanged -= ReadjustPositionAndSize;
             
             ContextScrollRect.onValueChanged.RemoveListener(ReadjustPositionAndSize);
         }
-
+        
         private void Update()
         {
             if (_inContext) return;
@@ -76,7 +81,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
                 Hide();
             }
         }
-
+        
         public void OnPointerEnter(PointerEventData eventData) => _inContext = true;
         public void OnPointerExit(PointerEventData eventData) => _inContext = false;
 
@@ -113,19 +118,41 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
                 Destroy(Parameters.Pop().gameObject);
             }
         }
-
+        
         public void Show()
         {
             ReadjustPositionAndSize();
             
             gameObject.SetActive(true);
+            
+            _canvasGroup.alpha = 0;
+            _canvasGroup.TweenCanvasGroupAlpha(1f, _fadeDuration);
         }
-
+        
+        public void ShowWithoutAnimation()
+        {
+            ReadjustPositionAndSize();
+            
+            gameObject.SetActive(true);
+            
+            _canvasGroup.alpha = 1;
+        }
+        
         public void Hide()
         {
+            if (!gameObject.activeSelf) return;
+            
+            _canvasGroup.TweenCanvasGroupAlpha(0f, _fadeDuration)
+                .SetOnComplete(() => gameObject.SetActive(false));
+        }
+        
+        public void HideWithoutAnimation()
+        {
+            _canvasGroup.alpha = 0;
+
             gameObject.SetActive(false);
         }
-
+        
         public void ToggleVisibility()
         {
             if (gameObject.activeSelf)
@@ -137,7 +164,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
                 Show();
             }
         }
-
+        
         private void ReadjustPositionAndSize(KScreenUtility.Orientation obj) => ReadjustPositionAndSize();
         private void ReadjustPositionAndSize(Vector2 obj) => ReadjustPositionAndSize();
 

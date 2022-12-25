@@ -109,6 +109,7 @@ GameObject:
   - component: {fileID: 4068515408135824292}
   - component: {fileID: 8496217162186588325}
   - component: {fileID: 6079291978892238895}
+  - component: {fileID: 948497254445011811}
   - component: {fileID: 1936443532903421841}
   - component: {fileID: 6980690110881579384}
   - component: {fileID: 3726890296596179689}
@@ -156,6 +157,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _button: {fileID: 0}
+  _contextYOffset: 2
+  _contextStretchOffset: -96
   LockContext: 0
 --- !u!114 &8496217162186588325
 MonoBehaviour:
@@ -194,11 +197,23 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
-  m_AdditionalShaderChannelsFlag: 25
+  m_AdditionalShaderChannelsFlag: -25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 1000
   m_TargetDisplay: 0
+--- !u!225 &948497254445011811
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247867712376960454}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!114 &1936443532903421841
 MonoBehaviour:
   m_ObjectHideFlags: 0
