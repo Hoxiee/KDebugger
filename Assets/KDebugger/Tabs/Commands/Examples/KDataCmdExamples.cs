@@ -14,9 +14,9 @@ namespace KDebugger.Tabs.Commands.Examples
         private ulong _ulong;
         private float _float;
         private string _string;
-        private Vector2 _vector2 = new Vector2(12512.562f, -3333);
+        private Vector2 _vector2 = new Vector2(12512.56f, -3333);
         private Vector3 _vector3 = Vector3.forward * 1337;
-        private Vector4 _vector4 = new Vector4(1.5f, 779, 26.657f, 0.02f);
+        private Vector4 _vector4 = new Vector4(1.5f, 779, -26.65f, 0.02f);
         private Quaternion _quaternion;
         private Color _color = Color.cyan;
         private FullScreenMode _enumFullScreen = FullScreenMode.MaximizedWindow;
@@ -123,60 +123,62 @@ namespace KDebugger.Tabs.Commands.Examples
 
         public override void Initialize()
         {
-            var cmdDataBool = 
+            var cmdBool = 
                 KCmdEntry.FromProperty("Bool", () => KBool, v => KBool = v, DataGroup, DataSortOrder);
             
-            var cmdDataByte = 
+            var cmdByte = 
                 KCmdEntry.FromProperty("Byte", this, nameof(KByte), DataGroup, DataSortOrder);
             
-            var cmdDataInt = 
+            var cmdInt = 
                 KCmdEntry.FromProperty("Int", this, nameof(KInt), DataGroup, DataSortOrder);
             
-            var cmdDataUlong =
+            var cmdULong =
                 KCmdEntry.FromProperty("ULong", this, nameof(_ulong), DataGroup, DataSortOrder);
-
-            var cmdDataUlongValue =
-                KCmdEntry.FromMethod("Show ULong Value", () => Debug.Log("ULong value: " + _ulong), DataGroup, DataSortOrder);
-
-            var cmdDataFloat = 
+            
+            var cmdShowUlongValue =
+                KCmdEntry.FromMethod("Show ULong Value", () => OnValueUpdated("ULong", _ulong), DataGroup, DataSortOrder);
+            
+            var cmdFloat = 
                 KCmdEntry.FromProperty("Float", () => KFloat, v => KFloat = v, DataGroup, DataSortOrder);
             
-            var cmdDataString = 
+            var cmdString = 
                 KCmdEntry.FromProperty("String", () => KString, v => KString = v, DataGroup, DataSortOrder);
             
-            var cmdDataVector2 = 
+            var cmdVector2 = 
                 KCmdEntry.FromProperty("Vector 2", () => KVector2, v => KVector2 = v, DataGroup, DataSortOrder);
             
-            var cmdDataVector3 = 
+            var cmdVector3 = 
                 KCmdEntry.FromProperty("Vector 3", () => KVector3, v => KVector3 = v, DataGroup, DataSortOrder);
             
-            var cmdDataVector4 = 
+            var cmdVector4 = 
                 KCmdEntry.FromProperty("Vector 4", () => KVector4, v => KVector4 = v, DataGroup, DataSortOrder);
             
-            var cmdDataQuaternion = 
+            var cmdQuaternion = 
                 KCmdEntry.FromProperty("Quaternion", () => _quaternion, v => _quaternion = v, DataGroup, DataSortOrder);
             
             var cmdColor = 
                 KCmdEntry.FromProperty("Color", () => KColor, v => KColor = v, DataGroup, DataSortOrder);
             
-            var enumFullScreen = 
+            var cmdEnumFullScreen = 
                 KCmdEntry.FromProperty("Enum", () => KEnumFullScreen, v => KEnumFullScreen = v, DataGroup, DataSortOrder);
             
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataBool);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataByte);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataInt);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataUlong);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataUlongValue);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataFloat);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataString);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataVector2);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataVector3);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataVector4);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdDataQuaternion);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdColor);
-            KDebug.Tabs.GetCommands().AddCmdEntry(enumFullScreen);
+            var cmdWithLongTitle =
+                KCmdEntry.FromProperty("Action with very very very very very very very very very very very very very long title", () => KVector4, v => KVector4 = v, DataGroup, DataSortOrder);
             
-            KDebug.Tabs.GetCommands().AddCmdEntry(KCmdEntry.FromProperty("Action with very very very very very very very very very long title", () => KVector4, v => KVector4 = v, DataGroup, DataSortOrder));
+            KDebug.Tabs.GetCommands().AddCmd(cmdBool);
+            KDebug.Tabs.GetCommands().AddCmd(cmdByte);
+            KDebug.Tabs.GetCommands().AddCmd(cmdInt);
+            KDebug.Tabs.GetCommands().AddCmd(cmdULong);
+            KDebug.Tabs.GetCommands().AddCmd(cmdShowUlongValue);
+            KDebug.Tabs.GetCommands().AddCmd(cmdFloat);
+            KDebug.Tabs.GetCommands().AddCmd(cmdString);
+            KDebug.Tabs.GetCommands().AddCmd(cmdVector2);
+            KDebug.Tabs.GetCommands().AddCmd(cmdVector3);
+            KDebug.Tabs.GetCommands().AddCmd(cmdVector4);
+            KDebug.Tabs.GetCommands().AddCmd(cmdQuaternion);
+            KDebug.Tabs.GetCommands().AddCmd(cmdColor);
+            KDebug.Tabs.GetCommands().AddCmd(cmdEnumFullScreen);
+            KDebug.Tabs.GetCommands().AddCmd(cmdWithLongTitle);
         }
         
         private static void OnValueUpdated(string title, object value)

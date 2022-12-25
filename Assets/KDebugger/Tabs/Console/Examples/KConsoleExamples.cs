@@ -2,7 +2,6 @@
 using System.Diagnostics;
 using KDebugger.Tabs.Commands;
 using KDebugger.Tabs.Commands.View.Commands;
-using KDebugger.Tabs.Commands.View.Commands.Cmd.Base;
 using Debug = UnityEngine.Debug;
 using Random = UnityEngine.Random;
 
@@ -62,13 +61,13 @@ namespace KDebugger.Tabs.Console.Examples
             var cmdThrowException =
                 KCmdEntry.FromMethod("Throw Exception", Cmd_ThrowException, ConsoleGroup, ConsoleSortOrder);
 
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdTestConsole);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdTestLongMessage);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdLogInfo);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdLogWarning);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdLogError);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdRichText);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdThrowException);
+            KDebug.Tabs.GetCommands().AddCmd(cmdTestConsole);
+            KDebug.Tabs.GetCommands().AddCmd(cmdTestLongMessage);
+            KDebug.Tabs.GetCommands().AddCmd(cmdLogInfo);
+            KDebug.Tabs.GetCommands().AddCmd(cmdLogWarning);
+            KDebug.Tabs.GetCommands().AddCmd(cmdLogError);
+            KDebug.Tabs.GetCommands().AddCmd(cmdRichText);
+            KDebug.Tabs.GetCommands().AddCmd(cmdThrowException);
         }
 
         private void Cmd_TestConsole(uint testQuantity = 200, bool log = true, bool warning = true, bool error = true)

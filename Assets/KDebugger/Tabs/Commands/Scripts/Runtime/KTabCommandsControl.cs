@@ -21,32 +21,72 @@ namespace KDebugger.Tabs.Commands
         public const string TabId = "kdebugger.commands";
         
         private readonly Dictionary<string, KCmdGroup> _groups = new Dictionary<string, KCmdGroup>();
-
+        
         public void ShowCmdGroup(string title)
         {
             _commands.ShowCmdGroup(title);
         }
-
+        
         public void HideCmdGroup(string title)
         {
             _commands.HideCmdGroup(title);
         }
 
-        public bool AddCmdEntry(KCmdEntry entry)
+        public void RemoveCmdGroup(string groupName)
         {
-            return _commands.AddCmdEntry(entry);
+            _commands.RemoveCmdGroup(groupName);
         }
 
-        public bool RemoveCmdEntry(KCmdEntry entry)
+        public bool TryGetCmd(out KCmdBase cmd, KCmdEntry entry)
         {
-            return _commands.RemoveCmdEntry(entry);
+            return _commands.TryGetCmd(out cmd, entry);
         }
 
-        public bool ReplaceCmdEntry(KCmdEntry oldEntry, KCmdEntry newEntry)
+        public bool TryGetCmd(out KCmdBase cmd, string title, string group)
         {
-            return _commands.ReplaceCmdEntry(oldEntry, newEntry);
+            return _commands.TryGetCmd(out cmd, title, group);
+        }
+        
+        public KCmdBase GetCmd(KCmdEntry entry)
+        {
+            return _commands.GetCmd(entry);
         }
 
+        public KCmdBase GetCmd(string title, string group)
+        {
+            return _commands.GetCmd(title, group);
+        }
+        
+        public bool ContainsCmd(KCmdEntry entry)
+        {
+            return _commands.ContainsCmd(entry);
+        }
+        
+        public bool ContainsCmd(string title, string group)
+        {
+            return _commands.ContainsCmd(title, group);
+        }
+        
+        public bool AddCmd(KCmdEntry entry)
+        {
+            return _commands.AddCmd(entry);
+        }
+        
+        public bool RemoveCmd(KCmdEntry entry)
+        {
+            return _commands.RemoveCmd(entry);
+        }
+        
+        public bool ReplaceCmd(KCmdEntry oldEntry, KCmdEntry newEntry)
+        {
+            return _commands.ReplaceCmd(oldEntry, newEntry);
+        }
+        
+        public bool RenameCmd(KCmdEntry entry, string newName)
+        {
+            return _commands.RenameCmd(entry, newName);
+        }
+        
         [Serializable]
         public class TabSettings : KTabSettings
         {

@@ -1,7 +1,6 @@
 ﻿using System.Collections;
 using System.Linq;
 using KDebugger.Tabs.Commands.View.Commands;
-using KDebugger.Tabs.Commands.View.Commands.Cmd.Base;
 using UnityEngine;
 
 namespace KDebugger.Tabs.Commands.Examples
@@ -10,12 +9,12 @@ namespace KDebugger.Tabs.Commands.Examples
     {
         private const string MethodsGroup = "Example - Methods";
         private const int MethodsSortOrder = 998;
+        
+        private KCmdEntry _cmdEntryStartStopCoroutine;
 
-        private KCmdEntry _cmdEntryStartCoroutine;
-        private KCmdEntry _cmdEntryStopCoroutine;
-
-        private Coroutine _startedRoutine;
-
+        private bool _coroutineIsRunning;
+        private Coroutine _runningRoutine;
+        
         public override void Initialize()
         {
             var cmdAction = 
@@ -39,20 +38,17 @@ namespace KDebugger.Tabs.Commands.Examples
             var cmdMethodAcceptParams =
                 KCmdEntry.FromMethod("Method Accept Params", this, nameof(Cmd_MethodAcceptsParams), MethodsGroup, MethodsSortOrder);
             
-            _cmdEntryStartCoroutine =
-                KCmdEntry.FromMethod("Start Coroutine", Cmd_StartCoroutine, MethodsGroup, MethodsSortOrder);
+            _cmdEntryStartStopCoroutine = 
+                KCmdEntry.FromMethod("Start Coroutine", Cmd_StartStopCoroutine, MethodsGroup, MethodsSortOrder);
             
-            _cmdEntryStopCoroutine =
-                KCmdEntry.FromMethod("Stop Coroutine", Cmd_StopCoroutine, MethodsGroup, MethodsSortOrder);
-            
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdAction);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdMethodPrivate);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdMethodPrivateStatic);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdMethodPublic);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdMethodPublicStatic);
-            KDebug.Tabs.GetCommands().AddCmdEntry(methodReturnsValue);
-            KDebug.Tabs.GetCommands().AddCmdEntry(cmdMethodAcceptParams);
-            KDebug.Tabs.GetCommands().AddCmdEntry(_cmdEntryStartCoroutine);
+            KDebug.Tabs.GetCommands().AddCmd(cmdAction);
+            KDebug.Tabs.GetCommands().AddCmd(cmdMethodPrivate);
+            KDebug.Tabs.GetCommands().AddCmd(cmdMethodPrivateStatic);
+            KDebug.Tabs.GetCommands().AddCmd(cmdMethodPublic);
+            KDebug.Tabs.GetCommands().AddCmd(cmdMethodPublicStatic);
+            KDebug.Tabs.GetCommands().AddCmd(methodReturnsValue);
+            KDebug.Tabs.GetCommands().AddCmd(cmdMethodAcceptParams);
+            KDebug.Tabs.GetCommands().AddCmd(_cmdEntryStartStopCoroutine);
         }
 
         private void Cmd_PrivateMethod()
@@ -94,24 +90,32 @@ namespace KDebugger.Tabs.Commands.Examples
             }
         }
 
-        private void Cmd_StartCoroutine()
+        private void Cmd_StartStopCoroutine()
         {
-            Debug.LogWarning($"[KDebugger][Example][Commands] Coroutine Started");
+            string cmdTitle;
+            
+            if (!_coroutineIsRunning)
+            {
+                Debug.LogWarning($"[KDebugger][Example][Commands] Coroutine Started");
 
-            _startedRoutine = StartCoroutine(Cmd_Coroutine());
+                _runningRoutine = StartCoroutine(Cmd_Coroutine());
+                _coroutineIsRunning = true;
 
-            KDebug.Tabs.GetCommands().ReplaceCmdEntry(_cmdEntryStartCoroutine, _cmdEntryStopCoroutine);
-        }
+                cmdTitle = "Stop Coroutine";
+            }
+            else
+            {
+                Debug.LogWarning($"[KDebugger][Example][Commands] Coroutine Stopped");
 
-        private void Cmd_StopCoroutine()
-        {
-            Debug.LogWarning($"[KDebugger][Example][Commands] Coroutine Stopped");
+                StopCoroutine(_runningRoutine);
 
-            StopCoroutine(_startedRoutine);
+                _runningRoutine = null;
+                _coroutineIsRunning = false;
 
-            _startedRoutine = null;
-
-            KDebug.Tabs.GetCommands().ReplaceCmdEntry(_cmdEntryStopCoroutine, _cmdEntryStartCoroutine);
+                cmdTitle = "Start Coroutine";
+            }
+            
+            KDebug.Tabs.GetCommands().RenameCmd(_cmdEntryStartStopCoroutine, cmdTitle);
         }
 
         private IEnumerator Cmd_Coroutine()
@@ -126,9 +130,9 @@ namespace KDebugger.Tabs.Commands.Examples
 
                 yield return new WaitForSeconds(1f);
 
-                if (seconds >= 1000)
+                if (seconds >= 10)
                 {
-                    Cmd_StopCoroutine();
+                    Cmd_StartStopCoroutine();
                     
                     yield break;
                 }

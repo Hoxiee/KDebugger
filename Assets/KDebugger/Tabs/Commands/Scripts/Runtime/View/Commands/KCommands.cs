@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using KDebugger.Tabs.Commands.View.Commands.Cmd.Base;
 using UnityEngine;
 
@@ -15,45 +16,114 @@ namespace KDebugger.Tabs.Commands.View.Commands
 
         private readonly Dictionary<string, KCmdGroup> _groups = new Dictionary<string, KCmdGroup>();
 
-        public void ShowCmdGroup(string title)
+        internal bool TryGetCmdGroup(out KCmdGroup group, string groupName)
         {
-            title = title.ToLower();
+            group = GetCmdGroup(groupName);
 
-            if (!_groups.ContainsKey(title)) return;
-
-            _groups[title].gameObject.SetActive(true);
+            return group;
         }
 
-        public void HideCmdGroup(string title)
+        internal KCmdGroup GetCmdGroup(string groupName)
         {
-            title = title.ToLower();
+            groupName = groupName.ToLower();
 
-            if (!_groups.ContainsKey(title)) return;
-
-            _groups[title].gameObject.SetActive(false);
+            return _groups.ContainsKey(groupName) 
+                ? _groups[groupName] 
+                : null;
         }
 
-        public bool AddCmdEntry(KCmdEntry entry)
+        public void ShowCmdGroup(string groupName)
         {
-            var group = _groups.ContainsKey(entry.Group)
-                ? _groups[entry.Group]
-                : CreateCmdGroup(entry.Group);
+            if (TryGetCmdGroup(out var group, groupName))
+            {
+                group.gameObject.SetActive(true);
+            }
+        }
 
-            group.AddCmdEntry(entry);
+        public void HideCmdGroup(string groupName)
+        {
+            if (TryGetCmdGroup(out var group, groupName))
+            {
+                group.gameObject.SetActive(false);
+            }
+        }
 
+        public void RemoveCmdGroup(string groupName)
+        {
+            if (TryGetCmdGroup(out var group, groupName))
+            {
+                foreach (var cmd in group.Commands)
+                {
+                    RemoveCmd(cmd.CmdEntry);
+                }
+            }
+        }
+
+        public bool TryGetCmd(out KCmdBase cmd, KCmdEntry entry)
+        {
+            return TryGetCmd(out cmd, entry.Title, entry.Group);
+        }
+
+        public bool TryGetCmd(out KCmdBase cmd, string title, string groupName)
+        {
+            cmd = GetCmd(title, groupName);
+
+            return cmd;
+        }
+        
+        public KCmdBase GetCmd(KCmdEntry entry)
+        {
+            return GetCmd(entry.Title, entry.Group);
+        }
+        
+        public KCmdBase GetCmd(string title, string groupName)
+        {
+            groupName = groupName.ToLower();
+            
+            return ContainsCmd(title, groupName)
+                ? _groups[groupName].Commands.First(t => t.CmdEntry.Title == title) 
+                : null;
+        }
+        
+        public bool ContainsCmd(KCmdEntry entry)
+        {
+            return ContainsCmd(entry.Title, entry.Group);
+        }
+        
+        public bool ContainsCmd(string title, string groupName)
+        {
+            return TryGetCmdGroup(out var group, groupName) && group.Commands.Any(t => t.CmdEntry.Title == title);
+        }
+        
+        public bool AddCmd(KCmdEntry entry)
+        {
+            if (!TryGetCmdGroup(out var group, entry.Group))
+            {
+                group = CreateCmdGroup(entry.Group);
+            }
+
+            return group.CreateAndAddCmdFromCmdEntry(entry);
+        }
+        
+        public bool RemoveCmd(KCmdEntry entry)
+        {
+            return TryGetCmdGroup(out var group, entry.Group) && group.RemoveAndDestroyCmdFromCmdEntry(entry);
+        }
+        
+        public bool ReplaceCmd(KCmdEntry oldEntry, KCmdEntry newEntry)
+        {
+            return RemoveCmd(oldEntry) && AddCmd(newEntry);
+        }
+        
+        public bool RenameCmd(KCmdEntry entry, string newName)
+        {
+            if (!TryGetCmd(out var cmd, entry)) return false;
+            
+            cmd.Title.SetText(newName);
+            
             return true;
         }
-
-        public bool RemoveCmdEntry(KCmdEntry entry)
-        {
-            return _groups.ContainsKey(entry.Group) && _groups[entry.Group].RemoveCmdEntry(entry);
-        }
-
-        public bool ReplaceCmdEntry(KCmdEntry oldEntry, KCmdEntry newEntry)
-        {
-            return RemoveCmdEntry(oldEntry) && AddCmdEntry(newEntry);
-        }
-
+        
         private KCmdGroup CreateCmdGroup(string title)
         {
             if (_groups.ContainsKey(title.ToLower())) return null;
