@@ -101,8 +101,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
             return parameter;
         }
 
-        public KParameterBase AddParameter(ref KParameterBase parameter, object defaultValue, Type type,
-            string parameterName)
+        public KParameterBase AddParameter(ref KParameterBase parameter, object defaultValue, Type type, string parameterName)
         {
             parameter.Setup(defaultValue, type, parameterName);
 
