@@ -1,3 +1,4 @@
+using ElRaccoone.Tweens;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -32,10 +33,10 @@ namespace KDebugger.UI.Components.UI
         public void ToggleCollapsing(bool collapse)
         {
             _content.gameObject.SetActive(!collapse);
-
+            
             if (_arrow)
             {
-                _arrow.localRotation = Quaternion.Euler(0, 0, !collapse ? 0 : 90);
+                _arrow.TweenLocalRotationZ(!collapse ? 0 : 90, KDebug.Settings.UI.AnimationSpeed);
             }
         }
     }

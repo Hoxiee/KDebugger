@@ -405,7 +405,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9782117a135a7534c9da76d61af85395, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cmdGroupPrefab: {fileID: 6824799601394211948, guid: 4c6ad0135f634d2dbe7c2f94c02e06df,
+  _cmdGroupPrefab: {fileID: 2348367409760479520, guid: 70358113e920c854d8bf61a8f0f70646,
     type: 3}
   _cmdGroupContainer: {fileID: 4085393563378876398}
 --- !u!1001 &5973748860362594186

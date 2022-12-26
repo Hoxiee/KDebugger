@@ -55,6 +55,7 @@ namespace KDebugger
             
             [Header("Config")]
             [SerializeField] private float _scrollSensitivity = 15;
+            [SerializeField] private float _animationSpeed = 0.1f;
             
             [Header("Extra")]
             [SerializeField] private bool _showVersion = true;
@@ -69,6 +70,7 @@ namespace KDebugger
             public InputSystemType GeneratedInputSystemType => _generatedInputSystemType;
             
             public float ScrollSensitivity => _scrollSensitivity;
+            public float AnimationSpeed => _animationSpeed;
             
             public bool ShowVersion => _showVersion;
             public bool EnableAnimations => _enableAnimations;

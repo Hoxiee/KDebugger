@@ -11,7 +11,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace KDebugger.Tabs.Commands.View.Commands.Context
+namespace KDebugger.Tabs.Commands.View.Commands.UI
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(RectTransform))]
@@ -20,7 +20,6 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
         [SerializeField] private Button _button;
 
         [Header("Offset config")]
-        [SerializeField] private float _fadeDuration = 0.1f;
         [SerializeField] private float _contextYOffset = 2;
         [SerializeField] private float _contextStretchOffset = -96;
         
@@ -127,7 +126,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
             gameObject.SetActive(true);
             
             _canvasGroup.alpha = 0;
-            _canvasGroup.TweenCanvasGroupAlpha(1f, _fadeDuration).SetOnComplete(() =>
+            _canvasGroup.TweenCanvasGroupAlpha(1f, KDebug.Settings.UI.AnimationSpeed).SetOnComplete(() =>
             {
                 KDebug.Settings.Shortcuts.CanCloseOnEscape = false;
             });
@@ -148,7 +147,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
         {
             if (!gameObject.activeSelf) return;
 
-            _canvasGroup.TweenCanvasGroupAlpha(0f, _fadeDuration).SetOnComplete(() =>
+            _canvasGroup.TweenCanvasGroupAlpha(0f, KDebug.Settings.UI.AnimationSpeed).SetOnComplete(() =>
             {
                 KDebug.Settings.Shortcuts.CanCloseOnEscape = true;
 

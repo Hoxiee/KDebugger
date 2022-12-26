@@ -6,7 +6,7 @@ using KDebugger.UI.Components.UI;
 using TMPro;
 using UnityEngine;
 
-namespace KDebugger.Tabs.Commands.View.Commands
+namespace KDebugger.Tabs.Commands.View.Commands.UI
 {
     [DisallowMultipleComponent]
     public sealed class KCmdGroup : MonoBehaviour
