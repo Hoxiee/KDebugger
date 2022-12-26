@@ -6,14 +6,23 @@ namespace KDebugger.Utility.Extensions
 {
     public static class KEventSystemExtensions
     {
-        public static bool IsMouseClick(this EventSystem eventSystem, int button = -1)
+        public static bool IsMouseClick(this EventSystem eventSystem, int button = -1, MouseClickPhase phase = MouseClickPhase.Any)
         {
-            return IsMouseClick(eventSystem.currentInputModule.input, button);
+            return IsMouseClick(eventSystem.currentInputModule.input, button, phase);
         }
 
-        public static bool IsMouseClick(this PointerEventData eventData, int button = -1)
+        public static bool IsMouseClick(this PointerEventData eventData, int button = -1, MouseClickPhase phase = MouseClickPhase.Any)
         {
-            return IsMouseClick(eventData.currentInputModule.input, button);
+            return IsMouseClick(eventData.currentInputModule.input, button, phase);
+        }
+
+        public static bool IsMouseClick(this PointerEventData eventData, int button = -1, int clickCount = -1)
+        {
+            var input = eventData.currentInputModule.input;
+            
+            var isProcess = input.GetMouseButton(button) && clickCount == -1 ? eventData.clickCount > 0 : eventData.clickCount == clickCount;
+
+            return isProcess && input.touchCount == 0;
         }
 
         public static bool IsTouch(this EventSystem eventSystem, int touchCount = -1)
@@ -44,13 +53,24 @@ namespace KDebugger.Utility.Extensions
             selectable.Select();
         }
         
-        private static bool IsMouseClick(BaseInput input, int button = -1)
+        private static bool IsMouseClick(BaseInput input, int button = -1, MouseClickPhase phase = MouseClickPhase.Any)
         {
             if (!input.mousePresent) return false;
+
+            bool isProcess;
+
+            if (phase == MouseClickPhase.Any)
+            {
+                isProcess = input.GetMouseButton(button);
+            }
+            else
+            {
+                isProcess = phase == MouseClickPhase.Down
+                    ? input.GetMouseButtonDown(button)
+                    : input.GetMouseButtonUp(button);
+            }
             
-            var buttonUp = button == -1 || input.GetMouseButtonUp(button);
-            
-            return buttonUp && input.touchCount == 0;
+            return isProcess && input.touchCount == 0;
         }
         
         private static bool IsTouch(BaseInput input, int touchCount = -1)
@@ -71,6 +91,13 @@ namespace KDebugger.Utility.Extensions
             var touchSuccess = touch.phase == phase;
 
             return touchSuccess;
+        }
+
+        public enum MouseClickPhase
+        {
+            Any,
+            Up,
+            Down,
         }
     }
 }

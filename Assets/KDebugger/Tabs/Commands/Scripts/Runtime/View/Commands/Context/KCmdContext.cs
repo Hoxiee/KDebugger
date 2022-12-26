@@ -71,12 +71,14 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
         
         private void Update()
         {
-            if (_inContext) return;
+            if (_inContext && LockContext) return;
 
             var eventSystem = EventSystem.current;
-            var isClicked = eventSystem.IsMouseClick(0) || eventSystem.IsMouseClick(1) || eventSystem.IsTouch(TouchPhase.Ended);
+            var isClicked = eventSystem.IsMouseClick(0, KEventSystemExtensions.MouseClickPhase.Up) || 
+                            eventSystem.IsMouseClick(1, KEventSystemExtensions.MouseClickPhase.Up) || 
+                            eventSystem.IsTouch(TouchPhase.Ended);
 
-            if (isClicked && !LockContext)
+            if (isClicked)
             {
                 Hide();
             }
@@ -125,7 +127,10 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
             gameObject.SetActive(true);
             
             _canvasGroup.alpha = 0;
-            _canvasGroup.TweenCanvasGroupAlpha(1f, _fadeDuration);
+            _canvasGroup.TweenCanvasGroupAlpha(1f, _fadeDuration).SetOnComplete(() =>
+            {
+                KDebug.Settings.Shortcuts.CanCloseOnEscape = false;
+            });
         }
         
         public void ShowWithoutAnimation()
@@ -135,14 +140,20 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
             gameObject.SetActive(true);
             
             _canvasGroup.alpha = 1;
+            
+            KDebug.Settings.Shortcuts.CanCloseOnEscape = false;
         }
         
         public void Hide()
         {
             if (!gameObject.activeSelf) return;
-            
-            _canvasGroup.TweenCanvasGroupAlpha(0f, _fadeDuration)
-                .SetOnComplete(() => gameObject.SetActive(false));
+
+            _canvasGroup.TweenCanvasGroupAlpha(0f, _fadeDuration).SetOnComplete(() =>
+            {
+                KDebug.Settings.Shortcuts.CanCloseOnEscape = true;
+
+                gameObject.SetActive(false);
+            });
         }
         
         public void HideWithoutAnimation()
@@ -150,6 +161,8 @@ namespace KDebugger.Tabs.Commands.View.Commands.Context
             _canvasGroup.alpha = 0;
 
             gameObject.SetActive(false);
+            
+            KDebug.Settings.Shortcuts.CanCloseOnEscape = true;
         }
         
         public void ToggleVisibility()

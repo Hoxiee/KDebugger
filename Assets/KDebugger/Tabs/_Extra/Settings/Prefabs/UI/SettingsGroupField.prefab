@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3525802959358576559}
   - component: {fileID: 2808946546475034152}
   m_Layer: 0
-  m_Name: GroupField
+  m_Name: SettingsGroupField
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

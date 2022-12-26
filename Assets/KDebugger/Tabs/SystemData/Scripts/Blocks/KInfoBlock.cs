@@ -94,12 +94,9 @@ namespace KDebugger.Tabs.SystemData.Blocks
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (eventData.IsMouseClick(0))
+            if (eventData.IsMouseClick(0, 2))
             {
-                if (eventData.clickCount == 2)
-                {
-                    Toggle();
-                }
+                Toggle();
             }
             else if (eventData.IsTouch(1))
             {
