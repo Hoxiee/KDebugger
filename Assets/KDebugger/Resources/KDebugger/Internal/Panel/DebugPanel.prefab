@@ -986,8 +986,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tabController: {fileID: 2839322006054733127}
   _infoBar: {fileID: 2839322005660692198}
-  _container: {fileID: 2839322006485613960}
   _blocker: {fileID: 1019212127991465288}
+  _container: {fileID: 2839322006485613960}
+  _containerCanvasGroup: {fileID: 3757477672282515993}
   _closeButton: {fileID: 5930449247686141533}
 --- !u!1 &2839322005385040600
 GameObject:
@@ -2369,8 +2370,9 @@ GameObject:
   m_Component:
   - component: {fileID: 2839322006485613960}
   - component: {fileID: 2839322006485613961}
+  - component: {fileID: 3757477672282515993}
   m_Layer: 0
-  m_Name: ContainerPanel
+  m_Name: Container
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2425,6 +2427,18 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!225 &3757477672282515993
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2839322006485613967}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2839322006494909865
 GameObject:
   m_ObjectHideFlags: 0

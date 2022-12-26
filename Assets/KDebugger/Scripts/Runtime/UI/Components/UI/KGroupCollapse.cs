@@ -36,7 +36,7 @@ namespace KDebugger.UI.Components.UI
             
             if (_arrow)
             {
-                _arrow.TweenLocalRotationZ(!collapse ? 0 : 90, KDebug.Settings.UI.AnimationSpeed);
+                _arrow.TweenLocalRotationZ(!collapse ? 0 : 90, KDebug.Settings.UI.AnimationDuration);
             }
         }
     }

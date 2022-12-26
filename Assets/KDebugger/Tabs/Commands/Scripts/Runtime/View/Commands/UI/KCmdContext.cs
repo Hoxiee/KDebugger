@@ -126,7 +126,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
             gameObject.SetActive(true);
             
             _canvasGroup.alpha = 0;
-            _canvasGroup.TweenCanvasGroupAlpha(1f, KDebug.Settings.UI.AnimationSpeed).SetOnComplete(() =>
+            _canvasGroup.TweenCanvasGroupAlpha(1f, KDebug.Settings.UI.AnimationDuration).SetOnComplete(() =>
             {
                 KDebug.Settings.Shortcuts.CanCloseOnEscape = false;
             });
@@ -147,7 +147,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
         {
             if (!gameObject.activeSelf) return;
 
-            _canvasGroup.TweenCanvasGroupAlpha(0f, KDebug.Settings.UI.AnimationSpeed).SetOnComplete(() =>
+            _canvasGroup.TweenCanvasGroupAlpha(0f, KDebug.Settings.UI.AnimationDuration).SetOnComplete(() =>
             {
                 KDebug.Settings.Shortcuts.CanCloseOnEscape = true;
 

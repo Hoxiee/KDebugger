@@ -55,11 +55,12 @@ namespace KDebugger
             
             [Header("Config")]
             [SerializeField] private float _scrollSensitivity = 15;
-            [SerializeField] private float _animationSpeed = 0.1f;
+            [SerializeField] private float _animationDuration = 0.1f;
             
             [Header("Extra")]
             [SerializeField] private bool _showVersion = true;
             [SerializeField] private bool _enableAnimations = true;
+            [SerializeField] private bool _enableOpenAnimation = true;
             [Space]
             [SerializeField] private InfoBarSettings _infoBar = new InfoBarSettings();
             [Space]
@@ -70,10 +71,11 @@ namespace KDebugger
             public InputSystemType GeneratedInputSystemType => _generatedInputSystemType;
             
             public float ScrollSensitivity => _scrollSensitivity;
-            public float AnimationSpeed => _animationSpeed;
+            public float AnimationDuration => _animationDuration;
             
             public bool ShowVersion => _showVersion;
             public bool EnableAnimations => _enableAnimations;
+            public bool EnableOpenAnimation => _enableOpenAnimation;
             public InfoBarSettings InfoBar => _infoBar;
             public OpenButtonSettings OpenButton => _openButton;
 
