@@ -1,6 +1,5 @@
 ﻿#if UNITY_ANDROID
 using System.IO;
-using System.Globalization;
 using System.Net;
 using System.Xml;
 using UnityEngine;

@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using KDebugger.Systems.ParameterSystem.Parameters;
+﻿using KDebugger.Systems.ParameterSystem.Parameters;
 using UnityEngine;
 using UnityEngine.UI;
 

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Diagnostics;
-using KDebugger.Tabs.Commands;
 using KDebugger.Tabs.Commands.View.Commands;
 using Debug = UnityEngine.Debug;
 using Random = UnityEngine.Random;
@@ -12,7 +11,7 @@ namespace KDebugger.Tabs.Console.Examples
         private const string ConsoleGroup = "Example - Console";
         private const int ConsoleSortOrder = 1000;
         
-        private static readonly string[] SampleLogs = 
+        private static readonly string[] Sample = 
         {
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
             "Mauris id mauris interdum tellus luctus posuere.",
@@ -77,7 +76,7 @@ namespace KDebugger.Tabs.Console.Examples
             stopwatch.Start();
             for (var i = 0; i < testQuantity; i++)
             {
-                var sample = SampleLogs[Random.Range(0, SampleLogs.Length)];
+                var sample = Sample[Random.Range(0, Sample.Length)];
 
                 var mode = Random.Range(0, 3);
 
@@ -101,7 +100,7 @@ namespace KDebugger.Tabs.Console.Examples
 
         public void Cmd_TestLongMessage()
         {
-            var l = SampleLogs[0];
+            var l = Sample[0];
 
             for (var i = 0; i < 2; ++i)
             {
@@ -110,7 +109,7 @@ namespace KDebugger.Tabs.Console.Examples
 
             var s = l;
 
-            for (var i = 0; i < 13; ++i)
+            for (var i = 0; i < 15; ++i)
             {
                 s = s + "\n" + l;
             }

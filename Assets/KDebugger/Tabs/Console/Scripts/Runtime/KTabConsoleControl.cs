@@ -1,5 +1,6 @@
 ﻿using System;
 using KDebugger.Systems.TabSystem;
+using KDebugger.Tabs.Console;
 using KDebugger.Tabs.Console.View.Console;
 using KDebugger.Tabs.Console.View.Console.Log;
 using KDebugger.Tabs.Console.View.StackTrace;
@@ -11,8 +12,7 @@ namespace KDebugger.Tabs.Console
     {
         [SerializeField] private TabSettings _settings = new TabSettings();
 
-        [Header("Views")]
-        [SerializeField] private KConsole _console;
+        [Header("Views")] [SerializeField] private KConsole _console;
         [SerializeField] private KStackTraceViewer _stackTraceViewer;
 
         public TabSettings Settings => _settings;
@@ -24,7 +24,7 @@ namespace KDebugger.Tabs.Console
         protected override void OnTabInit()
         {
             Debug.developerConsoleVisible = _settings.ShowDefaultUnityConsoleInBuild;
-            
+
             CloseStackTraceViewer();
         }
 
@@ -42,7 +42,7 @@ namespace KDebugger.Tabs.Console
         {
             _console.gameObject.SetActive(false);
             _stackTraceViewer.gameObject.SetActive(true);
-            
+
             _stackTraceViewer.Setup(logEntry);
         }
 
@@ -50,7 +50,7 @@ namespace KDebugger.Tabs.Console
         {
             _console.gameObject.SetActive(true);
             _stackTraceViewer.gameObject.SetActive(false);
-            
+
             _stackTraceViewer.Reset();
         }
 
@@ -58,8 +58,7 @@ namespace KDebugger.Tabs.Console
         public sealed class TabSettings : KTabSettings
         {
             [SerializeField] private bool _syncWithUnityConsole;
-            [Space]
-            [SerializeField] private bool _showDefaultUnityConsoleInBuild;
+            [Space] [SerializeField] private bool _showDefaultUnityConsoleInBuild;
             [SerializeField] private bool _richTextEnabled = true;
             [SerializeField] private bool _collapseEntriesByDefault = true;
             [SerializeField, Range(10, 9999)] private int _consoleEntries = 1000;
@@ -71,12 +70,12 @@ namespace KDebugger.Tabs.Console
             public int ConsoleEntries => _consoleEntries;
         }
     }
+}
 
-    public static partial class KDebugTabExtension
+public static class KTabConsoleControlExtension
+{
+    public static KTabConsoleControl GetConsole(this KDebug.KDebugPanelTabs _)
     {
-        public static KTabConsoleControl GetConsole(this KDebug.KDebugPanelTabs _)
-        {
-            return KDebug.DebugPanel.TabController.GetTabControl<KTabConsoleControl>(KTabConsoleControl.TabId);
-        }
+        return KDebug.DebugPanel.TabController.GetTabControl<KTabConsoleControl>(KTabConsoleControl.TabId);
     }
 }

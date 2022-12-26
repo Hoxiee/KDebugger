@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-using System.IO;
-using KDebugger.Utility;
+﻿using KDebugger.Utility;
 using UnityEngine;
 
 namespace KDebugger.Tabs.SystemData.View.SystemData.DefaultBlocks

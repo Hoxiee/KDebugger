@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using KDebugger.Systems.TabSystem;
+using KDebugger.Tabs.SystemData;
 using KDebugger.Tabs.SystemData.Blocks;
 using KDebugger.Tabs.SystemData.View.SystemData;
 using UnityEngine;
@@ -99,12 +100,12 @@ namespace KDebugger.Tabs.SystemData
             Features = 1 << 4,
         }
     }
+}
 
-    public static partial class KDebugTabExtension
+public static class KTabSystemControlExtension
+{
+    public static KTabSystemControl GetSystem(this KDebug.KDebugPanelTabs _)
     {
-        public static KTabSystemControl GetSystem(this KDebug.KDebugPanelTabs _)
-        {
-            return KDebug.DebugPanel.TabController.GetTabControl<KTabSystemControl>(KTabSystemControl.TabId);
-        }
+        return KDebug.DebugPanel.TabController.GetTabControl<KTabSystemControl>(KTabSystemControl.TabId);
     }
 }

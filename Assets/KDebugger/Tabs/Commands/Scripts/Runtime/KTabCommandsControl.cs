@@ -1,5 +1,6 @@
 ﻿using System;
 using KDebugger.Systems.TabSystem;
+using KDebugger.Tabs.Commands;
 using KDebugger.Tabs.Commands.View.Commands;
 using KDebugger.Tabs.Commands.View.Commands.Cmd.Base;
 using UnityEngine;
@@ -102,12 +103,12 @@ namespace KDebugger.Tabs.Commands
             public bool CollapseGroupsByDefault => _collapseGroupsByDefault;
         }
     }
+}
 
-    public static partial class KDebugTabExtension
+public static class KTabCommandsControlExtension
+{
+    public static KTabCommandsControl GetCommands(this KDebug.KDebugPanelTabs _)
     {
-        public static KTabCommandsControl GetCommands(this KDebug.KDebugPanelTabs _)
-        {
-            return KDebug.DebugPanel.TabController.GetTabControl<KTabCommandsControl>(KTabCommandsControl.TabId);
-        }
+        return KDebug.DebugPanel.TabController.GetTabControl<KTabCommandsControl>(KTabCommandsControl.TabId);
     }
 }

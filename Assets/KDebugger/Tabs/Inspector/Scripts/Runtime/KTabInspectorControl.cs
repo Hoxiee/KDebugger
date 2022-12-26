@@ -1,5 +1,6 @@
 ﻿using System;
 using KDebugger.Systems.TabSystem;
+using KDebugger.Tabs.Inspector;
 using UnityEngine;
 
 namespace KDebugger.Tabs.Inspector
@@ -20,12 +21,12 @@ namespace KDebugger.Tabs.Inspector
             
         }
     }
+}
 
-    public static partial class KDebugTabExtension
+public static class KTabInspectorControlExtension
+{
+    internal static KTabInspectorControl GetInspector(this KDebug.KDebugPanelTabs _)
     {
-        internal static KTabInspectorControl GetInspector(this KDebug.KDebugPanelTabs _)
-        {
-            return KDebug.DebugPanel.TabController.GetTabControl<KTabInspectorControl>(KTabInspectorControl.TabId);
-        }
+        return KDebug.DebugPanel.TabController.GetTabControl<KTabInspectorControl>(KTabInspectorControl.TabId);
     }
 }
