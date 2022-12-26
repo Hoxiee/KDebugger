@@ -20,8 +20,6 @@ namespace KDebugger.Tabs.Commands
         
         public const string TabId = "kdebugger.commands";
         
-        private readonly Dictionary<string, KCmdGroup> _groups = new Dictionary<string, KCmdGroup>();
-        
         public void ShowCmdGroup(string title)
         {
             _commands.ShowCmdGroup(title);
