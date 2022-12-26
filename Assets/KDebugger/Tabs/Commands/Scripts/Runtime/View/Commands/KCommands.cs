@@ -109,10 +109,20 @@ namespace KDebugger.Tabs.Commands.View.Commands
         {
             return TryGetCmdGroup(out var group, entry.Group) && group.RemoveAndDestroyCmdFromCmdEntry(entry);
         }
+
+        public bool RemoveCmd(string title, string groupName)
+        {
+            return TryGetCmd(out var cmd, title, groupName) && RemoveCmd(cmd.CmdEntry);
+        }
         
         public bool ReplaceCmd(KCmdEntry oldEntry, KCmdEntry newEntry)
         {
             return RemoveCmd(oldEntry) && AddCmd(newEntry);
+        }
+        
+        public bool ReplaceCmd(string title, string group, KCmdEntry newEntry)
+        {
+            return RemoveCmd(title, group) && AddCmd(newEntry);
         }
         
         public bool RenameCmd(KCmdEntry entry, string newName)

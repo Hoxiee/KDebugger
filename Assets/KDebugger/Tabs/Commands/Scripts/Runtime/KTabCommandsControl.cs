@@ -77,9 +77,19 @@ namespace KDebugger.Tabs.Commands
             return _commands.RemoveCmd(entry);
         }
         
+        public bool RemoveCmd(string title, string group)
+        {
+            return _commands.RemoveCmd(title, group);
+        }
+        
         public bool ReplaceCmd(KCmdEntry oldEntry, KCmdEntry newEntry)
         {
             return _commands.ReplaceCmd(oldEntry, newEntry);
+        }
+        
+        public bool ReplaceCmd(string title, string group, KCmdEntry newEntry)
+        {
+            return _commands.ReplaceCmd(title, group, newEntry);
         }
         
         public bool RenameCmd(KCmdEntry entry, string newName)
