@@ -207,11 +207,6 @@ PrefabInstance:
     serializedVersion: 2
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 5966302917428765593, guid: f11339962b077ff40bb7279369c58bea,
-        type: 3}
-      propertyPath: _currentProfileId
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6604546627306563643, guid: f11339962b077ff40bb7279369c58bea,
         type: 3}
       propertyPath: m_AnchorMax.x

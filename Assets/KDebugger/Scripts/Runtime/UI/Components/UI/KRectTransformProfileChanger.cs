@@ -116,6 +116,11 @@ namespace KDebugger.UI.Components.UI
 
             UpdateProfile(_currentProfileId);
         }
+
+        private void OnValidate()
+        {
+            Update();
+        }
 #endif
 
         [Serializable]
