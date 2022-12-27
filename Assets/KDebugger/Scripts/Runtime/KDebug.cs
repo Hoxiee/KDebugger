@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
+// ReSharper disable once CheckNamespace
 public static class KDebug
 {
     public static KDebugPanelTabs Tabs { get; private set; } = new KDebugPanelTabs();
