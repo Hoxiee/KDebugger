@@ -48,7 +48,7 @@ namespace KDebugger.DebugPanel
             var keyboard = Keyboard.current;
             
             if (KDebug.Settings.Shortcuts.CloseOnEscape && KDebug.Settings.Shortcuts.CanCloseOnEscape && 
-                Keyboard.current.escapeKey.isPressed && KDebug.DebugPanel.IsVisible)
+                Keyboard.current.escapeKey.wasPressedThisFrame && KDebug.DebugPanel.IsVisible)
             {
                 KDebug.DebugPanel.Hide();
             }

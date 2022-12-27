@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using ElRaccoone.Tweens;
 using KDebugger.Systems.ParameterSystem;
-using KDebugger.Systems.ParameterSystem.Parameters;
 using KDebugger.Systems.ParameterSystem.Parameters.Base;
 using KDebugger.UI.Components.UI;
 using KDebugger.Utility;
 using KDebugger.Utility.Extensions;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -18,7 +18,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
     public sealed class KCmdContext : KMonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         [SerializeField] private Button _button;
-
+        
         [Header("Offset config")]
         [SerializeField] private float _contextYOffset = 2;
         [SerializeField] private float _contextStretchOffset = -96;
@@ -26,8 +26,10 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
         public bool LockContext;
         public readonly Stack<KParameterBase> Parameters = new Stack<KParameterBase>();
 
+        private UnityAction<Vector2> _hideAction;
         private CanvasGroup _canvasGroup;
         private bool _inContext;
+        private bool _pointerDownInContext;
         
         private static KParameterHolder ParameterHolder => KDebug.InternalSettings.ParameterHolder;
         
@@ -38,53 +40,88 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
         
         private void Awake()
         {
+            _hideAction = _ => Hide();
             _canvasGroup = GetComponent<CanvasGroup>();
+
+            gameObject.SetActive(false);
             
-            _button.onClick.AddListener(ToggleVisibility);
+            if (_button) _button.onClick.AddListener(ToggleVisibility);
         }
         
         private void Start()
         {
             this.RebuildLayout();
-            
-            LockContextSetup();
-
-            HideWithoutAnimation();
         }
         
         private void OnEnable()
         {
+            if (_button) _button.interactable = false;
+            
             KScreenUtility.OrientationChanged += ReadjustPositionAndSize;
             
-            ContextScrollRect.onValueChanged.AddListener(ReadjustPositionAndSize);
+            ContextScrollRect.onValueChanged.AddListener(_hideAction);
         }
         
         private void OnDisable()
         {
-            HideWithoutAnimation();
+            _pointerDownInContext = false;
+            
+            if (_button) _button.interactable = true;
             
             KScreenUtility.OrientationChanged -= ReadjustPositionAndSize;
             
-            ContextScrollRect.onValueChanged.RemoveListener(ReadjustPositionAndSize);
+            ContextScrollRect.onValueChanged.RemoveListener(_hideAction);
         }
         
         private void Update()
         {
-            if (_inContext && LockContext) return;
-
-            var eventSystem = EventSystem.current;
-            var isClicked = eventSystem.IsMouseClick(0, KEventSystemExtensions.MouseClickPhase.Up) || 
-                            eventSystem.IsMouseClick(1, KEventSystemExtensions.MouseClickPhase.Up) || 
-                            eventSystem.IsTouch(TouchPhase.Ended);
-
-            if (isClicked)
+            if (!gameObject.activeSelf) return;
+            if (LockContext) return;
+            
+            if (KInputUtility.GetCancelKey())
             {
                 Hide();
             }
+            
+            var eventSystem = EventSystem.current;
+            
+            if (_inContext)
+            {
+                var isClickDown = eventSystem.IsMouseClick(0, KEventSystemExtensions.MouseClickPhase.Down) || 
+                                  eventSystem.IsMouseClick(1, KEventSystemExtensions.MouseClickPhase.Down) || 
+                                  eventSystem.IsTouch(TouchPhase.Began);
+
+                if (isClickDown)
+                {
+                    _pointerDownInContext = true;
+                }
+                                  
+                return;
+            }
+            
+            var isClickUp = eventSystem.IsMouseClick(0, KEventSystemExtensions.MouseClickPhase.Up) || 
+                            eventSystem.IsMouseClick(1, KEventSystemExtensions.MouseClickPhase.Up) || 
+                            eventSystem.IsTouch(TouchPhase.Ended);
+            
+            if (!isClickUp) return;
+            
+            if (_pointerDownInContext)
+            {
+                _pointerDownInContext = false;
+            }
+
+            Hide();
         }
         
-        public void OnPointerEnter(PointerEventData eventData) => _inContext = true;
-        public void OnPointerExit(PointerEventData eventData) => _inContext = false;
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            _inContext = true;
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            _inContext = false;
+        }
 
         public KParameterBase AddParameter(object defaultValue, string parameterName, Type type)
         {
@@ -110,7 +147,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
 
             return parameter;
         }
-
+        
         public void RemoveParameter()
         {
             if (Parameters.Count > 0)
@@ -146,11 +183,11 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
         public void Hide()
         {
             if (!gameObject.activeSelf) return;
-
+            
+            KDebug.Settings.Shortcuts.CanCloseOnEscape = true;
+            
             _canvasGroup.TweenCanvasGroupAlpha(0f, KDebug.Settings.UI.AnimationDuration).SetOnComplete(() =>
             {
-                KDebug.Settings.Shortcuts.CanCloseOnEscape = true;
-
                 gameObject.SetActive(false);
             });
         }
@@ -177,7 +214,6 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
         }
         
         private void ReadjustPositionAndSize(KScreenUtility.Orientation obj) => ReadjustPositionAndSize();
-        private void ReadjustPositionAndSize(Vector2 obj) => ReadjustPositionAndSize();
 
         private void ReadjustPositionAndSize()
         {
@@ -250,74 +286,6 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
         {
             RectTransform.SetLeft(0);
             RectTransform.SetRight(_contextStretchOffset);
-        }
-
-        private void LockContextSetup()
-        {
-            foreach (var parameter in Parameters)
-            {
-                switch (parameter)
-                {
-                    case KNumberParameter num:
-                    {
-                        num.ValueDragField.ValueDragHandler.OnDragBegin += () => LockContext = true;
-                        
-                        num.ValueDragField.ValueDragHandler.OnDragEnd += () => LockContext = false;
-                        
-                        break;
-                    }
-                    case KVector2Parameter vec2:
-                    {
-                        vec2.ValueDragFieldX.ValueDragHandler.OnDragBegin += () => LockContext = true;
-                        vec2.ValueDragFieldY.ValueDragHandler.OnDragBegin += () => LockContext = true;
-                        
-                        vec2.ValueDragFieldX.ValueDragHandler.OnDragBegin += () => LockContext = false;
-                        vec2.ValueDragFieldY.ValueDragHandler.OnDragBegin += () => LockContext = false;
-                        
-                        break;
-                    }
-                    case KVector3Parameter vec3:
-                    {
-                        vec3.ValueDragFieldX.ValueDragHandler.OnDragBegin += () => LockContext = true;
-                        vec3.ValueDragFieldY.ValueDragHandler.OnDragBegin += () => LockContext = true;
-                        vec3.ValueDragFieldZ.ValueDragHandler.OnDragBegin += () => LockContext = true;
-                        
-                        vec3.ValueDragFieldX.ValueDragHandler.OnDragBegin += () => LockContext = false;
-                        vec3.ValueDragFieldY.ValueDragHandler.OnDragBegin += () => LockContext = false;
-                        vec3.ValueDragFieldZ.ValueDragHandler.OnDragBegin += () => LockContext = false;
-                        
-                        break;
-                    }
-                    case KVector4Parameter vec4:
-                    {
-                        vec4.ValueDragFieldX.ValueDragHandler.OnDragBegin += () => LockContext = true;
-                        vec4.ValueDragFieldY.ValueDragHandler.OnDragBegin += () => LockContext = true;
-                        vec4.ValueDragFieldZ.ValueDragHandler.OnDragBegin += () => LockContext = true;
-                        vec4.ValueDragFieldW.ValueDragHandler.OnDragBegin += () => LockContext = true;
-                        
-                        vec4.ValueDragFieldX.ValueDragHandler.OnDragBegin += () => LockContext = false;
-                        vec4.ValueDragFieldY.ValueDragHandler.OnDragBegin += () => LockContext = false;
-                        vec4.ValueDragFieldZ.ValueDragHandler.OnDragBegin += () => LockContext = false;
-                        vec4.ValueDragFieldW.ValueDragHandler.OnDragBegin += () => LockContext = false;
-                        
-                        break;
-                    }
-                    case KQuaternionParameter quaternion:
-                    {
-                        quaternion.ValueDragFieldX.ValueDragHandler.OnDragBegin += () => LockContext = true;
-                        quaternion.ValueDragFieldY.ValueDragHandler.OnDragBegin += () => LockContext = true;
-                        quaternion.ValueDragFieldZ.ValueDragHandler.OnDragBegin += () => LockContext = true;
-                        quaternion.ValueDragFieldW.ValueDragHandler.OnDragBegin += () => LockContext = true;
-                        
-                        quaternion.ValueDragFieldX.ValueDragHandler.OnDragBegin += () => LockContext = false;
-                        quaternion.ValueDragFieldY.ValueDragHandler.OnDragBegin += () => LockContext = false;
-                        quaternion.ValueDragFieldZ.ValueDragHandler.OnDragBegin += () => LockContext = false;
-                        quaternion.ValueDragFieldW.ValueDragHandler.OnDragBegin += () => LockContext = false;
-                        
-                        break;
-                    }
-                }
-            }
         }
     }
 }

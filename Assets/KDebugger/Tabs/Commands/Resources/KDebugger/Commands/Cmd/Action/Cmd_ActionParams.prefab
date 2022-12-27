@@ -648,7 +648,7 @@ MonoBehaviour:
     m_HighlightedColor: {r: 0.28987792, g: 0.023529412, b: 0.59607846, a: 1}
     m_PressedColor: {r: 0.33333334, g: 0, b: 0.7176471, a: 1}
     m_SelectedColor: {r: 0.2901961, g: 0.05490196, b: 0.5568628, a: 1}
-    m_DisabledColor: {r: 0.2784314, g: 0.07450981, b: 0.50980395, a: 0.3764706}
+    m_DisabledColor: {r: 0.33333334, g: 0, b: 0.7176471, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -727,11 +727,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6288715826491972123, guid: 69a64b1ed4fdc374da3e27409d97409a,
         type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6288715826491972123, guid: 69a64b1ed4fdc374da3e27409d97409a,
-        type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
@@ -768,11 +763,6 @@ PrefabInstance:
     - target: {fileID: 6288715826491972123, guid: 69a64b1ed4fdc374da3e27409d97409a,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6288715826491972123, guid: 69a64b1ed4fdc374da3e27409d97409a,
-        type: 3}
-      propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6288715826491972123, guid: 69a64b1ed4fdc374da3e27409d97409a,
