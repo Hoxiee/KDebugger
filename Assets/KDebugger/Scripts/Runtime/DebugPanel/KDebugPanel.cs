@@ -1,5 +1,4 @@
 ﻿using System;
-using ElRaccoone.Tweens;
 using KDebugger.DebugPanel.UI.Panel;
 using KDebugger.Systems.TabSystem;
 using UnityEngine;
@@ -18,6 +17,7 @@ namespace KDebugger.DebugPanel
         [Header("Components")]
         [SerializeField] private RectTransform _blocker;
         [SerializeField] private RectTransform _container;
+        [SerializeField] private Animation _animation;
         [SerializeField] private CanvasGroup _containerCanvasGroup;
         [SerializeField] private Button _closeButton;
 
@@ -46,28 +46,21 @@ namespace KDebugger.DebugPanel
         
         public void SetVisibility(bool active)
         {
-            _blocker.gameObject.SetActive(active);
-
-            if (KDebug.Settings.UI.EnableOpenAnimation)
+            if (KDebug.Settings.UI.EnablePanelOpenCloseAnimation && 
+                _animation.GetClip("Panel In") != null && 
+                _animation.GetClip("Panel Out") != null)
             {
-                if (active)
-                {
-                    _container.gameObject.SetActive(true);
-                    
-                    _containerCanvasGroup.alpha = 0;
-                    _containerCanvasGroup.TweenCanvasGroupAlpha(1f, KDebug.Settings.UI.AnimationDuration / 2);
-                }
-                else
-                {
-                    _containerCanvasGroup.TweenCanvasGroupAlpha(0f, KDebug.Settings.UI.AnimationDuration / 2)
-                        .SetOnComplete(() => _container.gameObject.SetActive(false));
-                }
+                _animation.Stop();
+                _animation.Play(active ? "Panel In" : "Panel Out");
             }
             else
             {
                 _container.gameObject.SetActive(active);
+                _containerCanvasGroup.alpha = 1f;
             }
-
+            
+            _blocker.gameObject.SetActive(active);
+            
             if (active)
             {
                 if (KDebug.Settings.UI.AutoShowCursor)

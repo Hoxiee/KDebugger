@@ -60,12 +60,12 @@ namespace KDebugger
             [Header("Extra")]
             [SerializeField] private bool _showVersion = true;
             [SerializeField] private bool _enableAnimations = true;
-            [SerializeField] private bool _enableOpenAnimation = true;
+            [SerializeField] private bool _enablePanelOpenCloseAnimation = true;
             [Space]
             [SerializeField] private InfoBarSettings _infoBar = new InfoBarSettings();
             [Space]
             [SerializeField] private OpenButtonSettings _openButton = new OpenButtonSettings();
-
+            
             public bool AutoShowCursor => _autoShowCursor;
             public bool AutoGenEventSystem => _autoGenEventSystem;
             public InputSystemType GeneratedInputSystemType => _generatedInputSystemType;
@@ -75,10 +75,10 @@ namespace KDebugger
             
             public bool ShowVersion => _showVersion;
             public bool EnableAnimations => _enableAnimations;
-            public bool EnableOpenAnimation => _enableOpenAnimation;
+            public bool EnablePanelOpenCloseAnimation => _enablePanelOpenCloseAnimation;
             public InfoBarSettings InfoBar => _infoBar;
             public OpenButtonSettings OpenButton => _openButton;
-
+            
             [Serializable]
             public sealed class InfoBarSettings
             {
