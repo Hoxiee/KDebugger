@@ -52,10 +52,9 @@ namespace KDebugger.DebugPanel
             {
                 if (active)
                 {
-                    _containerCanvasGroup.alpha = 0;
-                    
                     _container.gameObject.SetActive(true);
-
+                    
+                    _containerCanvasGroup.alpha = 0;
                     _containerCanvasGroup.TweenCanvasGroupAlpha(1f, KDebug.Settings.UI.AnimationDuration / 2);
                 }
                 else
