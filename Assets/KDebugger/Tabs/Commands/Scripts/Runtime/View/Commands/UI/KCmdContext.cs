@@ -22,14 +22,14 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
         [SerializeField] private float _contextStretchOffset = -96;
         
         public readonly Stack<KParameterBase> Parameters = new Stack<KParameterBase>();
-
+        
         private GameObject _blocker;
         private CanvasGroup _canvasGroup;
         
         private static KParameterHolder ParameterHolder => KDebug.InternalSettings.ParameterHolder;
         
         private ScrollRect _contextScrollRect;
-        public ScrollRect ContextScrollRect => _contextScrollRect
+        private ScrollRect ContextScrollRect => _contextScrollRect
             ? _contextScrollRect
             : _contextScrollRect = GetComponentInParent<ScrollRect>();
         
@@ -68,7 +68,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
             
             KScreenUtility.OrientationChanged -= ReadjustPositionAndSize;
         }
-
+        
         private void Update()
         {
             if (KInputUtility.GetCancelKey())
@@ -76,8 +76,8 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
                 Hide();
             }
         }
-
-        public KParameterBase AddParameter(object defaultValue, string parameterName, Type type)
+        
+        public KParameterBase AddParameter(Type type, string parameterName, object defaultValue)
         {
             var parameter = Instantiate(ParameterHolder.GetSuitableParameter(type), transform);
             var parameterTransform = (RectTransform)parameter.transform;
@@ -92,7 +92,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
 
             return parameter;
         }
-
+        
         public KParameterBase AddParameter(ref KParameterBase parameter, object defaultValue, Type type, string parameterName)
         {
             parameter.Setup(defaultValue, type, parameterName);

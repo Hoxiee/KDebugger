@@ -21,13 +21,14 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
         protected override void Start()
         {
             base.Start();
-    
+            
             _button.onClick.AddListener(Button_OnClick);
-
+            
             foreach (var parameterInfo in _method.Parameters)
             {
-                var parameter = Context.AddParameter(parameterInfo.HasDefaultValue ? parameterInfo.DefaultValue : null, 
-                    parameterInfo.Name, parameterInfo.ParameterType);
+                var parameter = Context.AddParameter(
+                    parameterInfo.ParameterType, parameterInfo.Name, 
+                    parameterInfo.HasDefaultValue ? parameterInfo.DefaultValue : null);
                 
                 _parameters.Add(parameter);
             }

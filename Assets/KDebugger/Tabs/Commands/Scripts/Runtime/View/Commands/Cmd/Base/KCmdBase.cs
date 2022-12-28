@@ -22,7 +22,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd.Base
         private KCmdContext _context;
         protected KCmdContext Context => _context
             ? _context
-            : (_context = GetComponentInChildren<KCmdContext>()) != null
+            : (_context = GetComponentInChildren<KCmdContext>(true)) != null
                 ? _context
                 : _context = Instantiate(ContextPrefab, transform);
 

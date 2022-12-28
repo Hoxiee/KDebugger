@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace KDebugger.Tabs.Commands.View.Commands.Cmd
 {
-    public sealed class QuaternionCmd : KDataBoundCmd
+    public sealed class KQuaternionCmd : KDataBoundCmd
     {
         [Header("Parameters")]
         [SerializeField] private KParameterBase _parameterX;
@@ -14,7 +14,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
         [SerializeField] private KParameterBase _parameterW;
         
         private Quaternion _prevValue;
-
+        
         public override bool CanBind(Type type)
         {
             return type == typeof(Quaternion);
