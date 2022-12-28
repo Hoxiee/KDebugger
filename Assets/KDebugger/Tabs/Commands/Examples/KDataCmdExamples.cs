@@ -16,7 +16,7 @@ namespace KDebugger.Tabs.Commands.Examples
         private Vector2 _vector2 = new Vector2(12512.56f, -3333);
         private Vector3 _vector3 = Vector3.forward * 1337;
         private Vector4 _vector4 = new Vector4(1.5f, 779, -26.65f, 0.02f);
-        private Quaternion _quaternion;
+        private Quaternion _quaternion = Quaternion.identity;
         private Color _color = Color.cyan;
         private FullScreenMode _enumFullScreen = FullScreenMode.MaximizedWindow;
 
@@ -153,7 +153,7 @@ namespace KDebugger.Tabs.Commands.Examples
                 KCmdEntry.FromProperty("Vector 4", () => KVector4, v => KVector4 = v, DataGroup, DataSortOrder);
             
             var cmdQuaternion = 
-                KCmdEntry.FromProperty("Quaternion", () => _quaternion, v => _quaternion = v, DataGroup, DataSortOrder);
+                KCmdEntry.FromProperty("Quaternion", () => _quaternion, v => { OnValueUpdated("Quaternion", _quaternion); _quaternion = v; }, DataGroup, DataSortOrder);
             
             var cmdColor = 
                 KCmdEntry.FromProperty("Color", () => KColor, v => KColor = v, DataGroup, DataSortOrder);
