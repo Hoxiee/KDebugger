@@ -55,7 +55,7 @@ namespace KDebugger
             
             [Header("Config")]
             [SerializeField] private float _scrollSensitivity = 15;
-            [SerializeField] private float _animationDuration = 0.1f;
+            [SerializeField] private float _animationDuration = 0.15f;
             
             [Header("Extra")]
             [SerializeField] private bool _showVersion = true;
@@ -98,7 +98,7 @@ namespace KDebugger
                     public bool Time = true;
                     public bool Battery = true;
                     [Space]
-                    public KPanelInfoBar.DefaultInfoBarElements Default;
+                    public KInfoBar.DefaultInfoBarElements Default;
                 }
             }
 

@@ -11,7 +11,7 @@ namespace KDebugger.DebugPanel.UI.Panel
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(TextMeshProUGUI))]
-    public sealed class KPanelInfoBar : KMonoBehaviour
+    public sealed class KInfoBar : KMonoBehaviour
     {
         private readonly List<Func<string>> _stringGetters = new List<Func<string>>();
 
@@ -65,7 +65,7 @@ namespace KDebugger.DebugPanel.UI.Panel
                     infoString.Append($"{str}  |  ");
                 }
             }
-
+            
             if (KDebug.Settings.UI.InfoBar.Elements.Date)
             {
                 infoString.Append($"{GetDateString()}  ");
@@ -121,19 +121,19 @@ namespace KDebugger.DebugPanel.UI.Panel
                 {
                     battery = "<sprite=0>";
                 }
-                else if (batteryLevel >= 10 && batteryLevel < 25)
+                else if (batteryLevel < 25)
                 {
                     battery = "<sprite=1>";
                 }
-                else if (batteryLevel >= 25 && batteryLevel < 50)
+                else if (batteryLevel < 50)
                 {
                     battery = "<sprite=2>";
                 }
-                else if (batteryLevel >= 50 && batteryLevel < 75)
+                else if (batteryLevel < 75)
                 {
                     battery = "<sprite=3>";
                 }
-                else if (batteryLevel >= 75 && batteryLevel <= 100)
+                else if (batteryLevel <= 100)
                 {
                     battery = "<sprite=4>";
                 }

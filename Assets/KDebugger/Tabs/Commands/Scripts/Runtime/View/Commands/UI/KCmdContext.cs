@@ -7,15 +7,13 @@ using KDebugger.UI.Components.UI;
 using KDebugger.Utility;
 using KDebugger.Utility.Extensions;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace KDebugger.Tabs.Commands.View.Commands.UI
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(RectTransform))]
-    public sealed class KCmdContext : KMonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    public sealed class KCmdContext : KMonoBehaviour
     {
         [SerializeField] private Button _button;
         
@@ -23,13 +21,10 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
         [SerializeField] private float _contextYOffset = 2;
         [SerializeField] private float _contextStretchOffset = -96;
         
-        public bool LockContext;
         public readonly Stack<KParameterBase> Parameters = new Stack<KParameterBase>();
 
-        private UnityAction<Vector2> _hideAction;
+        private GameObject _blocker;
         private CanvasGroup _canvasGroup;
-        private bool _inContext;
-        private bool _pointerDownInContext;
         
         private static KParameterHolder ParameterHolder => KDebug.InternalSettings.ParameterHolder;
         
@@ -40,7 +35,6 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
         
         private void Awake()
         {
-            _hideAction = _ => Hide();
             _canvasGroup = GetComponent<CanvasGroup>();
 
             gameObject.SetActive(false);
@@ -58,69 +52,21 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
             if (_button) _button.interactable = false;
             
             KScreenUtility.OrientationChanged += ReadjustPositionAndSize;
-            
-            ContextScrollRect.onValueChanged.AddListener(_hideAction);
         }
         
         private void OnDisable()
         {
-            _pointerDownInContext = false;
-            
             if (_button) _button.interactable = true;
             
             KScreenUtility.OrientationChanged -= ReadjustPositionAndSize;
-            
-            ContextScrollRect.onValueChanged.RemoveListener(_hideAction);
         }
-        
+
         private void Update()
         {
-            if (!gameObject.activeSelf) return;
-            if (LockContext) return;
-            
             if (KInputUtility.GetCancelKey())
             {
                 Hide();
             }
-            
-            var eventSystem = EventSystem.current;
-            
-            if (_inContext)
-            {
-                var isClickDown = eventSystem.IsMouseClick(0, KEventSystemExtensions.MouseClickPhase.Down) || 
-                                  eventSystem.IsMouseClick(1, KEventSystemExtensions.MouseClickPhase.Down) || 
-                                  eventSystem.IsTouch(TouchPhase.Began);
-
-                if (isClickDown)
-                {
-                    _pointerDownInContext = true;
-                }
-                                  
-                return;
-            }
-            
-            var isClickUp = eventSystem.IsMouseClick(0, KEventSystemExtensions.MouseClickPhase.Up) || 
-                            eventSystem.IsMouseClick(1, KEventSystemExtensions.MouseClickPhase.Up) || 
-                            eventSystem.IsTouch(TouchPhase.Ended);
-            
-            if (!isClickUp) return;
-            
-            if (_pointerDownInContext)
-            {
-                _pointerDownInContext = false;
-            }
-
-            Hide();
-        }
-        
-        public void OnPointerEnter(PointerEventData eventData)
-        {
-            _inContext = true;
-        }
-
-        public void OnPointerExit(PointerEventData eventData)
-        {
-            _inContext = false;
         }
 
         public KParameterBase AddParameter(object defaultValue, string parameterName, Type type)
@@ -161,23 +107,21 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
             ReadjustPositionAndSize();
             
             gameObject.SetActive(true);
-            
-            _canvasGroup.alpha = 0;
-            _canvasGroup.TweenCanvasGroupAlpha(1f, KDebug.Settings.UI.AnimationDuration).SetOnComplete(() =>
+
+            if (KDebug.Settings.UI.EnableAnimations)
+            {
+                _canvasGroup.alpha = 0;
+                _canvasGroup.TweenCanvasGroupAlpha(1f, KDebug.Settings.UI.AnimationDuration).SetOnComplete(() =>
+                {
+                    KDebug.Settings.Shortcuts.CanCloseOnEscape = false;
+                });
+            }
+            else
             {
                 KDebug.Settings.Shortcuts.CanCloseOnEscape = false;
-            });
-        }
-        
-        public void ShowWithoutAnimation()
-        {
-            ReadjustPositionAndSize();
+            }
             
-            gameObject.SetActive(true);
-            
-            _canvasGroup.alpha = 1;
-            
-            KDebug.Settings.Shortcuts.CanCloseOnEscape = false;
+            _blocker = KRectTransformUtility.CreateBlocker(KDebug.DebugPanel.Canvas, RectTransform, Hide);
         }
         
         public void Hide()
@@ -185,20 +129,20 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
             if (!gameObject.activeSelf) return;
             
             KDebug.Settings.Shortcuts.CanCloseOnEscape = true;
-            
-            _canvasGroup.TweenCanvasGroupAlpha(0f, KDebug.Settings.UI.AnimationDuration).SetOnComplete(() =>
+
+            if (KDebug.Settings.UI.EnableAnimations)
+            {
+                _canvasGroup.TweenCanvasGroupAlpha(0f, KDebug.Settings.UI.AnimationDuration).SetOnComplete(() =>
+                {
+                    gameObject.SetActive(false);
+                });
+            }
+            else
             {
                 gameObject.SetActive(false);
-            });
-        }
-        
-        public void HideWithoutAnimation()
-        {
-            _canvasGroup.alpha = 0;
-
-            gameObject.SetActive(false);
+            }
             
-            KDebug.Settings.Shortcuts.CanCloseOnEscape = true;
+            KRectTransformUtility.DestroyBlocker(_blocker);
         }
         
         public void ToggleVisibility()

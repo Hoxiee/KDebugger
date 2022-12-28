@@ -122,8 +122,6 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
-  _smoothScrolling: 1
-  _smoothScrollTime: 0.08
 --- !u!114 &3510946966834755893
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -313,9 +311,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3510946967733751299}
-  - component: {fileID: 4053889129718287903}
-  - component: {fileID: 3510946967733751359}
-  - component: {fileID: 3510946967733751356}
+  - component: {fileID: 1582471140613674287}
+  - component: {fileID: 3090898666314938577}
+  - component: {fileID: 7886302359640593642}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -343,7 +341,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 1}
---- !u!114 &4053889129718287903
+--- !u!114 &1582471140613674287
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -352,19 +350,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 3510946967733751296}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2df74b6eca34a828a3f2ac96bd6e135, type: 3}
+  m_Script: {fileID: 11500000, guid: aeb279f0eee442f0b0db51c6709ab0cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _versionTextSize: 40
---- !u!222 &3510946967733751359
+  _titleText: {fileID: 7886302359640593642}
+--- !u!222 &3090898666314938577
 CanvasRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3510946967733751296}
-  m_CullTransparentMesh: 0
---- !u!114 &3510946967733751356
+  m_CullTransparentMesh: 1
+--- !u!114 &7886302359640593642
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -384,7 +383,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: <color=#f73203>K</color>DEBUGGER <size=40><color=#7e7e7e>v1.0.0</color></size>
+  m_text: <color=#f73203>K</color>DEBUGGER
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fdba912b62e79424f943330472ff1302, type: 2}
   m_sharedMaterial: {fileID: 6813564731365528660, guid: fdba912b62e79424f943330472ff1302,
@@ -420,7 +419,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 1
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 4
   m_wordSpacing: 0

@@ -12,30 +12,35 @@ namespace KDebugger.DebugPanel
     {
         [Header("References")]
         [SerializeField] private KTabController _tabController;
-        [SerializeField] private KPanelInfoBar _infoBar;
-
+        [SerializeField] private KInfoBar _infoBar;
+        
         [Header("Components")]
-        [SerializeField] private RectTransform _blocker;
+        [SerializeField] private Canvas _canvas;
         [SerializeField] private RectTransform _container;
+        [SerializeField] private RectTransform _blocker;
         [SerializeField] private Animation _animation;
-        [SerializeField] private CanvasGroup _containerCanvasGroup;
         [SerializeField] private Button _closeButton;
 
-        public bool IsVisible => _container.gameObject.activeSelf;
         public KTabController TabController => _tabController;
-        public KPanelInfoBar InfoBar => _infoBar;
-
+        public KInfoBar InfoBar => _infoBar;
+        public Canvas Canvas => _canvas;
+        public RectTransform Container => _container;
+        public bool IsVisible => _container.gameObject.activeSelf;
+        
         public event Action DebugPanelOpen;
         public event Action DebugPanelClose;
-
+        
         private bool? _cursorVisible;
         private CursorLockMode? _cursorLockMode;
-
+        private CanvasGroup _containerCanvasGroup;
+        
         private void Awake()
         {
-            _closeButton.onClick.AddListener(Hide);
-
             TabController.Setup(KDebug.Settings.EnabledTabs);
+            
+            _containerCanvasGroup = _container.GetComponent<CanvasGroup>();
+
+            _closeButton.onClick.AddListener(Hide);
             
             _container.gameObject.SetActive(false);
         }

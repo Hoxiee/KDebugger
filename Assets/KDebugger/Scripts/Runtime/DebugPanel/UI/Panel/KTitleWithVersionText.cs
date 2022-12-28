@@ -4,17 +4,13 @@ using UnityEngine;
 namespace KDebugger.DebugPanel.UI.Panel
 {
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(TextMeshProUGUI))]
-    public sealed class KPanelTitle : KMonoBehaviour
+    public sealed class KTitleWithVersionText : KMonoBehaviour
     {
         [SerializeField] private int _versionTextSize = 16;
-        
-        private TextMeshProUGUI _titleText;
+        [SerializeField] private TextMeshProUGUI _titleText;
 
         private void Awake()
         {
-            _titleText = GetComponent<TextMeshProUGUI>();
-
             _titleText.SetText("<color=#f73203>K</color>DEBUGGER");
             
             if (KDebug.Settings.UI.ShowVersion)
