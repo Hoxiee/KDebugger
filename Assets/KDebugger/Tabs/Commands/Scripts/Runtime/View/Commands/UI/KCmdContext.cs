@@ -45,6 +45,8 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
         private void Start()
         {
             this.RebuildLayout();
+            
+            ReadjustPositionAndSize();
         }
         
         private void OnEnable()
