@@ -51,6 +51,8 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
         
         private void OnEnable()
         {
+            _blocker = KRectTransformUtility.CreateBlocker(KDebug.DebugPanel.Canvas, RectTransform, () => Hide());
+            
             if (_button) _button.interactable = false;
             
             KScreenUtility.OrientationChanged += ReadjustPositionAndSize;
@@ -58,6 +60,10 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
         
         private void OnDisable()
         {
+            Hide(true);
+            
+            KRectTransformUtility.DestroyBlocker(_blocker);
+            
             if (_button) _button.interactable = true;
             
             KScreenUtility.OrientationChanged -= ReadjustPositionAndSize;
@@ -104,13 +110,13 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
             }
         }
         
-        public void Show()
+        public void Show(bool ignoreAnimation = false)
         {
             ReadjustPositionAndSize();
             
             gameObject.SetActive(true);
-
-            if (KDebug.Settings.UI.EnableAnimations)
+            
+            if (!ignoreAnimation && KDebug.Settings.UI.EnableAnimations)
             {
                 _canvasGroup.alpha = 0;
                 _canvasGroup.TweenCanvasGroupAlpha(1f, KDebug.Settings.UI.AnimationDuration).SetOnComplete(() =>
@@ -122,17 +128,20 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
             {
                 KDebug.Settings.Shortcuts.CanCloseOnEscape = false;
             }
-            
-            _blocker = KRectTransformUtility.CreateBlocker(KDebug.DebugPanel.Canvas, RectTransform, Hide);
         }
-        
-        public void Hide()
+
+        public void Hide(bool ignoreAnimation = false)
         {
-            if (!gameObject.activeSelf) return;
+            if (!gameObject.activeSelf)
+            {
+                gameObject.SetActive(false);
+                
+                return;
+            }
             
             KDebug.Settings.Shortcuts.CanCloseOnEscape = true;
 
-            if (KDebug.Settings.UI.EnableAnimations)
+            if (!ignoreAnimation && KDebug.Settings.UI.EnableAnimations)
             {
                 _canvasGroup.TweenCanvasGroupAlpha(0f, KDebug.Settings.UI.AnimationDuration).SetOnComplete(() =>
                 {
@@ -143,8 +152,6 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
             {
                 gameObject.SetActive(false);
             }
-            
-            KRectTransformUtility.DestroyBlocker(_blocker);
         }
         
         public void ToggleVisibility()
