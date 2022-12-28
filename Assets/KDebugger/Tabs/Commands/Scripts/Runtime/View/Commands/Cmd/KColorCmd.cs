@@ -20,16 +20,14 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
 
         protected override void OnBind(Type type)
         {
-            var value = (Color)Property.GetValue();
+            _prevColor = (Color)Property.GetValue();
             
             _button.onClick.AddListener(() =>
             {
-                ColorPicker.Create(value, "Select color", null, UpdateColor, true);
+                ColorPicker.Create(_prevColor, "Select color", null, UpdateColor, true);
             });
 
-            _colorVisualize.color = value;
-
-            _prevColor = value;
+            _colorVisualize.color = _prevColor;
         }
         
         protected override void OnValueChanged(object newValue)
