@@ -20,17 +20,23 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
 
         protected override void OnBind(Type type)
         {
-            _prevColor = (Color) Property.GetValue();
-
+            var value = (Color)Property.GetValue();
+            
             _button.onClick.AddListener(() =>
             {
-                ColorPicker.Create(_prevColor, "Select color", null, UpdateColor, true);
+                ColorPicker.Create(value, "Select color", null, UpdateColor, true);
             });
-        }
 
+            _colorVisualize.color = value;
+
+            _prevColor = value;
+        }
+        
         protected override void OnValueChanged(object newValue)
         {
             var color = (Color) newValue;
+            
+            if (color == _prevColor) return;
 
             _colorVisualize.color = color;
             
@@ -42,8 +48,10 @@ namespace KDebugger.Tabs.Commands.View.Commands.Cmd
             if (color == _prevColor) return;
             
             SetValue(color);
-            
-            // Refresh();
+
+            _colorVisualize.color = color;
+
+            _prevColor = color;
         }
     }
 }
