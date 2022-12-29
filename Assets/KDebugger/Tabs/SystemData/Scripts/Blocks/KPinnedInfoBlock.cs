@@ -86,6 +86,8 @@ namespace KDebugger.Tabs.SystemData.Blocks
             {
                 _draggable.Restriction = KDraggable.DraggableRestriction.Strict;
             }
+            
+            Refresh();
         }
 
         public void Reset()
