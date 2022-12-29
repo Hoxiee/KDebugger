@@ -33,47 +33,47 @@ namespace KDebugger.Tabs.SystemData.View.SystemData
             if (_pinContainer) Destroy(_pinContainer.gameObject);
         }
 
-        public void ShowInfoBlock(string category)
+        public void ShowInfoBlock(string blockName)
         {
-            if (!_infoBlocks.ContainsKey(category.ToLower())) return;
+            if (!_infoBlocks.ContainsKey(blockName.ToLower())) return;
 
-            _infoBlocks[category].gameObject.SetActive(true);
+            _infoBlocks[blockName].gameObject.SetActive(true);
         }
 
-        public void HideInfoBlock(string category)
+        public void HideInfoBlock(string blockName)
         {
-            if (!_infoBlocks.ContainsKey(category.ToLower())) return;
+            if (!_infoBlocks.ContainsKey(blockName.ToLower())) return;
 
-            _infoBlocks[category].gameObject.SetActive(false);
+            _infoBlocks[blockName].gameObject.SetActive(false);
         }
 
-        public void AddLabel(string title, int sortOrder = -1)
+        public void AddLabel(string text, int sortOrder = -1)
         {
-            if (_labelBlocks.ContainsKey(title.ToLower())) return;
+            if (_labelBlocks.ContainsKey(text.ToLower())) return;
             
             var label = Instantiate(_labelPrefab, _infoBlocksContainer, false);
             
-            label.Setup(title, sortOrder);
+            label.Setup(text, sortOrder);
             
-            _labelBlocks.Add(title.ToLower(), label);
+            _labelBlocks.Add(text.ToLower(), label);
             
             SortBlocks();
         }
 
-        public void RemoveLabel(string title)
+        public void RemoveLabel(string label)
         {
-            if (!_labelBlocks.ContainsKey(title.ToLower())) return;
+            if (!_labelBlocks.ContainsKey(label.ToLower())) return;
 
-            Destroy(_labelBlocks[title].gameObject);
+            Destroy(_labelBlocks[label].gameObject);
 
-            _labelBlocks.Remove(title);
+            _labelBlocks.Remove(label);
 
             SortBlocks();
         }
 
-        public KInfoBlock AddInfoBlock(string category, IList<KInfoEntry> infoEntries, int sortOrder = -1, float refreshTime = -1)
+        public KInfoBlock AddInfoBlock(string title, IList<KInfoEntry> infoEntries, int sortOrder = -1, float refreshTime = -1)
         {
-            var categoryKey = category.ToLower();
+            var categoryKey = title.ToLower();
             
             if (_infoBlocks.ContainsKey(categoryKey)) return _infoBlocks[categoryKey];
 
@@ -88,7 +88,7 @@ namespace KDebugger.Tabs.SystemData.View.SystemData
 
             var infoBlock = Instantiate(_infoBlockPrefab, _infoBlocksContainer, false);
 
-            infoBlock.Setup(category, infoEntries, sortOrder, refreshTime);
+            infoBlock.Setup(title, infoEntries, sortOrder, refreshTime);
             infoBlock.SetPinContainer(_pinContainer);
 
             _infoBlocks.Add(categoryKey, infoBlock);
@@ -98,9 +98,9 @@ namespace KDebugger.Tabs.SystemData.View.SystemData
             return _infoBlocks[categoryKey];
         }
 
-        public void RemoveInfoBlock(string category)
+        public void RemoveInfoBlock(string title)
         {
-            var categoryKey = category.ToLower();
+            var categoryKey = title.ToLower();
             
             if (!_infoBlocks.ContainsKey(categoryKey)) return;
 
@@ -111,11 +111,11 @@ namespace KDebugger.Tabs.SystemData.View.SystemData
             SortBlocks();
         }
 
-        public void RefreshInfoBlock(string category)
+        public void RefreshInfoBlock(string title)
         {
-            if (_infoBlocks.ContainsKey(category))
+            if (_infoBlocks.ContainsKey(title))
             {
-                _infoBlocks[category].Refresh();
+                _infoBlocks[title].Refresh();
             }
         }
 

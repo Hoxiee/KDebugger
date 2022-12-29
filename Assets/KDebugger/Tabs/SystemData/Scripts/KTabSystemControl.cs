@@ -31,39 +31,39 @@ namespace KDebugger.Tabs.SystemData
             _system.RefreshAllInfoBlocks();
         }
 
-        public void ShowInfoBlock(string category)
+        public void ShowInfoBlock(string block)
         {
-            _system.ShowInfoBlock(category);
+            _system.ShowInfoBlock(block);
         }
 
-        public void HideInfoBlock(string category)
+        public void HideInfoBlock(string block)
         {
-            _system.HideInfoBlock(category);
+            _system.HideInfoBlock(block);
         }
 
-        public void AddLabel(string title, int sortOrder = -1)
+        public void AddLabel(string text, int sortOrder = -1)
         {
-            _system.AddLabel(title, sortOrder);
+            _system.AddLabel(text, sortOrder);
         }
 
-        public void RemoveLabel(string title)
+        public void RemoveLabel(string text)
         {
-            _system.RemoveLabel(title);
+            _system.RemoveLabel(text);
         }
 
-        public KInfoBlock AddInfoBlock(string category, IList<KInfoEntry> infoEntries, int sortOrder = -1, float refreshTime = -1)
+        public KInfoBlock AddInfoBlock(string title, IList<KInfoEntry> infoEntries, int sortOrder = -1, float refreshTime = -1)
         {
-            return _system.AddInfoBlock(category, infoEntries, sortOrder, refreshTime);
+            return _system.AddInfoBlock(title, infoEntries, sortOrder, refreshTime);
         }
 
-        public void RemoveInfoBlock(string category)
+        public void RemoveInfoBlock(string title)
         {
-            _system.RemoveInfoBlock(category);
+            _system.RemoveInfoBlock(title);
         }
 
-        public void RefreshInfoBlock(string category)
+        public void RefreshInfoBlock(string title)
         {
-            _system.RefreshInfoBlock(category);
+            _system.RefreshInfoBlock(title);
         }
 
         public void RefreshAllInfoBlocks()
