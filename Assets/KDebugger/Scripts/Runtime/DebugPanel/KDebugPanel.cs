@@ -43,6 +43,8 @@ namespace KDebugger.DebugPanel
             _closeButton.onClick.AddListener(Hide);
             
             _container.gameObject.SetActive(false);
+            
+            
         }
         
         public void Show() => SetVisibility(true);
@@ -55,8 +57,7 @@ namespace KDebugger.DebugPanel
                 _animation.GetClip("Panel In") != null && 
                 _animation.GetClip("Panel Out") != null)
             {
-                _animation.Stop();
-                _animation.Play(active ? "Panel In" : "Panel Out");
+                _animation.Play(active ? "Panel In" : "Panel Out", PlayMode.StopAll);
             }
             else
             {

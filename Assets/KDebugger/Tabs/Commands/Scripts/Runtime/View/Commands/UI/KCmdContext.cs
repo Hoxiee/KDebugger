@@ -122,7 +122,7 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
                 _canvasGroup.TweenCanvasGroupAlpha(1f, KDebug.Settings.UI.AnimationDuration).SetOnComplete(() =>
                 {
                     KDebug.Settings.Shortcuts.CanCloseOnEscape = false;
-                });
+                }).SetUseUnscaledTime(true);
             }
             else
             {
@@ -140,13 +140,13 @@ namespace KDebugger.Tabs.Commands.View.Commands.UI
             }
             
             KDebug.Settings.Shortcuts.CanCloseOnEscape = true;
-
+            
             if (!ignoreAnimation && KDebug.Settings.UI.EnableAnimations)
             {
                 _canvasGroup.TweenCanvasGroupAlpha(0f, KDebug.Settings.UI.AnimationDuration).SetOnComplete(() =>
                 {
                     gameObject.SetActive(false);
-                });
+                }).SetUseUnscaledTime(true);
             }
             else
             {
