@@ -65,6 +65,22 @@ namespace KDebugger.UI.Components.Layout
             }
         }
         
+        private void OnTransformParentChanged()
+        {
+            if (_copyTarget != CopySizeTarget.Parent) return;
+            
+            Reset();
+            Setup();
+        }
+        
+        private void OnTransformChildrenChanged()
+        {
+            if (_copyTarget != CopySizeTarget.Children) return;
+            
+            Reset();
+            Setup();
+        }
+        
         private void Setup()
         {
             switch (_copyTarget)
