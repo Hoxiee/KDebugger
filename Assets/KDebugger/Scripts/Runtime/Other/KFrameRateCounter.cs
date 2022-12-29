@@ -10,7 +10,7 @@ namespace KDebugger.Other
         public static event Action<int> FrameRateUpdated;
 
         private static float _pollingTime;
-        private static float _time;
+        private static float _elapsedTime;
         private static int _frameCount;
         private static int _prevFrameCount;
 
@@ -30,15 +30,15 @@ namespace KDebugger.Other
 
         private void Update()
         {
-            _time += Time.deltaTime;
+            _elapsedTime += Time.deltaTime;
             _frameCount++;
 
-            if (_time >= _pollingTime)
+            if (_elapsedTime >= _pollingTime)
             {
-                var frameRate = Mathf.RoundToInt(_frameCount / _time);
+                var frameRate = Mathf.RoundToInt(_frameCount / _elapsedTime);
 
                 _prevFrameCount = frameRate;
-                _time -= _pollingTime;
+                _elapsedTime -= _pollingTime;
                 _frameCount = 0;
 
                 FrameRateUpdated?.Invoke(frameRate);
