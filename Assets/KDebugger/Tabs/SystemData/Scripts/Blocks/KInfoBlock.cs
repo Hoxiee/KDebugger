@@ -26,6 +26,9 @@ namespace KDebugger.Tabs.SystemData.Blocks
         private float _refreshTime;
         private RectTransform _container;
         private KPinnedInfoBlock _pinnedInfoBlock;
+        
+        private string _infoTitleColor;
+        private string _infoValueColor;
 
         public IList<KInfoEntry> Info { get; private set; } = new List<KInfoEntry>();
 
@@ -50,6 +53,9 @@ namespace KDebugger.Tabs.SystemData.Blocks
 
         private void Awake()
         {
+            _infoTitleColor = KDebug.Tabs.GetSystem().Settings.InfoTitleColor;
+            _infoValueColor = KDebug.Tabs.GetSystem().Settings.InfoValueColor;
+
             _toggle.isOn = false;
             
             _toggle.onValueChanged.AddListener(OnPin);
@@ -171,7 +177,7 @@ namespace KDebugger.Tabs.SystemData.Blocks
 
                 if (!string.IsNullOrEmpty(info.Title))
                 {
-                    sb.Append($"<color={KTabSystemConst.InfoTitleColor}>{info.Title}:</color>");
+                    sb.Append($"<color={_infoTitleColor}>{info.Title}:</color>");
 
                     for (var j = info.Title.Length; j < maxTitleLength; j++)
                     {
@@ -179,7 +185,7 @@ namespace KDebugger.Tabs.SystemData.Blocks
                     }
                 }
 
-                sb.Append($"<color={KTabSystemConst.InfoValueColor}>");
+                sb.Append($"<color={_infoValueColor}>");
                 sb.Append(value is bool b ? b ? "<sprite=1>" : "<sprite=0>" : value);
                 sb.Append("</color>");
             }

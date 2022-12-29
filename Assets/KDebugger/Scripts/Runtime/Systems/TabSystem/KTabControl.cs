@@ -1,20 +1,21 @@
-﻿using KDebugger.Systems.TabSystem.Tabs;
+﻿using System.Reflection;
+using KDebugger.Systems.TabSystem.Tabs.Base;
 using UnityEngine;
 
 namespace KDebugger.Systems.TabSystem
 {
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(KTab))]
+    [RequireComponent(typeof(KTabBase))]
     public abstract class KTabControl : MonoBehaviour
     {
         public abstract string Id { get; }
 
         private bool _callOnEnable;
 
-        private KTab _tab;
-        protected KTab Tab => _tab = _tab 
+        private KTabBase _tab;
+        protected KTabBase Tab => _tab = _tab 
             ? _tab 
-            : _tab = GetComponent<KTab>();
+            : _tab = GetComponent<KTabBase>();
 
         private void Awake()
         {
@@ -52,5 +53,19 @@ namespace KDebugger.Systems.TabSystem
         protected virtual void OnTabExit()
         {
         }
+
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            if (!Tab) return;
+            if (Tab.Id == Id) return;
+            
+            var id = typeof(KTabBase).GetProperty("Id", BindingFlags.Public | BindingFlags.Instance);
+
+            if (id == null) return;
+            
+            id.SetValue(Tab, Id);
+        }
+#endif
     }
 }

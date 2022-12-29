@@ -99,17 +99,16 @@ namespace KDebugger.Tabs.SystemData.Blocks
 
             CancelInvoke(nameof(Refresh));
         }
-
+        
         public void Refresh()
         {
             _infoText.SetText(_connectedBlock.GetValueString());
         }
-
+        
         public void Focus()
         {
             transform.SetAsLastSibling();
         }
-
         
         public void ToggleIgnoreLayout() => ToggleIgnoreLayout(!_layoutElement.ignoreLayout);
         public void ToggleIgnoreLayout(bool ignore)
@@ -136,7 +135,7 @@ namespace KDebugger.Tabs.SystemData.Blocks
 
             _background.CrossFadeAlpha(isLock
                 ? KDebug.Tabs.GetSystem().Settings.PinnedLockedAlpha / 255
-                : KDebug.Tabs.GetSystem().Settings.PinnedNormalAlpha / 255, 
+                : KDebug.Tabs.GetSystem().Settings.PinnedUnlockedAlpha / 255, 
                 0.25f, true);
 
             _pinButton.interactable = !(_isPinned && _isLocked);

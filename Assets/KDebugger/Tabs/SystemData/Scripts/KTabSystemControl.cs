@@ -78,14 +78,20 @@ namespace KDebugger.Tabs.SystemData
             [SerializeField] private DefaultInfoBlocks _infoBlocks = (DefaultInfoBlocks) uint.MaxValue;
 
             [Header("Visual")]
+            [SerializeField] private string _infoTitleColor = "#BCBCBC";
+            [SerializeField] private string _infoValueColor = "#FFFFFF";
+            [Space]
             [SerializeField] private bool _pinnedStrict;
-            [SerializeField, Range(0, 255)] private float _pinnedNormalAlpha;
+            [SerializeField, Range(0, 255)] private float _pinnedUnlockedAlpha;
             [SerializeField, Range(0, 255)] private float _pinnedLockedAlpha;
 
             public int DefaultSortOrder => _defaultSortOrder;
             public DefaultInfoBlocks InfoBlocks => _infoBlocks;
+
+            public string InfoTitleColor => _infoTitleColor;
+            public string InfoValueColor => _infoValueColor;
             public bool PinnedStrict => _pinnedStrict;
-            public float PinnedNormalAlpha => _pinnedNormalAlpha;
+            public float PinnedUnlockedAlpha => _pinnedUnlockedAlpha;
             public float PinnedLockedAlpha => _pinnedLockedAlpha;
         }
 
