@@ -34,9 +34,17 @@ namespace KDebugger.UI.Components.UI
         {
             _content.gameObject.SetActive(!collapse);
             
-            if (_arrow)
+            if (!_arrow) return;
+            
+            var rotation = !collapse ? 0 : 90;
+            
+            if (KDebug.Settings.UI.EnableAnimations)
             {
-                _arrow.TweenLocalRotationZ(!collapse ? 0 : 90, KDebug.Settings.UI.AnimationDuration).SetUseUnscaledTime(true);
+                _arrow.TweenLocalRotationZ(rotation, KDebug.Settings.UI.AnimationDuration).SetUseUnscaledTime(true);
+            }
+            else
+            {
+                _arrow.localRotation = Quaternion.Euler(0, 0, rotation);
             }
         }
     }
