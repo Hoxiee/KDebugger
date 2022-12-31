@@ -6,6 +6,9 @@ namespace KDebugger
     {
         #region General
 
+        internal const string TabPrefix = "kdebugger.";
+        internal const string ControlBarTabPrefix = "kdebugger.control_bar.";
+
         internal const string InternalSettingsPath = "KDebugger/Internal/Debug Settings";
         internal const string DebugPanelPath = "KDebugger/Internal/Panel/DebugPanel";
 

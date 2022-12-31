@@ -5,6 +5,8 @@ using UnityEngine.UI;
 namespace KDebugger.UI.Settings
 {
     [DisallowMultipleComponent]
+    [DefaultExecutionOrder(-19999)]
+    [RequireComponent(typeof(ScrollRect))]
     [AddComponentMenu("KDebugger/Settings/K Scroll Settings Setup")]
     public sealed class ScrollSettingsSetup : MonoBehaviour
     {

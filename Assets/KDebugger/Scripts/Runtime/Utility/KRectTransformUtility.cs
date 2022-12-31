@@ -11,7 +11,7 @@ namespace KDebugger.Utility
     public static class KRectTransformUtility
     {
         public static GameObject CreateBlocker(Canvas rootCanvas, RectTransform content, 
-            Action onClickBlocker = null, Color color = default)
+            Action onClickBlocker = null, Color color = default, float colorTransitionTime = 0.15f)
         {
             var blocker = new GameObject("Blocker");
             
@@ -44,7 +44,14 @@ namespace KDebugger.Utility
             blockerImage.color = Color.clear;
             if (color != Color.clear)
             {
-                blockerImage.TweenGraphicColor(color, 0.15f);
+                if (colorTransitionTime > 0)
+                {
+                    blockerImage.TweenGraphicColor(color, colorTransitionTime);
+                }
+                else
+                {
+                    blockerImage.color = color;
+                }
             }
             
             var blockerButton = blocker.AddComponent<Button>();
@@ -53,11 +60,23 @@ namespace KDebugger.Utility
             return blocker;
         }
 
-        public static void DestroyBlocker(GameObject blocker)
+        public static void DestroyBlocker(GameObject blocker, float colorTransitionTime = 0)
         {
             if (!blocker) return;
-            
-            Object.Destroy(blocker);
+
+            if (colorTransitionTime > 0)
+            {
+                if (blocker.TryGetComponent<Image>(out var image))
+                {
+                    image.TweenGraphicColor(Color.clear, colorTransitionTime)
+                        .SetOnComplete(() => Object.Destroy(blocker))
+                        .SetUseUnscaledTime(true);
+                }
+            }
+            else
+            {
+                Object.Destroy(blocker);
+            }
         }
     }
 }

@@ -56,9 +56,9 @@ namespace KDebugger.DebugPanel.UI.Panel
             
             if (KScreenUtility.IsLandscape)
             {
-                for (var index = _stringGetters.Count - 1; index >= 0; index--)
+                for (var i = 0; i < _stringGetters.Count; i++)
                 {
-                    var str = _stringGetters[index].Invoke();
+                    var str = _stringGetters[i].Invoke();
 
                     if (string.IsNullOrEmpty(str)) continue;
 

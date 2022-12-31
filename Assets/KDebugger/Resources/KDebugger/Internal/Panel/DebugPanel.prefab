@@ -224,6 +224,7 @@ GameObject:
   - component: {fileID: 760817887293842490}
   - component: {fileID: 8386495082579021107}
   - component: {fileID: 7954404603737413973}
+  - component: {fileID: 5202208934351624266}
   m_Layer: 0
   m_Name: '[Canvas] Open Panel Button'
   m_TagString: Untagged
@@ -272,7 +273,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 31
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 1006
+  m_SortingOrder: 20007
   m_TargetDisplay: 0
 --- !u!114 &8386495082579021107
 MonoBehaviour:
@@ -314,6 +315,19 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &5202208934351624266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 914620702819117428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f3d991e24d840abb1cfa481e0baf4e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _increment: 7
 --- !u!1 &933745381647022603
 GameObject:
   m_ObjectHideFlags: 0
@@ -2880,6 +2894,7 @@ GameObject:
   - component: {fileID: 2839322006873079837}
   - component: {fileID: 2839322006873079836}
   - component: {fileID: 2839322006873079827}
+  - component: {fileID: 7114001844244223238}
   m_Layer: 0
   m_Name: '[Canvas] Panel'
   m_TagString: Untagged
@@ -2930,7 +2945,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 31
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 999
+  m_SortingOrder: 20000
   m_TargetDisplay: 0
 --- !u!114 &2839322006873079837
 MonoBehaviour:
@@ -2984,6 +2999,19 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &7114001844244223238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2839322006873079825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f3d991e24d840abb1cfa481e0baf4e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _increment: 0
 --- !u!1 &2839322007091779144
 GameObject:
   m_ObjectHideFlags: 0

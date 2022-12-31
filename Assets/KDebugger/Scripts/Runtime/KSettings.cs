@@ -52,8 +52,9 @@ namespace KDebugger
 #else
                 InputSystemType.LegacyInputSystem;
 #endif
-            
+
             [Header("Config")]
+            [SerializeField] private int _sortingOrder = 20_000;
             [SerializeField] private float _scrollSensitivity = 15;
             [SerializeField] private float _animationDuration = 0.15f;
             
@@ -69,7 +70,8 @@ namespace KDebugger
             public bool AutoShowCursor => _autoShowCursor;
             public bool AutoGenEventSystem => _autoGenEventSystem;
             public InputSystemType GeneratedInputSystemType => _generatedInputSystemType;
-            
+
+            public int SortingOrder => _sortingOrder;
             public float ScrollSensitivity => _scrollSensitivity;
             public float AnimationDuration => _animationDuration;
             
