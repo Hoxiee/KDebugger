@@ -14,7 +14,7 @@ namespace KDebugger.UI.Settings
         {
             var canvas = GetComponent<Canvas>();
             
-            canvas.sortingOrder = KDebug.Settings.UI.SortingOrder + _increment;
+            canvas.sortingOrder = KDebug.Settings.UI.SortingOrder + _increment; 
         }
         
 #if UNITY_EDITOR
