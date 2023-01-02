@@ -201,7 +201,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _container: {fileID: 1922561798359726670}
-  _containerCanvasGroup: {fileID: 2028639362327735770}
   _blockerColor: {r: 0, g: 0, b: 0, a: 0.5}
   _closeButton: {fileID: 4570128291538310862}
   _title: {fileID: 5979942843978193726}
@@ -256,7 +255,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: -1
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 30002
+  m_SortingOrder: 20002
   m_TargetDisplay: 0
 --- !u!114 &3644647119492735914
 MonoBehaviour:
