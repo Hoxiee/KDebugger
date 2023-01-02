@@ -9,17 +9,17 @@ namespace KDebugger.UI.Settings
     public sealed class CanvasSortOrderSettingsSetup : MonoBehaviour
     {
         [SerializeField] private int _increment;
-        
-        private Canvas _canvas;
-        
+
         private void Awake()
         {
-            _canvas = _canvas ? _canvas : GetComponent<Canvas>();
+            var canvas = GetComponent<Canvas>();
             
-            _canvas.sortingOrder = KDebug.Settings.UI.SortingOrder + _increment;
+            canvas.sortingOrder = KDebug.Settings.UI.SortingOrder + _increment;
         }
         
 #if UNITY_EDITOR
+        private Canvas _editorCanvas;
+        
         private void OnValidate()
         {
             Editor_Setup();
@@ -29,9 +29,9 @@ namespace KDebugger.UI.Settings
         {
             if (!KDebug.InternalSettings.CurrentSettings) return;
             
-            _canvas = _canvas ? _canvas : GetComponent<Canvas>();
+            _editorCanvas = _editorCanvas ? _editorCanvas : GetComponent<Canvas>();
             
-            _canvas.sortingOrder = KDebug.InternalSettings.CurrentSettings.UI.SortingOrder + _increment;
+            _editorCanvas.sortingOrder = KDebug.InternalSettings.CurrentSettings.UI.SortingOrder + _increment;
         }
 #endif
     }
