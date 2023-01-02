@@ -1,0 +1,15 @@
+{
+  "name": "kato.bug_reporting",
+  "version": "1.0.0",
+  "displayName": "KDebugger - Bug Reporting",
+  "description": "Powerful bug reporting tool for KDebugger.",
+  "kdebugger": "0.0.1-alpha",
+  "dependencies": {
+    
+  },
+  "author": {
+    "name": "HoSHIZA",
+    "email": "hoshiza78@gmail.com",
+    "url": "https://kato.itch.io"
+  }
+}
