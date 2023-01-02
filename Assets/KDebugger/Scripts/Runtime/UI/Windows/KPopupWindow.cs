@@ -12,7 +12,6 @@ namespace KDebugger.UI.Windows
     {
         [Header("General")]
         [SerializeField] private RectTransform _container;
-        [SerializeField] private CanvasGroup _containerCanvasGroup;
         
         [Header("Config")]
         [SerializeField] private Color _blockerColor = Color.black / 2;
@@ -24,18 +23,20 @@ namespace KDebugger.UI.Windows
         public event Action WindowOpen;
         public event Action WindowClose;
         
+        private CanvasGroup _containerCanvasGroup;
         private GameObject _blocker;
         
         private void Awake()
         {
+            _containerCanvasGroup = _container.GetComponent<CanvasGroup>();
             _closeButton.onClick.AddListener(() => Hide());
         }
-
+        
         private void OnDisable()
         {
             Hide(true);
         }
-
+        
         private void Update()
         {
             if (KInputUtility.GetCancelKey())
@@ -43,7 +44,7 @@ namespace KDebugger.UI.Windows
                 Hide();
             }
         }
-
+        
         public void SetTitle(string text)
         {
             _title.SetText(text);
