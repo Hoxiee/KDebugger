@@ -1,9 +1,8 @@
 {
-  "name": "kato.bug_reporting",
-  "version": "1.0.0",
+  "name": "kdebugger.bug_reporting",
+  "version": "0.0.0",
   "displayName": "KDebugger - Bug Reporting",
   "description": "Powerful bug reporting tool for KDebugger.",
-  "kdebugger": "0.0.1-alpha",
   "dependencies": [
     
   ],
