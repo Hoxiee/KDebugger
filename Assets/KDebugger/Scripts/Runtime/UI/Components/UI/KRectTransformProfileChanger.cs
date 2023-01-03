@@ -10,12 +10,12 @@ namespace KDebugger.UI.Components.UI
     public sealed class KRectTransformProfileChanger : MonoBehaviour
     {
         [Header("Config - Screen Orientation")]
-        [SerializeField] private bool _useScreenOrientation = false;
-        [SerializeField] private bool _invert = false;
+        [SerializeField] private bool _useScreenOrientation;
+        [SerializeField] private bool _invert;
 
         [Header("Config - Profiles")]
-        [SerializeField] private int _defaultProfileId = 0;
-        [SerializeField] private int _currentProfileId = 0;
+        [SerializeField] private int _defaultProfileId;
+        [SerializeField] private int _currentProfileId;
         [Space]
         [SerializeField] private RectTransformProfile[] _profiles = Array.Empty<RectTransformProfile>();
 
