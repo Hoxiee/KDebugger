@@ -1,4 +1,6 @@
-﻿using KDebugger.Systems.TabSystem.Tabs.Base;
+﻿using System;
+using KDebugger.Systems.TabSystem.Tabs.Base;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace KDebugger.Systems.TabSystem.Tabs
@@ -32,6 +34,16 @@ namespace KDebugger.Systems.TabSystem.Tabs
         internal void AttachButton(Button button)
         {
             _attachedButton = button;
+        }
+        
+        [Serializable]
+        public class ExtraTabDefinition
+        {
+            [SerializeField] private KTabExtra _tab;
+            [SerializeField] private Button _attachedButton;
+            
+            public KTabExtra Tab => _tab;
+            public Button AttachedButton => _attachedButton;
         }
     }
 }

@@ -7,7 +7,7 @@ namespace KDebugger.DebugPanel.UI.Panel
 {
     public sealed class KControlBar : KMonoBehaviour
     {
-        [SerializeField] private ExtraTabDefinition[] _tabs = Array.Empty<ExtraTabDefinition>();
+        [SerializeField] private KTabExtra.ExtraTabDefinition[] _tabs = Array.Empty<KTabExtra.ExtraTabDefinition>();
 
         [Header("Another Buttons")]
         [SerializeField] private Button _shutdownButton;
@@ -48,16 +48,6 @@ namespace KDebugger.DebugPanel.UI.Panel
 #else
             Application.Quit();
 #endif
-        }
-        
-        [Serializable]
-        private class ExtraTabDefinition
-        {
-            [SerializeField] private KTabExtra _tab;
-            [SerializeField] private Button _attachedButton;
-            
-            public KTabExtra Tab => _tab;
-            public Button AttachedButton => _attachedButton;
         }
     }
 }
