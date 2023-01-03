@@ -27,11 +27,11 @@ namespace KDebugger.UI.Settings
 
         private void Editor_Setup()
         {
-            if (!KDebug.InternalSettings.CurrentSettings) return;
+            if (!KDebug.Settings) return;
             
             _editorCanvas = _editorCanvas ? _editorCanvas : GetComponent<Canvas>();
             
-            _editorCanvas.sortingOrder = KDebug.InternalSettings.CurrentSettings.UI.SortingOrder + _increment;
+            _editorCanvas.sortingOrder = KDebug.Settings.UI.SortingOrder + _increment;
         }
 #endif
     }
