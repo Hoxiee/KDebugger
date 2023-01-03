@@ -10,7 +10,7 @@ namespace KDebugger.DebugPanel.UI.Panel
         
         private void Awake()
         {
-            if (KDebug.Settings.UI.ShowVersion && _versionText)
+            if (KDebug.Settings.UI.ShowVersion)
             {
                 _versionText.SetText($"<color=#7e7e7e>{VersionInfo.Version}</color>");
             }

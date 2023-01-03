@@ -3,9 +3,9 @@ using KDebugger.Systems.TabSystem.Tabs;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace KDebugger.DebugPanel.UI.Panel.SideBar
+namespace KDebugger.DebugPanel.UI.Panel
 {
-    public sealed class KPanelSideExtraBar : KMonoBehaviour
+    public sealed class KControlBar : KMonoBehaviour
     {
         [SerializeField] private ExtraTabDefinition[] _tabs = Array.Empty<ExtraTabDefinition>();
 
