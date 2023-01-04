@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace KDebugger.DebugPanel.UI.Panel
 {
-    [ExecuteInEditMode]
     [DisallowMultipleComponent]
     public sealed class KTitleWithVersionText : KMonoBehaviour
     {
@@ -12,22 +11,9 @@ namespace KDebugger.DebugPanel.UI.Panel
 
         private void Awake()
         {
-#if UNITY_EDITOR
-            if (!Application.isPlaying) return;
-#endif
-            
             Setup();
         }
-
-#if UNITY_EDITOR
-        private void Update()
-        {
-            if (Application.isPlaying) return;
-            
-            Setup();
-        }
-#endif
-
+        
         private void Setup()
         {
             _titleText.SetText("<color=#f73203>K</color>DEBUGGER");

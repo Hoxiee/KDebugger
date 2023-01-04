@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace KDebugger.UI.Components.Layout
 {
-    [ExecuteAlways]
+    [ExecuteInEditMode]
     [AddComponentMenu("KDebugger/Layout/K Copy Size")]
     public sealed class KCopySize : MonoBehaviour
     {
