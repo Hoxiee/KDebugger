@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using KDebugger.Utility;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace KDebugger.UI.Components.Responsive
 {
@@ -29,11 +30,21 @@ namespace KDebugger.UI.Components.Responsive
             {
                 if (!entry.From || !entry.To) continue;
                 if (entry.From.childCount == 0) continue;
-                
-                for (var i = 0; i < entry.From.childCount; i++)
+
+                var childCount = entry.From.childCount;
+                for (var i = 0; i < childCount; i++)
                 {
-                    entry.From.GetChild(i).SetParent(entry.To);
+                    entry.From.GetChild(0).SetParent(entry.To);
                 }
+
+                if (entry.EnableAndDisableContainers)
+                {
+                    entry.From.gameObject.SetActive(false);
+                    entry.To.gameObject.SetActive(true);
+                }
+                
+                LayoutRebuilder.ForceRebuildLayoutImmediate(entry.From);
+                LayoutRebuilder.ForceRebuildLayoutImmediate(entry.To);
             }
         }
 
@@ -42,9 +53,11 @@ namespace KDebugger.UI.Components.Responsive
         {
             [SerializeField] private RectTransform _from;
             [SerializeField] private RectTransform _to;
-
+            [SerializeField] private bool _enableAndDisableContainers;
+            
             public RectTransform From => _from;
             public RectTransform To => _to;
+            public bool EnableAndDisableContainers => _enableAndDisableContainers;
         }
     }
 }

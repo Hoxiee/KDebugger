@@ -133,6 +133,24 @@ namespace KDebugger.Systems.TabSystem
             SortTabs();
         }
 
+        public void AddTab(KTabBase tab, RectTransform container, bool isPrefab = true)
+        {
+            if (isPrefab)
+            {
+                tab = Instantiate(tab, container, false);
+            }
+            else
+            {
+                tab.transform.SetParent(container, false);
+            }
+            
+            tab.Setup(this);
+            
+            Tabs.Add(tab);
+            
+            SortTabs();
+        }
+
         public void RemoveTab(KTabBase tab)
         {
             if (!Tabs.Contains(tab)) return;

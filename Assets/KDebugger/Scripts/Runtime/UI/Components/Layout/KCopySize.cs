@@ -34,7 +34,16 @@ namespace KDebugger.UI.Components.Layout
 
         private void Update()
         {
-            if (!_from || !_to) return;
+#if UNITY_EDITOR
+            if (_copyTarget == CopySizeTarget.Parent || _copyTarget == CopySizeTarget.Children)
+            {
+                _target = null;
+                
+                Setup();
+            }
+#endif
+            
+            if (!_target || !_from || !_to) return;
 
             var fromSizeDelta = _from.sizeDelta;
 
@@ -86,14 +95,25 @@ namespace KDebugger.UI.Components.Layout
             switch (_copyTarget)
             {
                 case CopySizeTarget.Children:
-                    _target = (RectTransform) transform.GetChild(0);
+                    for (var i = 0; i < transform.childCount; i++)
+                    {
+                        var child = transform.GetChild(i);
+
+                        if (!child.gameObject.activeSelf) continue;
+                        
+                        _target = child as RectTransform;
+                            
+                        break;
+                    }
                     break;
                 case CopySizeTarget.Parent:
-                    _target = (RectTransform) transform.parent;
+                    _target = transform.parent as RectTransform;
                     break;
                 case CopySizeTarget.Target:
                     break;
             }
+            
+            if (!_target) return;
             
             switch (_copyMode)
             {
@@ -119,8 +139,6 @@ namespace KDebugger.UI.Components.Layout
 #if UNITY_EDITOR
         private void OnValidate()
         {
-            Setup();
-            
             if (_layoutElement) return;
             
             _layoutElement = GetComponent<LayoutElement>();
