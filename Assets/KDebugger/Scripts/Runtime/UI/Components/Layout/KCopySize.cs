@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace KDebugger.UI.Components.Layout
 {
-    [ExecuteInEditMode]
+    [ExecuteAlways]
     [AddComponentMenu("KDebugger/Layout/K Copy Size")]
     public sealed class KCopySize : MonoBehaviour
     {
@@ -13,21 +13,14 @@ namespace KDebugger.UI.Components.Layout
         [Space]
         [SerializeField] private bool _width;
         [SerializeField] private bool _height;
-
+        
+        private LayoutElement _toLayoutElement;
         private RectTransform _from;
         private RectTransform _to;
-        private LayoutElement _layoutElement;
-
-        private RectTransform _rectTransform;
-        private RectTransform RectTransform => _rectTransform = _rectTransform
-            ? _rectTransform 
-            : (RectTransform)transform;
 
         private void Awake()
         {
             if (!Application.isPlaying) return;
-            
-            _layoutElement = RectTransform.GetComponent<LayoutElement>();
             
             Setup();
         }
@@ -37,22 +30,20 @@ namespace KDebugger.UI.Components.Layout
 #if UNITY_EDITOR
             if (_copyTarget == CopySizeTarget.Parent || _copyTarget == CopySizeTarget.Children)
             {
-                _target = null;
-                
-                Setup();
+                Setup(true);
             }
 #endif
             
             if (!_target || !_from || !_to) return;
-
+            
             var fromSizeDelta = _from.sizeDelta;
-
+            
             if (_width)
             {
-                if (_layoutElement)
+                if (_toLayoutElement)
                 {
-                    _layoutElement.minWidth = fromSizeDelta.x;
-                    _layoutElement.preferredWidth = fromSizeDelta.x;
+                    _toLayoutElement.minWidth = fromSizeDelta.x;
+                    _toLayoutElement.preferredWidth = fromSizeDelta.x;
                 }
                 else
                 {
@@ -62,10 +53,10 @@ namespace KDebugger.UI.Components.Layout
 
             if (_height)
             {
-                if (_layoutElement)
+                if (_toLayoutElement)
                 {
-                    _layoutElement.minHeight = fromSizeDelta.y;
-                    _layoutElement.preferredHeight = fromSizeDelta.y;
+                    _toLayoutElement.minHeight = fromSizeDelta.y;
+                    _toLayoutElement.preferredHeight = fromSizeDelta.y;
                 }
                 else
                 {
@@ -78,22 +69,32 @@ namespace KDebugger.UI.Components.Layout
         {
             if (_copyTarget != CopySizeTarget.Parent) return;
             
-            Reset();
-            Setup();
+            Setup(true);
         }
         
         private void OnTransformChildrenChanged()
         {
             if (_copyTarget != CopySizeTarget.Children) return;
             
-            Reset();
-            Setup();
+            Setup(true);
         }
         
-        private void Setup()
+        private void Setup(bool resetTarget = false)
         {
+            if (resetTarget)
+            {
+                _target = null;
+            }
+            
+            Reset();
+            
             switch (_copyTarget)
             {
+                case CopySizeTarget.Target:
+                    break;
+                case CopySizeTarget.Parent:
+                    _target = transform.parent as RectTransform;
+                    break;
                 case CopySizeTarget.Children:
                     for (var i = 0; i < transform.childCount; i++)
                     {
@@ -106,11 +107,6 @@ namespace KDebugger.UI.Components.Layout
                         break;
                     }
                     break;
-                case CopySizeTarget.Parent:
-                    _target = transform.parent as RectTransform;
-                    break;
-                case CopySizeTarget.Target:
-                    break;
             }
             
             if (!_target) return;
@@ -118,32 +114,24 @@ namespace KDebugger.UI.Components.Layout
             switch (_copyMode)
             {
                 case CopySizeMode.CopyForTarget:
-                    _from = RectTransform;
+                    _from = (RectTransform)transform;
                     _to = _target;
                     break;
                 case CopySizeMode.CopyFromTarget:
                     _from = _target;
-                    _to = RectTransform;
+                    _to = (RectTransform)transform;
                     break;
             }
+            
+            _toLayoutElement = _to.GetComponent<LayoutElement>();
         }
         
         private void Reset()
         {
-            _layoutElement = null;
-            _target = null;
+            _toLayoutElement = null;
             _from = null;
             _to = null;
         }
-        
-#if UNITY_EDITOR
-        private void OnValidate()
-        {
-            if (_layoutElement) return;
-            
-            _layoutElement = GetComponent<LayoutElement>();
-        }
-#endif
         
         public enum CopySizeMode
         {
@@ -153,9 +141,9 @@ namespace KDebugger.UI.Components.Layout
         
         public enum CopySizeTarget
         {
+            Target,
             Parent,
             Children,
-            Target,
         }
     }
 }
