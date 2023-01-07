@@ -15,7 +15,7 @@ namespace KDebugger
         [SerializeField] private bool _overrideSettings;
         [Space]
         [SerializeField] private KSettings _globalSettings;
-        [SerializeField] private OverriderProfile _overrides;
+        [SerializeField] private OverrideProfile _overrides;
 
         public bool AutoInitialize => _autoInitialize;
         public KParameterHolder ParameterHolder => _parameterHolder;
@@ -54,7 +54,7 @@ namespace KDebugger
         }
 
         [Serializable]
-        public class OverriderProfile
+        public class OverrideProfile
         {
             [SerializeField] private KSettings _editorSettings;
             [SerializeField] private KSettings _windowsSettings;
