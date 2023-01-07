@@ -13,9 +13,13 @@ public static class KDebug
     public static bool Initialized { get; private set; }
 
     public static KDebugPanelTabs Tabs { get; private set; } = new KDebugPanelTabs();
-    public static KCommandHolder Commands { get; private set; }
     public static KDebugPanel DebugPanel { get; private set; }
     public static Transform Container { get; private set; }
+
+    private static KCommandHolder _commands;
+    public static KCommandHolder Commands => _commands != null
+        ? _commands
+        : _commands = new KCommandHolder();
 
     private static KSettings _settings;
     public static KSettings Settings => _settings
@@ -35,17 +39,11 @@ public static class KDebug
 
         Object.DontDestroyOnLoad(Container.gameObject);
 
-        Initialize_Systems();
         Initialize_DebugPanel();
         Initialize_EventSystem();
         Initialize_Examples();
 
         Initialized = true;
-    }
-
-    private static void Initialize_Systems()
-    {
-        Commands = new KCommandHolder();
     }
 
     private static void Initialize_EventSystem()
