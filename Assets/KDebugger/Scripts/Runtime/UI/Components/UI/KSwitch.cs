@@ -45,6 +45,12 @@ namespace KDebugger.UI.Components.UI
             }
         }
 
+        public bool Animations
+        {
+            get => _animations;
+            set => _animations = value;
+        }
+
         private void Awake()
         {
             _button.onClick.AddListener(() => SetValue(!_isOn));

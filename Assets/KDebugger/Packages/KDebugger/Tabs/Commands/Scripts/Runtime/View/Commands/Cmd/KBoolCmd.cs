@@ -19,6 +19,8 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
 
         protected override void OnBind(Type type)
         {
+            _switch.Animations = KDebug.Settings.UI.EnableAnimations;
+            
             _switch.SetValue((bool) Property.GetValue(), true, true);
 
             _switch.OnValueChanged += v => SetValue(v);

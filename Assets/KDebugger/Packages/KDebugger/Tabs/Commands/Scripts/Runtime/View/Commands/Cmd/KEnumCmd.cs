@@ -31,6 +31,8 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
             _maxNameLength = _enumNames
                 .Select(@enum => @enum.Length)
                 .Prepend(0).Max();
+
+            _dropdown.alphaFadeSpeed = KDebug.Settings.UI.EnableAnimations ? KDebug.Settings.UI.AnimationDuration : 0;
             
             _dropdown.ClearOptions();
             _dropdown.AddOptions(_enumNames.ToList());
