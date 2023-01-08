@@ -251,7 +251,7 @@ PrefabInstance:
     - target: {fileID: 9190022249810017252, guid: f778d821f1722364fa23e7b2d5a8804b,
         type: 3}
       propertyPath: m_Name
-      value: Cmd_Vector33
+      value: Cmd_Vector3
       objectReference: {fileID: 0}
     - target: {fileID: 9190022249810017255, guid: f778d821f1722364fa23e7b2d5a8804b,
         type: 3}
