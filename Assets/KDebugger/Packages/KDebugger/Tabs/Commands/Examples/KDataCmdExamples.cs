@@ -154,7 +154,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.Examples
                 KCmdEntry.FromProperty("Vector 4", () => KVector4, v => KVector4 = v, DataGroup, DataSortOrder);
             
             var cmdQuaternion = 
-                KCmdEntry.FromProperty("Quaternion", () => _quaternion, v => { OnValueUpdated("Quaternion", _quaternion); _quaternion = v; }, DataGroup, DataSortOrder);
+                KCmdEntry.FromProperty("Quaternion", () => _quaternion, v => { _quaternion = v; OnValueUpdated("Quaternion", _quaternion); }, DataGroup, DataSortOrder);
             
             var cmdColor = 
                 KCmdEntry.FromProperty("Color", () => KColor, v => KColor = v, DataGroup, DataSortOrder);
