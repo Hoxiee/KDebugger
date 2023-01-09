@@ -16,8 +16,8 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.Examples
         private string _string;
         private Vector2 _vector2 = new Vector2(12512.56f, -3333);
         private Vector3 _vector3 = Vector3.forward * 1337;
-        private Vector4 _vector4 = new Vector4(1.5f, 779, -26.65f, 0.02f);
-        private Quaternion _quaternion = Quaternion.identity;
+        private Vector4 _vector4 = new Vector4(1.5f, 779f, -26.65f, 0.02f);
+        private Quaternion _quaternion = Quaternion.Euler(0, 90f, 0);
         private Color _color = Color.cyan;
         private FullScreenMode _enumFullScreen = FullScreenMode.MaximizedWindow;
 

@@ -1,6 +1,7 @@
 ﻿using System;
 using KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd.Base;
 using KDebugger.Systems.ParameterSystem.Parameters.Base;
+using KDebugger.UI.Components.UI;
 using UnityEngine;
 
 namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
@@ -12,9 +13,14 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
         [SerializeField] private KParameterBase _parameterY;
         [SerializeField] private KParameterBase _parameterZ;
         [SerializeField] private KParameterBase _parameterW;
-        
+
+        [Header("Parameters")]
+        [SerializeField] private KSwitch _switch;
+
         private Quaternion _prevValue;
-        
+
+        private bool IsEuler => _switch.IsOn;
+
         public override bool CanBind(Type type)
         {
             return type == typeof(Quaternion);
@@ -23,18 +29,23 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
         protected override void OnBind(Type type)
         {
             var value = (Quaternion) Property.GetValue();
-            var parameterType = typeof(float);
-
+            var parameterType = typeof(double);
+            
             Context.AddParameter(ref _parameterX, value.x, parameterType, "X");
             Context.AddParameter(ref _parameterY, value.y, parameterType, "Y");
             Context.AddParameter(ref _parameterZ, value.z, parameterType, "Z");
             Context.AddParameter(ref _parameterW, value.w, parameterType, "W");
-
+            
+            _switch.SetValue(true, true, true);
+            UpdateVisualizationType();
+            
             _parameterX.ValueChanged += UpdateValue;
             _parameterY.ValueChanged += UpdateValue;
             _parameterZ.ValueChanged += UpdateValue;
             _parameterW.ValueChanged += UpdateValue;
 
+            _switch.OnValueChanged += v => UpdateVisualizationType(true);
+            
             _prevValue = value;
         }
 
@@ -44,15 +55,12 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
             
             if (value.ToString() == _prevValue.ToString()) return;
 
-            _parameterX.SetValue(value.x);
-            _parameterY.SetValue(value.y);
-            _parameterZ.SetValue(value.z);
-            _parameterZ.SetValue(value.w);
+            SetValueForParameters(value);
         }
 
         private void UpdateValue(object newValue)
         {
-            var value = GetQuaternionValueFromParameters();
+            var value = GetValueFromParameters();
             
             if (value.ToString() == _prevValue.ToString()) return;
             
@@ -61,7 +69,23 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
             _prevValue = value;
         }
 
-        private Quaternion GetQuaternionValueFromParameters()
+        private Quaternion GetValueFromParameters()
+        {
+            var x = Convert.ToSingle(_parameterX.GetValue());
+            var y = Convert.ToSingle(_parameterY.GetValue());
+            var z = Convert.ToSingle(_parameterZ.GetValue());
+
+            if (IsEuler)
+            {
+                return Quaternion.Euler(x, y, z);
+            }
+            
+            var w = Convert.ToSingle(_parameterW.GetValue());
+            
+            return new Quaternion(x, y, z, w);
+        }
+        
+        private Quaternion GetQuaternionFromParameters()
         {
             var x = Convert.ToSingle(_parameterX.GetValue());
             var y = Convert.ToSingle(_parameterY.GetValue());
@@ -69,6 +93,53 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
             var w = Convert.ToSingle(_parameterW.GetValue());
             
             return new Quaternion(x, y, z, w);
+        }
+        
+        private Vector3 GetEulerFromParameters()
+        {
+            var x = Convert.ToSingle(_parameterX.GetValue());
+            var y = Convert.ToSingle(_parameterY.GetValue());
+            var z = Convert.ToSingle(_parameterZ.GetValue());
+
+            return new Vector3(x, y, z);
+        }
+        
+        private void SetValueForParameters(Quaternion value, bool silent = false)
+        {
+            if (IsEuler)
+            {
+                _parameterX.SetValue(value.eulerAngles.x, silent);
+                _parameterY.SetValue(value.eulerAngles.y, silent);
+                _parameterZ.SetValue(value.eulerAngles.z, silent);
+            }
+            else
+            {
+                _parameterX.SetValue(value.x, silent);
+                _parameterY.SetValue(value.y, silent);
+                _parameterZ.SetValue(value.z, silent);
+                _parameterW.SetValue(value.w, silent);
+            }
+        }
+        
+        private void SetValueForParameters(Vector3 value, bool silent = false)
+        {
+            SetValueForParameters(Quaternion.Euler(value.x, value.y, value.z), silent);
+        }
+        
+        private void UpdateVisualizationType(bool silent = false)
+        {
+            if (IsEuler)
+            {
+                _parameterW.gameObject.SetActive(false);
+                
+                SetValueForParameters(GetQuaternionFromParameters(), silent);
+            }
+            else
+            {
+                _parameterW.gameObject.SetActive(true);
+                
+                SetValueForParameters(GetEulerFromParameters(), silent);
+            }
         }
     }
 }

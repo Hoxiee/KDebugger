@@ -45,14 +45,11 @@ namespace KDebugger.UI.Components.UI
             }
         }
 
-        public bool EnableAnimations
-        {
-            get => _enableAnimations;
-            set => _enableAnimations = value;
-        }
-
         private void Awake()
         {
+            _enableAnimations = KDebug.Settings.UI.EnableAnimations;
+            _animationDuration = KDebug.Settings.UI.AnimationDuration;
+            
             _button.onClick.AddListener(() => SetValue(!_isOn));
         }
 

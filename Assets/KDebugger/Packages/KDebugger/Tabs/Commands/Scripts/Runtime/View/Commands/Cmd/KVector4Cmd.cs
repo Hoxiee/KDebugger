@@ -52,7 +52,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
 
         private void UpdateValue(object newValue)
         {
-            var value = GetVectorValueFromParameters();
+            var value = GetValueFromParameters();
             
             if (value.ToString() == _prevValue.ToString()) return;
             
@@ -61,7 +61,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
             _prevValue = value;
         }
 
-        private Vector4 GetVectorValueFromParameters()
+        private Vector4 GetValueFromParameters()
         {
             var x = Convert.ToSingle(_parameterX.GetValue());
             var y = Convert.ToSingle(_parameterY.GetValue());
