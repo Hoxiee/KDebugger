@@ -10,7 +10,7 @@ namespace KDebugger.UI.Components.UI
     {
         [Header("General")]
         [SerializeField] private bool _isOn;
-        [SerializeField] private bool _animations;
+        [SerializeField] private bool _enableAnimations;
         [SerializeField] private float _animationDuration = 0.15f;
         [SerializeField] private EaseType _easeType = EaseType.Linear;
         
@@ -45,10 +45,10 @@ namespace KDebugger.UI.Components.UI
             }
         }
 
-        public bool Animations
+        public bool EnableAnimations
         {
-            get => _animations;
-            set => _animations = value;
+            get => _enableAnimations;
+            set => _enableAnimations = value;
         }
 
         private void Awake()
@@ -60,7 +60,7 @@ namespace KDebugger.UI.Components.UI
         {
             var sliderValue = isOn ? 1f : 0f;
             
-            if (_animations && !skipAnimation)
+            if (_enableAnimations && !skipAnimation)
             {
                 this.TweenValueFloat(sliderValue, _animationDuration, v => Slider.value = v)
                     .SetFrom(Slider.value)
@@ -76,7 +76,7 @@ namespace KDebugger.UI.Components.UI
             {
                 var color = isOn ? _onBackgroundColor : _offBackgroundColor;
 
-                if (_animations && !skipAnimation)
+                if (_enableAnimations && !skipAnimation)
                 {
                     _background.TweenGraphicColor(color, _animationDuration);
                 }
@@ -90,7 +90,7 @@ namespace KDebugger.UI.Components.UI
             {
                 var color = isOn ? _onKnobColor : _offKnobColor;
 
-                if (_animations && !skipAnimation)
+                if (_enableAnimations && !skipAnimation)
                 {
                     _knob.TweenGraphicColor(color, _animationDuration);
                 }
