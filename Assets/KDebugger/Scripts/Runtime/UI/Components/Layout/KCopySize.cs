@@ -32,6 +32,10 @@ namespace KDebugger.UI.Components.Layout
             {
                 Setup(true);
             }
+            else
+            {
+                Setup();
+            }
 #endif
             
             if (!_target || !_from || !_to) return;
