@@ -22,10 +22,10 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
         {
             _prevColor = (Color)Property.GetValue();
             
-            _button.onClick.AddListener(() =>
-            {
-                ColorPicker.Create(_prevColor, "Select color", null, UpdateColor, true);
-            });
+            // _button.onClick.AddListener(() =>
+            // {
+            //     ColorPicker.Create(_prevColor, "Select color", null, UpdateColor, true);
+            // });
 
             _colorVisualize.color = _prevColor;
         }

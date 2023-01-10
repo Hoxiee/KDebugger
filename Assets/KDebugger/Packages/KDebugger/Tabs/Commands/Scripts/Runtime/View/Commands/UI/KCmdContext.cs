@@ -204,7 +204,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
 
         private void AdjustSize(IList<Vector3> contextCorners, IList<Vector3> viewportCorners)
         {
-            if (contextCorners[3].x > viewportCorners[3].x)
+            if (_contextStretchOffset != 0 && contextCorners[3].x > viewportCorners[3].x)
             {
                 RectTransform.SetLeft(_contextStretchOffset);
                 RectTransform.SetRight(0);

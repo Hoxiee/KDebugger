@@ -338,6 +338,11 @@ PrefabInstance:
     serializedVersion: 2
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6468436346431878127, guid: 61e641e370db3204cb4239b6a5b5dff5,
+        type: 3}
+      propertyPath: m_MinWidth
+      value: 222
+      objectReference: {fileID: 0}
     - target: {fileID: 6468436346431878128, guid: 61e641e370db3204cb4239b6a5b5dff5,
         type: 3}
       propertyPath: m_Pivot.x
@@ -376,7 +381,7 @@ PrefabInstance:
     - target: {fileID: 6468436346431878128, guid: 61e641e370db3204cb4239b6a5b5dff5,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 190
+      value: 222
       objectReference: {fileID: 0}
     - target: {fileID: 6468436346431878128, guid: 61e641e370db3204cb4239b6a5b5dff5,
         type: 3}
