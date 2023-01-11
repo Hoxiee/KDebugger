@@ -18,6 +18,8 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
         [SerializeField] private Button _button;
         
         [Header("Offset config")]
+        [SerializeField] private bool _staticSize;
+        [SerializeField] private float _staticSizeWidth;
         [SerializeField] private float _contextYOffset = 2;
         [SerializeField] private float _contextStretchOffset = -96;
         
@@ -129,7 +131,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
                 KDebug.Settings.Shortcuts.CanCloseOnEscape = false;
             }
         }
-
+        
         public void Hide(bool ignoreAnimation = false)
         {
             if (!gameObject.activeSelf)
@@ -167,14 +169,14 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
         }
         
         private void ReadjustPositionAndSize(KScreenUtility.Orientation obj) => ReadjustPositionAndSize();
-
+        
         private void ReadjustPositionAndSize()
         {
             ResetPositionAndSize();
             
             AdjustPositionAndSize();
         }
-
+        
         private void AdjustPositionAndSize()
         {
             var contextCorners = new Vector3[4];
@@ -186,7 +188,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
             AdjustPosition(contextCorners, viewportCorners);
             AdjustSize(contextCorners, viewportCorners);
         }
-
+        
         private void AdjustPosition(IList<Vector3> contextCorners, IList<Vector3> viewportCorners)
         {
             if (contextCorners[0].y > viewportCorners[0].y)
@@ -195,15 +197,25 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
             }
             else
             {
-                RectTransform.SetAnchor(AnchorPresets.HorStretchTop);
-                RectTransform.SetPivot(PivotPresets.BottomCenter);
-                
+                if (_staticSize)
+                {
+                    RectTransform.SetAnchor(AnchorPresets.TopRight);
+                    RectTransform.SetPivot(PivotPresets.BottomRight);
+                }
+                else
+                {
+                    RectTransform.SetAnchor(AnchorPresets.HorStretchTop);
+                    RectTransform.SetPivot(PivotPresets.BottomCenter);
+                }
+
                 RectTransform.anchoredPosition = new Vector2(RectTransform.anchoredPosition.x, _contextYOffset);
             }
         }
-
+        
         private void AdjustSize(IList<Vector3> contextCorners, IList<Vector3> viewportCorners)
         {
+            if (_staticSize) return;
+            
             if (_contextStretchOffset != 0 && contextCorners[3].x > viewportCorners[3].x)
             {
                 RectTransform.SetLeft(_contextStretchOffset);
@@ -226,19 +238,34 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
             ResetPosition();
             ResetSize();
         }
-
+        
         private void ResetPosition()
         {
-            RectTransform.SetAnchor(AnchorPresets.HorStretchBottom);
-            RectTransform.SetPivot(PivotPresets.TopCenter);
-            
+            if (_staticSize)
+            {
+                RectTransform.SetAnchor(AnchorPresets.BottomLeft);
+                RectTransform.SetPivot(PivotPresets.TopLeft);
+            }
+            else
+            {
+                RectTransform.SetAnchor(AnchorPresets.HorStretchBottom);
+                RectTransform.SetPivot(PivotPresets.TopCenter);
+            }
+
             RectTransform.anchoredPosition = new Vector2(RectTransform.anchoredPosition.x, -_contextYOffset);
         }
-
+        
         private void ResetSize()
         {
-            RectTransform.SetLeft(0);
-            RectTransform.SetRight(_contextStretchOffset);
+            if (_staticSize)
+            {
+                RectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _staticSizeWidth);
+            }
+            else
+            {
+                RectTransform.SetLeft(0);
+                RectTransform.SetRight(_contextStretchOffset);
+            }
         }
     }
 }
