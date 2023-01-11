@@ -53,7 +53,7 @@ namespace KDebugger.UI.Components.Layout
                     }
                     else
                     {
-                        RectTransform.sizeDelta = new Vector2(RectTransform.sizeDelta.x, rectTransformSizeDelta.x);
+                        RectTransform.sizeDelta = new Vector2(rectTransformSizeDelta.x, rectTransformSizeDelta.x);
                     }
                     
                     break;
