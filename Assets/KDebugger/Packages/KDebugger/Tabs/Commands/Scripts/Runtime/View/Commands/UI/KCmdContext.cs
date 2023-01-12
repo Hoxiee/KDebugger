@@ -203,17 +203,18 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
                 {
                     if (contextCorners[3].y > viewportCorners[3].y)
                     {
+                        RectTransform.SetAnchor(AnchorPresets.BottomRight);
+                        RectTransform.SetPivot(PivotPresets.TopRight);
+
+                        RectTransform.anchoredPosition = new Vector2(RectTransform.anchoredPosition.x, -_contextYOffset);
+
+                    }
+                    else
+                    {
                         RectTransform.SetAnchor(AnchorPresets.TopRight);
                         RectTransform.SetPivot(PivotPresets.BottomRight);
                         
                         RectTransform.anchoredPosition = new Vector2(RectTransform.anchoredPosition.x, _contextYOffset);
-                    }
-                    else
-                    {
-                        RectTransform.SetAnchor(AnchorPresets.BottomRight);
-                        RectTransform.SetPivot(PivotPresets.TopRight);
-                        
-                        RectTransform.anchoredPosition = new Vector2(RectTransform.anchoredPosition.x, -_contextYOffset);
                     }
                 }
                 else
