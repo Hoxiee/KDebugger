@@ -40,7 +40,12 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
             _canvasGroup = GetComponent<CanvasGroup>();
 
             gameObject.SetActive(false);
-            
+
+            if (_staticSize)
+            {
+                RectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _staticSizeWidth);
+            }
+
             if (_button) _button.onClick.AddListener(ToggleVisibility);
         }
         
@@ -123,12 +128,12 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
                 _canvasGroup.alpha = 0;
                 _canvasGroup.TweenCanvasGroupAlpha(1f, KDebug.Settings.UI.AnimationDuration).SetOnComplete(() =>
                 {
-                    KDebug.Settings.Shortcuts.CanCloseOnEscape = false;
+                    KDebug.Settings.Shortcuts.DisableCanCloseOnEscape();
                 }).SetUseUnscaledTime(true);
             }
             else
             {
-                KDebug.Settings.Shortcuts.CanCloseOnEscape = false;
+                KDebug.Settings.Shortcuts.DisableCanCloseOnEscape();
             }
         }
         
@@ -141,7 +146,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
                 return;
             }
             
-            KDebug.Settings.Shortcuts.CanCloseOnEscape = true;
+            KDebug.Settings.Shortcuts.EnableCanCloseOnEscape();
             
             if (!ignoreAnimation && KDebug.Settings.UI.EnableAnimations)
             {
@@ -172,7 +177,8 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
         
         private void ReadjustPositionAndSize()
         {
-            ResetPositionAndSize();
+            ResetPosition();
+            ResetSize();
             
             AdjustPositionAndSize();
         }
@@ -191,22 +197,51 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
         
         private void AdjustPosition(IList<Vector3> contextCorners, IList<Vector3> viewportCorners)
         {
+            if (_staticSize)
+            {
+                if (contextCorners[3].x > viewportCorners[3].x)
+                {
+                    if (contextCorners[3].y > viewportCorners[3].y)
+                    {
+                        RectTransform.SetAnchor(AnchorPresets.TopRight);
+                        RectTransform.SetPivot(PivotPresets.BottomRight);
+                        
+                        RectTransform.anchoredPosition = new Vector2(RectTransform.anchoredPosition.x, _contextYOffset);
+                    }
+                    else
+                    {
+                        RectTransform.SetAnchor(AnchorPresets.BottomRight);
+                        RectTransform.SetPivot(PivotPresets.TopRight);
+                        
+                        RectTransform.anchoredPosition = new Vector2(RectTransform.anchoredPosition.x, -_contextYOffset);
+                    }
+                }
+                else
+                {
+                    if (contextCorners[3].y > viewportCorners[3].y)
+                    {
+                        ResetPosition();
+                    }
+                    else
+                    {
+                        RectTransform.SetAnchor(AnchorPresets.TopLeft);
+                        RectTransform.SetPivot(PivotPresets.BottomLeft);
+                        
+                        RectTransform.anchoredPosition = new Vector2(RectTransform.anchoredPosition.x, _contextYOffset);
+                    }
+                }
+
+                return;
+            }
+
             if (contextCorners[0].y > viewportCorners[0].y)
             {
                 ResetPosition();
             }
             else
             {
-                if (_staticSize)
-                {
-                    RectTransform.SetAnchor(AnchorPresets.TopRight);
-                    RectTransform.SetPivot(PivotPresets.BottomRight);
-                }
-                else
-                {
-                    RectTransform.SetAnchor(AnchorPresets.HorStretchTop);
-                    RectTransform.SetPivot(PivotPresets.BottomCenter);
-                }
+                RectTransform.SetAnchor(AnchorPresets.HorStretchTop);
+                RectTransform.SetPivot(PivotPresets.BottomCenter);
 
                 RectTransform.anchoredPosition = new Vector2(RectTransform.anchoredPosition.x, _contextYOffset);
             }
@@ -220,7 +255,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
             {
                 RectTransform.SetLeft(_contextStretchOffset);
                 RectTransform.SetRight(0);
-
+                
                 if ((contextCorners[0].x + _contextStretchOffset) < viewportCorners[0].x)
                 {
                     RectTransform.SetLeft(0);
@@ -231,12 +266,6 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
             {
                 ResetSize();
             }
-        }
-        
-        private void ResetPositionAndSize()
-        {
-            ResetPosition();
-            ResetSize();
         }
         
         private void ResetPosition()
@@ -257,15 +286,10 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
         
         private void ResetSize()
         {
-            if (_staticSize)
-            {
-                RectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _staticSizeWidth);
-            }
-            else
-            {
-                RectTransform.SetLeft(0);
-                RectTransform.SetRight(_contextStretchOffset);
-            }
+            if (_staticSize) return;
+            
+            RectTransform.SetLeft(0);
+            RectTransform.SetRight(_contextStretchOffset);
         }
     }
 }
