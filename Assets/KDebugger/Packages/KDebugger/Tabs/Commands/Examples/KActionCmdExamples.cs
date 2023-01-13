@@ -86,7 +86,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.Examples
             else
             {
                 Debug.LogWarning($"[KDebugger][Example][Commands] Method accepts parameters: " +
-                                 $"[text={text}, separator={separator}, repeatCount={repeatCount}]");
+                                 $"[text=\"{text}\", separator=\"{separator}\", repeatCount={repeatCount}]");
             }
         }
 
