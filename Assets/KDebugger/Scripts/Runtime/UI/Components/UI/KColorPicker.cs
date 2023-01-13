@@ -197,16 +197,33 @@ namespace KDebugger.UI.Components.UI
 
         public void SetIndicator()
         {
-            var mousePosition =
+            var pointerPosition = Vector2.zero;
+
 #if ENABLE_INPUT_SYSTEM
-                UnityEngine.InputSystem.Mouse.current.position.ReadValue();
+            if (UnityEngine.InputSystem.Touchscreen.current != null)
+            {
+                pointerPosition = UnityEngine.InputSystem.Touchscreen.current.position.ReadValue();
+            }
+            
+            if (UnityEngine.InputSystem.Mouse.current != null)
+            {
+                pointerPosition = UnityEngine.InputSystem.Mouse.current.position.ReadValue();
+            }
 #elif ENABLE_LEGACY_INPUT_MANAGER
-                Input.mousePosition;
+            if (Input.touchCount > 0)
+            {
+                pointerPosition = Input.GetTouch(0).position;
+            }
+
+            if (Input.mousePresent)
+            {
+                pointerPosition = Input.mousePosition;
+            }
 #endif
 
             var rect = (RectTransform) _positionIndicator.parent;
             
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, mousePosition, _canvasCamera, out var localPoint);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, pointerPosition, _canvasCamera, out var localPoint);
             localPoint = Rect.PointToNormalized(rect.rect, localPoint);
 
             if (_positionIndicator.anchorMin == localPoint) return;
