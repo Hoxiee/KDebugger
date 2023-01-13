@@ -533,7 +533,7 @@ GameObject:
   - component: {fileID: 1244805090726466945}
   - component: {fileID: 1244805090726466947}
   m_Layer: 0
-  m_Name: LegacyCmd_Color
+  m_Name: Cmd_Color
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

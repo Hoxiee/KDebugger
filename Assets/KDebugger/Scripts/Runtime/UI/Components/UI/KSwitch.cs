@@ -2,6 +2,7 @@
 using ElRaccoone.Tweens;
 using ElRaccoone.Tweens.Core;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 namespace KDebugger.UI.Components.UI
@@ -26,6 +27,9 @@ namespace KDebugger.UI.Components.UI
         [Header("Config - On")]
         [SerializeField] private Color _onBackgroundColor;
         [SerializeField] private Color _onKnobColor;
+
+        [Space]
+        [SerializeField] private UnityEvent<bool> _onValueChanged;
 
         private Slider _slider;
         private Slider Slider => _slider
@@ -101,6 +105,7 @@ namespace KDebugger.UI.Components.UI
 
             if (!silent)
             {
+                _onValueChanged?.Invoke(isOn);
                 OnValueChanged?.Invoke(isOn);
             }
         }
@@ -113,7 +118,9 @@ namespace KDebugger.UI.Components.UI
             if (_isOn == _editorPrevValue) return;
             
             SetValue(_isOn, true, true);
-
+            
+            _onValueChanged?.Invoke(_isOn);
+            
             _editorPrevValue = _isOn;
         }
 #endif

@@ -14,7 +14,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
         [SerializeField] private KParameterBase _parameterZ;
         [SerializeField] private KParameterBase _parameterW;
 
-        [Header("Parameters")]
+        [Header("Components")]
         [SerializeField] private KSwitch _switch;
 
         private Quaternion _prevValue;
@@ -44,7 +44,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
             _parameterZ.ValueChanged += UpdateValue;
             _parameterW.ValueChanged += UpdateValue;
 
-            _switch.OnValueChanged += v => UpdateVisualizationType(true);
+            _switch.OnValueChanged += _ => UpdateVisualizationType(true);
             
             _prevValue = value;
         }

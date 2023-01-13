@@ -30,7 +30,7 @@ namespace KDebugger.Extra
 
         private void Update()
         {
-            _elapsedTime += Time.deltaTime;
+            _elapsedTime += Time.unscaledDeltaTime;
             _frameCount++;
 
             if (_elapsedTime >= _pollingTime)

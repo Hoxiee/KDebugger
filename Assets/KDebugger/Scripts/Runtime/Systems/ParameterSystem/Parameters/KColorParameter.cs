@@ -33,8 +33,7 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
 
             _openColorSelector.onClick.AddListener(() =>
             {
-                ColorPicker.Create((Color) GetValue(), "Select color", null, 
-                    clr => _colorSelector.color = clr, true);
+                // TODO: Make logic
             });
         }
 

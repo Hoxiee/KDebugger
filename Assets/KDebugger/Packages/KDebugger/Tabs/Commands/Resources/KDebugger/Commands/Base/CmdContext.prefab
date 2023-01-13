@@ -157,6 +157,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _button: {fileID: 0}
+  _autoBlocker: 1
+  _staticSize: 0
+  _staticSizeWidth: 0
   _contextYOffset: 2
   _contextStretchOffset: -96
 --- !u!114 &8496217162186588325

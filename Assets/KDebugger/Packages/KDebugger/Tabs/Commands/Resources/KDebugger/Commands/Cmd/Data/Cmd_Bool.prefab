@@ -198,6 +198,8 @@ PrefabInstance:
       objectReference: {fileID: 8902593847371043218}
     m_RemovedComponents:
     - {fileID: 2035631201027380906, guid: bf57e0813b6fa874f86319e4814c395b, type: 3}
+    - {fileID: 8971805500799091875, guid: bf57e0813b6fa874f86319e4814c395b, type: 3}
+    - {fileID: 1188362815825540160, guid: bf57e0813b6fa874f86319e4814c395b, type: 3}
     m_AddedGameObjects: []
   m_SourcePrefab: {fileID: 100100000, guid: bf57e0813b6fa874f86319e4814c395b, type: 3}
 --- !u!224 &1046287324535187775 stripped

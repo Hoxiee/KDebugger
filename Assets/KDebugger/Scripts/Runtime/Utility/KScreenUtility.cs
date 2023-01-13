@@ -5,11 +5,16 @@ namespace KDebugger.Utility
 {
     public static class KScreenUtility
     {
+        public static float PollingTime = 2;
+        
+        public static event Action<Resolution> ResolutionChanged;
         public static event Action<Orientation> OrientationChanged;
         
         public static bool IsPortrait => Screen.height > Screen.width;
         public static bool IsLandscape => Screen.width > Screen.height;
-        
+
+        private static float _elapsedTime;
+        private static Resolution _lastResolution;
         private static Orientation _lastOrientation;
         
         static KScreenUtility()
@@ -19,13 +24,33 @@ namespace KDebugger.Utility
         
         private static void Update()
         {
-            var orientation = IsPortrait ? Orientation.Portrait : Orientation.Landscape;
-            
-            if (orientation == _lastOrientation) return;
+            _elapsedTime += Time.unscaledDeltaTime;
 
-            _lastOrientation = orientation;
+            if (!(_elapsedTime >= PollingTime)) return;
+
+            _elapsedTime -= PollingTime;
             
-            OrientationChanged?.Invoke(orientation);
+            // Orientation
+            {
+                var orientation = IsPortrait ? Orientation.Portrait : Orientation.Landscape;
+                
+                if (orientation == _lastOrientation) return;
+                
+                _lastOrientation = orientation;
+                
+                OrientationChanged?.Invoke(orientation);
+            }
+
+            // Resolution
+            {
+                var resolution = Screen.currentResolution;
+                
+                if (resolution.ToString() == _lastResolution.ToString()) return;
+                
+                _lastResolution = resolution;
+                
+                ResolutionChanged?.Invoke(resolution);
+            }
         }
         
         public enum Orientation

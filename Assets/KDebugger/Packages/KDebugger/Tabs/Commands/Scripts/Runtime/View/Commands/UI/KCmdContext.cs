@@ -16,14 +16,20 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
     public sealed class KCmdContext : KMonoBehaviour
     {
         [SerializeField] private Button _button;
+
+        [Header("Config")]
+        [SerializeField] private bool _autoBlocker = true;
         
         [Header("Offset config")]
         [SerializeField] private bool _staticSize;
         [SerializeField] private float _staticSizeWidth;
+        [Space]
         [SerializeField] private float _contextYOffset = 2;
         [SerializeField] private float _contextStretchOffset = -96;
         
         public readonly Stack<KParameterBase> Parameters = new Stack<KParameterBase>();
+
+        public event Action OnShow, OnHide;
         
         private GameObject _blocker;
         private CanvasGroup _canvasGroup;
@@ -58,22 +64,27 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
         
         private void OnEnable()
         {
-            _blocker = KRectTransformUtility.CreateBlocker(KDebug.DebugPanel.Canvas, RectTransform, () => Hide());
+            if (_autoBlocker) GetOrCreateBlocker();
             
             if (_button) _button.interactable = false;
             
-            KScreenUtility.OrientationChanged += ReadjustPositionAndSize;
+            KScreenUtility.ResolutionChanged += ReadjustPositionAndSize;
         }
         
         private void OnDisable()
         {
             Hide(true);
             
-            KRectTransformUtility.DestroyBlocker(_blocker);
+            if (_autoBlocker) KRectTransformUtility.DestroyBlocker(_blocker);
+
+            if (_button)
+            {
+                _button.interactable = true;
+                
+                // EventSystem.current.SetSelectedGameObject(_button.gameObject);
+            }
             
-            if (_button) _button.interactable = true;
-            
-            KScreenUtility.OrientationChanged -= ReadjustPositionAndSize;
+            KScreenUtility.ResolutionChanged -= ReadjustPositionAndSize;
         }
         
         private void Update()
@@ -123,18 +134,15 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
             
             gameObject.SetActive(true);
             
+            KDebug.Settings.Shortcuts.DisableCanCloseOnEscape();
+            
             if (!ignoreAnimation && KDebug.Settings.UI.EnableAnimations)
             {
                 _canvasGroup.alpha = 0;
-                _canvasGroup.TweenCanvasGroupAlpha(1f, KDebug.Settings.UI.AnimationDuration).SetOnComplete(() =>
-                {
-                    KDebug.Settings.Shortcuts.DisableCanCloseOnEscape();
-                }).SetUseUnscaledTime(true);
+                _canvasGroup.TweenCanvasGroupAlpha(1f, KDebug.Settings.UI.AnimationDuration).SetUseUnscaledTime(true);
             }
-            else
-            {
-                KDebug.Settings.Shortcuts.DisableCanCloseOnEscape();
-            }
+            
+            OnShow?.Invoke();
         }
         
         public void Hide(bool ignoreAnimation = false)
@@ -153,11 +161,15 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
                 _canvasGroup.TweenCanvasGroupAlpha(0f, KDebug.Settings.UI.AnimationDuration).SetOnComplete(() =>
                 {
                     gameObject.SetActive(false);
+                    
+                    OnHide?.Invoke();
                 }).SetUseUnscaledTime(true);
             }
             else
             {
                 gameObject.SetActive(false);
+                
+                OnHide?.Invoke();
             }
         }
         
@@ -172,8 +184,23 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
                 Show();
             }
         }
+
+        public GameObject GetOrCreateBlocker()
+        {
+            if (!_blocker)
+            {
+                _blocker = KRectTransformUtility.CreateBlocker(KDebug.DebugPanel.Canvas, RectTransform, () => Hide());
+            }
+            
+            return _blocker;
+        }
+
+        public void DestroyBlocker()
+        {
+            KRectTransformUtility.DestroyBlocker(_blocker);
+        }
         
-        private void ReadjustPositionAndSize(KScreenUtility.Orientation obj) => ReadjustPositionAndSize();
+        private void ReadjustPositionAndSize(Resolution obj) => ReadjustPositionAndSize();
         
         private void ReadjustPositionAndSize()
         {
@@ -207,7 +234,6 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
                         RectTransform.SetPivot(PivotPresets.TopRight);
 
                         RectTransform.anchoredPosition = new Vector2(RectTransform.anchoredPosition.x, -_contextYOffset);
-
                     }
                     else
                     {
