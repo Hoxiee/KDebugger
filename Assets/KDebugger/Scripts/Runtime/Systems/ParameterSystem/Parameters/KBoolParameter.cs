@@ -1,14 +1,14 @@
 ﻿using System;
 using KDebugger.Systems.ParameterSystem.Parameters.Base;
+using KDebugger.UI.Components.UI;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace KDebugger.Systems.ParameterSystem.Parameters
 {
     public sealed class KBoolParameter : KParameterBase
     {
         [Header("Components")]
-        [SerializeField] private Toggle _toggle;
+        [SerializeField] private KSwitch _switch;
 
         /// <summary>
         /// Setup parameter with default value
@@ -26,16 +26,16 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
             
             if (defaultValue is bool value)
             {
-                _toggle.isOn = value;
+                _switch.SetValue(value, true,true);
             }
             else
             {
-                _toggle.isOn = false;
+                _switch.SetValue(false, true,true);
             }
             
             SetValue(defaultValue, true);
 
-            _toggle.onValueChanged.AddListener(val => SetValue(val));
+            _switch.OnValueChanged += val => SetValue(val);
         }
 
         /// <summary>
@@ -54,7 +54,7 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         /// <returns>Object with the <b>bool</b> type</returns>
         public override object GetValue()
         {
-            return _toggle.isOn;
+            return _switch.IsOn;
         }
 
         /// <summary>
@@ -66,7 +66,7 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         {
             if (newValue is bool value)
             {
-                _toggle.isOn = value;
+                _switch.IsOn = value;
                 
                 if (!silent) OnValueChanged();
             }
