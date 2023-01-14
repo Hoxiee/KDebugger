@@ -759,7 +759,7 @@ MonoBehaviour:
   _parameterY: {fileID: 30370578337476268}
   _parameterZ: {fileID: 1957319408728910991}
   _parameterW: {fileID: 1910503786490114910}
-  _switch: {fileID: 2363780221083227160}
+  _eulerSwitch: {fileID: 2363780221083227160}
 --- !u!114 &34872653489301524 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9190022249825748773, guid: f778d821f1722364fa23e7b2d5a8804b,

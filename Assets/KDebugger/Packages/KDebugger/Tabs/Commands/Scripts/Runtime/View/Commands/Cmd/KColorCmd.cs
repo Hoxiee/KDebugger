@@ -12,14 +12,14 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
         [SerializeField] private Image _colorPreview;
 
         [Header("Components")]
-        [SerializeField] private KSwitch _switch;
+        [SerializeField] private KSwitch _realTimeUpdateSwitch;
         [SerializeField] private KColorPicker _colorPicker;
         [SerializeField] private RectTransform _buttonContainer;
         
         private Button _blockerButton;
         private Color _prevColor;
         
-        private bool IsRealTimeUpdate => _switch.IsOn;
+        private bool IsRealTimeUpdate => _realTimeUpdateSwitch.IsOn;
         
         public override bool CanBind(Type type)
         {
@@ -30,14 +30,14 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
         {
             var value = (Color) Property.GetValue();
 
-            _switch.SetValue(false, true, true);
+            _realTimeUpdateSwitch.SetValue(false, true, true);
             
             UpdateUpdateType();
 
             _colorPreview.color = value;
             _prevColor = value;
             
-            _switch.OnValueChanged += _ => UpdateUpdateType();
+            _realTimeUpdateSwitch.OnValueChanged += _ => UpdateUpdateType();
             
             _colorPicker.AddCancelCallback(() =>
             {

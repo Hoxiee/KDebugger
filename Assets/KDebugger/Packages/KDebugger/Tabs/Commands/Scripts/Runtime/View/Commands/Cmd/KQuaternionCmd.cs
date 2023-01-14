@@ -15,11 +15,11 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
         [SerializeField] private KParameterBase _parameterW;
 
         [Header("Components")]
-        [SerializeField] private KSwitch _switch;
+        [SerializeField] private KSwitch _eulerSwitch;
 
         private Quaternion _prevValue;
 
-        private bool IsEuler => _switch.IsOn;
+        private bool IsEuler => _eulerSwitch.IsOn;
 
         public override bool CanBind(Type type)
         {
@@ -36,7 +36,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
             Context.AddParameter(ref _parameterZ, value.z, parameterType, "Z");
             Context.AddParameter(ref _parameterW, value.w, parameterType, "W");
             
-            _switch.SetValue(true, true, true);
+            _eulerSwitch.SetValue(true, true, true);
             UpdateVisualizationType();
             
             _parameterX.ValueChanged += UpdateValue;
@@ -44,7 +44,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
             _parameterZ.ValueChanged += UpdateValue;
             _parameterW.ValueChanged += UpdateValue;
 
-            _switch.OnValueChanged += _ => UpdateVisualizationType(true);
+            _eulerSwitch.OnValueChanged += _ => UpdateVisualizationType(true);
             
             _prevValue = value;
         }
