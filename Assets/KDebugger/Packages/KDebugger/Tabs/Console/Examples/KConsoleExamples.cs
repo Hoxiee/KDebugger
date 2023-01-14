@@ -1,6 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
-using KDebugger.Packages.KDebugger.Tabs.Commands;
 using KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands;
 using Debug = UnityEngine.Debug;
 using Random = UnityEngine.Random;
@@ -74,22 +74,30 @@ namespace KDebugger.Packages.KDebugger.Tabs.Console.Examples
         {
             var stopwatch = new Stopwatch();
 
+            var modeList = new List<LogType>(3);
+            
+            if (warning) modeList.Add(LogType.Warning);
+            if (error) modeList.Add(LogType.Error);
+            if (log || modeList.Count == 0) modeList.Add(LogType.Log);
+
+            var modeArray = modeList.ToArray();
+
             stopwatch.Start();
             for (var i = 0; i < testQuantity; i++)
             {
                 var sample = Sample[Random.Range(0, Sample.Length)];
 
-                var mode = Random.Range(0, 3);
+                var mode = modeArray[new System.Random().Next(0, modeArray.Length)];
 
                 switch (mode)
                 {
-                    case 0:
+                    case LogType.Log:
                         Debug.Log(sample);
                         break;
-                    case 1:
+                    case LogType.Warning:
                         Debug.LogWarning(sample);
                         break;
-                    case 2:
+                    case LogType.Error:
                         Debug.LogError(sample);
                         break;
                 }
@@ -141,6 +149,13 @@ namespace KDebugger.Packages.KDebugger.Tabs.Console.Examples
         private void Cmd_ThrowException()
         {
             throw new Exception("[KDebugger][Example][Console] Example exception");
+        }
+        
+        private enum LogType
+        {
+            Log,
+            Warning,
+            Error,
         }
     }
 }
