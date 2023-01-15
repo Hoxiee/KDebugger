@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6296231691541604172}
   - component: {fileID: 6296231691541604173}
   - component: {fileID: 657609919567962921}
+  - component: {fileID: 140433024157888737}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -151,6 +152,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_HorizontalFit: 0
   m_VerticalFit: 2
+--- !u!114 &140433024157888737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6296231691541604175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69d3ca69a78a47eb8841bd80c3b13489, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _copyMode: 1
+  _copyTarget: 1
+  _target: {fileID: 6296231691664251838}
+  _width: 0
+  _height: 1
 --- !u!1 &6296231691664251839
 GameObject:
   m_ObjectHideFlags: 0
@@ -164,7 +182,6 @@ GameObject:
   - component: {fileID: 6358498109319224921}
   - component: {fileID: 5104174139666586165}
   - component: {fileID: 9199183435274816551}
-  - component: {fileID: 4405917144143206278}
   m_Layer: 0
   m_Name: LabelBlock
   m_TagString: Untagged
@@ -258,24 +275,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_IgnoreLayout: 0
   m_MinWidth: -1
-  m_MinHeight: 65.61
+  m_MinHeight: 132.81
   m_PreferredWidth: 99999
-  m_PreferredHeight: 65.61
+  m_PreferredHeight: 132.81
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 0
---- !u!114 &4405917144143206278
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6296231691664251839}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bcd7940ddb1544ee888d7f1530df0d0b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _target: {fileID: 6296231691541604174}
-  _width: 0
-  _height: 1

@@ -110,9 +110,21 @@ namespace KDebugger.UI.Windows
             }
         }
 
+        public void Toggle(bool enable)
+        {
+            if (enable)
+            {
+                Show();
+            }
+            else
+            {
+                Hide();
+            }
+        }
+
         public void Toggle()
         {
-            
+            Toggle(!_container.gameObject.activeSelf);
         }
     }
 }

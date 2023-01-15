@@ -28,7 +28,7 @@ namespace KDebugger.UI.Components.UI
 
                 if (!value)
                 {
-                    UseProfile(_defaultProfileId);
+                    UseDefaultProfile();
                 }
                 else
                 {
@@ -62,6 +62,21 @@ namespace KDebugger.UI.Components.UI
         {
             Refresh();
         }
+        
+        public void UseProfile(int profileId)
+        {
+            if (profileId >= _profiles.Length) return;
+            if (profileId == _currentProfileId) return;
+
+            UpdateProfile(profileId);
+
+            _currentProfileId = profileId;
+        }
+
+        public void UseDefaultProfile()
+        {
+            UpdateProfile(_defaultProfileId);
+        }
 
         private void Refresh(KScreenUtility.Orientation orientation)
         {
@@ -82,18 +97,10 @@ namespace KDebugger.UI.Components.UI
             }
         }
 
-        public void UseProfile(int profileId)
-        {
-            if (profileId >= _profiles.Length) return;
-            if (profileId == _currentProfileId) return;
-
-            UpdateProfile(profileId);
-
-            _currentProfileId = profileId;
-        }
-
         private void UpdateProfile(int id)
         {
+            if (id >= _profiles.Length) return;
+            
             foreach (var entry in _profiles[id].Entries)
             {
                 foreach (var target in entry.Targets)
@@ -111,14 +118,16 @@ namespace KDebugger.UI.Components.UI
 #if UNITY_EDITOR
         private void Update()
         {
-            if (_profiles.Length == 0) return;
-            if (_currentProfileId >= _profiles.Length) return;
-
             UpdateProfile(_currentProfileId);
         }
 
         private void OnValidate()
         {
+            if (_currentProfileId >= _profiles.Length)
+            {
+                _currentProfileId = _profiles.Length - 1;
+            }
+            
             Update();
         }
 #endif
@@ -126,8 +135,10 @@ namespace KDebugger.UI.Components.UI
         [Serializable]
         public sealed class RectTransformProfile
         {
+            [SerializeField] private string _name;
             [SerializeField] private ProfileEntry[] _entries = Array.Empty<ProfileEntry>();
 
+            public string Name => _name;
             public ProfileEntry[] Entries => _entries;
 
             [Serializable]

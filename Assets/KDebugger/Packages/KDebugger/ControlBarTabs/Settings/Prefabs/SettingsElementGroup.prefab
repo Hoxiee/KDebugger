@@ -247,6 +247,14 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 2833759487227260690}
   m_PrefabAsset: {fileID: 0}
+--- !u!222 &4977772921144296203
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6875138042505971089}
+  m_CullTransparentMesh: 1
 --- !u!114 &3708194995920934432
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,8 +268,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Padding:
-    m_Left: 16
-    m_Right: 16
+    m_Left: 0
+    m_Right: 0
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 0
@@ -273,14 +281,6 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!222 &4977772921144296203
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6875138042505971089}
-  m_CullTransparentMesh: 1
 --- !u!114 &6239325230188964243
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -310,4 +310,4 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 2

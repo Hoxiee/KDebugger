@@ -108,7 +108,6 @@ GameObject:
   - component: {fileID: 2146586311955211046}
   - component: {fileID: 7584745534071215590}
   - component: {fileID: 5490978127202111507}
-  - component: {fileID: 2491904075166370342}
   - component: {fileID: 1646856063042798696}
   m_Layer: 0
   m_Name: Placeholder
@@ -235,21 +234,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &2491904075166370342
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2529049516182222435}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a34acca825b4011a833976050613592, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _target: {fileID: 5833552632005884251}
-  _width: 1
-  _height: 0
 --- !u!114 &1646856063042798696
 MonoBehaviour:
   m_ObjectHideFlags: 0

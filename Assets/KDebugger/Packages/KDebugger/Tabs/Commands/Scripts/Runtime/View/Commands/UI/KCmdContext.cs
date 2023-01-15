@@ -99,8 +99,11 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
         {
             var parameter = Instantiate(ParameterHolder.GetSuitableParameter(type), transform);
             var parameterTransform = (RectTransform)parameter.transform;
+            var profileChanger = parameterTransform.GetComponent<KRectTransformProfileChanger>();
 
-            parameterTransform.GetComponent<KRectTransformProfileChanger>().enabled = false;
+            profileChanger.UseDefaultProfile();
+            profileChanger.UseScreenOrientation = false;
+            profileChanger.enabled = false;
             parameterTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 36);
 
             parameter.name = parameterName;

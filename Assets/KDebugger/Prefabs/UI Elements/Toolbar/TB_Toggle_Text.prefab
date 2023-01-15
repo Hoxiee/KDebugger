@@ -88,7 +88,6 @@ GameObject:
   - component: {fileID: 4738414725619690004}
   - component: {fileID: 4478034047963797631}
   - component: {fileID: 7464908210491805880}
-  - component: {fileID: 2857449243091835255}
   - component: {fileID: 3258217751502229194}
   m_Layer: 0
   m_Name: Text
@@ -229,21 +228,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_HorizontalFit: 2
   m_VerticalFit: 0
---- !u!114 &2857449243091835255
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4141156906020996501}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a34acca825b4011a833976050613592, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _target: {fileID: 447329926127522283}
-  _width: 1
-  _height: 0
 --- !u!114 &3258217751502229194
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -317,9 +301,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IgnoreLayout: 0
-  m_MinWidth: 341.4
+  m_MinWidth: 127.01
   m_MinHeight: -1
-  m_PreferredWidth: 341.4
+  m_PreferredWidth: 127.01
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1

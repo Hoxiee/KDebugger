@@ -5,7 +5,7 @@ namespace KDebugger.Utility
 {
     public static class KScreenUtility
     {
-        public static float PollingTime = 2;
+        public static float PollingTime = 0.2f;
         
         public static event Action<Resolution> ResolutionChanged;
         public static event Action<Orientation> OrientationChanged;
