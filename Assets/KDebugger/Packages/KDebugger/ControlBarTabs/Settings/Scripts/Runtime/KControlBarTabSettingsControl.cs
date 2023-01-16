@@ -11,7 +11,7 @@ namespace KDebugger.Packages.KDebugger.ControlBarTabs.Settings.Scripts.Runtime
 
         public KParameterBase AddParameter()
         {
-            return null;
+            return null; 
         }
     }
 
