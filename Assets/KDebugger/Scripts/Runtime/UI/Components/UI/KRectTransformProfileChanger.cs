@@ -118,7 +118,14 @@ namespace KDebugger.UI.Components.UI
 #if UNITY_EDITOR
         private void Update()
         {
-            UpdateProfile(_currentProfileId);
+            if (UseScreenOrientation)
+            {
+                Refresh();
+            }
+            else
+            {
+                UpdateProfile(_currentProfileId);
+            }
         }
 
         private void OnValidate()
