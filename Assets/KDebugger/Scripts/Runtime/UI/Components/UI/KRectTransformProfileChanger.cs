@@ -106,11 +106,26 @@ namespace KDebugger.UI.Components.UI
                 foreach (var target in entry.Targets)
                 {
                     if (!target) continue;
-                    
-                    if (entry.AnchorMin != NegativeVector2) target.anchorMin = entry.AnchorMin;
-                    if (entry.AnchorMax != NegativeVector2) target.anchorMax = entry.AnchorMax;
-                    if (entry.AnchoredPosition != NegativeVector2) target.anchoredPosition = entry.AnchoredPosition;
-                    if (entry.SizeDelta != NegativeVector2) target.sizeDelta = entry.SizeDelta;
+
+                    if (entry.AnchorMin != NegativeVector2)
+                    {
+                        target.anchorMin = entry.AnchorMin;
+                    }
+
+                    if (entry.AnchorMax != NegativeVector2)
+                    {
+                        target.anchorMax = entry.AnchorMax;
+                    }
+
+                    if (entry.AnchoredPosition != NegativeVector2)
+                    {
+                        target.anchoredPosition = entry.AnchoredPosition;
+                    }
+
+                    if (entry.SizeDelta != NegativeVector2)
+                    {
+                        target.sizeDelta = entry.SizeDelta;
+                    }
                 }
             }
         }
