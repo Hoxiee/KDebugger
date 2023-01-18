@@ -1,17 +1,23 @@
-﻿using KDebugger.Systems.ParameterSystem.Parameters.Base;
+﻿using System;
+using KDebugger.Packages.KDebugger.ControlBarTabs.Settings.Scripts.Runtime.View.Settings;
+using KDebugger.Systems.ParameterSystem.Parameters.Base;
 using KDebugger.Systems.TabSystem;
+using UnityEngine;
 
 namespace KDebugger.Packages.KDebugger.ControlBarTabs.Settings.Scripts.Runtime
 {
     public sealed class KControlBarTabSettingsControl : KTabControl
     {
+        [Header("Views")]
+        [SerializeField] private KSettingsViewer _settingsViewer;
+        
         public const string TabId = KDebugConst.ControlBarTabPrefix + "settings";
 
         public override string Id => TabId;
 
-        public KParameterBase AddParameter()
+        public KParameterBase AddParameter<T>(string name, string group)
         {
-            return null; 
+            return _settingsViewer.AddParameter<T>(name, group);
         }
     }
 

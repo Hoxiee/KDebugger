@@ -1460,7 +1460,7 @@ MonoBehaviour:
   _useScreenOrientation: 1
   _invert: 0
   _defaultProfileId: 0
-  _currentProfileId: 1
+  _currentProfileId: 0
   _profiles:
   - _name: 
     _entries:
@@ -2477,7 +2477,7 @@ PrefabInstance:
     - target: {fileID: 6209548624092967637, guid: 1c0f2120b3fc2f843837832253c9697a,
         type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 6209548624092967637, guid: 1c0f2120b3fc2f843837832253c9697a,
         type: 3}
