@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.Plugins.Kato.PlayerPrefsAccessor;
+using Kato.PlayerPrefs.Accessor;
 using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.AddPrefPopupWindow;
 using TMPro;
 using UnityEngine;
@@ -29,7 +29,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView
         [SerializeField] private Button _refreshButton;
         [SerializeField] private Button _addButton;
 
-        private List<PlayerPrefsEntry> _visibleEntries;
+        private List<PPrefsEntry> _visibleEntries;
 
         private void Awake()
         {
@@ -84,7 +84,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView
             _content.gameObject.SetActive(_visibleEntries.Count != 0);
             _emptyMessage.gameObject.SetActive(_visibleEntries.Count == 0);
 
-            _virtualLayout.SetSource(new SimpleSource<PlayerPrefsEntry, KPlayerPrefsItem>(_visibleEntries));
+            _virtualLayout.SetSource(new SimpleSource<PPrefsEntry, KPlayerPrefsItem>(_visibleEntries));
 
             AdjustScrollRect(1);
         }
@@ -105,7 +105,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView
             _addPopupWindow.Open();
         }
 
-        internal void SetValueToEntry(PlayerPrefsEntry entry)
+        internal void SetValueToEntry(PPrefsEntry entry)
         {
             switch (entry.Type)
             {

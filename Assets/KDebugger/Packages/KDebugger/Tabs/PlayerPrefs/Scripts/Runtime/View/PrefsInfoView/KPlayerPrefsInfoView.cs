@@ -1,4 +1,4 @@
-﻿using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView;
+﻿using Kato.PlayerPrefs.Accessor;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -19,7 +19,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsInfoView
         [SerializeField] private Button _save;
         [SerializeField] private Button _close;
 
-        private PlayerPrefsEntry _entry;
+        private PPrefsEntry _entry;
 
         private void Start()
         {
@@ -32,7 +32,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsInfoView
             _close.onClick.AddListener(Close);
         }
 
-        public void Setup(PlayerPrefsEntry entry)
+        public void Setup(PPrefsEntry entry)
         {
             _entry = entry;
 
@@ -65,7 +65,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsInfoView
 
         private void Save()
         {
-            var newEntry = new PlayerPrefsEntry(_entry.Type, _entry.Key, _valueInput.text);
+            var newEntry = new PPrefsEntry(_entry.Type, _entry.Key, _valueInput.text);
             
             KDebug.Tabs.GetPlayerPrefs().PlayerPrefsView.SetValueToEntry(newEntry);
             

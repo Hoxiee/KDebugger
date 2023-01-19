@@ -10,14 +10,14 @@ using UnityEngine;
 using System;
 #endif
 
-namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.Plugins.Kato.PlayerPrefsAccessor.PlatformSpecific
+namespace Kato.PlayerPrefs.Accessor.PlatformSpecific
 {
     public sealed class AndroidAccessor : PPrefsAccessorBase
     {
-        public override List<PlayerPrefsEntry> Retrieve()
+        public override List<PPrefsEntry> Retrieve()
         {
 #if UNITY_ANDROID
-            var playerPrefsEntries = new List<PlayerPrefsEntry>();
+            var playerPrefsEntries = new List<PPrefsEntry>();
 
             var path = $"/data/data/{Application.identifier}/shared_prefs/{Application.identifier}.v2.playerprefs.xml";
 
@@ -52,17 +52,17 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.Plugins.Kato.PlayerPrefs
                     case "string":
                         var stringValue = UnityEngine.PlayerPrefs.GetString(key);
                         
-                        playerPrefsEntries.Add(new PlayerPrefsEntry(PlayerPrefsType.String, key, stringValue));
+                        playerPrefsEntries.Add(new PPrefsEntry(PlayerPrefsType.String, key, stringValue));
                         break;
                     case "float":
                         var floatValue = UnityEngine.PlayerPrefs.GetFloat(key).ToString();
                         
-                        playerPrefsEntries.Add(new PlayerPrefsEntry(PlayerPrefsType.Float, key, floatValue));
+                        playerPrefsEntries.Add(new PPrefsEntry(PlayerPrefsType.Float, key, floatValue));
                         break;
                     case "int":
                         var intValue = UnityEngine.PlayerPrefs.GetInt(key).ToString();
                         
-                        playerPrefsEntries.Add(new PlayerPrefsEntry(PlayerPrefsType.Int, key, intValue));
+                        playerPrefsEntries.Add(new PPrefsEntry(PlayerPrefsType.Int, key, intValue));
                         break;
                 }
             }

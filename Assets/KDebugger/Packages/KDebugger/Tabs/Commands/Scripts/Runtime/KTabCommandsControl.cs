@@ -1,5 +1,4 @@
 ﻿using System;
-using KDebugger;
 using KDebugger.Packages.KDebugger.Tabs.Commands;
 using KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands;
 using KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd.Base;

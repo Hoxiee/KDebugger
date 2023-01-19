@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.Plugins.Kato.PlayerPrefsAccessor.PlatformSpecific;
+using Kato.PlayerPrefs.Accessor.PlatformSpecific;
 using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView;
 
-namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.Plugins.Kato.PlayerPrefsAccessor
+namespace Kato.PlayerPrefs.Accessor
 {
     public static class PPrefsAccessor
     {
@@ -22,12 +22,6 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.Plugins.Kato.PlayerPrefs
                 new OSXAccessor();
 #elif UNITY_EDITOR_LINUX || (UNITY_STANDALONE_LINUX && (!UNITY_EDITOR_WIN && !UNITY_EDITOR_OSX))
                 new LinuxAccessor();
-// #elif UNITY_STANDALONE_WIN
-//                 new WindowsAccessor();
-// #elif UNITY_STANDALONE_OSX
-//                 new OSXAccessor();
-// #elif UNITY_STANDALONE_LINUX
-//                 new LinuxAccessor();
 #elif UNITY_WSA
                 new WsaAccessor();
 #elif UNITY_ANDROID
@@ -39,7 +33,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.Plugins.Kato.PlayerPrefs
 #endif
         }
 
-        public static List<PlayerPrefsEntry> RetrieveUsingCurrentPlatformAccessor()
+        public static List<PPrefsEntry> RetrieveUsingCurrentPlatformAccessor()
         {
             return PPrefsAccessorInstance.Retrieve();
         }

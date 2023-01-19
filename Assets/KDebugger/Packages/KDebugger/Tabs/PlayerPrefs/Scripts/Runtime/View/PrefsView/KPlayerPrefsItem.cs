@@ -1,4 +1,5 @@
-﻿using TMPro;
+﻿using Kato.PlayerPrefs.Accessor;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using VirtualList;
@@ -6,7 +7,7 @@ using VirtualList;
 namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView
 {
     [DisallowMultipleComponent]
-    public sealed class KPlayerPrefsItem : MonoBehaviour, IViewFor<PlayerPrefsEntry>
+    public sealed class KPlayerPrefsItem : MonoBehaviour, IViewFor<PPrefsEntry>
     {
         [SerializeField] private TextMeshProUGUI _keyText;
         [SerializeField] private TextMeshProUGUI _valueText;
@@ -15,7 +16,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView
         [SerializeField] private Button _deleteButton;
         [SerializeField] private Button _showMoreButton;
 
-        public PlayerPrefsEntry PlayerPrefsEntry { get; private set; }
+        public PPrefsEntry PPrefsEntry { get; private set; }
 
         private void OnEnable()
         {
@@ -29,24 +30,24 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView
             _showMoreButton.onClick.RemoveListener(ShowMore);
         }
 
-        public void Set(PlayerPrefsEntry value)
+        public void Set(PPrefsEntry value)
         {
             _keyText.SetText($"<color=#808080><size=22><b>KEY:   </b></size></color>{value.Key}");
             _valueText.SetText($"<color=#808080><size=22><b>VALUE: </b></size></color>{value.Value}");
 
             _typeText.SetText($"{value.Type.ToString()}");
 
-            PlayerPrefsEntry = value;
+            PPrefsEntry = value;
         }
 
         private void Delete()
         {
-            KDebug.Tabs.GetPlayerPrefs().PlayerPrefsView.DeleteKey(PlayerPrefsEntry.Key);
+            KDebug.Tabs.GetPlayerPrefs().PlayerPrefsView.DeleteKey(PPrefsEntry.Key);
         }
 
         private void ShowMore()
         {
-            KDebug.Tabs.GetPlayerPrefs().OpenInfoViewer(PlayerPrefsEntry);
+            KDebug.Tabs.GetPlayerPrefs().OpenInfoViewer(PPrefsEntry);
         }
     }
 }

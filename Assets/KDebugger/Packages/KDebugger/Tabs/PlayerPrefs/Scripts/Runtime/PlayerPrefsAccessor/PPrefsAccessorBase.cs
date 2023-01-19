@@ -1,10 +1,10 @@
 ﻿using System.Collections.Generic;
 using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView;
 
-namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.Plugins.Kato.PlayerPrefsAccessor
+namespace Kato.PlayerPrefs.Accessor
 {
     public abstract class PPrefsAccessorBase
     {
-        public abstract List<PlayerPrefsEntry> Retrieve();
+        public abstract List<PPrefsEntry> Retrieve();
     }
 }

@@ -2,7 +2,7 @@
 using KDebugger.Systems.ParameterSystem.Parameters.Base;
 using UnityEngine;
 
-namespace KDebugger.Packages.KDebugger.ControlBarTabs.Settings.Scripts.Runtime.View.Settings
+namespace KDebugger.Packages.KDebugger.ControlBar.Tabs.Settings.View.Settings
 {
     [DisallowMultipleComponent]
     public sealed class KSettingsViewer : KMonoBehaviour
@@ -14,12 +14,12 @@ namespace KDebugger.Packages.KDebugger.ControlBarTabs.Settings.Scripts.Runtime.V
             AddDefaultParameters();
         }
 
-        public KParameterBase AddParameter<T>(string name, string group, Func<T> getter, Action<T> setter)
+        public KParameterBase AddParameter<T>(string parameterName, string groupName, Func<T> getter, Action<T> setter)
         {
             return null;
         }
 
-        public KParameterBase AddParameter<T>(string name, string group)
+        public KParameterBase AddParameter<T>(string parameterName, string groupName)
         {
             return null;
         }

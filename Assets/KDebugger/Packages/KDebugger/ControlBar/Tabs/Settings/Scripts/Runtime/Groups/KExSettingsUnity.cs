@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 #endif
 
-namespace KDebugger.Packages.KDebugger.ControlBarTabs.Settings.Scripts.Runtime.Groups
+namespace KDebugger.Packages.KDebugger.ControlBar.Tabs.Settings.Scripts.Groups
 {
     public sealed class KExSettingsUnity : KMonoBehaviour
     {

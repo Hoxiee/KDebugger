@@ -1,10 +1,9 @@
-﻿using System;
-using KDebugger.Packages.KDebugger.ControlBarTabs.Settings.Scripts.Runtime.View.Settings;
+﻿using KDebugger.Packages.KDebugger.ControlBar.Tabs.Settings.View.Settings;
 using KDebugger.Systems.ParameterSystem.Parameters.Base;
 using KDebugger.Systems.TabSystem;
 using UnityEngine;
 
-namespace KDebugger.Packages.KDebugger.ControlBarTabs.Settings.Scripts.Runtime
+namespace KDebugger.Packages.KDebugger.ControlBar.Tabs.Settings
 {
     public sealed class KControlBarTabSettingsControl : KTabControl
     {
@@ -15,9 +14,9 @@ namespace KDebugger.Packages.KDebugger.ControlBarTabs.Settings.Scripts.Runtime
 
         public override string Id => TabId;
 
-        public KParameterBase AddParameter<T>(string name, string group)
+        public KParameterBase AddParameter<T>(string parameterName, string groupName)
         {
-            return _settingsViewer.AddParameter<T>(name, group);
+            return _settingsViewer.AddParameter<T>(parameterName, groupName);
         }
     }
 

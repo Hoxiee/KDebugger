@@ -1,7 +1,6 @@
 ﻿using System;
-using KDebugger;
+using Kato.PlayerPrefs.Accessor;
 using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs;
-using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.Plugins.Kato.PlayerPrefsAccessor;
 using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsInfoView;
 using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView;
 using KDebugger.Systems.TabSystem;
@@ -66,7 +65,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs
             _playerPrefsView.Refresh();
         }
 
-        internal void OpenInfoViewer(PlayerPrefsEntry entry)
+        internal void OpenInfoViewer(PPrefsEntry entry)
         {
             Open(PlayerPrefsViewers.InfoViewer);
             

@@ -8,11 +8,11 @@ using Kato.PlayerPrefs.Accessor.Utility;
 using UnityEngine;
 #endif
 
-namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.Plugins.Kato.PlayerPrefsAccessor.PlatformSpecific
+namespace Kato.PlayerPrefs.Accessor.PlatformSpecific
 {
     public sealed class OSXAccessor : PPrefsAccessorBase
     {
-        public override List<PlayerPrefsEntry> Retrieve()
+        public override List<PPrefsEntry> Retrieve()
         {
 #if UNITY_STANDALONE_OSX
             var path = Path.Combine(
