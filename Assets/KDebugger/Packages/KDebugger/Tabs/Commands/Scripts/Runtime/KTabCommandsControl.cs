@@ -22,17 +22,17 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands
         
         public void ShowCmdGroup(string title)
         {
-            _commands.ShowCmdGroup(title);
+            _commands.ShowGroup(title);
         }
         
         public void HideCmdGroup(string title)
         {
-            _commands.HideCmdGroup(title);
+            _commands.HideGroup(title);
         }
 
         public void RemoveCmdGroup(string groupName)
         {
-            _commands.RemoveCmdGroup(groupName);
+            _commands.RemoveGroup(groupName);
         }
 
         public bool TryGetCmd(out KCmdBase cmd, KCmdEntry entry)

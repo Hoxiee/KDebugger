@@ -305,8 +305,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _titleText: {fileID: 317131415376622155}
-  _commandContent: {fileID: 317131415238200488}
   _groupCollapse: {fileID: 2810210620608173990}
+  _content: {fileID: 317131415238200488}
 --- !u!114 &2810210620608173990 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6531238015128809870, guid: bcf0e69b93eb1314fa4cfaaebf61c24b,

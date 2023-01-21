@@ -9,22 +9,22 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands
     [DisallowMultipleComponent]
     public sealed class KCommands : MonoBehaviour
     {
-        [Header("References")]
-        [SerializeField] private KCmdGroup _cmdGroupPrefab;
-
         [Header("Components")]
         [SerializeField] private RectTransform _cmdGroupContainer;
+        
+        [Header("Prefabs")]
+        [SerializeField] private KCmdGroup _cmdGroupPrefab;
 
         private readonly Dictionary<string, KCmdGroup> _groups = new Dictionary<string, KCmdGroup>();
 
-        internal bool TryGetCmdGroup(out KCmdGroup group, string groupName)
+        internal bool TryGetGroup(out KCmdGroup group, string groupName)
         {
-            group = GetCmdGroup(groupName);
+            group = GetGroup(groupName);
 
             return group;
         }
 
-        internal KCmdGroup GetCmdGroup(string groupName)
+        internal KCmdGroup GetGroup(string groupName)
         {
             groupName = groupName.ToLower();
 
@@ -33,25 +33,25 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands
                 : null;
         }
 
-        public void ShowCmdGroup(string groupName)
+        public void ShowGroup(string groupName)
         {
-            if (TryGetCmdGroup(out var group, groupName))
+            if (TryGetGroup(out var group, groupName))
             {
                 group.gameObject.SetActive(true);
             }
         }
 
-        public void HideCmdGroup(string groupName)
+        public void HideGroup(string groupName)
         {
-            if (TryGetCmdGroup(out var group, groupName))
+            if (TryGetGroup(out var group, groupName))
             {
                 group.gameObject.SetActive(false);
             }
         }
 
-        public void RemoveCmdGroup(string groupName)
+        public void RemoveGroup(string groupName)
         {
-            if (TryGetCmdGroup(out var group, groupName))
+            if (TryGetGroup(out var group, groupName))
             {
                 foreach (var cmd in group.Commands)
                 {
@@ -93,22 +93,22 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands
         
         public bool ContainsCmd(string title, string groupName)
         {
-            return TryGetCmdGroup(out var group, groupName) && group.Commands.Any(t => t.CmdEntry.Title == title);
+            return TryGetGroup(out var group, groupName) && group.Commands.Any(t => t.CmdEntry.Title == title);
         }
         
         public bool AddCmd(KCmdEntry entry)
         {
-            if (!TryGetCmdGroup(out var group, entry.Group))
+            if (!TryGetGroup(out var group, entry.Group))
             {
-                group = CreateCmdGroup(entry.Group);
+                group = CreateGroup(entry.Group);
             }
 
-            return group.CreateAndAddCmdFromCmdEntry(entry);
+            return group.AddCmdFromCmdEntry(entry);
         }
         
         public bool RemoveCmd(KCmdEntry entry)
         {
-            return TryGetCmdGroup(out var group, entry.Group) && group.RemoveAndDestroyCmdFromCmdEntry(entry);
+            return TryGetGroup(out var group, entry.Group) && group.RemoveCmdFromCmdEntry(entry);
         }
 
         public bool RemoveCmd(string title, string groupName)
@@ -135,7 +135,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands
             return true;
         }
         
-        private KCmdGroup CreateCmdGroup(string title)
+        private KCmdGroup CreateGroup(string title)
         {
             if (_groups.ContainsKey(title.ToLower())) return null;
 
