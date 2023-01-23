@@ -244,59 +244,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!1 &4143827584662108642
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3328543585183613686}
-  - component: {fileID: 7237932440650794141}
-  m_Layer: 0
-  m_Name: TabController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &3328543585183613686
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4143827584662108642}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6089146102434578583}
-  m_RootOrder: -1
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &7237932440650794141
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4143827584662108642}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4c4cd2e4ecd4c6fadbf0f53abaf1018, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _tabButtonPrefab: {fileID: 0}
-  _tabButtonsContainer: {fileID: 0}
-  _tabContainer: {fileID: 0}
-  _tabTitleText: {fileID: 0}
 --- !u!1 &4750124948242421271
 GameObject:
   m_ObjectHideFlags: 0
@@ -1193,7 +1140,6 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3328543585183613686}
   - {fileID: 1013175308489489715}
   - {fileID: 6719665378433837670}
   m_Father: {fileID: 8311888010109217799}
@@ -1217,10 +1163,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _container: {fileID: 242039935185416305}
-  _elementGroupPrefab: {fileID: 6875138042960258480, guid: 43167daaba935e545bff59bc3b1f352f,
-    type: 3}
   _parameterFieldPrefab: {fileID: 3216829225823371037, guid: 31ac1385246ee0847b800bbb18f9c2c2,
     type: 3}
+  _parameterGroupPrefab: {fileID: 0}
 --- !u!1 &8403533499642533397
 GameObject:
   m_ObjectHideFlags: 0
@@ -1617,7 +1562,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 873c1e288f1d455c9535a6cbcfad13ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _settingsViewer: {fileID: 0}
+  _settingsViewer: {fileID: 8445011254307513528}
 --- !u!1001 &228356727607818468
 PrefabInstance:
   m_ObjectHideFlags: 0
