@@ -133,6 +133,8 @@ namespace KDebugger.UI.Components.UI
 #if UNITY_EDITOR
         private void Update()
         {
+            if (Application.isPlaying) return;
+        
             if (UseScreenOrientation)
             {
                 Refresh();
