@@ -257,7 +257,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: -1
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 20002
+  m_SortingOrder: 20050
   m_TargetDisplay: 0
 --- !u!114 &3644647119492735914
 MonoBehaviour:
@@ -300,7 +300,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f3d991e24d840abb1cfa481e0baf4e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _increment: 2
+  _increment: 50
 --- !u!1 &6044607177642374200
 GameObject:
   m_ObjectHideFlags: 0
@@ -367,7 +367,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Adding new PlayerPrefs entry
+  m_text: Title
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

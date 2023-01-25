@@ -13,6 +13,9 @@ namespace KDebugger.UI.Components.Layout
         [Space]
         [SerializeField] private bool _width;
         [SerializeField] private bool _height;
+        [Space]
+        [SerializeField] private float _widthIncrement;
+        [SerializeField] private float _heightIncrement;
         
         private LayoutElement _toLayoutElement;
         private RectTransform _from;
@@ -46,12 +49,12 @@ namespace KDebugger.UI.Components.Layout
             {
                 if (_toLayoutElement)
                 {
-                    _toLayoutElement.minWidth = fromSizeDelta.x;
-                    _toLayoutElement.preferredWidth = fromSizeDelta.x;
+                    _toLayoutElement.minWidth = fromSizeDelta.x + _widthIncrement;
+                    _toLayoutElement.preferredWidth = fromSizeDelta.x + _widthIncrement;
                 }
                 else
                 {
-                    _to.sizeDelta = new Vector2(fromSizeDelta.x, _to.sizeDelta.y);
+                    _to.sizeDelta = new Vector2(fromSizeDelta.x + _widthIncrement, _to.sizeDelta.y);
                 }
             }
 
@@ -59,12 +62,12 @@ namespace KDebugger.UI.Components.Layout
             {
                 if (_toLayoutElement)
                 {
-                    _toLayoutElement.minHeight = fromSizeDelta.y;
-                    _toLayoutElement.preferredHeight = fromSizeDelta.y;
+                    _toLayoutElement.minHeight = fromSizeDelta.y + _heightIncrement;
+                    _toLayoutElement.preferredHeight = fromSizeDelta.y + _heightIncrement;
                 }
                 else
                 {
-                    _to.sizeDelta = new Vector2(_to.sizeDelta.x, fromSizeDelta.y);
+                    _to.sizeDelta = new Vector2(_to.sizeDelta.x, fromSizeDelta.y + _heightIncrement);
                 }
             }
         }
