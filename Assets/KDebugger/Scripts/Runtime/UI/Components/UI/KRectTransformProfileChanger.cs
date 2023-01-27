@@ -133,6 +133,21 @@ namespace KDebugger.UI.Components.UI
 #if UNITY_EDITOR
         private void Update()
         {
+            Editor_Update();
+        }
+
+        private void OnValidate()
+        {
+            if (_currentProfileId >= _profiles.Length)
+            {
+                _currentProfileId = _profiles.Length - 1;
+            }
+            
+            Editor_Update();
+        }
+
+        private void Editor_Update()
+        {
             if (Application.isPlaying) return;
         
             if (UseScreenOrientation)
@@ -143,16 +158,6 @@ namespace KDebugger.UI.Components.UI
             {
                 UpdateProfile(_currentProfileId);
             }
-        }
-
-        private void OnValidate()
-        {
-            if (_currentProfileId >= _profiles.Length)
-            {
-                _currentProfileId = _profiles.Length - 1;
-            }
-            
-            Update();
         }
 #endif
 
