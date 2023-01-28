@@ -51,10 +51,10 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs
 
         internal void OpenViewer()
         {
-            PlayerPrefsViewer.gameObject.SetActive(true);
+            _playerPrefsViewer.gameObject.SetActive(true);
             _notSupportedMessage.gameObject.SetActive(false);
             
-            PlayerPrefsViewer.Refresh();
+            _playerPrefsViewer.Refresh();
         }
 
         internal void OpenInfoViewer(PPrefsEntry entry)
@@ -65,7 +65,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs
 
         internal void ShowNotSupportedMessage()
         {
-            PlayerPrefsViewer.gameObject.SetActive(false);
+            _playerPrefsViewer.gameObject.SetActive(false);
             _notSupportedMessage.gameObject.SetActive(true);
         }
 

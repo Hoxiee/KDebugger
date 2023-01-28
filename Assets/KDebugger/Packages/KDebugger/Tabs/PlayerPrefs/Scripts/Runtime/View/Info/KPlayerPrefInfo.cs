@@ -55,8 +55,6 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.Info
             if (_keyParameter) _keyParameter.SetValue(string.Empty);
             
             if (_valueParameter) Destroy(_valueParameter.gameObject);
-            
-            // if (_saveButton) _saveButton.gameObject.SetActive(false);
         }
         
         public void SetEntry(PPrefsEntry entry)
@@ -90,8 +88,6 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.Info
                     break;
                 }
             }
-
-            // _valueParameter.ValueChanged += v => OnValueChanged(v.ToString());
         }
         
         internal void Open()
@@ -117,18 +113,12 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.Info
         {
             var entry = new PPrefsEntry(_entry.Type, _entry.Key, _valueParameter.GetValue().ToString());
             
-            KDebug.Tabs.GetPlayerPrefs().PlayerPrefsViewer.SetValueToEntry(entry);
-            
-            _saveButton.gameObject.SetActive(false);
+            _playerPrefsViewer.SetValueToEntry(entry);
+            _playerPrefsViewer.Refresh();
             
             EventSystem.current.SetSelectedGameObject(_saveButton.gameObject);
             
-            _playerPrefsViewer.Refresh();
+            Close();
         }
-        
-        // private void OnValueChanged(string arg)
-        // {
-        //     _saveButton.gameObject.SetActive(_entry.Value != arg);
-        // }
     }
 }
