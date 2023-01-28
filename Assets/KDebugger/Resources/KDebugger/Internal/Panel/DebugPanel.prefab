@@ -3767,6 +3767,8 @@ MonoBehaviour:
   _target: {fileID: 2870200185707989945}
   _width: 0
   _height: 1
+  _widthIncrement: 0
+  _heightIncrement: 0
 --- !u!114 &6734326912372603593
 MonoBehaviour:
   m_ObjectHideFlags: 0

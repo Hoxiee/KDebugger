@@ -4,10 +4,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using VirtualList;
 
-namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView
+namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.Viewer
 {
-    [DisallowMultipleComponent]
-    public sealed class KPlayerPrefsItem : MonoBehaviour, IViewFor<PPrefsEntry>
+    public sealed class KPlayerPrefsItem : KMonoBehaviour, IViewFor<PPrefsEntry>
     {
         [SerializeField] private TextMeshProUGUI _keyText;
         [SerializeField] private TextMeshProUGUI _valueText;
@@ -42,7 +41,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView
 
         private void Delete()
         {
-            KDebug.Tabs.GetPlayerPrefs().PlayerPrefsView.DeleteKey(PPrefsEntry.Key);
+            KDebug.Tabs.GetPlayerPrefs().PlayerPrefsViewer.DeleteKey(PPrefsEntry.Key);
         }
 
         private void ShowMore()

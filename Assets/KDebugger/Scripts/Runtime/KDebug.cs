@@ -39,8 +39,8 @@ public static class KDebug
 
         Object.DontDestroyOnLoad(Container.gameObject);
 
-        Initialize_DebugPanel();
         Initialize_EventSystem();
+        Initialize_DebugPanel();
         Initialize_Examples();
 
         Initialized = true;

@@ -2,33 +2,33 @@
 using System.Collections.Generic;
 using System.Linq;
 using Kato.PlayerPrefs.Accessor;
-using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.AddPrefPopupWindow;
+using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.AddPlayerPref;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using VirtualList;
 
-namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView
+namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.Viewer
 {
-    public sealed class KPlayerPrefsView : MonoBehaviour
+    public sealed class KPlayerPrefsViewer : KMonoBehaviour
     {
-        [Header("References")]
+        [Header("Components")]
         [SerializeField] private RectTransform _content;
         [SerializeField] private RectTransform _emptyMessage;
         [Space]
-        [SerializeField] private KAddPlayerPrefPopupWindow _addPopupWindow;
-
-        [Header("Components")]
         [SerializeField] private VirtualVerticalList _virtualLayout;
         [SerializeField] private ScrollRect _scrollRect;
-
+        
         [Header("Toolbar")]
         [SerializeField] private TMP_InputField _searchInput;
         [Space]
         [SerializeField] private Button _clearAllButton;
         [SerializeField] private Button _refreshButton;
         [SerializeField] private Button _addButton;
-
+        
+        [Header("Views")]
+        [SerializeField] private KAddPlayerPref _addPlayerPrefPopup;
+    
         private List<PPrefsEntry> _visibleEntries;
 
         private void Awake()
@@ -36,9 +36,9 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView
             _content.gameObject.SetActive(true);
             _emptyMessage.gameObject.SetActive(false);
             
-            _clearAllButton.onClick.AddListener(ClearAll);
+            _clearAllButton.onClick.AddListener(DeleteAll);
             _refreshButton.onClick.AddListener(Refresh);
-            _addButton.onClick.AddListener(OpenAddPopupWindow);
+            _addButton.onClick.AddListener(_addPlayerPrefPopup.Open);
             
             _searchInput.onValueChanged.AddListener(Refresh);
         }
@@ -100,11 +100,6 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView
             _virtualLayout.Invalidate();
         }
 
-        internal void OpenAddPopupWindow()
-        {
-            _addPopupWindow.Open();
-        }
-
         internal void SetValueToEntry(PPrefsEntry entry)
         {
             switch (entry.Type)
@@ -131,7 +126,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView
             Refresh();
         }
 
-        internal void ClearAll()
+        internal void DeleteAll()
         {
             UnityEngine.PlayerPrefs.DeleteAll();
             

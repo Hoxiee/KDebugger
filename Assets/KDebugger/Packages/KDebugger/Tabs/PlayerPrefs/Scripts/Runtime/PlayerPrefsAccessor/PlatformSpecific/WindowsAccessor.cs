@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView;
 using UnityEngine;
 
 #if (UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN) && !(NET_STANDARD || NET_STANDARD_2_0 || NET_STANDARD_2_1)

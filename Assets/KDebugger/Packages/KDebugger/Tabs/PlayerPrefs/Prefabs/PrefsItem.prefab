@@ -487,7 +487,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3029558306838720330}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0dd652980bbc4f62b4b398eec13825cf, type: 3}
+  m_Script: {fileID: 11500000, guid: 76172300e3a2461f82bd3130e472261b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _keyText: {fileID: 1704886322979995527}
@@ -682,9 +682,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '<color=#808080><size=22><b>KEY:   </b></size></color>Key ASFJOIAFJ OIASJ
-    FASOI FJASOIFJAOSIJFASOIFJAOISFJOAISJFOIASJFAOSFGOIAJSNFOUJASIGU)AJ   0sdgh )GIHDS
-    IGHSDIUG HSDOIGJ'
+  m_text: '<color=#808080><size=22><b>KEY:   </b></size></color>Key'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0d49e2cdc8249b4590e876de817907a, type: 2}
   m_sharedMaterial: {fileID: 934808336596622054, guid: b0d49e2cdc8249b4590e876de817907a,

@@ -1,10 +1,10 @@
 ﻿using System;
 using Kato.PlayerPrefs.Accessor;
 using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs;
-using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsInfoView;
-using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView;
+using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.AddPlayerPref;
+using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.Info;
+using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.Viewer;
 using KDebugger.Systems.TabSystem;
-using KDebugger.UI.Windows;
 using UnityEngine;
 
 namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs
@@ -13,11 +13,13 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs
     {
         [SerializeField] private TabSettings _settings = new TabSettings();
 
-        [Header("Containers")]
-        [SerializeField] private KPlayerPrefsView _playerPrefsView;
-        [SerializeField] private KPlayerPrefsInfoView _playerPrefsInfoView;
+        [Header("Components")]
         [SerializeField] private RectTransform _notSupportedMessage;
-        [SerializeField] private KPopupWindow _addPrefsPopupWindow;
+        
+        [Header("Views")]
+        [SerializeField] private KPlayerPrefsViewer _playerPrefsViewer;
+        [SerializeField] private KPlayerPrefInfo _playerPrefInfo;
+        [SerializeField] private KAddPlayerPref _addPlayerPref;
 
         public TabSettings Settings => _settings;
 
@@ -25,8 +27,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs
 
         public const string TabId = KDebugConst.TabPrefix + "player_prefs";
 
-        internal KPlayerPrefsView PlayerPrefsView => _playerPrefsView;
-        internal KPlayerPrefsInfoView PlayerPrefsInfoView => _playerPrefsInfoView;
+        internal KPlayerPrefsViewer PlayerPrefsViewer => _playerPrefsViewer;
         
         protected override void OnTabEnter()
         {
@@ -36,7 +37,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs
             }
             else
             {
-                Open(PlayerPrefsViewers.NotSupportedMessage);
+                ShowNotSupportedMessage();
             }
         }
 
@@ -44,39 +45,28 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs
         {
             if (PPrefsAccessor.SupportedOnCurrentPlatform)
             {
-                CloseAddPlayerPrefsPopupWindow();
+                _addPlayerPref.Close();
             }
-        }
-
-        internal void OpenAddPlayerPrefsPopupWindow()
-        {
-            _addPrefsPopupWindow.Show();
-        }
-
-        internal void CloseAddPlayerPrefsPopupWindow()
-        {
-            _addPrefsPopupWindow.Hide();
         }
 
         internal void OpenViewer()
         {
-            Open(PlayerPrefsViewers.Viewer);
+            PlayerPrefsViewer.gameObject.SetActive(true);
+            _notSupportedMessage.gameObject.SetActive(false);
             
-            _playerPrefsView.Refresh();
+            PlayerPrefsViewer.Refresh();
         }
 
         internal void OpenInfoViewer(PPrefsEntry entry)
         {
-            Open(PlayerPrefsViewers.InfoViewer);
-            
-            _playerPrefsInfoView.Setup(entry);
+            _playerPrefInfo.SetEntry(entry);
+            _playerPrefInfo.Open();
         }
 
-        private void Open(PlayerPrefsViewers viewer)
+        internal void ShowNotSupportedMessage()
         {
-            _playerPrefsView.gameObject.SetActive(viewer == PlayerPrefsViewers.Viewer);
-            _playerPrefsInfoView.gameObject.SetActive(viewer == PlayerPrefsViewers.InfoViewer);
-            _notSupportedMessage.gameObject.SetActive(viewer == PlayerPrefsViewers.NotSupportedMessage);
+            PlayerPrefsViewer.gameObject.SetActive(false);
+            _notSupportedMessage.gameObject.SetActive(true);
         }
 
         [Serializable]
@@ -87,13 +77,6 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs
 
             public bool HideUnnecessaryPrefs => _hideUnnecessaryPrefs;
             public string[] HiddenPlayerPrefs => _hiddenPlayerPrefs;
-        }
-
-        private enum PlayerPrefsViewers
-        {
-            Viewer,
-            InfoViewer,
-            NotSupportedMessage,
         }
     }
 }

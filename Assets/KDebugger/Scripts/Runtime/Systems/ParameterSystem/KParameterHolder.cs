@@ -25,5 +25,12 @@ namespace KDebugger.Systems.ParameterSystem
 
             return FallbackParameter;
         }
+
+        public KParameterBase GetParameter<T>()
+        {
+            var param = GetSuitableParameter(typeof(T));
+
+            return param ? param : null;
+        }
     }
 }

@@ -1,33 +1,40 @@
 ﻿using System;
 using System.Collections.Generic;
-using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView;
+using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.Viewer;
 using KDebugger.Systems.ParameterSystem.Parameters;
 using KDebugger.Systems.ParameterSystem.Parameters.Base;
 using KDebugger.UI.Windows;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.AddPrefPopupWindow
+namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.AddPlayerPref
 {
-    public sealed class KAddPlayerPrefPopupWindow : MonoBehaviour
+    public sealed class KAddPlayerPref : KMonoBehaviour
     {
-        [Header("References")]
-        [SerializeField] private KPlayerPrefsView _playerPrefsView;
-        [SerializeField] private KPopupWindow _popupWindow;
-
         [Header("Components")]
-        [SerializeField] private RectTransform _content;
+        [SerializeField] private KPopupWindow _popupWindow;
         [Space]
+        [SerializeField] private RectTransform _content;
         [SerializeField] private KDropdownParameter _typeParameter;
         [SerializeField] private KStringParameter _keyParameter;
         [Space]
+        [SerializeField] private Button _cancelButton;
         [SerializeField] private Button _saveButton;
 
-        [Header("Parameter Prefabs")]
-        [SerializeField] private KStringParameter _stringParameter;
-        [SerializeField] private KNumberParameter _numberParameter;
+        [Header("Views")]
+        [SerializeField] private KPlayerPrefsViewer _playerPrefsViewer;
 
         private KParameterBase _valueInput;
+
+        private KStringParameter _stringParameter;
+        // private KStringParameter StringParameter => _stringParameter
+        //     ? _stringParameter
+        //     : KDebug.InternalSettings.ParameterHolder.GetParameter<KStringParameter>();
+            
+        private KNumberParameter _numberParameter;
+        // private KNumberParameter NumberParameter => _numberParameter
+        //     ? _numberParameter
+        //     : KDebug.InternalSettings.ParameterHolder.GetParameter<KNumberParameter>();
 
         private void Awake()
         {
@@ -37,42 +44,47 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.AddPrefPopupWindow
                 "Float",
                 "Int",
             });
+            
+            _stringParameter = (KStringParameter) KDebug.InternalSettings.ParameterHolder.GetParameter<string>();
+            _numberParameter = (KNumberParameter) KDebug.InternalSettings.ParameterHolder.GetParameter<float>();
 
             _typeParameter.Setup("String");
             _keyParameter.Setup(string.Empty);
 
             ChangeParameterType(_typeParameter.GetValue());
-
+            
             Close();
-
+            
             _popupWindow.WindowOpen += ChangeSaveButtonStatus;
             _popupWindow.WindowClose += Reset;
+            
             _typeParameter.ValueChanged += ChangeParameterType;
             _keyParameter.ValueChanged += _ => ChangeSaveButtonStatus();
 
+            _cancelButton.onClick.AddListener(Close);
             _saveButton.onClick.AddListener(Save);
         }
-
+        
         private void Reset()
         {
-            _keyParameter.SetValue(string.Empty);
+            if (_keyParameter) _keyParameter.SetValue(string.Empty);
         }
-        
+
         internal void Open()
         {
             _popupWindow.Show();
         }
-
+        
         internal void Close()
         {
             _popupWindow.Hide();
         }
-
+        
         private void ChangeSaveButtonStatus()
         {
-            var stringValue = _keyParameter.GetValue().ToString();
+            var value = _keyParameter.GetValue().ToString();
 
-            _saveButton.interactable = !string.IsNullOrEmpty(stringValue) && !UnityEngine.PlayerPrefs.HasKey(stringValue);
+            _saveButton.interactable = !string.IsNullOrEmpty(value) && !UnityEngine.PlayerPrefs.HasKey(value);
         }
         
         private void ChangeParameterType(object type)
@@ -81,27 +93,30 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.AddPrefPopupWindow
             {
                 Destroy(_valueInput.gameObject);
             }
-            
+
             switch (type.ToString().ToLower())
             {
                 case "string":
-                    var stringParameter = Instantiate(_stringParameter, _content);
-                    stringParameter.Setup(string.Empty, typeof(string), "String");
+                {
+                    _valueInput = Instantiate(_stringParameter, _content);
+                    _valueInput.Setup(string.Empty, "Value (string)");
                     
-                    _valueInput = stringParameter;
                     break;
+                }
                 case "float":
-                    var floatParameter = Instantiate(_numberParameter, _content);
-                    floatParameter.Setup(0.0f, typeof(float), "Float");
-
-                    _valueInput = floatParameter;
+                {
+                    _valueInput = Instantiate(_numberParameter, _content);
+                    _valueInput.Setup(0.0f, "Value (float)");
+                    
                     break;
+                }
                 case "int":
-                    var intParameter = Instantiate(_numberParameter, _content);
-                    intParameter.Setup(0, typeof(int), "Integer");
-
-                    _valueInput = intParameter;
+                {
+                    _valueInput = Instantiate(_numberParameter, _content);
+                    _valueInput.Setup(0, "Value (int)");
+                    
                     break;
+                }
             }
         }
 
@@ -122,7 +137,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.AddPrefPopupWindow
             
             UnityEngine.PlayerPrefs.Save();
             
-            _playerPrefsView.Refresh();
+            _playerPrefsViewer.Refresh();
             
             Close();
         }

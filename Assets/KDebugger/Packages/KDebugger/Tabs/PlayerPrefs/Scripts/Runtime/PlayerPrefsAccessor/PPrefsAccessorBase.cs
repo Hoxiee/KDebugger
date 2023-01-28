@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView;
 
 namespace Kato.PlayerPrefs.Accessor
 {

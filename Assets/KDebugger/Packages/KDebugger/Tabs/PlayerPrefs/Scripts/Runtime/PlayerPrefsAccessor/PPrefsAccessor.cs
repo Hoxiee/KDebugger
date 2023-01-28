@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using Kato.PlayerPrefs.Accessor.PlatformSpecific;
-using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView;
 
 namespace Kato.PlayerPrefs.Accessor
 {

@@ -17,6 +17,11 @@ namespace KDebugger.Systems.ParameterSystem.Parameters.Base
             set => _labelText.SetText(value);
         }
 
+        public void Setup<T>(T defaultValue, string label = null)
+        {
+            Setup(defaultValue, typeof(T), label);
+        }
+
         public abstract void Setup(object defaultValue, Type type = null, string label = null);
         public abstract bool CanBind(Type type);
         public abstract object GetValue();

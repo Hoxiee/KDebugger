@@ -692,6 +692,8 @@ MonoBehaviour:
   _target: {fileID: 6756754636104212310}
   _width: 0
   _height: 1
+  _widthIncrement: 0
+  _heightIncrement: 0
 --- !u!222 &2902969422957353563
 CanvasRenderer:
   m_ObjectHideFlags: 0

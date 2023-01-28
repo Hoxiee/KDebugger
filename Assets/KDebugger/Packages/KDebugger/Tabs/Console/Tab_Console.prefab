@@ -927,6 +927,8 @@ MonoBehaviour:
   _target: {fileID: 3624647590191226953}
   _width: 1
   _height: 0
+  _widthIncrement: 0
+  _heightIncrement: 0
 --- !u!1 &5282394818580183510
 GameObject:
   m_ObjectHideFlags: 0
@@ -1649,6 +1651,8 @@ MonoBehaviour:
   _target: {fileID: 1529945569528281984}
   _width: 1
   _height: 0
+  _widthIncrement: 0
+  _heightIncrement: 0
 --- !u!1 &8714401384705903703
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.PrefsView;
+
 #if UNITY_STANDALONE_OSX
 using System.Globalization;
 using System.IO;
