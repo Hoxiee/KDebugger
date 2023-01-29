@@ -135,7 +135,7 @@ namespace KDebugger.UI.Components.UI
         {
             Editor_Update();
         }
-
+        
         private void OnValidate()
         {
             if (_currentProfileId >= _profiles.Length)
