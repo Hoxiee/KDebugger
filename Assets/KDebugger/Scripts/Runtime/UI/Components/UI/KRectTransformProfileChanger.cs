@@ -145,7 +145,7 @@ namespace KDebugger.UI.Components.UI
             
             Editor_Update();
         }
-
+        
         private void Editor_Update()
         {
             if (Application.isPlaying) return;
