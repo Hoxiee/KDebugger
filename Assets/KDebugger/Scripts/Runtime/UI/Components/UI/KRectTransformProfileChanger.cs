@@ -75,7 +75,7 @@ namespace KDebugger.UI.Components.UI
 
         public void UseDefaultProfile()
         {
-            UpdateProfile(_defaultProfileId);
+            UseProfile(_defaultProfileId);
         }
 
         private void Refresh(KScreenUtility.Orientation orientation)
@@ -109,22 +109,22 @@ namespace KDebugger.UI.Components.UI
 
                     if (entry.AnchorMin != NegativeVector2)
                     {
-                        target.anchorMin = entry.AnchorMin;
+                        target.anchorMin.Set(entry.AnchorMin.x, entry.AnchorMin.y);
                     }
 
                     if (entry.AnchorMax != NegativeVector2)
                     {
-                        target.anchorMax = entry.AnchorMax;
+                        target.anchorMax.Set(entry.AnchorMax.x, entry.AnchorMax.y);
                     }
 
                     if (entry.AnchoredPosition != NegativeVector2)
                     {
-                        target.anchoredPosition = entry.AnchoredPosition;
+                        target.anchoredPosition.Set(entry.AnchoredPosition.x, entry.AnchoredPosition.y);
                     }
 
                     if (entry.SizeDelta != NegativeVector2)
                     {
-                        target.sizeDelta = entry.SizeDelta;
+                        target.sizeDelta.Set(entry.SizeDelta.x, entry.SizeDelta.y);
                     }
                 }
             }
@@ -189,6 +189,6 @@ namespace KDebugger.UI.Components.UI
             }
         }
 
-        private static Vector2 NegativeVector2 => new Vector2(-1, -1);
+        private static Vector2 NegativeVector2 => Vector2.one * -1;
     }
 }
