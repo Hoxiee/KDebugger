@@ -1,6 +1,7 @@
 ﻿using System;
 using ElRaccoone.Tweens;
 using KDebugger.Utility;
+using KDebugger.Utility.Extensions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -30,6 +31,16 @@ namespace KDebugger.UI.Windows
         {
             _containerCanvasGroup = _container.GetComponent<CanvasGroup>();
             _closeButton.onClick.AddListener(() => Hide());
+        }
+        
+        private void Start()
+        {
+            KScreenUtility.OrientationChanged += AdjustRect;
+        }
+
+        private void OnDestroy()
+        {
+            KScreenUtility.OrientationChanged -= AdjustRect;
         }
         
         private void OnDisable()
@@ -125,6 +136,28 @@ namespace KDebugger.UI.Windows
         public void Toggle()
         {
             Toggle(!_container.gameObject.activeSelf);
+        }
+        
+        private void AdjustRect(KScreenUtility.Orientation obj)
+        {
+            AdjustRect();
+        }
+
+        private void AdjustRect()
+        {
+            if (KScreenUtility.IsPortrait)
+            {
+                _container.anchorMin = new Vector2(0.05f, 0.5f);
+                _container.anchorMax = new Vector2(0.95f, 0.5f);
+            }
+            else
+            {
+                _container.anchorMin = new Vector2(0.25f, 0.5f);
+                _container.anchorMax = new Vector2(0.75f, 0.5f);
+            }
+            
+            _container.SetLeft(0);
+            _container.SetRight(0);
         }
     }
 }

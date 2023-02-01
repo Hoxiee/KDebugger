@@ -155,7 +155,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4188342287897691189}
   - component: {fileID: 5304135941488271707}
-  - component: {fileID: 6771561166862371999}
   - component: {fileID: 9023244987990230313}
   - component: {fileID: 3644647119492735914}
   - component: {fileID: 5771011478173025389}
@@ -187,7 +186,7 @@ RectTransform:
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5304135941488271707
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -201,42 +200,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _container: {fileID: 1922561798359726670}
-  _blockerColor: {r: 0, g: 0, b: 0, a: 0.5}
+  _blockerColor: {r: 0, g: 0, b: 0, a: 0.5019608}
   _closeButton: {fileID: 4570128291538310862}
   _title: {fileID: 5979942843978193726}
---- !u!114 &6771561166862371999
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5817633740179366323}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f108d4ab1909f8441a22f3de1707e6ab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _useScreenOrientation: 1
-  _invert: 0
-  _defaultProfileId: 1
-  _currentProfileId: 0
-  _profiles:
-  - _name: 
-    _entries:
-    - _targets:
-      - {fileID: 1922561798359726670}
-      _anchorMin: {x: 0.25, y: 0.25}
-      _anchorMax: {x: 0.75, y: 0.75}
-      _anchoredPosition: {x: -1, y: -1}
-      _sizeDelta: {x: 0, y: 0}
-  - _name: 
-    _entries:
-    - _targets:
-      - {fileID: 1922561798359726670}
-      _anchorMin: {x: 0.05, y: 0.25}
-      _anchorMax: {x: 0.95, y: 0.75}
-      _anchoredPosition: {x: -1, y: -1}
-      _sizeDelta: {x: 0, y: 0}
 --- !u!223 &9023244987990230313
 Canvas:
   m_ObjectHideFlags: 0
@@ -549,11 +515,11 @@ RectTransform:
   m_Father: {fileID: 4188342287897691189}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.25, y: 0.25}
-  m_AnchorMax: {x: 0.75, y: 0.75}
+  m_AnchorMin: {x: 0.05, y: 0.5}
+  m_AnchorMax: {x: 0.95, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 256}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5271027466551370542
 CanvasRenderer:
   m_ObjectHideFlags: 0
