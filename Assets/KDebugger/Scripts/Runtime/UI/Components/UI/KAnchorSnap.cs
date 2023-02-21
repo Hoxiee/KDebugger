@@ -2,6 +2,13 @@
 
 namespace KDebugger.UI.Components.UI
 {
+    /// <summary>
+    /// A component that provides functionality to snap a RectTransform's anchor to a predefined grid.
+    /// </summary>
+    /// <remarks>
+    /// This component creates a predefined grid of segments based on a specified number of rows and columns.
+    /// The anchor of the RectTransform can then be snapped to one of the grid segments using the <see cref="Snap"/> method.
+    /// </remarks>
     [DisallowMultipleComponent]
     [AddComponentMenu("KDebugger/UI/K Anchor Snap")]
     public sealed class KAnchorSnap : MonoBehaviour
@@ -22,12 +29,15 @@ namespace KDebugger.UI.Components.UI
             
             Calculate();
         }
-
+        
         private void OnRectTransformDimensionsChange()
         {
             Calculate();
         }
-
+        
+        /// <summary>
+        /// Calculates the grid of segments based on the number of segments and container RectTransform.
+        /// </summary>
         public void Calculate()
         {
             _container.pivot = Vector2.zero;
@@ -35,34 +45,27 @@ namespace KDebugger.UI.Components.UI
             var totalSegments = _segmentCount * _segmentCount;
             var segmentWidth = _container.rect.width / _segmentCount;
             var segmentHeight = _container.rect.height / _segmentCount;
-            
             _segments = new Segment[totalSegments];
-            for (var i = 0; i < _segments.Length; i++)
+
+            for (var i = 0; i < totalSegments; i++)
             {
                 var column = i % _segmentCount;
                 var row = i / _segmentCount;
 
                 var rect = new Rect(segmentWidth * column, segmentHeight * row, segmentWidth, segmentHeight);
-                var anchor = Vector2.zero;
 
-                if (column == 0)
-                    anchor.x = 0f;
-                else if (column == _segmentCount - 1)
-                    anchor.x = 1f;
-                else
-                    anchor.x = 0.5f;
-
-                if (row == 0)
-                    anchor.y = 0f;
-                else if (row == _segmentCount - 1)
-                    anchor.y = 1f;
-                else
-                    anchor.y = 0.5f;
+                var anchor = new Vector2(
+                    column == 0 ? 0f : (column == _segmentCount - 1 ? 1f : 0.5f),
+                    row == 0 ? 0f : (row == _segmentCount - 1 ? 1f : 0.5f)
+                );
 
                 _segments[i] = new Segment(rect, anchor);
             }
         }
 
+        /// <summary>
+        /// Snaps the anchor of the RectTransform to the closest segment in the grid.
+        /// </summary>
         public void Snap()
         {
             var localPosition = RectTransform.localPosition;
@@ -81,6 +84,9 @@ namespace KDebugger.UI.Components.UI
             }
         }
         
+        /// <summary>
+        /// A readonly struct that represents a segment in the grid.
+        /// </summary>
         public readonly struct Segment
         {
             public readonly Rect Rect;
