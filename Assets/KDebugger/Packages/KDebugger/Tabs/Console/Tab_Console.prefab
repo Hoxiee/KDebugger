@@ -1397,7 +1397,7 @@ GameObject:
   m_Component:
   - component: {fileID: 779019081128772323}
   - component: {fileID: 3370158837229244211}
-  - component: {fileID: 8390059773913304285}
+  - component: {fileID: 8980954583825967614}
   m_Layer: 0
   m_Name: Center
   m_TagString: Untagged
@@ -1447,7 +1447,7 @@ MonoBehaviour:
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
---- !u!114 &8390059773913304285
+--- !u!114 &8980954583825967614
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1456,30 +1456,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 6602614047140904529}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f108d4ab1909f8441a22f3de1707e6ab, type: 3}
+  m_Script: {fileID: 11500000, guid: d055283021fd4fe4b35e79569e88aef6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _useScreenOrientation: 1
-  _invert: 0
-  _defaultProfileId: 0
-  _currentProfileId: 0
-  _profiles:
-  - _name: 
-    _entries:
-    - _targets:
-      - {fileID: 7801518268328088820}
-      _anchorMin: {x: 0.5, y: 0}
-      _anchorMax: {x: -1, y: -1}
-      _anchoredPosition: {x: -1, y: -1}
-      _sizeDelta: {x: 0, y: 0}
-  - _name: 
-    _entries:
-    - _targets:
-      - {fileID: 7801518268328088820}
-      _anchorMin: {x: 0, y: 0}
-      _anchorMax: {x: -1, y: -1}
-      _anchoredPosition: {x: -1, y: -1}
-      _sizeDelta: {x: 0, y: 0}
+  _refreshMode: 1
+  _landscape:
+  - _targets:
+    - {fileID: 7801518268328088820}
+    _anchorMin: {x: 0.5, y: 0}
+    _anchorMax: {x: -1, y: -1}
+    _anchoredPosition: {x: -1, y: -1}
+    _sizeDelta: {x: 0, y: 0}
+  _portrait:
+  - _targets:
+    - {fileID: 7801518268328088820}
+    _anchorMin: {x: 0, y: 0}
+    _anchorMax: {x: -1, y: -1}
+    _anchoredPosition: {x: -1, y: -1}
+    _sizeDelta: {x: 0, y: 0}
 --- !u!1 &6905924859131641018
 GameObject:
   m_ObjectHideFlags: 0
@@ -3817,7 +3811,7 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 8043571522595460413}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8618382535506999900
+--- !u!114 &7187566151275621727
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3826,9 +3820,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 6066888572789630675}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57d43df7c663a614da23e3b0bcd6f25c, type: 3}
+  m_Script: {fileID: 11500000, guid: e7e756fdb073f684abc2bd395b96584e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _refreshMode: 1
+  _entries: []
   _landscape:
     _components: []
     _gameObjects:

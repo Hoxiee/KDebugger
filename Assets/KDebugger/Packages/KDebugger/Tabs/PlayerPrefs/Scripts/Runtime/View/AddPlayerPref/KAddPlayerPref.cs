@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.Viewer;
 using KDebugger.Systems.ParameterSystem.Parameters;
 using KDebugger.Systems.ParameterSystem.Parameters.Base;
+using KDebugger.UI.Components.Responsive;
 using KDebugger.UI.Windows;
 using UnityEngine;
 using UnityEngine.UI;
@@ -118,6 +119,11 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs.View.AddPlayerPref
                     break;
                 }
             }
+
+            var responsiveRectTransform = _valueInput.GetComponent<KResponsiveRectTransform>();
+            
+            responsiveRectTransform.SetRefreshMode(KResponsive.RefreshMode.Default);
+            responsiveRectTransform.SetInitialProfile();
         }
 
         private void Save()

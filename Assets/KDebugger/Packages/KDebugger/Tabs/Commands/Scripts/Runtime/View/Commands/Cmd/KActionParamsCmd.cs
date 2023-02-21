@@ -27,7 +27,8 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd
             foreach (var parameterInfo in _method.Parameters)
             {
                 var parameter = Context.AddParameter(
-                    parameterInfo.ParameterType, parameterInfo.Name, 
+                    parameterInfo.ParameterType, 
+                    parameterInfo.Name, 
                     parameterInfo.HasDefaultValue ? parameterInfo.DefaultValue : null);
                 
                 _parameters.Add(parameter);

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using ElRaccoone.Tweens;
 using KDebugger.Systems.ParameterSystem;
 using KDebugger.Systems.ParameterSystem.Parameters.Base;
-using KDebugger.UI.Components.UI;
+using KDebugger.UI.Components.Responsive;
 using KDebugger.Utility;
 using KDebugger.Utility.Extensions;
 using UnityEngine;
@@ -99,18 +99,19 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.UI
         {
             var parameter = Instantiate(ParameterHolder.GetSuitableParameter(type), transform);
             var parameterTransform = (RectTransform)parameter.transform;
-            var profileChanger = parameterTransform.GetComponent<KRectTransformProfileChanger>();
-
-            profileChanger.UseDefaultProfile();
-            profileChanger.UseScreenOrientation = false;
-            profileChanger.enabled = false;
+            var parameterResponsive = parameterTransform.GetComponent<KResponsiveRectTransform>();
+            
+            parameterResponsive.SetRefreshMode(KResponsive.RefreshMode.Default);
+            parameterResponsive.SetProfile("Default");
+            parameterResponsive.enabled = false;
+            
             parameterTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 36);
-
+            
             parameter.name = parameterName;
             parameter.Setup(defaultValue, type, parameterName);
-
+            
             Parameters.Push(parameter);
-
+            
             return parameter;
         }
         

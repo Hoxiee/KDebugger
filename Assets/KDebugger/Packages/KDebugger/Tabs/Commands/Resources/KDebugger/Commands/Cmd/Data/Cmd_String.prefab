@@ -305,12 +305,12 @@ PrefabInstance:
     - target: {fileID: 1472549634310615077, guid: d1b8cb654d675a84eb8d283fdc27f515,
         type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 1472549634310615077, guid: d1b8cb654d675a84eb8d283fdc27f515,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1472549634310615077, guid: d1b8cb654d675a84eb8d283fdc27f515,
         type: 3}
@@ -349,6 +349,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2092780578320186247, guid: d1b8cb654d675a84eb8d283fdc27f515, type: 3}
+    - {fileID: 3258966780156654797, guid: d1b8cb654d675a84eb8d283fdc27f515, type: 3}
     m_AddedGameObjects: []
   m_SourcePrefab: {fileID: 100100000, guid: d1b8cb654d675a84eb8d283fdc27f515, type: 3}
 --- !u!224 &5954888095072718869 stripped

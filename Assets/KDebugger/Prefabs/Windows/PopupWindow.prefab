@@ -159,6 +159,7 @@ GameObject:
   - component: {fileID: 3644647119492735914}
   - component: {fileID: 5771011478173025389}
   - component: {fileID: 3236351758923301966}
+  - component: {fileID: 5625557430138457216}
   m_Layer: 0
   m_Name: PopupWindow
   m_TagString: Untagged
@@ -267,6 +268,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _increment: 50
+--- !u!114 &5625557430138457216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5817633740179366323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d055283021fd4fe4b35e79569e88aef6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _refreshMode: 1
+  _profiles: []
+  _landscape:
+  - _targets:
+    - {fileID: 1922561798359726670}
+    _anchorMin: {x: 0.25, y: 0.5}
+    _anchorMax: {x: 0.75, y: 0.5}
+    _anchoredPosition: {x: -1, y: -1}
+    _sizeDelta: {x: 0, y: -1}
+  _portrait:
+  - _targets:
+    - {fileID: 1922561798359726670}
+    _anchorMin: {x: 0.05, y: 0.5}
+    _anchorMax: {x: 0.95, y: 0.5}
+    _anchoredPosition: {x: -1, y: -1}
+    _sizeDelta: {x: 0, y: -1}
 --- !u!1 &6044607177642374200
 GameObject:
   m_ObjectHideFlags: 0
@@ -518,7 +547,7 @@ RectTransform:
   m_AnchorMin: {x: 0.05, y: 0.5}
   m_AnchorMax: {x: 0.95, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 256}
+  m_SizeDelta: {x: 0, y: 312}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5271027466551370542
 CanvasRenderer:

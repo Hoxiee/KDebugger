@@ -6,22 +6,25 @@ using UnityEngine.UI;
 
 namespace KDebugger.UI.Components.Responsive
 {
-    [AddComponentMenu("KDebugger/Responsive/K Responsive Swap Container (Use Orientation)")]
-    public sealed class KResponsiveSwapContainerUseOrientation : KResponsive
+    public sealed class KResponsiveSwapContainer : KResponsive
     {
+        [Header("General")]
         [SerializeField] private Entry[] _landscape = Array.Empty<Entry>();
-        [Space]
         [SerializeField] private Entry[] _portrait = Array.Empty<Entry>();
 
-        protected override void Refresh()
+        protected override void Refresh_Default()
         {
-            var isLandscape = KScreenUtility.IsLandscape;
-            var isPortrait = KScreenUtility.IsPortrait;
-
-            Swap(_landscape, isLandscape);
-            Swap(_portrait, isPortrait);
+            
         }
-
+        
+        protected override void Refresh_UseScreenOrientation(KScreenUtility.ScreenOrientation orientation)
+        {
+            var isLandscape = orientation == KScreenUtility.ScreenOrientation.Landscape;
+            
+            Swap(_landscape, isLandscape);
+            Swap(_portrait, !isLandscape);
+        }
+        
         private void Swap(IEnumerable<Entry> entries, bool condition)
         {
             if (!condition) return;
@@ -47,7 +50,7 @@ namespace KDebugger.UI.Components.Responsive
                 LayoutRebuilder.ForceRebuildLayoutImmediate(entry.To);
             }
         }
-
+        
         [Serializable]
         public struct Entry
         {

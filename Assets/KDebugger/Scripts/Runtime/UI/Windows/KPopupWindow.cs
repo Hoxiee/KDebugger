@@ -138,7 +138,7 @@ namespace KDebugger.UI.Windows
             Toggle(!_container.gameObject.activeSelf);
         }
         
-        private void AdjustRect(KScreenUtility.Orientation obj)
+        private void AdjustRect(KScreenUtility.ScreenOrientation obj)
         {
             AdjustRect();
         }

@@ -23,9 +23,24 @@ PrefabInstance:
       propertyPath: m_Name
       value: Value
       objectReference: {fileID: 0}
+    - target: {fileID: 6036555763520950954, guid: ef3568ed24c2c5d418d441ad8d8343e2,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6036555763520950954, guid: ef3568ed24c2c5d418d441ad8d8343e2,
+        type: 3}
+      propertyPath: _refreshMode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6738269802867171129, guid: ef3568ed24c2c5d418d441ad8d8343e2,
         type: 3}
       propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7679629578997782082, guid: ef3568ed24c2c5d418d441ad8d8343e2,
+        type: 3}
+      propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7922945900119031993, guid: ef3568ed24c2c5d418d441ad8d8343e2,
@@ -135,6 +150,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7203233447057661408, guid: ef3568ed24c2c5d418d441ad8d8343e2, type: 3}
+    - {fileID: 6036555763520950954, guid: ef3568ed24c2c5d418d441ad8d8343e2, type: 3}
     m_AddedGameObjects: []
   m_SourcePrefab: {fileID: 100100000, guid: ef3568ed24c2c5d418d441ad8d8343e2, type: 3}
 --- !u!114 &422021862880372453 stripped
