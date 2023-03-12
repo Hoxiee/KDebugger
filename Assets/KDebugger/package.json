@@ -1,5 +1,5 @@
 {
-    "name": "com.kato.kdebugger",
+    "name": "com.shizogames.kdebugger",
     "version": "alpha",
     "displayName": "KDebugger",
     "description": "Powerful debugging tool for Unity!",
@@ -20,8 +20,8 @@
         "Debugging Tools"
     ],
     "author": {
-        "name": "KATO",
+        "name": "ShizoGames",
         "email": "hoshiza78@gmail.com",
-        "url": "https://kato.itch.io"
+        "url": "https://hoshiza.itch.io"
     }
 }
