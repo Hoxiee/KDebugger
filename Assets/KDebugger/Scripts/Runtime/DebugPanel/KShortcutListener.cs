@@ -1,7 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+
+#if ENABLE_LEGACY_INPUT_MANAGER
 using UnityEngine;
+#endif
 
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -36,7 +39,7 @@ namespace KDebugger.DebugPanel
                     break;
             }
 #elif ENABLE_INPUT_SYSTEM
-            UpdateNewInput();
+            UpdateInput();
 #elif ENABLE_LEGACY_INPUT_MANAGER
             UpdateLegacyInput();
 #endif
