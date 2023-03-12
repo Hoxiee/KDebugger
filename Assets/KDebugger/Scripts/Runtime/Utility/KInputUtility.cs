@@ -1,8 +1,9 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
+using UnityEngine.InputSystem.LowLevel;
 #endif
 
 namespace KDebugger.Utility
@@ -27,21 +28,41 @@ namespace KDebugger.Utility
 #endif
         }
         
+#if ENABLE_LEGACY_INPUT_MANAGER
         public static bool GetKeyUp(KeyCode key)
         {
-#if ENABLE_LEGACY_INPUT_MANAGER
             return Input.GetKeyUp(key);
-#elif ENABLE_INPUT_SYSTEM
-            return Keyboard.current[ConvertToKey(key)].wasReleasedThisFrame; 
-#endif
         }
+#endif
+        
+#if ENABLE_INPUT_SYSTEM 
+        public static bool GetKeyUp(GamepadButton key)
+        {
+            return Gamepad.current != null && Gamepad.current[key].wasReleasedThisFrame; 
+        }
+        
+        public static bool GetKeyUp(Key key)
+        {
+            return Gamepad.current != null && Keyboard.current[key].wasReleasedThisFrame; 
+        }
+#endif
 
         public static bool GetCancelKey()
         {
 #if ENABLE_LEGACY_INPUT_MANAGER
             return Input.GetKey(KeyCode.Escape) || Input.GetKey(KeyCode.JoystickButton1);
 #elif ENABLE_INPUT_SYSTEM
-            return Keyboard.current[Key.Escape].isPressed || Gamepad.current.bButton.isPressed;
+            if (Keyboard.current != null)
+            {
+                return Keyboard.current[Key.Escape].isPressed;
+            }
+            
+            if (Gamepad.current != null)
+            {
+                return Gamepad.current.bButton.isPressed;
+            }
+
+            return false;
 #endif
         }
 
