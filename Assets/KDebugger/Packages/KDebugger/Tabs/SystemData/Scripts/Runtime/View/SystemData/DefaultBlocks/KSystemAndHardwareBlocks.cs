@@ -1,6 +1,11 @@
 ﻿using KDebugger.Utility;
 using UnityEngine;
 
+#if UNITY_STANDALONE
+using System.Collections.Generic;
+using System.IO;
+#endif
+
 namespace KDebugger.Packages.KDebugger.Tabs.SystemData.View.SystemData.DefaultBlocks
 {
     public sealed class KSystemAndHardwareBlocks
