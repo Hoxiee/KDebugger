@@ -18,7 +18,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.SystemData
 
         public TabSettings Settings => _settings;
 
-        public const string TabId = KDebugConst.TabPrefix + "system";
+        public const string TabId = KDebugConst.TAB_PREFIX + "system";
 
         public override string Id => TabId;
 

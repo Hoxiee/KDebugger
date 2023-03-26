@@ -42,7 +42,7 @@ namespace KDebugger.DebugPanel.UI.Panel
 
         public void AddElement(string label, Func<string> func)
         {
-            _stringGetters.Add(() => $"<color={KDebugConst.InfoBarLabelColor}>{label.ToUpper()}:</color> {func.Invoke()}");
+            _stringGetters.Add(() => $"<color={KDebugConst.INFO_BAR_LABEL_COLOR}>{label.ToUpper()}:</color> {func.Invoke()}");
         }
 
         public void AddElement(Func<string> func)

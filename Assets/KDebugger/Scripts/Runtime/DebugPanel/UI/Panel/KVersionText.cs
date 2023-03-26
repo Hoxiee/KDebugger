@@ -17,7 +17,7 @@ namespace KDebugger.DebugPanel.UI.Panel
         {
             if (KDebug.Settings.UI.ShowVersion)
             {
-                _versionText.SetText($"<color=#7e7e7e>{VersionInfo.Version}</color>");
+                _versionText.SetText($"<color=#7e7e7e>{VersionInfo.VERSION}</color>");
             }
         }
     }

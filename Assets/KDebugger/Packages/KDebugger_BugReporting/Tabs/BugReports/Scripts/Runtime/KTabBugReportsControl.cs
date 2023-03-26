@@ -14,7 +14,7 @@ namespace KDebugger.Packages.KDebugger_BugReporting.Tabs.BugReports
         
         public override string Id => TabId;
         
-        public const string TabId = KDebugConst.TabPrefix + "bug_reports";
+        public const string TabId = KDebugConst.TAB_PREFIX + "bug_reports";
         
         [Serializable]
         public sealed class TabSettings : KTabSettings

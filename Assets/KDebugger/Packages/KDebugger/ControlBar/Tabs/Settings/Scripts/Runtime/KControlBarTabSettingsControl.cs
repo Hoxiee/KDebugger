@@ -12,7 +12,7 @@ namespace KDebugger.Packages.KDebugger.ControlBar.Tabs.Settings
         [Header("Views")]
         [SerializeField] private KSettingsViewer _settingsViewer;
         
-        public const string TabId = KDebugConst.ControlBarTabPrefix + "settings";
+        public const string TabId = KDebugConst.CONTROL_BAR_TAB_PREFIX + "settings";
 
         public override string Id => TabId;
 

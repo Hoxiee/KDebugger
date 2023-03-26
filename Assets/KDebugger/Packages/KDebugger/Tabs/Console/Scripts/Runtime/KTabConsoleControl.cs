@@ -21,7 +21,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Console
 
         public override string Id => TabId;
 
-        public const string TabId = KDebugConst.TabPrefix + "console";
+        public const string TabId = KDebugConst.TAB_PREFIX + "console";
 
         protected override void OnTabInit()
         {

@@ -18,7 +18,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands
         
         public override string Id => TabId;
         
-        public const string TabId = KDebugConst.TabPrefix + "commands";
+        public const string TabId = KDebugConst.TAB_PREFIX + "commands";
         
         public void ShowCmdGroup(string title)
         {

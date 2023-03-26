@@ -14,7 +14,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Widgets
         
         public override string Id => TabId;
         
-        public const string TabId = KDebugConst.TabPrefix + "widgets";
+        public const string TabId = KDebugConst.TAB_PREFIX + "widgets";
         
         [Serializable]
         public class TabSettings : KTabSettings

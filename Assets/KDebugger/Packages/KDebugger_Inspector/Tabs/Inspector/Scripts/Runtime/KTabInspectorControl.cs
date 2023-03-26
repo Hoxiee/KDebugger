@@ -14,7 +14,7 @@ namespace KDebugger.Packages.KDebugger_Inspector.Tabs.Inspector
         
         public override string Id => TabId;
         
-        public const string TabId = KDebugConst.TabPrefix + "inspector";
+        public const string TabId = KDebugConst.TAB_PREFIX + "inspector";
         
         [Serializable]
         public sealed class TabSettings : KTabSettings

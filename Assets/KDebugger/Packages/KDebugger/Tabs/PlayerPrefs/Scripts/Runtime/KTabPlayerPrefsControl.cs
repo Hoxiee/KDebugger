@@ -25,7 +25,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.PlayerPrefs
 
         public override string Id => TabId;
 
-        public const string TabId = KDebugConst.TabPrefix + "player_prefs";
+        public const string TabId = KDebugConst.TAB_PREFIX + "player_prefs";
 
         internal KPlayerPrefsViewer PlayerPrefsViewer => _playerPrefsViewer;
         

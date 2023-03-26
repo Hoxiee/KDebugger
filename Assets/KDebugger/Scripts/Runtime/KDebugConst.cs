@@ -6,13 +6,13 @@ namespace KDebugger
     {
         #region General
 
-        internal const string TabPrefix = "kdebugger.";
-        internal const string ControlBarTabPrefix = "kdebugger.control_bar.";
+        internal const string TAB_PREFIX = "kdebugger.";
+        internal const string CONTROL_BAR_TAB_PREFIX = "kdebugger.control_bar.";
 
-        internal const string InternalSettingsPath = "KDebugger/Internal/Debug Settings";
-        internal const string DebugPanelPath = "KDebugger/Internal/Panel/DebugPanel";
+        internal const string INTERNAL_SETTINGS_PATH = "KDebugger/Internal/Debug Settings";
+        internal const string DEBUG_PANEL_PATH = "KDebugger/Internal/Panel/DebugPanel";
 
-        internal const string InfoBarLabelColor = "#9A9A9A";
+        internal const string INFO_BAR_LABEL_COLOR = "#9A9A9A";
 
         public static readonly NumberFormatInfo NumberFormat = new NumberFormatInfo
         {

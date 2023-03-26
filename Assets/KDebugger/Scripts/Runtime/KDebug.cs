@@ -29,7 +29,7 @@ public static class KDebug
     private static KDebugSettings _internalSettings;
     internal static KDebugSettings InternalSettings => _internalSettings
         ? _internalSettings
-        : _internalSettings = Resources.Load<KDebugSettings>(KDebugConst.InternalSettingsPath);
+        : _internalSettings = Resources.Load<KDebugSettings>(KDebugConst.INTERNAL_SETTINGS_PATH);
 
     public static void Initialize()
     {
@@ -57,7 +57,7 @@ public static class KDebug
 
     private static void Initialize_DebugPanel()
     {
-        DebugPanel = Object.Instantiate(Resources.Load<KDebugPanel>(KDebugConst.DebugPanelPath), Container);
+        DebugPanel = Object.Instantiate(Resources.Load<KDebugPanel>(KDebugConst.DEBUG_PANEL_PATH), Container);
         DebugPanel.name = "Debug Panel";
 
         Commands.Add("DebugPanel.Show", DebugPanel.Show);

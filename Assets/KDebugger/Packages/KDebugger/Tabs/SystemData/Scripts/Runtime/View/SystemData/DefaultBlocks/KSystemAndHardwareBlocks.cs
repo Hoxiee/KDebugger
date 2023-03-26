@@ -142,7 +142,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.SystemData.View.SystemData.DefaultBl
                 KInfoEntry.Field("Sandbox", Application.sandboxType),
                 KInfoEntry.Field("Unity Version", Application.unityVersion),
                 KInfoEntry.Field("Application Version", Application.version),
-                KInfoEntry.Field("KDebugger Version", VersionInfo.Version),
+                KInfoEntry.Field("KDebugger Version", VersionInfo.VERSION),
             }, _sortOrder++);
         }
     }
