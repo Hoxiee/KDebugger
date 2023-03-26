@@ -1284,7 +1284,7 @@ PrefabInstance:
     - target: {fileID: 1150746649222319653, guid: 047d01edde564c446b7d60374057d60d,
         type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.6
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 1791200804219450414, guid: 047d01edde564c446b7d60374057d60d,
         type: 3}
@@ -1309,7 +1309,7 @@ PrefabInstance:
     - target: {fileID: 1791200804219450414, guid: 047d01edde564c446b7d60374057d60d,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 347.19995
+      value: 440
       objectReference: {fileID: 0}
     - target: {fileID: 1791200804219450414, guid: 047d01edde564c446b7d60374057d60d,
         type: 3}
@@ -1329,12 +1329,12 @@ PrefabInstance:
     - target: {fileID: 1791200805556384563, guid: 047d01edde564c446b7d60374057d60d,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 331.19995
+      value: 424
       objectReference: {fileID: 0}
     - target: {fileID: 1791200805556384563, guid: 047d01edde564c446b7d60374057d60d,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 173.59998
+      value: 220
       objectReference: {fileID: 0}
     - target: {fileID: 1791200805556384563, guid: 047d01edde564c446b7d60374057d60d,
         type: 3}
@@ -1454,7 +1454,7 @@ PrefabInstance:
     - target: {fileID: 2836315407605141092, guid: 047d01edde564c446b7d60374057d60d,
         type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.6
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 3330443929696781766, guid: 047d01edde564c446b7d60374057d60d,
         type: 3}
@@ -2730,7 +2730,7 @@ PrefabInstance:
     - target: {fileID: 1472549634310615077, guid: d1b8cb654d675a84eb8d283fdc27f515,
         type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.6
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2092780578320186247, guid: d1b8cb654d675a84eb8d283fdc27f515,
         type: 3}
@@ -2750,7 +2750,7 @@ PrefabInstance:
     - target: {fileID: 4380687670014947428, guid: d1b8cb654d675a84eb8d283fdc27f515,
         type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.6
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4943366683651306957, guid: d1b8cb654d675a84eb8d283fdc27f515,
         type: 3}
@@ -3052,7 +3052,7 @@ PrefabInstance:
     - target: {fileID: 1472549634310615077, guid: d1b8cb654d675a84eb8d283fdc27f515,
         type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.6
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2092780578320186247, guid: d1b8cb654d675a84eb8d283fdc27f515,
         type: 3}
@@ -3077,7 +3077,7 @@ PrefabInstance:
     - target: {fileID: 4380687670014947428, guid: d1b8cb654d675a84eb8d283fdc27f515,
         type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.6
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4943366683651306957, guid: d1b8cb654d675a84eb8d283fdc27f515,
         type: 3}
@@ -3098,6 +3098,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_ReadOnly
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7487088734863587772, guid: d1b8cb654d675a84eb8d283fdc27f515,
+        type: 3}
+      propertyPath: m_Interactable
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3970,7 +3975,7 @@ PrefabInstance:
     - target: {fileID: 1472549634310615077, guid: d1b8cb654d675a84eb8d283fdc27f515,
         type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.6
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2092780578320186247, guid: d1b8cb654d675a84eb8d283fdc27f515,
         type: 3}
@@ -3995,7 +4000,7 @@ PrefabInstance:
     - target: {fileID: 4380687670014947428, guid: d1b8cb654d675a84eb8d283fdc27f515,
         type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.6
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4943366683651306957, guid: d1b8cb654d675a84eb8d283fdc27f515,
         type: 3}
@@ -4016,6 +4021,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_ReadOnly
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7487088734863587772, guid: d1b8cb654d675a84eb8d283fdc27f515,
+        type: 3}
+      propertyPath: m_Interactable
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
