@@ -12,9 +12,9 @@ namespace KDebugger.Packages.KDebugger_BugReporting.Tabs.BugReports
         
         public TabSettings Settings => _settings;
         
-        public override string Id => TabId;
+        public override string Id => TAB_ID;
         
-        public const string TabId = KDebugConst.TAB_PREFIX + "bug_reports";
+        public const string TAB_ID = KDebugConst.TAB_PREFIX + "bug_reports";
         
         [Serializable]
         public sealed class TabSettings : KTabSettings
@@ -28,6 +28,6 @@ public static class KTabBugReportsControlExtension
 {
     internal static KTabBugReportsControl GetBugReports(this KDebug.KDebugPanelTabs _)
     {
-        return KDebug.DebugPanel.TabController.GetTabControl<KTabBugReportsControl>(KTabBugReportsControl.TabId);
+        return KDebug.DebugPanel.TabController.GetTabControl<KTabBugReportsControl>(KTabBugReportsControl.TAB_ID);
     }
 }

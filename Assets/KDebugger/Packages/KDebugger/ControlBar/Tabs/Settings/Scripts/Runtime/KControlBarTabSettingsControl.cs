@@ -12,9 +12,9 @@ namespace KDebugger.Packages.KDebugger.ControlBar.Tabs.Settings
         [Header("Views")]
         [SerializeField] private KSettingsViewer _settingsViewer;
         
-        public const string TabId = KDebugConst.CONTROL_BAR_TAB_PREFIX + "settings";
+        public const string TAB_ID = KDebugConst.CONTROL_BAR_TAB_PREFIX + "settings";
 
-        public override string Id => TabId;
+        public override string Id => TAB_ID;
 
         public KParameterBase AddParameter<T>(string parameterName, string groupName, Func<T> getter, Action<T> setter)
         {
@@ -28,6 +28,6 @@ public static class KControlBarTabSettingsControlExtension
 {
     public static KControlBarTabSettingsControl GetSettings(this KDebug.KDebugPanelTabs _)
     {
-        return KDebug.DebugPanel.TabController.GetTabControl<KControlBarTabSettingsControl>(KControlBarTabSettingsControl.TabId);
+        return KDebug.DebugPanel.TabController.GetTabControl<KControlBarTabSettingsControl>(KControlBarTabSettingsControl.TAB_ID);
     }
 }

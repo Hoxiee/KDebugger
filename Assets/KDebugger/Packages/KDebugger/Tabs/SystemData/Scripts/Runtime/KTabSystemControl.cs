@@ -18,9 +18,9 @@ namespace KDebugger.Packages.KDebugger.Tabs.SystemData
 
         public TabSettings Settings => _settings;
 
-        public const string TabId = KDebugConst.TAB_PREFIX + "system";
+        public const string TAB_ID = KDebugConst.TAB_PREFIX + "system";
 
-        public override string Id => TabId;
+        public override string Id => TAB_ID;
 
         protected override void OnTabInit()
         {
@@ -113,6 +113,6 @@ public static class KTabSystemControlExtension
 {
     public static KTabSystemControl GetSystem(this KDebug.KDebugPanelTabs _)
     {
-        return KDebug.DebugPanel.TabController.GetTabControl<KTabSystemControl>(KTabSystemControl.TabId);
+        return KDebug.DebugPanel.TabController.GetTabControl<KTabSystemControl>(KTabSystemControl.TAB_ID);
     }
 }

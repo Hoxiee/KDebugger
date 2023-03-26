@@ -1,10 +1,10 @@
 ﻿using System.Linq;
 using KDebugger.Packages.KDebugger.Tabs.Console.View.Console.Log;
 using KDebugger.Utility;
+using KDebugger.VirtualList;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using VirtualList;
 
 namespace KDebugger.Packages.KDebugger.Tabs.Console.View.Console
 {

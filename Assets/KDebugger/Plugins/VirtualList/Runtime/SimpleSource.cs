@@ -24,7 +24,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace VirtualList
+namespace KDebugger.VirtualList
 {
    // An interface used by the SimpleSource
    public interface IViewFor<T>

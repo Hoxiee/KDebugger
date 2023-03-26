@@ -32,6 +32,24 @@ namespace KDebugger.Utility
             { typeof(double), new ValueRange(double.MinValue, double.MaxValue) },
         };
 
+        public static double FixValueRange(Type type, double value)
+        {
+            if (!ValueRanges.ContainsKey(type)) return 0;
+            
+            var range = ValueRanges[type];
+
+            if (value < range.MinValue)
+            {
+                value = range.MinValue;
+            }
+            else if (value > range.MaxValue)
+            {
+                value = range.MaxValue;
+            }
+
+            return value;
+        }
+
         /// <summary>
         /// Return true if the value is a number
         /// </summary>

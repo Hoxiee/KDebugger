@@ -25,7 +25,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace VirtualList
+namespace KDebugger.VirtualList
 {
     public abstract class AbstractVirtualList : MonoBehaviour
     {
@@ -379,30 +379,5 @@ namespace VirtualList
 
             _poolCommits = _pool.Count;
         }
-
-#if UNITY_EDITOR
-        public void PreviewLayout()
-        {
-            if (Application.isPlaying || tilePrefab == null) return;
-
-            var trans = this.transform;
-            while (trans.childCount > 0)
-            {
-                Transform t = trans.GetChild(0);
-                t.SetParent(null);
-                GameObject.DestroyImmediate(t.gameObject);
-            }
-
-            OnInvalidate();
-
-            for (int i = 0; i < 20; i++)
-            {
-                var cell = Instantiate(tilePrefab);
-                cell.name = "Temporary Preview";
-                cell.hideFlags = HideFlags.DontSaveInEditor | HideFlags.DontSaveInBuild;
-                PositionCell(cell, i);
-            }
-        }
-#endif
     }
 }

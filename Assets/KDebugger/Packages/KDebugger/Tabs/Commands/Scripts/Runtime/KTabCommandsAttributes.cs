@@ -10,8 +10,8 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands
         public int SortOrder { get; }
 
         public KCommandAttribute(string title,
-            string category = KTabCommandsConst.DefaultCmdCategory,
-            int sortOrder = KTabCommandsConst.DefaultCmdSortOrder)
+            string category = KTabCommandsConst.DEFAULT_CMD_CATEGORY,
+            int sortOrder = KTabCommandsConst.DEFAULT_CMD_SORT_ORDER)
         {
             Title = title;
             Category = category;

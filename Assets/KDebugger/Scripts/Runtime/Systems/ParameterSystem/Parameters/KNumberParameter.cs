@@ -57,6 +57,8 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
             _valueDragField.ValueDragHandler.OnDragEnd += OnApplyValue;
             _valueDragField.ValueDragHandler.OnDragValueChanged += OnValueChange;
             _valueDragField.InputField.onEndEdit.AddListener(_ => OnApplyValue());
+            _valueDragField.InputField.onEndEdit.AddListener(_ => ValidateInput());
+            _valueDragField.InputField.onEndTextSelection.AddListener((_, _, _) => ValidateInput());
         }
 
         /// <summary>
@@ -97,10 +99,12 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
             if (_isInteger)
             {
                 _valueDragField.Value = _value.ToString(CultureInfo.CurrentCulture);
+                _valueDragField.InputField.contentType = TMP_InputField.ContentType.IntegerNumber;
             }
             else if (_isDecimal)
             {
                 _valueDragField.Value = _value.ToString(_type == typeof(double) ? "0.0000" : "0.00");
+                _valueDragField.InputField.contentType = TMP_InputField.ContentType.DecimalNumber;
             }
             
             ValidateInput();
@@ -112,25 +116,18 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
         {
             _value = double.Parse(_valueDragField.Value);
             
+            _value = KNumberTypesUtility.FixValueRange(_type, _value);
+            
             OnValueChanged();
         }
 
         private void OnValueChange(float delta)
         {
-            var range = KNumberTypesUtility.ValueRanges[_type];
-
             if (_isInteger)
             {
                 var value = Math.Round(_value + delta / 2f);
 
-                if (value < range.MinValue)
-                {
-                    value = range.MinValue;
-                }
-                else if (value > range.MaxValue)
-                {
-                    value = range.MaxValue;
-                }
+                value = KNumberTypesUtility.FixValueRange(_type, value);
                 
                 _valueDragField.Value = value.ToString(CultureInfo.CurrentCulture);
             }
@@ -138,14 +135,7 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
             {
                 var value = _value + delta / 51f;
 
-                if (value < range.MinValue)
-                {
-                    value = range.MinValue;
-                }
-                else if (value > range.MaxValue)
-                {
-                    value = range.MaxValue;
-                }
+                value = KNumberTypesUtility.FixValueRange(_type, value);
                 
                 _valueDragField.Value = value.ToString(_type == typeof(double) ? "0.0000" : "0.00");
             }
@@ -153,17 +143,13 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
 
         private void ValidateInput()
         {
+            if (string.IsNullOrWhiteSpace(_valueDragField.Value)) return;
+            
             var value = double.Parse(_valueDragField.Value);
-            var range = KNumberTypesUtility.ValueRanges[_type];
 
-            if (value < range.MinValue)
-            {
-                _valueDragField.Value = range.MinValue.ToString(CultureInfo.CurrentCulture);
-            }
-            else if (value > range.MaxValue)
-            {
-                _valueDragField.Value = range.MaxValue.ToString(CultureInfo.CurrentCulture);
-            }
+            value = KNumberTypesUtility.FixValueRange(_type, value);
+            
+            _valueDragField.Value = value.ToString(CultureInfo.CurrentCulture);
         }
     }
 }

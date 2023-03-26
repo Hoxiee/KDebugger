@@ -7,7 +7,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.SystemData.View.SystemData.DefaultBl
     public sealed class KProfilerStatsRecorder : MonoBehaviour
     {
 #if UNITY_2020_2_OR_NEWER
-        private static Dictionary<string, KProfilerStat> Stats = new Dictionary<string, KProfilerStat>();
+        private static Dictionary<string, KProfilerStat> _stats = new Dictionary<string, KProfilerStat>();
 
         private void Awake()
         {
@@ -23,7 +23,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.SystemData.View.SystemData.DefaultBl
 
         private void OnDestroy()
         {
-            foreach (var (_, value) in Stats)
+            foreach (var (_, value) in _stats)
             {
                 value.Dispose();
             }
@@ -31,7 +31,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.SystemData.View.SystemData.DefaultBl
 
         private void OnEnable()
         {
-            foreach (var (_, value) in Stats)
+            foreach (var (_, value) in _stats)
             {
                 value.Start();
             }
@@ -39,7 +39,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.SystemData.View.SystemData.DefaultBl
 
         private void OnDisable()
         {
-            foreach (var (_, value) in Stats)
+            foreach (var (_, value) in _stats)
             {
                 value.Stop();
             }
@@ -47,24 +47,24 @@ namespace KDebugger.Packages.KDebugger.Tabs.SystemData.View.SystemData.DefaultBl
         
         public static string GetStat(string stat)
         {
-            return Stats.ContainsKey(stat) ? Stats[stat].GetCachedValue() : "null";
+            return _stats.ContainsKey(stat) ? _stats[stat].GetCachedValue() : "null";
         }
 
         private static void AddStat(ProfilerCategory category, string name, int capacity = 1,
             ProfilerRecorderOptions options = ProfilerRecorderOptions.Default)
         {
-            if (Stats.ContainsKey(name)) return;
+            if (_stats.ContainsKey(name)) return;
             
             var stat = new KProfilerStat(category, name, capacity, options);
             
-            Stats.Add(stat.Name, stat);
+            _stats.Add(stat.Name, stat);
         }
 
         private static void RemoveStat(KProfilerStat stat)
         {
-            if (!Stats.ContainsKey(stat.Name)) return;
+            if (!_stats.ContainsKey(stat.Name)) return;
             
-            Stats.Remove(stat.Name);
+            _stats.Remove(stat.Name);
         }
 #endif
     }

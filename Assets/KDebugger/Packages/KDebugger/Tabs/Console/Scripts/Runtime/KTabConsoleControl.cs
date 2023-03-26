@@ -19,9 +19,9 @@ namespace KDebugger.Packages.KDebugger.Tabs.Console
 
         public TabSettings Settings => _settings;
 
-        public override string Id => TabId;
+        public override string Id => TAB_ID;
 
-        public const string TabId = KDebugConst.TAB_PREFIX + "console";
+        public const string TAB_ID = KDebugConst.TAB_PREFIX + "console";
 
         protected override void OnTabInit()
         {
@@ -78,6 +78,6 @@ public static class KTabConsoleControlExtension
 {
     public static KTabConsoleControl GetConsole(this KDebug.KDebugPanelTabs _)
     {
-        return KDebug.DebugPanel.TabController.GetTabControl<KTabConsoleControl>(KTabConsoleControl.TabId);
+        return KDebug.DebugPanel.TabController.GetTabControl<KTabConsoleControl>(KTabConsoleControl.TAB_ID);
     }
 }

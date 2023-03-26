@@ -17,7 +17,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands.Cmd.Base
         private static KCmdContext _contextPrefab;
         private static KCmdContext ContextPrefab => _contextPrefab 
             ? _contextPrefab 
-            : _contextPrefab = Resources.Load<KCmdContext>(KTabCommandsConst.CmdContextPath);
+            : _contextPrefab = Resources.Load<KCmdContext>(KTabCommandsConst.CMD_CONTEXT_PATH);
 
         private KCmdContext _context;
         protected KCmdContext Context => _context

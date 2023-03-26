@@ -16,9 +16,9 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands
 
         public TabSettings Settings => _settings;
         
-        public override string Id => TabId;
+        public override string Id => TAB_ID;
         
-        public const string TabId = KDebugConst.TAB_PREFIX + "commands";
+        public const string TAB_ID = KDebugConst.TAB_PREFIX + "commands";
         
         public void ShowCmdGroup(string title)
         {
@@ -109,6 +109,6 @@ public static class KTabCommandsControlExtension
 {
     public static KTabCommandsControl GetCommands(this KDebug.KDebugPanelTabs _)
     {
-        return KDebug.DebugPanel.TabController.GetTabControl<KTabCommandsControl>(KTabCommandsControl.TabId);
+        return KDebug.DebugPanel.TabController.GetTabControl<KTabCommandsControl>(KTabCommandsControl.TAB_ID);
     }
 }

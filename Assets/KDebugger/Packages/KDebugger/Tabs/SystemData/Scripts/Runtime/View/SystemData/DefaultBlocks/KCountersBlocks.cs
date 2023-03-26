@@ -5,7 +5,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.SystemData.View.SystemData.DefaultBl
     public sealed class KCountersBlocks
     {
         private int _sortOrder;
-
+        
         public KCountersBlocks(KTabSystemControl tab)
         {
             _sortOrder = tab.Settings.DefaultSortOrder + 100;
@@ -16,7 +16,7 @@ namespace KDebugger.Packages.KDebugger.Tabs.SystemData.View.SystemData.DefaultBl
 
             Setup_FpsCounter(tab);
         }
-
+        
         private void Setup_FpsCounter(KTabSystemControl tab)
         {
             tab.AddInfoBlock("__Counter_Fps", new[]

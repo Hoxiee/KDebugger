@@ -10,17 +10,17 @@ namespace KDebugger.Packages.KDebugger.Tabs.Commands.View.Commands
         private static KActionCmd _actionCmdPrefab;
         private static KActionCmd ActionCmdPrefab => _actionCmdPrefab
             ? _actionCmdPrefab
-            : _actionCmdPrefab = Resources.LoadAll<KActionCmd>(KTabCommandsConst.CmdActionsPath).FirstOrDefault();
+            : _actionCmdPrefab = Resources.LoadAll<KActionCmd>(KTabCommandsConst.CMD_ACTIONS_PATH).FirstOrDefault();
         
         private static KActionParamsCmd _actionParamsCmdPrefab;
         private static KActionParamsCmd ActionParamsCmdPrefab => _actionParamsCmdPrefab
             ? _actionParamsCmdPrefab
-            : _actionParamsCmdPrefab = Resources.LoadAll<KActionParamsCmd>(KTabCommandsConst.CmdActionsPath).FirstOrDefault();
+            : _actionParamsCmdPrefab = Resources.LoadAll<KActionParamsCmd>(KTabCommandsConst.CMD_ACTIONS_PATH).FirstOrDefault();
         
         private static KDataBoundCmd[] _dataCmdPrefabs;
         private static KDataBoundCmd[] DataCmdPrefabs => _dataCmdPrefabs != null && _dataCmdPrefabs.Length > 0
             ? _dataCmdPrefabs
-            : _dataCmdPrefabs = Resources.LoadAll<KDataBoundCmd>(KTabCommandsConst.CmdDataPath);
+            : _dataCmdPrefabs = Resources.LoadAll<KDataBoundCmd>(KTabCommandsConst.CMD_DATA_PATH);
         
         public static KActionCmd CreateActionCmd(KCmdEntry entry, Transform content)
         {

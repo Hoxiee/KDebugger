@@ -1,8 +1,8 @@
 ﻿using KDebugger.Utility.Extensions;
+using KDebugger.VirtualList;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using VirtualList;
 
 namespace KDebugger.Packages.KDebugger.Tabs.Console.View.Console.Log
 {

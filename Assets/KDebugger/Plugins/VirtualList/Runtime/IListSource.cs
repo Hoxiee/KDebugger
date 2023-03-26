@@ -23,7 +23,7 @@
 
 using UnityEngine;
 
-namespace VirtualList
+namespace KDebugger.VirtualList
 {
    // Interface describing the list of items displayed by a virtual list
    public interface IListSource
