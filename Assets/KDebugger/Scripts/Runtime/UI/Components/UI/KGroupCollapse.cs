@@ -1,4 +1,4 @@
-using ElRaccoone.Tweens;
+using KDebugger.Plugins.UnityTweens2;
 using UnityEngine;
 using UnityEngine.UI;
 

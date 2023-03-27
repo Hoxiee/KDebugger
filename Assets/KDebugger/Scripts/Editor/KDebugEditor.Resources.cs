@@ -111,20 +111,6 @@ namespace KDebugger.Editor
                 }
             }
         }
-        
-        // ! 
-        [MenuItem("KDebugger/Testing/Resources Enable")]
-        private static void Test_Enable()
-        {
-            SetEnableResources(true);
-        }
-        
-        [MenuItem("KDebugger/Testing/Resources Disable")]
-        private static void Test_Disable()
-        {
-            SetEnableResources(false);
-        }
-        // ! 
 
         private static void SetEnableResources(bool enable)
         {

@@ -7,7 +7,7 @@ namespace KDebugger.Editor
 {
     public static partial class KDebugEditor
     {
-        public const string CompilerDefine = "KDebugger";
+        public const string COMPILER_DEFINE = "KDebugger";
 
         public static bool Enabled =>
 #if KDebugger
@@ -24,7 +24,7 @@ namespace KDebugger.Editor
         public static string RootPath => Path.GetDirectoryName(RootAssembly);
 
 #if !KDebugger
-        private const string InitializedPrefsKey = "Kato.KDebugger.Initialized";
+        private const string InitializedPrefsKey = "ShizoGames.KDebugger.Initialized";
 
         [InitializeOnLoadMethod]
         public static void Initialize()
@@ -41,10 +41,16 @@ namespace KDebugger.Editor
 
 #if KDebugger
         [MenuItem("KDebugger/Disable", priority = 999)]
-        public static void DisableKDebugger() => SetEnable(false);
+        public static void DisableKDebugger()
+        {
+            SetEnable(false);
+        }
 #else
         [MenuItem("KDebugger/Enable", priority = 999)]
-        public static void EnableKDebugger() => SetEnable(true);
+        public static void EnableKDebugger()
+        {
+            SetEnable(true);
+        }
 #endif
 
         public static void SetEnable(bool enable)
@@ -65,12 +71,12 @@ namespace KDebugger.Editor
 
             if (enable)
             {
-                AddDefine(CompilerDefine);
+                AddDefine(COMPILER_DEFINE);
                 SetEnableResources(true);
             }
             else
             {
-                RemoveDefine(CompilerDefine);
+                RemoveDefine(COMPILER_DEFINE);
                 SetEnableResources(false);
             }
             

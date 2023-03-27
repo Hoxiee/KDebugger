@@ -1,6 +1,6 @@
 ﻿using System;
-using ElRaccoone.Tweens;
-using ElRaccoone.Tweens.Core;
+using KDebugger.Plugins.UnityTweens2;
+using KDebugger.Plugins.UnityTweens2.Core;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;

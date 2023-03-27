@@ -8,7 +8,6 @@ namespace KDebugger.Editor
     public sealed class KEditorDebugSettings : ScriptableObject
     {
         private static KEditorDebugSettings _instance;
-
         public static KEditorDebugSettings Instance => _instance
             ? _instance
             : _instance = AssetDatabase.LoadAssetAtPath<KEditorDebugSettings>(

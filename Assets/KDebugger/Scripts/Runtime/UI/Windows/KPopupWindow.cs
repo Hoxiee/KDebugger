@@ -1,5 +1,5 @@
 ﻿using System;
-using ElRaccoone.Tweens;
+using KDebugger.Plugins.UnityTweens2;
 using KDebugger.Utility;
 using KDebugger.Utility.Extensions;
 using TMPro;

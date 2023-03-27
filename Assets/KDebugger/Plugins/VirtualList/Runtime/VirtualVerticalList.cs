@@ -23,7 +23,7 @@
 
 using UnityEngine;
 
-namespace KDebugger.VirtualList
+namespace KDebugger.Plugins.VirtualList
 {
    public class VirtualVerticalList : AbstractVirtualList
    {

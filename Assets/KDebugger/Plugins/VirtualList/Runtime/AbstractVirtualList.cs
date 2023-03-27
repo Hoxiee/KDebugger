@@ -25,7 +25,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace KDebugger.VirtualList
+namespace KDebugger.Plugins.VirtualList
 {
     public abstract class AbstractVirtualList : MonoBehaviour
     {

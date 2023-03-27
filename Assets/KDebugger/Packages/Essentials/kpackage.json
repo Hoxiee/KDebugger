@@ -1,0 +1,13 @@
+{
+  "name": "kdebugger.essentials",
+  "displayName": "KDebugger - Essentials",
+  "description": "Essential content for KDebugger.",
+  "dependencies": [
+    
+  ],
+  "author": {
+    "name": "ShizoGames",
+    "email": "shizogames@gmail.com",
+    "url": "https://kato.itch.io"
+  }
+}
