@@ -32,9 +32,9 @@ namespace KDebugger.Packages.Essentials.Tabs.Commands.View.Commands.UI
 
             var cmd = entry.IsMethod
                 ? entry.Method.HasParameters
-                    ? KCmdFactory.CreateActionParamsCmd(entry, _content)
-                    : KCmdFactory.CreateActionCmd(entry, _content)
-                : (KCmdBase) KCmdFactory.CreateDataCmd(entry, _content);
+                    ? (KCmdBase) KCmdFactory.CreateActionParamsCmd(entry, _content)
+                    : (KCmdBase) KCmdFactory.CreateActionCmd(entry, _content)
+                : KCmdFactory.CreateDataCmd(entry, _content);
 
             if (!cmd)
             {

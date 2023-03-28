@@ -51,7 +51,7 @@ public static class KDebug
 
         KDebuggerUtility.EnsureEventSystem();
 
-        SceneManager.sceneLoaded += (_, _) => KDebuggerUtility.EnsureEventSystem();
+        SceneManager.sceneLoaded += (scene, mode) => KDebuggerUtility.EnsureEventSystem();
     }
 
     private static void Initialize_DebugPanel()

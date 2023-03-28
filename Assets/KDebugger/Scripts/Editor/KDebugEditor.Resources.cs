@@ -14,10 +14,10 @@ namespace KDebugger.Editor
         private static readonly string[] DefaultResourcesToDisable = new string[]
         {
             "internal:Art",
-            "internal:Plugins",
-            "internal:Prefabs",
+            "internal:Packages",
             "internal:Resources",
-            "internal:Tabs",
+            "internal:Prefabs",
+            "internal:Plugins",
             "internal:Settings/User",
             
             "KDebuggerContent**",
@@ -42,14 +42,14 @@ namespace KDebugger.Editor
                     {
                         pattern = pattern.Substring(0, pattern.Length - 2);
                         
-                        var patternElements = pattern.Split('/', '\\', StringSplitOptions.RemoveEmptyEntries);
+                        var patternElements = pattern.Split(new[] {'/', '\\'}, StringSplitOptions.RemoveEmptyEntries);
                         if (patternElements.Length == 1)
                         {
                             pattern = patternElements[0];
                         }
                         else if (patternElements.Length > 1)
                         {
-                            path = Path.Combine(path, Path.Combine(patternElements.SkipLast(1).ToArray()));
+                            path = Path.Combine(path, Path.Combine(patternElements.Take(patternElements.Length - 1).ToArray()));
                             pattern = patternElements.Last();
                         }
 
@@ -62,7 +62,7 @@ namespace KDebugger.Editor
                         {
                             if (disabled[i].EndsWith(DisabledResourcePrefix))
                             {
-                                disabled[i] = disabled[i].Split(DisabledResourcePrefix)[0];
+                                disabled[i] = disabled[i].Split(new[] {DisabledResourcePrefix}, StringSplitOptions.None)[0];
                             }
                         }
                         

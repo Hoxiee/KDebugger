@@ -58,7 +58,7 @@ namespace KDebugger.Systems.ParameterSystem.Parameters
             _valueDragField.ValueDragHandler.OnDragValueChanged += OnValueChange;
             _valueDragField.InputField.onEndEdit.AddListener(_ => OnApplyValue());
             _valueDragField.InputField.onEndEdit.AddListener(_ => ValidateInput());
-            _valueDragField.InputField.onEndTextSelection.AddListener((_, _, _) => ValidateInput());
+            _valueDragField.InputField.onEndTextSelection.AddListener((a, b, c) => ValidateInput());
         }
 
         /// <summary>

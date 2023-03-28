@@ -1,5 +1,8 @@
 ﻿using System;
+
+#if UNITY_2020_2_OR_NEWER
 using Unity.Profiling;
+#endif
 
 namespace KDebugger.Packages.Essentials.Tabs.SystemData.View.SystemData.DefaultBlocks.Profiling
 {
@@ -36,7 +39,11 @@ namespace KDebugger.Packages.Essentials.Tabs.SystemData.View.SystemData.DefaultB
 
         public long GetRawValue() => Recorder.GetRawValue();
         public string GetValue() => Recorder.GetFormattedValue();
-        public string GetCachedValue() => Recorder.GetFormattedValue(ref _cachedValue);
+        public string GetCachedValue() => Recorder.GetFormattedValueWithCaching(ref _cachedValue);
+#else
+        public void Dispose()
+        {
+        }
 #endif
     }
 }

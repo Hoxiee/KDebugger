@@ -1,12 +1,15 @@
-﻿using System.Collections.Generic;
+﻿using UnityEngine;
+
+#if UNITY_2020_2_OR_NEWER
+using System.Collections.Generic;
 using Unity.Profiling;
-using UnityEngine;
+#endif
 
 namespace KDebugger.Packages.Essentials.Tabs.SystemData.View.SystemData.DefaultBlocks.Profiling
 {
+#if UNITY_2020_2_OR_NEWER
     public sealed class KProfilerStatsRecorder : MonoBehaviour
     {
-#if UNITY_2020_2_OR_NEWER
         private static Dictionary<string, KProfilerStat> _stats = new Dictionary<string, KProfilerStat>();
 
         private void Awake()
@@ -66,8 +69,8 @@ namespace KDebugger.Packages.Essentials.Tabs.SystemData.View.SystemData.DefaultB
             
             _stats.Remove(stat.Name);
         }
-#endif
     }
+#endif
 
 #if UNITY_2020_2_OR_NEWER
     internal static class KProfileStatsRecorderExtension
@@ -82,7 +85,7 @@ namespace KDebugger.Packages.Essentials.Tabs.SystemData.View.SystemData.DefaultB
             return recorder.Valid ? recorder.LastValue.ToString("N0", KDebugConst.NumberFormat) : "Not valid";
         }
         
-        public static string GetFormattedValue(this ProfilerRecorder recorder, ref long cachedValue)
+        public static string GetFormattedValueWithCaching(this ProfilerRecorder recorder, ref long cachedValue)
         {
             var value = recorder.GetRawValue();
             cachedValue = value == 0 || value == cachedValue * 2 ? cachedValue : value;

@@ -1,7 +1,10 @@
 ﻿using System.Collections.Generic;
+using UnityEngine.Profiling;
+
+#if UNITY_2020_2_OR_NEWER
 using KDebugger.Packages.Essentials.Tabs.SystemData.View.SystemData.DefaultBlocks.Profiling;
 using UnityEngine;
-using UnityEngine.Profiling;
+#endif
 
 namespace KDebugger.Packages.Essentials.Tabs.SystemData.View.SystemData.DefaultBlocks
 {
@@ -13,18 +16,24 @@ namespace KDebugger.Packages.Essentials.Tabs.SystemData.View.SystemData.DefaultB
         {
             _sortOrder = tab.Settings.DefaultSortOrder + 300;
 
+#if UNITY_2020_2_OR_NEWER
             var recorder = new GameObject("Profiler Stats Recorder", typeof(KProfilerStatsRecorder));
             recorder.transform.SetParent(KDebug.Container);
-
+#endif
+            
             tab.AddLabel("Profiling", _sortOrder++);
-
+            
             _sortOrder += 10;
 
             Setup_RamUsage(tab);
+#if UNITY_2020_2_OR_NEWER
             Setup_CpuUsage(tab);
             Setup_ObjectStatistics(tab);
+#endif
             Setup_Audio(tab);
+#if UNITY_2020_2_OR_NEWER
             Setup_Rendering(tab);
+#endif
         }
 
         private void Setup_RamUsage(KTabSystemControl tab)
@@ -48,13 +57,12 @@ namespace KDebugger.Packages.Essentials.Tabs.SystemData.View.SystemData.DefaultB
             tab.AddInfoBlock("RAM USAGE", entries, _sortOrder++, 0.5f);
         }
         
+#if UNITY_2020_2_OR_NEWER
         private void Setup_CpuUsage(KTabSystemControl tab)
         {
             var entries = new List<KInfoEntry>
             {
-#if UNITY_2020_2_OR_NEWER
                 KInfoEntry.Field("CPU", "null")
-#endif
             };
             
             if (entries.Count > 0)
@@ -62,10 +70,11 @@ namespace KDebugger.Packages.Essentials.Tabs.SystemData.View.SystemData.DefaultB
                 tab.AddInfoBlock("CPU USAGE", entries, _sortOrder++, 1f);
             }
         }
+#endif
 
+#if UNITY_2020_2_OR_NEWER
         private void Setup_ObjectStatistics(KTabSystemControl tab)
         {
-#if UNITY_2020_2_OR_NEWER
             var entries = new List<KInfoEntry>
             {
                 KInfoEntry.Field("Objects", () => KProfilerStatsRecorder.GetStat("Object Count")),
@@ -77,8 +86,8 @@ namespace KDebugger.Packages.Essentials.Tabs.SystemData.View.SystemData.DefaultB
             {
                 tab.AddInfoBlock("Object Statistics", entries, _sortOrder++, 1f);
             }
-#endif
         }
+#endif
 
         private void Setup_Audio(KTabSystemControl tab)
         {
@@ -88,9 +97,9 @@ namespace KDebugger.Packages.Essentials.Tabs.SystemData.View.SystemData.DefaultB
             }, _sortOrder++, 0);
         }
 
+#if UNITY_2020_2_OR_NEWER
         private void Setup_Rendering(KTabSystemControl tab)
         {
-#if UNITY_2020_2_OR_NEWER
             tab.AddInfoBlock("Rendering Statistics", new[]
             {
                 KInfoEntry.Field("Draw Calls", () => KProfilerStatsRecorder.GetStat("Draw Calls Count")),
@@ -98,7 +107,7 @@ namespace KDebugger.Packages.Essentials.Tabs.SystemData.View.SystemData.DefaultB
                 KInfoEntry.Field("Vertices", () => KProfilerStatsRecorder.GetStat("Vertices Count")),
                 KInfoEntry.Field("SetPass Calls", () => KProfilerStatsRecorder.GetStat("SetPass Calls Count")),
             }, _sortOrder++, 0.2f);
-#endif
         }
+#endif
     }
 }

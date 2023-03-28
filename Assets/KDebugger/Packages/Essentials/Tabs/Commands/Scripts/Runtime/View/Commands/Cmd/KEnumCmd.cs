@@ -12,7 +12,11 @@ namespace KDebugger.Packages.Essentials.Tabs.Commands.View.Commands.Cmd
         [Header("Components")]
         [SerializeField] private TMP_Dropdown _dropdown;
 
+#if UNITY_2020_2_OR_NEWER
         private Action<TMP_TextInfo> _onPreRenderTextAction;
+#else
+        private UnityEngine.Events.UnityAction<bool> _onPreRenderTextAction;
+#endif
         private string[] _enumNames;
         private Type _enumType;
         private int _maxNameLength;
@@ -32,7 +36,9 @@ namespace KDebugger.Packages.Essentials.Tabs.Commands.View.Commands.Cmd
                 .Select(@enum => @enum.Length)
                 .Prepend(0).Max();
 
+#if UNITY_2020_2_OR_NEWER
             _dropdown.alphaFadeSpeed = KDebug.Settings.UI.EnableAnimations ? KDebug.Settings.UI.AnimationDuration : 0;
+#endif
             
             _dropdown.ClearOptions();
             _dropdown.AddOptions(_enumNames.ToList());
@@ -46,14 +52,25 @@ namespace KDebugger.Packages.Essentials.Tabs.Commands.View.Commands.Cmd
             
             _prevValue = value;
             
+#if UNITY_2020_2_OR_NEWER
             _onPreRenderTextAction = _ =>
             {
                 AdjustCaptionText();
 
                 _dropdown.captionText.OnPreRenderText -= _onPreRenderTextAction;
             };
-
+            
             _dropdown.captionText.OnPreRenderText += _onPreRenderTextAction;
+#else
+            _onPreRenderTextAction = _ =>
+            {
+                AdjustCaptionText();
+                
+                _dropdown.captionText.onCullStateChanged.RemoveListener(_onPreRenderTextAction);
+            };
+            
+            _dropdown.captionText.onCullStateChanged.AddListener(_onPreRenderTextAction);
+#endif
             
             _dropdown.onValueChanged.AddListener(UpdateValue);
         }
