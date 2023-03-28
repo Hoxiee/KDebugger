@@ -36,7 +36,7 @@ namespace KDebugger.Packages.Essentials.Tabs.SystemData.View.SystemData.DefaultB
 
         public long GetRawValue() => Recorder.GetRawValue();
         public string GetValue() => Recorder.GetFormattedValue();
-        public string GetCachedValue() => Recorder.GetFormattedValueWithCaching(ref _cachedValue);
+        public string GetCachedValue() => Recorder.GetFormattedValue(ref _cachedValue);
 #endif
     }
 }

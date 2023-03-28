@@ -82,7 +82,7 @@ namespace KDebugger.Packages.Essentials.Tabs.SystemData.View.SystemData.DefaultB
             return recorder.Valid ? recorder.LastValue.ToString("N0", KDebugConst.NumberFormat) : "Not valid";
         }
         
-        public static string GetFormattedValueWithCaching(this ProfilerRecorder recorder, ref long cachedValue)
+        public static string GetFormattedValue(this ProfilerRecorder recorder, ref long cachedValue)
         {
             var value = recorder.GetRawValue();
             cachedValue = value == 0 || value == cachedValue * 2 ? cachedValue : value;
