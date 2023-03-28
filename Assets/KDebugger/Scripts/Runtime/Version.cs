@@ -2,6 +2,6 @@
 {
     public static class VersionInfo
     {
-        public const string VERSION = "0.7.1-alpha";
+        public const string VERSION = "0.7.2-alpha";
     }
 }
