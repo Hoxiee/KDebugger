@@ -4,7 +4,7 @@ using KDebugger.Core.Attributes;
 using UnityEditor;
 using UnityEngine;
 
-namespace KDebugger.Editor.Base.PropertyDrawers
+namespace KDebugger.Editor.PropertyDrawers
 {
     [CustomPropertyDrawer(typeof(InterfaceSelectionAttribute))]
     public class InterfaceSelectionDrawer : PropertyDrawer
