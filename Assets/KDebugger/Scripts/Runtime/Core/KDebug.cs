@@ -1,0 +1,158 @@
+using System;
+using KDebugger.Core.ServiceLocator;
+using KDebugger.Core.Services.EventBus;
+using KDebugger.Core.Services.Settings;
+using KDebugger.Core.Services.TabSystem;
+using KDebugger.Panel;
+using KDebugger.Utilities;
+using KDebugger.Workflow;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Object = UnityEngine.Object;
+
+namespace KDebugger.Core
+{
+    public static class KDebug
+    {
+        public static bool Initialized { get; private set; }
+        
+        private static KBootSettings _bootSettings;
+        private static DebugPanel _debugPanel;
+        
+        private static Transform _container;
+        
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void AutoInit()
+        {
+            if (_bootSettings.AutoInitialize)
+            {
+                Init();
+            }
+        }
+        
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void PreInit()
+        {
+            _bootSettings = KBootSettings.GetInstance();
+        }
+        
+        public static void Init()
+        {
+            if (Initialized) return;
+            
+            var container = new GameObject("[KDEBUGGER]");
+            container.AddComponent<DebugBehaviourUpdater>();
+            
+            Object.DontDestroyOnLoad(container);
+            
+            _container = container.transform;
+            
+            Initialized = true;
+            
+            PostInit();
+        }
+        
+        private static void PostInit()
+        {
+            RegisterServices();
+            
+            EnsureEventSystem();
+            EnsureExamples();
+        }
+        
+        public static void Dispose()
+        {
+            if (!Initialized) return;
+
+            Object.Destroy(_container.gameObject);
+            
+            _container = null;
+            _bootSettings = null;
+            
+            Initialized = false;
+        }
+        
+        public static TabBase Tab<T>() where T : TabBase
+        {
+            return Tab(typeof(T));
+        }
+        
+        public static TabBase Tab(Type type)
+        {
+            if (!type.IsSubclassOf(typeof(TabBase))) return null;
+
+            // var tab = _debugPanel.TabController;
+            
+            return null;
+        }
+        
+        private static void EnsureEventSystem()
+        {
+            if (!_bootSettings.CurrentSettings.UI.AutoGenEventSystem) return;
+
+            KDebuggerUtility.EnsureEventSystem();
+
+            SceneManager.sceneLoaded += (scene, mode) => KDebuggerUtility.EnsureEventSystem();
+        }
+        
+        private static void EnsureExamples()
+        {
+            if (!_bootSettings.CurrentSettings.EnableExamples) return;
+            
+            var examplesContainer = new GameObject("Examples");
+            examplesContainer.transform.SetParent(_container);
+            
+            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                foreach (var type in assembly.GetTypes())
+                {
+                    if (type.IsAbstract || !type.IsClass || !type.IsSubclassOf(typeof(KExample))) continue;
+                    
+                    var example = (KExample)examplesContainer.AddComponent(type);
+                    
+                    try
+                    {
+                        example.Init();
+                    }
+                    catch (Exception e)
+                    {
+                        Object.Destroy(example);
+
+                        Debug.LogException(e);
+                    }
+                }
+            }
+        }
+        
+        private static void RegisterServices()
+        {
+            Register_Settings();
+            Register_EventBus();
+            Register_DebugPanel();
+            Register_Commands();
+        }
+        
+        private static void Register_Settings()
+        {
+            KDebugServices.RegisterInstance(_bootSettings);
+            KDebugServices.RegisterInstance(_bootSettings.CurrentSettings);
+        }
+        
+        private static void Register_EventBus()
+        {
+            KDebugServices.Register<IEventBus, EventBus>();
+        }
+        
+        private static void Register_DebugPanel()
+        {
+            KDebugServices.RegisterPrefab(_bootSettings.DebugPanelPrefab, _container, "Debug Panel");
+
+            _debugPanel = KDebugServices.Resolve<DebugPanel>();
+        }
+        
+        private static void Register_Commands()
+        {
+            KDebugServices.RegisterInstance(_bootSettings.Commands);
+        }
+    }
+}

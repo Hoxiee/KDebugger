@@ -1,0 +1,19 @@
+{
+    "name": "KDebugger.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:6aaa4aeeee8fc104eb473050a4755249",
+        "GUID:087e107ac31b88743919d55b204ac023"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

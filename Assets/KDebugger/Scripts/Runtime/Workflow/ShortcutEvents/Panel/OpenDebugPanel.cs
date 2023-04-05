@@ -1,0 +1,8 @@
+﻿using KDebugger.Core.Services.EventBus;
+
+namespace KDebugger.Workflow.ShortcutEvents.Panel
+{
+    public sealed class OpenDebugPanel : IDebugShortcutEvent
+    {
+    }
+}
