@@ -51,10 +51,9 @@ namespace KDebugger.Services.Settings
             [SerializeField] private bool _enableAnimations = true;
             [SerializeField] private bool _openPanelAnimation = true;
             
-            [TitleGroup("Config", space: 6)]
+            [Space]
             [SerializeField] private float _animationDuration = 0.15f;
-            [SerializeField] private float _scrollSensitivity = 15;
-            
+
             [TitleGroup("Categories", space: 6)]
             [Foldout("Setup")]
             [SerializeField] private SetupSettings _setup = new SetupSettings();
@@ -74,7 +73,6 @@ namespace KDebugger.Services.Settings
             public bool OpenPanelAnimation => _openPanelAnimation;
             
             public float AnimationDuration => _animationDuration;
-            public float ScrollSensitivity => _scrollSensitivity;
 
             public SetupSettings Setup => _setup;
             public InfoPanelSettings InfoPanel => _infoPanel;
@@ -88,23 +86,27 @@ namespace KDebugger.Services.Settings
                 [SerializeField] private int _sortingOrder = 20_000;
                 [SerializeField] private LayerMask _sortingLayer;
                 
-                [TabScope("SetupCanvasTabs", "Canvas|Canvas Scaler", true, space: 16)]
-                [Tab("SetupCanvasTabs/Canvas")]
-                [SerializeField] private CanvasSettings _canvas = new CanvasSettings();
+                [TabScope("Tabs", "Canvas|Canvas Scaler|Other", true, space: 16)]
+                [Tab("Tabs/Canvas")]
+                [SerializeField] private CanvasSetup _canvas = new CanvasSetup();
                 
-                [Tab("SetupCanvasTabs/Canvas Scaler")]
-                [SerializeField] private CanvasScalerSettings _canvasScaler = new CanvasScalerSettings();
+                [Tab("Tabs/Canvas Scaler")]
+                [SerializeField] private CanvasScalerSetup _canvasScaler = new CanvasScalerSetup();
+                
+                [Tab("Tabs/Other")]
+                [SerializeField] private OtherSetup _other = new OtherSetup();
                 
                 public bool LiveUpdateInEditor => _liveUpdateInEditor;
                 public int SortingOrder => _sortingOrder;
                 public LayerMask SortingLayer => _sortingLayer;
                 
-                public CanvasSettings Canvas => _canvas;
-                public CanvasScalerSettings CanvasScaler => _canvasScaler;
+                public CanvasSetup Canvas => _canvas;
+                public CanvasScalerSetup CanvasScaler => _canvasScaler;
+                public OtherSetup Other => _other;
                 
                 [Serializable]
                 [MarkedUpType(false, false)]
-                public sealed class CanvasSettings
+                public sealed class CanvasSetup
                 {
                     [SerializeField] private RenderMode _renderMode = RenderMode.ScreenSpaceOverlay;
                     
@@ -113,15 +115,15 @@ namespace KDebugger.Services.Settings
                     
                     public RenderMode RenderMode => _renderMode;
                     public Camera Camera => _camera;
-
+                    
 #if UNITY_EDITOR
                     private bool RenderModeIsScreenSpaceCamera => _renderMode == RenderMode.ScreenSpaceCamera;
 #endif
                 }
-
+                
                 [Serializable]
                 [MarkedUpType(false, false)]
-                public sealed class CanvasScalerSettings
+                public sealed class CanvasScalerSetup
                 {
                     [SerializeField] private CanvasScaler.ScaleMode _scaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
                     
@@ -166,6 +168,15 @@ namespace KDebugger.Services.Settings
                     private bool RenderModeIsScaleWithScreenSize => _scaleMode == UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
                     private bool RenderModeIsConstantPhysicalSize => _scaleMode == UnityEngine.UI.CanvasScaler.ScaleMode.ConstantPhysicalSize;
 #endif
+                }
+                
+                [Serializable]
+                [MarkedUpType(false, false)]
+                public sealed class OtherSetup
+                {
+                    [SerializeField] private float _scrollSensitivity = 15;
+                    
+                    public float ScrollSensitivity => _scrollSensitivity;
                 }
             }
             
