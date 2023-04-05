@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using KDebugger.Base.Attributes;
+using KDebugger.Core.Attributes;
 using UnityEditor;
 using UnityEngine;
 

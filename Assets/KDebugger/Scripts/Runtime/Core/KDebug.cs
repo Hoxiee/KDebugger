@@ -1,9 +1,10 @@
 using System;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Core.Services.EventBus;
-using KDebugger.Core.Services.Settings;
-using KDebugger.Core.Services.TabSystem;
-using KDebugger.Panel;
+using KDebugger.Services.EventBus;
+using KDebugger.Services.EventBus.Impl;
+using KDebugger.Services.Panel;
+using KDebugger.Services.Settings;
+using KDebugger.Services.TabSystem;
 using KDebugger.Utilities;
 using KDebugger.Workflow;
 using UnityEngine;

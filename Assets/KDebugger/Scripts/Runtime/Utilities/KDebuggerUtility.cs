@@ -1,6 +1,6 @@
 ﻿using KDebugger.Core;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Core.Services.Settings;
+using KDebugger.Services.Settings;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using Object = UnityEngine.Object;

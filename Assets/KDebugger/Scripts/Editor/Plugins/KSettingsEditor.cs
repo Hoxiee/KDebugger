@@ -1,5 +1,5 @@
-﻿using KDebugger.Core.Services.Settings;
-using KDebugger.Plugins.MarkupAttributes.Editor;
+﻿using KDebugger.Plugins.MarkupAttributes.Editor;
+using KDebugger.Services.Settings;
 using UnityEditor;
 
 namespace KDebugger.Editor.Plugins
