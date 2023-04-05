@@ -1,10 +1,11 @@
-using NaughtyAttributes.Editor;
+using KDebugger.Workflow;
+using TriInspector;
 using UnityEditor;
 
 namespace KDebugger.Editor.Plugins
 {
-    [CustomEditor(typeof(Workflow.DebugBehaviour), true)]
-    public sealed class DebugBehaviourEditor : NaughtyInspector
+    [CustomEditor(typeof(DebugBehaviour), true)]
+    public sealed class DebugBehaviourEditor : TriEditor
     {
         
     }
