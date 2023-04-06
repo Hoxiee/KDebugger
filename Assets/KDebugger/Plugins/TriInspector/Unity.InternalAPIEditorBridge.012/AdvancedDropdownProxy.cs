@@ -1,6 +1,6 @@
 ﻿using UnityEditor.IMGUI.Controls;
 
-namespace TriInspectorUnityInternalBridge
+namespace KDebugger.Plugins.TriInspector.UnityInternalAPIEditorBridge012
 {
     internal class AdvancedDropdownProxy
     {

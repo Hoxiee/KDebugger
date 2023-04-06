@@ -4,11 +4,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using JetBrains.Annotations;
-using TriInspector.Resolvers;
-using TriInspector.Utilities;
+using KDebugger.Plugins.TriInspector.Attributes;
+using KDebugger.Plugins.TriInspector.Editor.Resolvers;
+using KDebugger.Plugins.TriInspector.Editor.Utilities;
 using UnityEngine;
 
-namespace TriInspector
+namespace KDebugger.Plugins.TriInspector.Editor
 {
     public class TriPropertyDefinition
     {

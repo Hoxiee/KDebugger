@@ -1,12 +1,13 @@
 ﻿using System.Collections.Generic;
 using System.Text;
-using TriInspector;
-using TriInspector.Drawers;
-using TriInspector.Elements;
+using KDebugger.Plugins.TriInspector.Attributes;
+using KDebugger.Plugins.TriInspector.Editor;
+using KDebugger.Plugins.TriInspector.Editor.Elements;
+using KDebugger.Plugins.TriInspector.Editor.Drawers;
 
 [assembly: RegisterTriAttributeDrawer(typeof(ShowDrawerChainDrawer), TriDrawerOrder.System)]
 
-namespace TriInspector.Drawers
+namespace KDebugger.Plugins.TriInspector.Editor.Drawers
 {
     public class ShowDrawerChainDrawer : TriAttributeDrawer<ShowDrawerChainAttribute>
     {

@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using TriInspector;
-using TriInspector.Drawers;
-using TriInspector.Elements;
-using TriInspector.Utilities;
-using TriInspectorUnityInternalBridge;
+using KDebugger.Plugins.TriInspector.Attributes;
+using KDebugger.Plugins.TriInspector.Editor;
+using KDebugger.Plugins.TriInspector.Editor.Elements;
+using KDebugger.Plugins.TriInspector.Editor.Drawers;
+using KDebugger.Plugins.TriInspector.Editor.Utilities;
+using KDebugger.Plugins.TriInspector.UnityInternalAPIEditorBridge012;
 using UnityEditor;
 using UnityEditor.IMGUI.Controls;
 using UnityEditorInternal;
@@ -12,7 +13,7 @@ using UnityEngine;
 
 [assembly: RegisterTriAttributeDrawer(typeof(TableListDrawer), TriDrawerOrder.Drawer)]
 
-namespace TriInspector.Drawers
+namespace KDebugger.Plugins.TriInspector.Editor.Drawers
 {
     public class TableListDrawer : TriAttributeDrawer<TableListAttribute>
     {

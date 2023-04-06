@@ -1,11 +1,12 @@
-﻿using TriInspector;
-using TriInspector.Drawers;
+﻿using KDebugger.Plugins.TriInspector.Attributes;
+using KDebugger.Plugins.TriInspector.Editor;
+using KDebugger.Plugins.TriInspector.Editor.Drawers;
 using UnityEditor;
 using UnityEngine;
 
 [assembly: RegisterTriAttributeDrawer(typeof(DisplayAsStringDrawer), TriDrawerOrder.Decorator, ApplyOnArrayElement = true)]
 
-namespace TriInspector.Drawers
+namespace KDebugger.Plugins.TriInspector.Editor.Drawers
 {
     public class DisplayAsStringDrawer : TriAttributeDrawer<DisplayAsStringAttribute>
     {

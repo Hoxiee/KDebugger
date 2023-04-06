@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace TriInspector
+namespace KDebugger.Plugins.TriInspector
 {
     public class TriDropdownList<T> : List<TriDropdownItem<T>>
     {

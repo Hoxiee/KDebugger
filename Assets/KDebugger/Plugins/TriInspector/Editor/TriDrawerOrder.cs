@@ -1,4 +1,4 @@
-﻿namespace TriInspector
+﻿namespace KDebugger.Plugins.TriInspector.Editor
 {
     public static class TriDrawerOrder
     {

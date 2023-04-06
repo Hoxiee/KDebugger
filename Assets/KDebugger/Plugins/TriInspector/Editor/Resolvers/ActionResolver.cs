@@ -1,6 +1,6 @@
 ﻿using JetBrains.Annotations;
 
-namespace TriInspector.Resolvers
+namespace KDebugger.Plugins.TriInspector.Editor.Resolvers
 {
     public abstract class ActionResolver
     {

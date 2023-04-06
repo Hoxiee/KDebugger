@@ -1,11 +1,11 @@
 ﻿using System;
 using JetBrains.Annotations;
-using TriInspector.Resolvers;
-using TriInspector.Utilities;
+using KDebugger.Plugins.TriInspector.Editor.Resolvers;
+using KDebugger.Plugins.TriInspector.Editor.Utilities;
 using UnityEditor;
 using UnityEngine;
 
-namespace TriInspector.Elements
+namespace KDebugger.Plugins.TriInspector.Editor.Elements
 {
     public class TriBoxGroupElement : TriHeaderGroupBaseElement
     {

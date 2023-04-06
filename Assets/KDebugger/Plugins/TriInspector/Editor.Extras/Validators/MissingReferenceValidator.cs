@@ -1,10 +1,10 @@
-﻿using TriInspector;
-using TriInspector.Validators;
+﻿using KDebugger.Plugins.TriInspector.Editor;
+using KDebugger.Plugins.TriInspector.Editor.Validators;
 using UnityEditor;
 
 [assembly: RegisterTriValueValidator(typeof(MissingReferenceValidator))]
 
-namespace TriInspector.Validators
+namespace KDebugger.Plugins.TriInspector.Editor.Validators
 {
     public class MissingReferenceValidator : TriValueValidator<UnityEngine.Object>
     {

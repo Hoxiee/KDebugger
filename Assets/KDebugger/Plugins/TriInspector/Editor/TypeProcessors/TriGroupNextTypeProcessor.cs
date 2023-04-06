@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
-using TriInspector;
-using TriInspector.TypeProcessors;
-using TriInspector.Utilities;
+using KDebugger.Plugins.TriInspector.Attributes;
+using KDebugger.Plugins.TriInspector.Editor;
+using KDebugger.Plugins.TriInspector.Editor.TypeProcessors;
+using KDebugger.Plugins.TriInspector.Editor.Utilities;
 
 [assembly: RegisterTriTypeProcessor(typeof(TriGroupNextTypeProcessor), 11000)]
 
-namespace TriInspector.TypeProcessors
+namespace KDebugger.Plugins.TriInspector.Editor.TypeProcessors
 {
     public class TriGroupNextTypeProcessor : TriTypeProcessor
     {

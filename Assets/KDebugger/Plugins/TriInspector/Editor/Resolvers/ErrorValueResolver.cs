@@ -1,4 +1,4 @@
-﻿namespace TriInspector.Resolvers
+﻿namespace KDebugger.Plugins.TriInspector.Editor.Resolvers
 {
     internal class ErrorValueResolver<T> : ValueResolver<T>
     {

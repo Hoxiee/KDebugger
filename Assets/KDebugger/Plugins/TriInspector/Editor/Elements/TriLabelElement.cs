@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace TriInspector.Elements
+namespace KDebugger.Plugins.TriInspector.Editor.Elements
 {
     public class TriLabelElement : TriElement
     {

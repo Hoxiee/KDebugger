@@ -2,7 +2,7 @@
 using System.Reflection;
 using UnityEngine;
 
-namespace TriInspector.Resolvers
+namespace KDebugger.Plugins.TriInspector.Editor.Resolvers
 {
     internal sealed class InstanceFieldValueResolver<T> : ValueResolver<T>
     {

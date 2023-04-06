@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 
-namespace TriInspector
+namespace KDebugger.Plugins.TriInspector.Attributes
 {
     [AttributeUsage(AttributeTargets.Method)]
     [Conditional("UNITY_EDITOR")]

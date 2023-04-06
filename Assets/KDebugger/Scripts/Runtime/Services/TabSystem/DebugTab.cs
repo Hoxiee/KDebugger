@@ -1,18 +1,28 @@
-﻿using KDebugger.Workflow;
-using TriInspector;
+﻿using System;
+using KDebugger.Plugins.TriInspector.Attributes;
+using KDebugger.Workflow;
 using UnityEngine;
 
 namespace KDebugger.Services.TabSystem
 {
-    [DeclareFoldoutGroup("Tab Config")]
+    [DeclareFoldoutGroup("Setup", Expanded = false)]
+    [DeclareBoxGroup("Config", HideTitle = false)]
     [DisallowMultipleComponent]
-    public abstract class TabBase : DebugBehaviour
+    public abstract class DebugTab : DebugBehaviour
     {
-        [Group("Tab Config")]
+        [Group("Setup")]
         [SerializeField] protected string _title = string.Empty;
         
-        [Group("Tab Config")]
+        [Group("Setup")]
         [SerializeField] protected int _sortIndex;
+        
+        [GroupNext("Config")]
+        [SerializeField, ReadOnly] protected __ _;
+        
+        [Serializable]
+        protected struct __
+        {
+        }
         
         public int SortIndex
         {

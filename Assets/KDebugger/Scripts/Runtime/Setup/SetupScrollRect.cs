@@ -1,4 +1,6 @@
-﻿using KDebugger.Setup.Base;
+﻿using KDebugger.Plugins.MarkupAttributes;
+using KDebugger.Services.Settings;
+using KDebugger.Setup.Base;
 using KDebugger.Utilities;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,35 +9,37 @@ namespace KDebugger.Setup
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(ScrollRect))]
+    [AddComponentMenu("KDebugger/Setup/Setup ScrollRect")]
     public sealed class SetupScrollRect : SetupBase<ScrollRect>
     {
-        [Header("Standalone")]
+        [TitleGroup("Overrides")]
+        [ToggleGroup("Standalone", space: 6)]
         [SerializeField] private bool _overrideStandalone = true;
         [SerializeField] private ScrollRect.MovementType _movementTypeStandalone = ScrollRect.MovementType.Clamped;
         [SerializeField] private bool _inertiaStandalone;
         
-        [Header("Mobile")]
+        [ToggleGroup("Mobile", space: 6)]
         [SerializeField] private bool _overrideMobile = true;
         [SerializeField] private ScrollRect.MovementType _movementTypeMobile = ScrollRect.MovementType.Elastic; 
         [SerializeField] private bool _inertiaMobile = true;
         
-        protected override void Setup()
+        protected override void Setup(ScrollRect component, KSettings settings)
         {
-            Component.scrollSensitivity = Settings.UI.Setup.Other.ScrollSensitivity;
+            component.scrollSensitivity = settings.UI.Setup.Other.ScrollSensitivity;
             
             if (KDebuggerUtility.IsMobilePlatform())
             {
                 if (!_overrideMobile) return;
                 
-                Component.movementType = _movementTypeMobile;
-                Component.inertia = _inertiaMobile;
+                component.movementType = _movementTypeMobile;
+                component.inertia = _inertiaMobile;
             }
             else
             {
                 if (!_overrideStandalone) return;
                 
-                Component.movementType = _movementTypeStandalone;
-                Component.inertia = _inertiaStandalone;
+                component.movementType = _movementTypeStandalone;
+                component.inertia = _inertiaStandalone;
             }
         }
     }

@@ -1,10 +1,10 @@
-﻿using KDebugger.Core;
-using KDebugger.Core.ServiceLocator;
+﻿using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Settings;
 using UnityEngine;
 
 namespace KDebugger.Setup.Base
 {
+    [ExecuteInEditMode]
     public abstract class SetupBase<TConcrete> : MonoBehaviour where TConcrete : Component
     {
         private KSettings _settings;
@@ -13,18 +13,20 @@ namespace KDebugger.Setup.Base
         protected KSettings Settings => _settings ? _settings : _settings = KDebugServices.Resolve<KSettings>();
         protected TConcrete Component => _component ? _component : _component = GetComponent<TConcrete>();
         
+#if !UNITY_EDITOR
         private void Awake()
         {
-            Setup();
+            Setup(Component, Settings);
         }
+#endif
         
-        protected abstract void Setup();
+        protected abstract void Setup(TConcrete component, KSettings settings);
         
 #if UNITY_EDITOR
-        private KSettings _editorSettings;
-        
-        private void OnValidate()
+        private void Update()
         {
+            if (Application.isPlaying) return;
+            
             var bootSettings = KBootSettings.GetInstance();
             
             if (!bootSettings) return;
@@ -36,7 +38,7 @@ namespace KDebugger.Setup.Base
             
             _settings = settings;
             
-            Setup();
+            Setup(Component, Settings);
         }
 #endif
     }

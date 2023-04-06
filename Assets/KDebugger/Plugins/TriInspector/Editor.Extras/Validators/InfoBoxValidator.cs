@@ -1,10 +1,11 @@
-﻿using TriInspector;
-using TriInspector.Resolvers;
-using TriInspector.Validators;
+﻿using KDebugger.Plugins.TriInspector.Attributes;
+using KDebugger.Plugins.TriInspector.Editor;
+using KDebugger.Plugins.TriInspector.Editor.Validators;
+using KDebugger.Plugins.TriInspector.Editor.Resolvers;
 
 [assembly: RegisterTriAttributeValidator(typeof(InfoBoxValidator))]
 
-namespace TriInspector.Validators
+namespace KDebugger.Plugins.TriInspector.Editor.Validators
 {
     public class InfoBoxValidator : TriAttributeValidator<InfoBoxAttribute>
     {

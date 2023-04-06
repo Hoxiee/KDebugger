@@ -1,7 +1,8 @@
-﻿using TriInspector;
-using TriInspector.Drawers;
-using TriInspector.Elements;
-using TriInspector.Utilities;
+﻿using KDebugger.Plugins.TriInspector.Attributes;
+using KDebugger.Plugins.TriInspector.Editor;
+using KDebugger.Plugins.TriInspector.Editor.Elements;
+using KDebugger.Plugins.TriInspector.Editor.Drawers;
+using KDebugger.Plugins.TriInspector.Editor.Utilities;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -9,7 +10,7 @@ using Object = UnityEngine.Object;
 [assembly: RegisterTriAttributeDrawer(typeof(InlineEditorDrawer), TriDrawerOrder.Drawer - 100,
     ApplyOnArrayElement = true)]
 
-namespace TriInspector.Drawers
+namespace KDebugger.Plugins.TriInspector.Editor.Drawers
 {
     public class InlineEditorDrawer : TriAttributeDrawer<InlineEditorAttribute>
     {

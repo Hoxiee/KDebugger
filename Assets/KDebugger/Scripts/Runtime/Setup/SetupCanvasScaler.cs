@@ -1,4 +1,5 @@
-﻿using KDebugger.Setup.Base;
+﻿using KDebugger.Services.Settings;
+using KDebugger.Setup.Base;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,24 +7,25 @@ namespace KDebugger.Setup
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(CanvasScaler))]
+    [AddComponentMenu("KDebugger/Setup/Setup CanvasScaler")]
     public sealed class SetupCanvasScaler : SetupBase<CanvasScaler>
     {
-        protected override void Setup()
+        protected override void Setup(CanvasScaler component, KSettings settings)
         {
-            Component.uiScaleMode = Settings.UI.Setup.CanvasScaler.ScaleMode;
-            Component.referencePixelsPerUnit = Settings.UI.Setup.CanvasScaler.ReferencePixelsPerUnit;
+            component.uiScaleMode = settings.UI.Setup.CanvasScaler.ScaleMode;
+            component.referencePixelsPerUnit = settings.UI.Setup.CanvasScaler.ReferencePixelsPerUnit;
             
             // ConstantPixelSize
-            Component.scaleFactor = Settings.UI.Setup.CanvasScaler.ScaleFactor;
+            component.scaleFactor = settings.UI.Setup.CanvasScaler.ScaleFactor;
             
             // ScaleWithScreenSize
-            Component.referenceResolution = Settings.UI.Setup.CanvasScaler.ReferenceResolution;
-            Component.screenMatchMode = Settings.UI.Setup.CanvasScaler.ScreenMatchMode;
-            Component.matchWidthOrHeight = Settings.UI.Setup.CanvasScaler.MatchWidthOrHeight;
+            component.referenceResolution = settings.UI.Setup.CanvasScaler.ReferenceResolution;
+            component.screenMatchMode = settings.UI.Setup.CanvasScaler.ScreenMatchMode;
+            component.matchWidthOrHeight = settings.UI.Setup.CanvasScaler.MatchWidthOrHeight;
             
             // ConstantPhysicalSize
-            Component.defaultSpriteDPI = Settings.UI.Setup.CanvasScaler.DefaultScreenDPI;
-            Component.fallbackScreenDPI = Settings.UI.Setup.CanvasScaler.FallbackScreenDPI;
+            component.defaultSpriteDPI = settings.UI.Setup.CanvasScaler.DefaultScreenDPI;
+            component.fallbackScreenDPI = settings.UI.Setup.CanvasScaler.FallbackScreenDPI;
         }
     }
 }

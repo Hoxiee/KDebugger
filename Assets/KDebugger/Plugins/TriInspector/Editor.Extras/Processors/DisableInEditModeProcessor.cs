@@ -1,10 +1,11 @@
-﻿using TriInspector.Processors;
-using TriInspector;
+﻿using KDebugger.Plugins.TriInspector.Attributes;
+using KDebugger.Plugins.TriInspector.Editor;
+using KDebugger.Plugins.TriInspector.Editor.Processors;
 using UnityEngine;
 
 [assembly: RegisterTriPropertyDisableProcessor(typeof(DisableInEditModeProcessor))]
 
-namespace TriInspector.Processors
+namespace KDebugger.Plugins.TriInspector.Editor.Processors
 {
     public class DisableInEditModeProcessor : TriPropertyDisableProcessor<DisableInEditModeAttribute>
     {

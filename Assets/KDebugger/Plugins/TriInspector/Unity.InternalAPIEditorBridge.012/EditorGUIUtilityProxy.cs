@@ -1,7 +1,7 @@
 ﻿using UnityEditor;
 using UnityEngine;
 
-namespace TriInspectorUnityInternalBridge
+namespace KDebugger.Plugins.TriInspector.UnityInternalAPIEditorBridge012
 {
     internal static class EditorGUIUtilityProxy
     {

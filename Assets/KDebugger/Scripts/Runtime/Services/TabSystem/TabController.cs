@@ -5,6 +5,6 @@ namespace KDebugger.Services.TabSystem
 {
     public sealed class TabController : DebugBehaviour
     {
-        private readonly List<TabBase> _tabs = new List<TabBase>();
+        private readonly List<DebugTab> _tabs = new List<DebugTab>();
     }
 }

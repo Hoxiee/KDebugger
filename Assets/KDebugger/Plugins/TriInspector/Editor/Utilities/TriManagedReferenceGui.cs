@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using TriInspectorUnityInternalBridge;
+using KDebugger.Plugins.TriInspector.UnityInternalAPIEditorBridge012;
 using UnityEditor;
 using UnityEditor.IMGUI.Controls;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace TriInspector.Utilities
+namespace KDebugger.Plugins.TriInspector.Editor.Utilities
 {
     internal static class TriManagedReferenceGui
     {

@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
-using TriInspector.Elements;
+using KDebugger.Plugins.TriInspector.Editor.Elements;
 using UnityEditor;
 
-namespace TriInspector
+namespace KDebugger.Plugins.TriInspector.Editor
 {
     internal class ValidatorsDrawer : TriCustomDrawer
     {

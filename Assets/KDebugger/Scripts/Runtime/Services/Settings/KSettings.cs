@@ -1,7 +1,9 @@
 ﻿using System;
+using KDebugger.Core.Attributes;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.MarkupAttributes;
 using KDebugger.Plugins.ShizoGames.Extensions;
+using KDebugger.Services.TabSystem;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -11,11 +13,11 @@ namespace KDebugger.Services.Settings
     [CreateAssetMenu(menuName = "KDebugger/Settings Profile", fileName = "New Settings", order = 111)]
     public sealed class KSettings : ScriptableObject, IDebugService
     {
-        [TabScope("Tabs", "Base|UI|Shortcuts|Other")]
-        [TitleGroup("", space: 0)]
-        [Tab("Tabs/Base")]
-        // [SerializeField] private DebugTab[] _tabs = Array.Empty<DebugTab>();
+        [TabScope("Tabs", "Main|UI|Shortcuts|Other", true)]
+        [Tab("Tabs/Main")]
         [SerializeField] private bool _enableExamples;
+        [Space]
+        [SerializeField] private DebugTab[] _tabs = Array.Empty<DebugTab>();
         
         [Tab("Tabs/UI")]
         [SerializeField] private UISettings _ui = new UISettings();
@@ -26,13 +28,14 @@ namespace KDebugger.Services.Settings
         [Tab("Tabs/Other")]
         [SerializeField] private OtherSettings _other = new OtherSettings();
         
-        // public DebugTab[] Tabs => _tabs;
         public bool EnableExamples => _enableExamples;
+        
+        public DebugTab[] Tabs => _tabs;
         
         public UISettings UI => _ui;
         public ShortcutSettings Shortcuts => _shortcuts;
         public OtherSettings Other => _other;
-
+        
         [Serializable]
         [MarkedUpType(false, false)]
         public sealed class UISettings
@@ -53,7 +56,7 @@ namespace KDebugger.Services.Settings
             
             [Space]
             [SerializeField] private float _animationDuration = 0.15f;
-
+            
             [TitleGroup("Categories", space: 6)]
             [Foldout("Setup")]
             [SerializeField] private SetupSettings _setup = new SetupSettings();
@@ -67,13 +70,13 @@ namespace KDebugger.Services.Settings
             public bool AutoShowCursor => _autoShowCursor;
             public bool AutoGenEventSystem => _autoGenEventSystem;
             public InputSystemType GeneratedInputSystemType => _generatedInputSystemType;
-
+            
             public bool ShowVersion => _showVersion;
             public bool EnableAnimations => _enableAnimations;
             public bool OpenPanelAnimation => _openPanelAnimation;
             
             public float AnimationDuration => _animationDuration;
-
+            
             public SetupSettings Setup => _setup;
             public InfoPanelSettings InfoPanel => _infoPanel;
             public OpeningButtonSettings OpeningButton => _openingButton;
@@ -83,26 +86,46 @@ namespace KDebugger.Services.Settings
             public sealed class SetupSettings
             {
                 [SerializeField] private bool _liveUpdateInEditor = true;
-                [SerializeField] private int _sortingOrder = 20_000;
-                [SerializeField] private LayerMask _sortingLayer;
                 
-                [TabScope("Tabs", "Canvas|Canvas Scaler|Other", true, space: 16)]
+                [TabScope("Tabs", "Main|Graphic|Canvas|Other", true, space: 8)]
+                [Tab("Tabs/Main")]
+                [SerializeField, Layer] private int _layer;
+                
+                [Space]
+                [SerializeField] private float _scrollSensitivity = 15;
+                
+                [Tab("Tabs/Graphic")]
+                [SerializeField] private GraphicSetup _graphic = new GraphicSetup();
+                
                 [Tab("Tabs/Canvas")]
+                [TitleGroup("./Canvas", true)]
                 [SerializeField] private CanvasSetup _canvas = new CanvasSetup();
                 
-                [Tab("Tabs/Canvas Scaler")]
+                [TitleGroup("../Canvas Scaler", true, space: 6)]
                 [SerializeField] private CanvasScalerSetup _canvasScaler = new CanvasScalerSetup();
                 
                 [Tab("Tabs/Other")]
                 [SerializeField] private OtherSetup _other = new OtherSetup();
                 
                 public bool LiveUpdateInEditor => _liveUpdateInEditor;
-                public int SortingOrder => _sortingOrder;
-                public LayerMask SortingLayer => _sortingLayer;
                 
+                public LayerMask Layer => _layer;
+                
+                public float ScrollSensitivity => _scrollSensitivity;
+                
+                public GraphicSetup Graphic => _graphic;
                 public CanvasSetup Canvas => _canvas;
                 public CanvasScalerSetup CanvasScaler => _canvasScaler;
                 public OtherSetup Other => _other;
+                
+                [Serializable]
+                [MarkedUpType(false, false)]
+                public sealed class GraphicSetup
+                {
+                    [SerializeField] private int _sortingOrder = 20_000;
+                    
+                    public int SortingOrder => _sortingOrder;
+                }
                 
                 [Serializable]
                 [MarkedUpType(false, false)]

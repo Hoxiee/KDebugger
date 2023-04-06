@@ -1,14 +1,12 @@
-﻿using TriInspector.Utilities;
-using TriInspectorUnityInternalBridge;
-using UnityEditor;
+﻿using KDebugger.Plugins.TriInspector.UnityInternalAPIEditorBridge012;
 using UnityEngine;
 
-namespace TriInspector.Elements
+namespace KDebugger.Plugins.TriInspector.Editor.Elements
 {
     public class InlineEditorElement : TriElement
     {
         private readonly TriProperty _property;
-        private Editor _editor;
+        private UnityEditor.Editor _editor;
         private Rect _editorPosition;
         private bool _dirty;
 
@@ -82,7 +80,7 @@ namespace TriInspector.Elements
 
             if (_editor == null && shouldDrawEditor && _property.Value is Object obj && obj != null)
             {
-                _editor = Editor.CreateEditor(obj);
+                _editor = UnityEditor.Editor.CreateEditor(obj);
             }
 
             if (_editor != null && shouldDrawEditor)

@@ -1,9 +1,10 @@
-﻿using TriInspector.Validators;
-using TriInspector;
+﻿using KDebugger.Plugins.TriInspector.Attributes;
+using KDebugger.Plugins.TriInspector.Editor;
+using KDebugger.Plugins.TriInspector.Editor.Validators;
 
 [assembly: RegisterTriAttributeValidator(typeof(RequiredValidator), ApplyOnArrayElement = true)]
 
-namespace TriInspector.Validators
+namespace KDebugger.Plugins.TriInspector.Editor.Validators
 {
     public class RequiredValidator : TriAttributeValidator<RequiredAttribute>
     {

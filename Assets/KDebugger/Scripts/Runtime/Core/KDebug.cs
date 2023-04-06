@@ -5,6 +5,7 @@ using KDebugger.Services.EventBus.Impl;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Settings;
 using KDebugger.Services.TabSystem;
+using KDebugger.Setup;
 using KDebugger.Utilities;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -43,6 +44,7 @@ namespace KDebugger.Core
             
             var container = new GameObject("[KDEBUGGER]");
             container.AddComponent<DebugBehaviourUpdater>();
+            container.AddComponent<SetupLayer>();
             
             Object.DontDestroyOnLoad(container);
             
@@ -73,14 +75,14 @@ namespace KDebugger.Core
             Initialized = false;
         }
         
-        public static TabBase Tab<T>() where T : TabBase
+        public static DebugTab Tab<T>() where T : DebugTab
         {
             return Tab(typeof(T));
         }
         
-        public static TabBase Tab(Type type)
+        public static DebugTab Tab(Type type)
         {
-            if (!type.IsSubclassOf(typeof(TabBase))) return null;
+            if (!type.IsSubclassOf(typeof(DebugTab))) return null;
 
             // var tab = _debugPanel.TabController;
             

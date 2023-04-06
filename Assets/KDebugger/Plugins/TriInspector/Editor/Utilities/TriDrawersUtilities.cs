@@ -2,10 +2,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using TriInspector.Elements;
+using KDebugger.Plugins.TriInspector.Attributes;
+using KDebugger.Plugins.TriInspector.Editor.Elements;
 using UnityEngine;
 
-namespace TriInspector.Utilities
+namespace KDebugger.Plugins.TriInspector.Editor.Utilities
 {
     internal class TriDrawersUtilities
     {

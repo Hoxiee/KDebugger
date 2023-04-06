@@ -1,8 +1,9 @@
 ﻿using System;
+using KDebugger.Plugins.TriInspector.Attributes;
 using UnityEditor;
 using UnityEngine;
 
-namespace TriInspector.Elements
+namespace KDebugger.Plugins.TriInspector.Editor.Elements
 {
     public class TriPropertyElement : TriElement
     {

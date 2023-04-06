@@ -1,8 +1,8 @@
-﻿using TriInspector.Utilities;
+﻿using KDebugger.Plugins.TriInspector.Editor.Utilities;
 using UnityEditor;
 using UnityEngine;
 
-namespace TriInspector.Elements
+namespace KDebugger.Plugins.TriInspector.Editor.Elements
 {
     internal class TriFoldoutElement : TriPropertyCollectionBaseElement
     {

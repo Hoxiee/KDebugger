@@ -1,10 +1,10 @@
-﻿using TriInspector;
-using TriInspector.Validators;
+﻿using KDebugger.Plugins.TriInspector.Editor;
+using KDebugger.Plugins.TriInspector.Editor.Validators;
 using UnityEditor;
 
 [assembly: RegisterTriValueValidator(typeof(TypeMismatchValidator<>))]
 
-namespace TriInspector.Validators
+namespace KDebugger.Plugins.TriInspector.Editor.Validators
 {
     public class TypeMismatchValidator<T> : TriValueValidator<T>
         where T : UnityEngine.Object

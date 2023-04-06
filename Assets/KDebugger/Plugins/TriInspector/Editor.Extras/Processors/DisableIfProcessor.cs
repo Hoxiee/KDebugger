@@ -1,10 +1,11 @@
-﻿using TriInspector;
-using TriInspector.Processors;
-using TriInspector.Resolvers;
+﻿using KDebugger.Plugins.TriInspector.Attributes;
+using KDebugger.Plugins.TriInspector.Editor;
+using KDebugger.Plugins.TriInspector.Editor.Processors;
+using KDebugger.Plugins.TriInspector.Editor.Resolvers;
 
 [assembly: RegisterTriPropertyDisableProcessor(typeof(DisableIfProcessor))]
 
-namespace TriInspector.Processors
+namespace KDebugger.Plugins.TriInspector.Editor.Processors
 {
     public class DisableIfProcessor : TriPropertyDisableProcessor<DisableIfAttribute>
     {

@@ -1,9 +1,9 @@
 ﻿using System;
-using TriInspector.Elements;
+using KDebugger.Plugins.TriInspector.Editor.Elements;
 using UnityEditor;
 using UnityEngine;
 
-namespace TriInspector
+namespace KDebugger.Plugins.TriInspector.Editor
 {
     public abstract class TriPropertyTree
     {

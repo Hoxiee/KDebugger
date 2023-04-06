@@ -1,10 +1,10 @@
-﻿using TriInspector.Utilities;
+﻿using KDebugger.Plugins.TriInspector.Editor.Utilities;
 using UnityEditor;
 using UnityEngine;
 
-namespace TriInspector
+namespace KDebugger.Plugins.TriInspector.Editor
 {
-    public class TriEditor : Editor
+    public class TriEditor : UnityEditor.Editor
     {
         private TriPropertyTreeForSerializedObject _inspector;
 

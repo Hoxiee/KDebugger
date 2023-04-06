@@ -1,7 +1,7 @@
 ﻿using UnityEditor;
 using UnityEngine;
 
-namespace TriInspector.Utilities
+namespace KDebugger.Plugins.TriInspector.Editor.Utilities
 {
     public static class TriEditorGUI
     {

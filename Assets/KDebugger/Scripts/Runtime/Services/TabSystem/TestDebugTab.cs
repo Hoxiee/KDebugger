@@ -1,10 +1,8 @@
-﻿using UnityEngine;
-
-namespace KDebugger.Services.TabSystem
+﻿namespace KDebugger.Services.TabSystem
 {
-    public class TestTab : TabBase
+    public class TestDebugTab : DebugTab
     {
-        [SerializeField] private bool abobe;
+        // [SerializeField] private bool abobe;
         internal override void Setup(TabController controller)
         {
             

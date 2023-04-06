@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace TriInspector
+namespace KDebugger.Plugins.TriInspector.Attributes
 {
     [AttributeUsage((AttributeTargets.Field | AttributeTargets.Property))]
     public class RequiredAttribute : Attribute

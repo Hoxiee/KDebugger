@@ -1,6 +1,6 @@
 ﻿using UnityEditorInternal;
 
-namespace TriInspectorUnityInternalBridge
+namespace KDebugger.Plugins.TriInspector.UnityInternalAPIEditorBridge012
 {
     internal static class InternalEditorUtilityProxy
     {

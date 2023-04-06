@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Reflection;
-using TriInspector.Utilities;
+using KDebugger.Plugins.TriInspector.Editor.Utilities;
 using UnityEngine;
 
-namespace TriInspector.Resolvers
+namespace KDebugger.Plugins.TriInspector.Editor.Resolvers
 {
     public class StaticPropertyValueResolver<T> : ValueResolver<T>
     {

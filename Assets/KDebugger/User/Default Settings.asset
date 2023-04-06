@@ -10,9 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d9ed73ae78ce4937877a4a82fdfcf917, type: 3}
-  m_Name: DefaultSettings
+  m_Name: Default Settings
   m_EditorClassIdentifier: 
   _enableExamples: 1
+  _tabs: []
   _ui:
     _autoShowCursor: 1
     _autoGenEventSystem: 1
@@ -21,13 +22,12 @@ MonoBehaviour:
     _enableAnimations: 1
     _openPanelAnimation: 1
     _animationDuration: 0.15
-    _scrollSensitivity: 15
     _setup:
       _liveUpdateInEditor: 1
-      _sortingOrder: 20000
-      _sortingLayer:
-        serializedVersion: 2
-        m_Bits: 0
+      _layer: 0
+      _scrollSensitivity: 15
+      _graphic:
+        _sortingOrder: 20000
       _canvas:
         _renderMode: 0
         _camera: {fileID: 0}
@@ -40,6 +40,8 @@ MonoBehaviour:
         _defaultScreenDPI: 96
         _fallbackScreenDPI: 96
         _referencePixelsPerUnit: 100
+      _other:
+        _scrollSensitivity: 15
     _infoPanel:
       _enabled: 1
       _refreshRate: 0.25

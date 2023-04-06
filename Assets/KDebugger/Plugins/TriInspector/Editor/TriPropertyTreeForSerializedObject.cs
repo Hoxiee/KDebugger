@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using KDebugger.Plugins.TriInspector.Attributes;
 using UnityEditor;
 
-namespace TriInspector
+namespace KDebugger.Plugins.TriInspector.Editor
 {
     public sealed class TriPropertyTreeForSerializedObject : TriPropertyTree
     {

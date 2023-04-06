@@ -1,11 +1,12 @@
-﻿using TriInspector;
-using TriInspector.Validators;
+﻿using KDebugger.Plugins.TriInspector.Attributes;
+using KDebugger.Plugins.TriInspector.Editor;
+using KDebugger.Plugins.TriInspector.Editor.Validators;
 using UnityEditor;
 using UnityEngine;
 
 [assembly: RegisterTriAttributeValidator(typeof(AssetsOnlyValidator))]
 
-namespace TriInspector.Validators
+namespace KDebugger.Plugins.TriInspector.Editor.Validators
 {
     public class AssetsOnlyValidator : TriAttributeValidator<AssetsOnlyAttribute>
     {

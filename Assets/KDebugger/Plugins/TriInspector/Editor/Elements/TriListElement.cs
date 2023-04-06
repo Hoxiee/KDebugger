@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Collections;
-using TriInspectorUnityInternalBridge;
-using TriInspector.Utilities;
+using KDebugger.Plugins.TriInspector.Attributes;
+using KDebugger.Plugins.TriInspector.Editor.Utilities;
+using KDebugger.Plugins.TriInspector.UnityInternalAPIEditorBridge012;
 using UnityEditor;
 using UnityEditorInternal;
 using UnityEngine;
 
-namespace TriInspector.Elements
+namespace KDebugger.Plugins.TriInspector.Editor.Elements
 {
     public class TriListElement : TriElement
     {

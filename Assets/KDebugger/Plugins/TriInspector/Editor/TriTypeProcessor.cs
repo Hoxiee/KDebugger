@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace TriInspector
+namespace KDebugger.Plugins.TriInspector.Editor
 {
     public abstract class TriTypeProcessor
     {

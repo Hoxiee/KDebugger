@@ -1,10 +1,11 @@
-﻿using TriInspector;
-using TriInspector.Elements;
-using TriInspector.GroupDrawers;
+﻿using KDebugger.Plugins.TriInspector.Attributes;
+using KDebugger.Plugins.TriInspector.Editor;
+using KDebugger.Plugins.TriInspector.Editor.Elements;
+using KDebugger.Plugins.TriInspector.Editor.GroupDrawers;
 
 [assembly: RegisterTriGroupDrawer(typeof(TriFoldoutGroupDrawer))]
 
-namespace TriInspector.GroupDrawers
+namespace KDebugger.Plugins.TriInspector.Editor.GroupDrawers
 {
     public class TriFoldoutGroupDrawer : TriGroupDrawer<DeclareFoldoutGroupAttribute>
     {

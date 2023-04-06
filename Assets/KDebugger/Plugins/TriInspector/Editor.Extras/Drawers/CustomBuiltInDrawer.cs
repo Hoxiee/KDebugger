@@ -1,12 +1,12 @@
-﻿using TriInspector;
-using TriInspector.Drawers;
-using TriInspector.Elements;
-using TriInspector.Utilities;
-using TriInspectorUnityInternalBridge;
+﻿using KDebugger.Plugins.TriInspector.Editor;
+using KDebugger.Plugins.TriInspector.Editor.Elements;
+using KDebugger.Plugins.TriInspector.Editor.Drawers;
+using KDebugger.Plugins.TriInspector.Editor.Utilities;
+using KDebugger.Plugins.TriInspector.UnityInternalAPIEditorBridge012;
 
 [assembly: RegisterTriValueDrawer(typeof(CustomBuiltInDrawer), TriDrawerOrder.Fallback - 999)]
 
-namespace TriInspector.Drawers
+namespace KDebugger.Plugins.TriInspector.Editor.Drawers
 {
     public class CustomBuiltInDrawer : TriValueDrawer<object>
     {
