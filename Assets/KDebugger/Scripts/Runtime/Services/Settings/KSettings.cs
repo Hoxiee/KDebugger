@@ -87,11 +87,12 @@ namespace KDebugger.Services.Settings
             {
                 [SerializeField] private bool _liveUpdateInEditor = true;
                 
-                [TabScope("Tabs", "Main|Graphic|Canvas|Other", true, space: 8)]
+                [TabScope("Tabs", "Main|Graphic|Canvas", true, space: 8)]
                 [Tab("Tabs/Main")]
+                [TitleGroup("./Object", true)]
                 [SerializeField, Layer] private int _layer;
                 
-                [Space]
+                [TitleGroup("../Scroll Rect", true)]
                 [SerializeField] private float _scrollSensitivity = 15;
                 
                 [Tab("Tabs/Graphic")]
@@ -104,9 +105,6 @@ namespace KDebugger.Services.Settings
                 [TitleGroup("../Canvas Scaler", true, space: 6)]
                 [SerializeField] private CanvasScalerSetup _canvasScaler = new CanvasScalerSetup();
                 
-                [Tab("Tabs/Other")]
-                [SerializeField] private OtherSetup _other = new OtherSetup();
-                
                 public bool LiveUpdateInEditor => _liveUpdateInEditor;
                 
                 public LayerMask Layer => _layer;
@@ -116,7 +114,6 @@ namespace KDebugger.Services.Settings
                 public GraphicSetup Graphic => _graphic;
                 public CanvasSetup Canvas => _canvas;
                 public CanvasScalerSetup CanvasScaler => _canvasScaler;
-                public OtherSetup Other => _other;
                 
                 [Serializable]
                 [MarkedUpType(false, false)]
@@ -191,15 +188,6 @@ namespace KDebugger.Services.Settings
                     private bool RenderModeIsScaleWithScreenSize => _scaleMode == UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
                     private bool RenderModeIsConstantPhysicalSize => _scaleMode == UnityEngine.UI.CanvasScaler.ScaleMode.ConstantPhysicalSize;
 #endif
-                }
-                
-                [Serializable]
-                [MarkedUpType(false, false)]
-                public sealed class OtherSetup
-                {
-                    [SerializeField] private float _scrollSensitivity = 15;
-                    
-                    public float ScrollSensitivity => _scrollSensitivity;
                 }
             }
             

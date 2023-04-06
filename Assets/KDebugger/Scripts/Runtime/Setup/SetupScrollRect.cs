@@ -25,7 +25,7 @@ namespace KDebugger.Setup
         
         protected override void Setup(ScrollRect component, KSettings settings)
         {
-            component.scrollSensitivity = settings.UI.Setup.Other.ScrollSensitivity;
+            component.scrollSensitivity = settings.UI.Setup.ScrollSensitivity;
             
             if (KDebuggerUtility.IsMobilePlatform())
             {
