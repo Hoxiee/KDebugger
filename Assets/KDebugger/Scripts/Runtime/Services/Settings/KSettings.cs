@@ -1,31 +1,39 @@
 ﻿using System;
+using System.Linq;
 using KDebugger.Core.Attributes;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Plugins.MarkupAttributes;
-using KDebugger.Plugins.ShizoGames.Extensions;
 using KDebugger.Services.TabSystem;
+using KDebugger.Workflow;
+using TriInspector;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
+
+#if ENABLE_INPUT_SYSTEM
+using KDebugger.Plugins.ShizoGames.Extensions;
+using UnityEngine.InputSystem;
+#endif
 
 namespace KDebugger.Services.Settings
 {
+    [DeclareTabGroup("Tabs")]
     [CreateAssetMenu(menuName = "KDebugger/Settings Profile", fileName = "New Settings", order = 111)]
-    public sealed class KSettings : ScriptableObject, IDebugService
+    public sealed class KSettings : DebugScriptableObject, IDebugService
     {
-        [TabScope("Tabs", "Main|UI|Shortcuts|Other", true)]
-        [Tab("Tabs/Main")]
+        [GroupNext("Tabs"), Tab("Main")]
         [SerializeField] private bool _enableExamples;
+        
         [Space]
+        [ListDrawerSettings(AlwaysExpanded = true)]
+        [GUIColor("AFFA23CC")]
         [SerializeField] private DebugTab[] _tabs = Array.Empty<DebugTab>();
         
-        [Tab("Tabs/UI")]
+        [GroupNext("Tabs"), Tab("UI")] [InlineProperty, HideLabel]
         [SerializeField] private UISettings _ui = new UISettings();
         
-        [Tab("Tabs/Shortcuts")]
+        [GroupNext("Tabs"), Tab("Shortcuts")] [InlineProperty, HideLabel]
         [SerializeField] private ShortcutSettings _shortcuts = new ShortcutSettings();
         
-        [Tab("Tabs/Other")]
+        [GroupNext("Tabs"), Tab("Other")] [InlineProperty, HideLabel]
         [SerializeField] private OtherSettings _other = new OtherSettings();
         
         public bool EnableExamples => _enableExamples;
@@ -36,8 +44,10 @@ namespace KDebugger.Services.Settings
         public ShortcutSettings Shortcuts => _shortcuts;
         public OtherSettings Other => _other;
         
+        [DeclareFoldoutGroup("Setup")]
+        [DeclareFoldoutGroup("InfoPanel")]
+        [DeclareFoldoutGroup("OpeningButton")]
         [Serializable]
-        [MarkedUpType(false, false)]
         public sealed class UISettings
         {
             [SerializeField] private bool _autoShowCursor = true;
@@ -49,7 +59,7 @@ namespace KDebugger.Services.Settings
                 InputSystemType.LegacyInputSystem;
 #endif
             
-            [TitleGroup("Visual", space: 6)]
+            [Title("Visual")]
             [SerializeField] private bool _showVersion = true;
             [SerializeField] private bool _enableAnimations = true;
             [SerializeField] private bool _openPanelAnimation = true;
@@ -57,14 +67,13 @@ namespace KDebugger.Services.Settings
             [Space]
             [SerializeField] private float _animationDuration = 0.15f;
             
-            [TitleGroup("Categories", space: 6)]
-            [Foldout("Setup")]
+            [InlineProperty, HideLabel] [Group("Setup")]
             [SerializeField] private SetupSettings _setup = new SetupSettings();
             
-            [Foldout("Info Panel")]
+            [InlineProperty, HideLabel] [Group("InfoPanel")]
             [SerializeField] private InfoPanelSettings _infoPanel = new InfoPanelSettings();
             
-            [Foldout("Opening Button")]
+            [InlineProperty, HideLabel] [Group("OpeningButton")]
             [SerializeField] private OpeningButtonSettings _openingButton = new OpeningButtonSettings();
             
             public bool AutoShowCursor => _autoShowCursor;
@@ -82,29 +91,34 @@ namespace KDebugger.Services.Settings
             public OpeningButtonSettings OpeningButton => _openingButton;
             
             [Serializable]
-            [MarkedUpType(false, false)]
+            [DeclareTabGroup("Setup Tabs")]
             public sealed class SetupSettings
             {
+                [SerializeField] private bool _enabled = true;
                 [SerializeField] private bool _liveUpdateInEditor = true;
                 
-                [TabScope("Tabs", "Main|Graphic|Canvas", true, space: 8)]
-                [Tab("Tabs/Main")]
-                [TitleGroup("./Object", true)]
+                [GroupNext("Setup Tabs"), Tab("Main")]
+                [Title("Object")]
                 [SerializeField, Layer] private int _layer;
                 
-                [TitleGroup("../Scroll Rect", true)]
+                [Title("Scroll Rect")]
                 [SerializeField] private float _scrollSensitivity = 15;
                 
-                [Tab("Tabs/Graphic")]
+                [GroupNext("Setup Tabs"), Tab("Graphic")]
+                [InlineProperty, HideLabel]
                 [SerializeField] private GraphicSetup _graphic = new GraphicSetup();
                 
-                [Tab("Tabs/Canvas")]
-                [TitleGroup("./Canvas", true)]
+                [DrawWithUnity]
+                [GroupNext("Setup Tabs"), Tab("Canvas")]
+                [InlineProperty, HideLabel]
+                [Title("Canvas")]
                 [SerializeField] private CanvasSetup _canvas = new CanvasSetup();
                 
-                [TitleGroup("../Canvas Scaler", true, space: 6)]
+                [InlineProperty, HideLabel]
+                [Title("Canvas Scaler")]
                 [SerializeField] private CanvasScalerSetup _canvasScaler = new CanvasScalerSetup();
-                
+
+                public bool Enabled => _enabled;
                 public bool LiveUpdateInEditor => _liveUpdateInEditor;
                 
                 public LayerMask Layer => _layer;
@@ -116,7 +130,6 @@ namespace KDebugger.Services.Settings
                 public CanvasScalerSetup CanvasScaler => _canvasScaler;
                 
                 [Serializable]
-                [MarkedUpType(false, false)]
                 public sealed class GraphicSetup
                 {
                     [SerializeField] private int _sortingOrder = 20_000;
@@ -125,48 +138,45 @@ namespace KDebugger.Services.Settings
                 }
                 
                 [Serializable]
-                [MarkedUpType(false, false)]
                 public sealed class CanvasSetup
                 {
                     [SerializeField] private RenderMode _renderMode = RenderMode.ScreenSpaceOverlay;
                     
-                    [ShowIf("RenderModeIsScreenSpaceCamera")]
+                    [ShowIf(nameof(_renderMode), RenderMode.ScreenSpaceOverlay)]
                     [SerializeField] private Camera _camera;
                     
                     public RenderMode RenderMode => _renderMode;
                     public Camera Camera => _camera;
-                    
-#if UNITY_EDITOR
-                    private bool RenderModeIsScreenSpaceCamera => _renderMode == RenderMode.ScreenSpaceCamera;
-#endif
                 }
                 
                 [Serializable]
-                [MarkedUpType(false, false)]
                 public sealed class CanvasScalerSetup
                 {
                     [SerializeField] private CanvasScaler.ScaleMode _scaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
                     
                     // ConstantPixelSize
-                    [ShowIfGroup("ConstantPixelSize", "ScaleModeIsConstantPixelSize")]
+                    [ShowIf(nameof(_scaleMode), UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize)]
                     [Space]
                     [SerializeField] private float _scaleFactor = 1;
-                    [EndGroup]
                     
                     // ScaleWithScreenSize
-                    [ShowIfGroup("ScaleWithScreenSize", "RenderModeIsScaleWithScreenSize")]
+                    [ShowIf(nameof(_scaleMode), UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize)]
                     [Space]
                     [SerializeField] private Vector2 _referenceResolution = new Vector2(1920, 1080);
+                    
+                    [ShowIf(nameof(_scaleMode), UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize)]
                     [SerializeField] private CanvasScaler.ScreenMatchMode _screenMatchMode = UnityEngine.UI.CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+                    
+                    [ShowIf(nameof(_scaleMode), UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize)]
                     [SerializeField, Range(0, 1)] private float _matchWidthOrHeight = 0.75f;
-                    [EndGroup]
                     
                     // ConstantPhysicalSize
-                    [ShowIfGroup("ConstantPhysicalSize", "RenderModeIsConstantPhysicalSize")]
+                    [ShowIf(nameof(_scaleMode), UnityEngine.UI.CanvasScaler.ScaleMode.ConstantPhysicalSize)]
                     [Space]
                     [SerializeField] private float _defaultScreenDPI = 96;
+                    
+                    [ShowIf(nameof(_scaleMode), UnityEngine.UI.CanvasScaler.ScaleMode.ConstantPhysicalSize)]
                     [SerializeField] private float _fallbackScreenDPI = 96;
-                    [EndGroup]
                     
                     [Space]
                     [SerializeField] private float _referencePixelsPerUnit = 100;
@@ -182,17 +192,10 @@ namespace KDebugger.Services.Settings
                     
                     public float DefaultScreenDPI => _defaultScreenDPI;
                     public float FallbackScreenDPI => _fallbackScreenDPI;
-
-#if UNITY_EDITOR
-                    private bool ScaleModeIsConstantPixelSize => _scaleMode == UnityEngine.UI.CanvasScaler.ScaleMode.ConstantPixelSize;
-                    private bool RenderModeIsScaleWithScreenSize => _scaleMode == UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
-                    private bool RenderModeIsConstantPhysicalSize => _scaleMode == UnityEngine.UI.CanvasScaler.ScaleMode.ConstantPhysicalSize;
-#endif
                 }
             }
             
             [Serializable]
-            [MarkedUpType(false, false)]
             public sealed class InfoPanelSettings
             {
                 [SerializeField] private bool _enabled = true;
@@ -218,22 +221,21 @@ namespace KDebugger.Services.Settings
             }
             
             [Serializable]
-            [MarkedUpType(false, false)]
             public sealed class OpeningButtonSettings
             {
-                [SerializeField] private bool _enable = true;
+                [SerializeField] private bool _enabled = true;
                 [SerializeField] private bool _autoEnableOnMobile = true;
                 
-                [TitleGroup("Behaviour", space: 6)]
+                [Title("Behaviour")]
                 [SerializeField] private bool _draggable = true;
                 [SerializeField] private bool _strict = true;
                 
-                [TitleGroup("Visual", space: 6)]
+                [Title("Visual")]
                 [SerializeField] private ButtonPosition _alignment = ButtonPosition.TopLeft;
                 [SerializeField, Range(0, 100)] private float _indent = 16f;
                 [SerializeField, Range(0, 1)] private float _alpha = 1f;
                 
-                public bool Enable => _enable;
+                public bool Enabled => _enabled;
                 public bool AutoEnableOnMobile => _autoEnableOnMobile;
                 
                 public bool Draggable => _draggable;
@@ -267,36 +269,51 @@ namespace KDebugger.Services.Settings
         }
         
         [Serializable]
-        [MarkedUpType(false, false)]
         public sealed class ShortcutSettings
         {
             [SerializeField] private bool _enable = true;
             [SerializeField] private bool _closePanelOnEscape = true;
             
-            [Space]
+            [InfoBox("The list contains conflicting shortcuts.", TriMessageType.Error, nameof(HasSameShortcuts))]
+            [PropertySpace] [ListDrawerSettings(AlwaysExpanded = true, Draggable = true)]
             [SerializeField] private KeyboardShortcut[] _allShortcuts;
             
             public bool Enable => _enable;
             public bool ClosePanelOnEscape => _closePanelOnEscape;
             
             public KeyboardShortcut[] AllShortcuts => _allShortcuts;
+
+#if UNITY_EDITOR
+            private bool HasSameShortcuts => _allShortcuts
+                .GroupBy(x => new { x.Alt, x.Ctrl, x.Shift, x.Key })
+                .Where(g => g.Count() > 1)
+                .SelectMany(g => g)
+                .Any();
+#endif
             
+            [DeclareBoxGroup("Box", HideTitle = true)]
+            [DeclareHorizontalGroup("Box/Modifiers", Sizes = new float[] {150})]
             [Serializable]
             public class KeyboardShortcut
             {
+                [Group("Box")]
+                [Dropdown(nameof(ActionValues))]
                 [SerializeField] private string _action;
+
+                [GroupNext("Box/Modifiers")]
+                [PropertySpace(8)]
+                [HideLabel] [EnumToggleButtons]
+                [SerializeField] private Modifiers _modifiers = 0;
                 
-                [Space]
-                [SerializeField] private bool _alt;
-                [SerializeField] private bool _ctrl;
-                [SerializeField] private bool _shift;
+                [PropertySpace(8)]
+                [HideLabel]
                 [SerializeField] private KeyCode _key;
-                
+
                 public string Action => _action;
                 
-                public bool Alt => _alt;
-                public bool Ctrl => _ctrl;
-                public bool Shift => _shift;
+                public bool Alt => (_modifiers & Modifiers.Alt) != 0;
+                public bool Ctrl => (_modifiers & Modifiers.Ctrl) != 0;
+                public bool Shift => (_modifiers & Modifiers.Shift) != 0;
                 public KeyCode Key => _key;
                 
 #if ENABLE_INPUT_SYSTEM
@@ -306,11 +323,43 @@ namespace KDebugger.Services.Settings
                     ? _inputSystemKey 
                     : _inputSystemKey = _key.ToInputSystemKey();
 #endif
+
+#if UNITY_EDITOR
+                private TriDropdownList<string> ActionValues
+                {
+                    get
+                    {
+                        var list = new TriDropdownList<string>();
+                        
+                        var bootSettings = KBootSettings.GetInstance();
+                        
+                        if (!bootSettings) return list;
+                        
+                        var commands = bootSettings.Commands;
+                        
+                        if (!commands) return list;
+
+                        foreach (var command in commands.GetCommands())
+                        {
+                            list.Add(command.Name, command.Alias);
+                        }
+                        
+                        return list;
+                    }
+                }
+#endif
+                
+                [Flags]
+                private enum Modifiers
+                {
+                    Alt = 1,
+                    Ctrl = 1 << 1,
+                    Shift = 1 << 2,
+                }
             }
         }
 
         [Serializable]
-        [MarkedUpType(false, false)]
         public sealed class OtherSettings
         {
             [SerializeField] private float _fpsCounterPollingTime = 0.5f;

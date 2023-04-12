@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Default Settings
   m_EditorClassIdentifier: 
   _enableExamples: 1
-  _tabs: []
+  _tabs:
+  - {fileID: 0}
   _ui:
     _autoShowCursor: 1
     _autoGenEventSystem: 1
@@ -23,8 +24,9 @@ MonoBehaviour:
     _openPanelAnimation: 1
     _animationDuration: 0.15
     _setup:
+      _enabled: 1
       _liveUpdateInEditor: 1
-      _layer: 0
+      _layer: 5
       _scrollSensitivity: 15
       _graphic:
         _sortingOrder: 20000
@@ -40,8 +42,6 @@ MonoBehaviour:
         _defaultScreenDPI: 96
         _fallbackScreenDPI: 96
         _referencePixelsPerUnit: 100
-      _other:
-        _scrollSensitivity: 15
     _infoPanel:
       _enabled: 1
       _refreshRate: 0.25
@@ -52,7 +52,7 @@ MonoBehaviour:
         MemoryUsage: 1
         InGameTime: 1
     _openingButton:
-      _enable: 1
+      _enabled: 1
       _autoEnableOnMobile: 1
       _draggable: 1
       _strict: 1
@@ -62,6 +62,12 @@ MonoBehaviour:
   _shortcuts:
     _enable: 1
     _closePanelOnEscape: 1
-    _allShortcuts: []
+    _allShortcuts:
+    - _action: debug_panel.toggle
+      _modifiers: 5
+      _key: 260
+    - _action: debug_panel.toggle
+      _modifiers: 1
+      _key: 260
   _other:
     _fpsCounterPollingTime: 0.5

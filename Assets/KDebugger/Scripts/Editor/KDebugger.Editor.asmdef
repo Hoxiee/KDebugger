@@ -3,7 +3,8 @@
     "rootNamespace": "",
     "references": [
         "GUID:6aaa4aeeee8fc104eb473050a4755249",
-        "GUID:087e107ac31b88743919d55b204ac023"
+        "GUID:e851236b9ac2b9b4eaaa99506366edea",
+        "GUID:7be4600869ec09d4ca9a37d1dbfbf1a2"
     ],
     "includePlatforms": [
         "Editor"
@@ -13,7 +14,9 @@
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": true,
-    "defineConstraints": [],
+    "defineConstraints": [
+        "KDEBUGGER"
+    ],
     "versionDefines": [],
     "noEngineReferences": false
 }

@@ -1,6 +1,8 @@
-﻿using UnityEngine;
+﻿#if ENABLE_INPUT_SYSTEM
+using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
+#endif
 
 namespace KDebugger.Plugins.ShizoGames.Extensions
 {

@@ -1,24 +1,25 @@
-﻿using KDebugger.Plugins.MarkupAttributes;
-using KDebugger.Services.Settings;
+﻿using KDebugger.Services.Settings;
 using KDebugger.Setup.Base;
 using KDebugger.Utilities;
+using TriInspector;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace KDebugger.Setup
 {
+    [DeclareToggleGroup("Standalone", Title = "Standalone Override")]
+    [DeclareToggleGroup("Mobile", Title = "Mobile Override")]
     [DisallowMultipleComponent]
     [RequireComponent(typeof(ScrollRect))]
     [AddComponentMenu("KDebugger/Setup/Setup ScrollRect")]
     public sealed class SetupScrollRect : SetupBase<ScrollRect>
     {
-        [TitleGroup("Overrides")]
-        [ToggleGroup("Standalone", space: 6)]
+        [GroupNext("Standalone")]
         [SerializeField] private bool _overrideStandalone = true;
         [SerializeField] private ScrollRect.MovementType _movementTypeStandalone = ScrollRect.MovementType.Clamped;
         [SerializeField] private bool _inertiaStandalone;
         
-        [ToggleGroup("Mobile", space: 6)]
+        [GroupNext("Mobile")]
         [SerializeField] private bool _overrideMobile = true;
         [SerializeField] private ScrollRect.MovementType _movementTypeMobile = ScrollRect.MovementType.Elastic; 
         [SerializeField] private bool _inertiaMobile = true;

@@ -34,6 +34,11 @@ namespace KDebugger.Services.Command
             return false;
         }
         
+        public Command[] GetCommands()
+        {
+            return _commands.ToArray();
+        }
+        
         /// <summary>
         /// Represents a command that can be executed via an alias and calls a specified event on the event bus.
         /// </summary>
