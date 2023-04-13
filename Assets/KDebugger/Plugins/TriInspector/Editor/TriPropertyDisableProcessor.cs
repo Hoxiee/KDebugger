@@ -1,7 +1,7 @@
 ﻿using System;
 using JetBrains.Annotations;
 
-namespace TriInspector
+namespace KDebugger.Plugins.TriInspector
 {
     public abstract class TriPropertyDisableProcessor : TriPropertyExtension
     {

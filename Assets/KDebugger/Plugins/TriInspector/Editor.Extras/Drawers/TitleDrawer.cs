@@ -1,12 +1,12 @@
-﻿using TriInspector;
-using TriInspector.Drawers;
-using TriInspector.Resolvers;
+﻿using KDebugger.Plugins.TriInspector;
+using KDebugger.Plugins.TriInspector.Drawers;
+using KDebugger.Plugins.TriInspector.Resolvers;
 using UnityEditor;
 using UnityEngine;
 
 [assembly: RegisterTriAttributeDrawer(typeof(TitleDrawer), TriDrawerOrder.Inspector)]
 
-namespace TriInspector.Drawers
+namespace KDebugger.Plugins.TriInspector.Drawers
 {
     public class TitleDrawer : TriAttributeDrawer<TitleAttribute>
     {

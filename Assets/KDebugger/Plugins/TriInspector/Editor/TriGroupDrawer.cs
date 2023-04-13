@@ -1,8 +1,8 @@
 ﻿using System;
 using JetBrains.Annotations;
-using TriInspector.Elements;
+using KDebugger.Plugins.TriInspector.Elements;
 
-namespace TriInspector
+namespace KDebugger.Plugins.TriInspector
 {
     public abstract class TriGroupDrawer
     {

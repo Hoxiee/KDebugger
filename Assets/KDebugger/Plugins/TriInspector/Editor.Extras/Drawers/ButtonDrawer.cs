@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Reflection;
-using TriInspector;
-using TriInspector.Drawers;
-using TriInspector.Resolvers;
+using KDebugger.Plugins.TriInspector;
+using KDebugger.Plugins.TriInspector.Drawers;
+using KDebugger.Plugins.TriInspector.Resolvers;
 using UnityEditor;
 using UnityEngine;
 
 [assembly: RegisterTriAttributeDrawer(typeof(ButtonDrawer), TriDrawerOrder.Drawer)]
 
-namespace TriInspector.Drawers
+namespace KDebugger.Plugins.TriInspector.Drawers
 {
     public class ButtonDrawer : TriAttributeDrawer<ButtonAttribute>
     {
@@ -61,7 +61,7 @@ namespace TriInspector.Drawers
             {
                 position.height -= 8;
             }
-            
+
             if (GUI.Button(position, name))
             {
                 InvokeButton(property, Array.Empty<object>());

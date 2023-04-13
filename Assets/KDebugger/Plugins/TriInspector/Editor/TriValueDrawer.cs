@@ -1,7 +1,7 @@
 ﻿using JetBrains.Annotations;
 using UnityEngine;
 
-namespace TriInspector
+namespace KDebugger.Plugins.TriInspector
 {
     public abstract class TriValueDrawer : TriCustomDrawer
     {

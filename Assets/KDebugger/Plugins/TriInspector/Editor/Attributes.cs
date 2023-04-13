@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace TriInspector
+namespace KDebugger.Plugins.TriInspector
 {
     [AttributeUsage(AttributeTargets.Assembly, AllowMultiple = true)]
     public class RegisterTriValueDrawerAttribute : Attribute

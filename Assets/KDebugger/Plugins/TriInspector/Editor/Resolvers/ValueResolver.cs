@@ -1,6 +1,6 @@
 ﻿using JetBrains.Annotations;
 
-namespace TriInspector.Resolvers
+namespace KDebugger.Plugins.TriInspector.Resolvers
 {
     public static class ValueResolver
     {

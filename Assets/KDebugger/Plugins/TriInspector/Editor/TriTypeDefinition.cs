@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using TriInspector.Utilities;
+using KDebugger.Plugins.TriInspector.Utilities;
 
-namespace TriInspector
+namespace KDebugger.Plugins.TriInspector
 {
     public class TriTypeDefinition
     {

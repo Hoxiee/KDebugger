@@ -1,10 +1,22 @@
-﻿using TriInspector.Utilities;
+﻿using KDebugger.Plugins.TriInspector.Utilities;
 using UnityEditor;
 using UnityEngine;
 
-namespace TriInspector
+namespace KDebugger.Plugins.TriInspector
 {
-    public class TriEditor : Editor
+    [CanEditMultipleObjects]
+    [CustomEditor(typeof(MonoBehaviour), editorForChildClasses: true, isFallback = true)]
+    internal sealed class TriMonoBehaviourEditor : TriEditor
+    {
+    }
+
+    [CanEditMultipleObjects]
+    [CustomEditor(typeof(ScriptableObject), editorForChildClasses: true, isFallback = true)]
+    internal sealed class TriScriptableObjectEditor : TriEditor
+    {
+    }
+
+    public class TriEditor : UnityEditor.Editor
     {
         private TriPropertyTreeForSerializedObject _inspector;
 

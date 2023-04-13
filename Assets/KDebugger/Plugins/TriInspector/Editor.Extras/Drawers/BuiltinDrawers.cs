@@ -1,6 +1,6 @@
 ﻿using System;
-using TriInspector;
-using TriInspector.Drawers;
+using KDebugger.Plugins.TriInspector;
+using KDebugger.Plugins.TriInspector.Drawers;
 using UnityEditor;
 using UnityEngine;
 
@@ -25,7 +25,7 @@ using UnityEngine;
 [assembly: RegisterTriValueDrawer(typeof(RectIntDrawer), TriDrawerOrder.Fallback)]
 [assembly: RegisterTriValueDrawer(typeof(BoundsIntDrawer), TriDrawerOrder.Fallback)]
 
-namespace TriInspector.Drawers
+namespace KDebugger.Plugins.TriInspector.Drawers
 {
     public class StringDrawer : BuiltinDrawerBase<string>
     {

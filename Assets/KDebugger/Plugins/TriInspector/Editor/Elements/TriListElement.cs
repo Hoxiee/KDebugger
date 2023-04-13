@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Collections;
 using System.Linq;
-using TriInspectorUnityInternalBridge;
-using TriInspector.Utilities;
+using KDebugger.Plugins.TriInspector.UnityInternalAPIEditorBridge012;
+using KDebugger.Plugins.TriInspector.Utilities;
 using UnityEditor;
 using UnityEditorInternal;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace TriInspector.Elements
+namespace KDebugger.Plugins.TriInspector.Elements
 {
     public class TriListElement : TriElement
     {

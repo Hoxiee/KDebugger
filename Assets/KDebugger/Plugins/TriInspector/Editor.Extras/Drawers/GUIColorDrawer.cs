@@ -1,11 +1,11 @@
-﻿using TriInspector;
-using TriInspector.Drawers;
-using TriInspector.Resolvers;
+﻿using KDebugger.Plugins.TriInspector;
+using KDebugger.Plugins.TriInspector.Drawers;
+using KDebugger.Plugins.TriInspector.Resolvers;
 using UnityEngine;
 
 [assembly: RegisterTriAttributeDrawer(typeof(GUIColorDrawer), TriDrawerOrder.Decorator)]
 
-namespace TriInspector.Drawers
+namespace KDebugger.Plugins.TriInspector.Drawers
 {
     public class GUIColorDrawer : TriAttributeDrawer<GUIColorAttribute>
     {

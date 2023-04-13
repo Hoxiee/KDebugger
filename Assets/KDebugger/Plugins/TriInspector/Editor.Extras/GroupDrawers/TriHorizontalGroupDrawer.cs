@@ -1,11 +1,10 @@
-﻿using TriInspector;
-using TriInspector.Elements;
-using TriInspector.GroupDrawers;
-using UnityEngine;
+﻿using KDebugger.Plugins.TriInspector;
+using KDebugger.Plugins.TriInspector.Elements;
+using KDebugger.Plugins.TriInspector.GroupDrawers;
 
 [assembly: RegisterTriGroupDrawer(typeof(TriHorizontalGroupDrawer))]
 
-namespace TriInspector.GroupDrawers
+namespace KDebugger.Plugins.TriInspector.GroupDrawers
 {
     public class TriHorizontalGroupDrawer : TriGroupDrawer<DeclareHorizontalGroupAttribute>
     {

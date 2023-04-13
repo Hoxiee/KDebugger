@@ -1,10 +1,10 @@
-﻿using TriInspector;
-using TriInspector.Resolvers;
-using TriInspector.Validators;
+﻿using KDebugger.Plugins.TriInspector;
+using KDebugger.Plugins.TriInspector.Resolvers;
+using KDebugger.Plugins.TriInspector.Validators;
 
 [assembly: RegisterTriAttributeValidator(typeof(ValidateInputValidator))]
 
-namespace TriInspector.Validators
+namespace KDebugger.Plugins.TriInspector.Validators
 {
     public class ValidateInputValidator : TriAttributeValidator<ValidateInputAttribute>
     {

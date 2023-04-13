@@ -1,10 +1,10 @@
-﻿using TriInspector.Processors;
-using TriInspector;
+﻿using KDebugger.Plugins.TriInspector;
+using KDebugger.Plugins.TriInspector.Processors;
 using UnityEngine;
 
 [assembly: RegisterTriPropertyHideProcessor(typeof(HideInPlayModeProcessor))]
 
-namespace TriInspector.Processors
+namespace KDebugger.Plugins.TriInspector.Processors
 {
     public class HideInPlayModeProcessor : TriPropertyHideProcessor<HideInPlayModeAttribute>
     {

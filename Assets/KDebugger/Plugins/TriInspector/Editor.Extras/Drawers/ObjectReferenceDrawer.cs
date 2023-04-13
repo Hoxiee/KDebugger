@@ -1,11 +1,11 @@
-﻿using TriInspector;
-using TriInspector.Drawers;
+﻿using KDebugger.Plugins.TriInspector;
+using KDebugger.Plugins.TriInspector.Drawers;
 using UnityEditor;
 using UnityEngine;
 
 [assembly: RegisterTriValueDrawer(typeof(ObjectReferenceDrawer), TriDrawerOrder.Fallback)]
 
-namespace TriInspector.Drawers
+namespace KDebugger.Plugins.TriInspector.Drawers
 {
     public class ObjectReferenceDrawer : TriValueDrawer<Object>
     {

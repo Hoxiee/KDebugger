@@ -1,8 +1,8 @@
-﻿using TriInspectorUnityInternalBridge;
+﻿using KDebugger.Plugins.TriInspector.UnityInternalAPIEditorBridge012;
 using UnityEditor;
 using UnityEngine;
 
-namespace TriInspector.Elements
+namespace KDebugger.Plugins.TriInspector.Elements
 {
     internal class TriBuiltInPropertyElement : TriElement
     {

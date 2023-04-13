@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
-using TriInspector.Utilities;
+using KDebugger.Plugins.TriInspector.Utilities;
 
-namespace TriInspector.Elements
+namespace KDebugger.Plugins.TriInspector.Elements
 {
     public abstract class TriPropertyCollectionBaseElement : TriElement
     {

@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace TriInspector
+namespace KDebugger.Plugins.TriInspector
 {
     public abstract class TriPropertyOverrideContext
     {

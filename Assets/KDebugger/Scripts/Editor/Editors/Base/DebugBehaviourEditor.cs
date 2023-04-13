@@ -1,5 +1,5 @@
+using KDebugger.Plugins.TriInspector;
 using KDebugger.Workflow;
-using TriInspector;
 using UnityEditor;
 
 namespace KDebugger.Editor.Editors.Base

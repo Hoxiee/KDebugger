@@ -1,4 +1,4 @@
-﻿namespace TriInspector
+﻿namespace KDebugger.Plugins.TriInspector
 {
     public abstract class TriCustomDrawer : TriPropertyExtension
     {

@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Linq;
-using KDebugger.Core.Attributes;
 using KDebugger.Core.ServiceLocator;
+using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.TabSystem;
 using KDebugger.Workflow;
-using TriInspector;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,6 +14,7 @@ using UnityEngine.InputSystem;
 
 namespace KDebugger.Services.Settings
 {
+    [HideMonoScript]
     [DeclareTabGroup("Tabs")]
     [CreateAssetMenu(menuName = "KDebugger/Settings Profile", fileName = "New Settings", order = 111)]
     public sealed class KSettings : DebugScriptableObject, IDebugService
@@ -24,16 +24,15 @@ namespace KDebugger.Services.Settings
         
         [Space]
         [ListDrawerSettings(AlwaysExpanded = true)]
-        [GUIColor("AFFA23CC")]
         [SerializeField] private DebugTab[] _tabs = Array.Empty<DebugTab>();
         
-        [GroupNext("Tabs"), Tab("UI")] [InlineProperty, HideLabel]
+        [Group("Tabs"), Tab("UI")] [InlineProperty, HideLabel]
         [SerializeField] private UISettings _ui = new UISettings();
         
-        [GroupNext("Tabs"), Tab("Shortcuts")] [InlineProperty, HideLabel]
+        [Group("Tabs"), Tab("Shortcuts")] [InlineProperty, HideLabel]
         [SerializeField] private ShortcutSettings _shortcuts = new ShortcutSettings();
         
-        [GroupNext("Tabs"), Tab("Other")] [InlineProperty, HideLabel]
+        [Group("Tabs"), Tab("Other")] [InlineProperty, HideLabel]
         [SerializeField] private OtherSettings _other = new OtherSettings();
         
         public bool EnableExamples => _enableExamples;
@@ -275,6 +274,7 @@ namespace KDebugger.Services.Settings
             [SerializeField] private bool _closePanelOnEscape = true;
             
             [InfoBox("The list contains conflicting shortcuts.", TriMessageType.Error, nameof(HasSameShortcuts))]
+            [InfoBox("Commands holder not found in the boot settings.", TriMessageType.Error, nameof(HasCommands))]
             [PropertySpace] [ListDrawerSettings(AlwaysExpanded = true, Draggable = true)]
             [SerializeField] private KeyboardShortcut[] _allShortcuts;
             
@@ -284,11 +284,11 @@ namespace KDebugger.Services.Settings
             public KeyboardShortcut[] AllShortcuts => _allShortcuts;
 
 #if UNITY_EDITOR
+            private bool HasCommands => !KBootSettings.GetInstance().Commands;
+            
             private bool HasSameShortcuts => _allShortcuts
                 .GroupBy(x => new { x.Alt, x.Ctrl, x.Shift, x.Key })
-                .Where(g => g.Count() > 1)
-                .SelectMany(g => g)
-                .Any();
+                .Any(g => g.Count() > 1);
 #endif
             
             [DeclareBoxGroup("Box", HideTitle = true)]

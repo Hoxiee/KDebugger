@@ -1,10 +1,10 @@
-﻿using TriInspector;
-using TriInspector.Drawers;
+﻿using KDebugger.Plugins.TriInspector;
+using KDebugger.Plugins.TriInspector.Drawers;
 using UnityEngine;
 
 [assembly: RegisterTriAttributeDrawer(typeof(PropertySpaceDrawer), TriDrawerOrder.Inspector)]
 
-namespace TriInspector.Drawers
+namespace KDebugger.Plugins.TriInspector.Drawers
 {
     public class PropertySpaceDrawer : TriAttributeDrawer<PropertySpaceAttribute>
     {

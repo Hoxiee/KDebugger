@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace TriInspector
+namespace KDebugger.Plugins.TriInspector
 {
     public abstract class DeclareGroupBaseAttribute : Attribute
     {

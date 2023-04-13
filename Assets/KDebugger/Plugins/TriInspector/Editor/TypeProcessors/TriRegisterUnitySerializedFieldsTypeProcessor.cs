@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using TriInspector;
-using TriInspector.TypeProcessors;
-using TriInspector.Utilities;
+using KDebugger.Plugins.TriInspector;
+using KDebugger.Plugins.TriInspector.TypeProcessors;
+using KDebugger.Plugins.TriInspector.Utilities;
 
 [assembly: RegisterTriTypeProcessor(typeof(TriRegisterUnitySerializedFieldsTypeProcessor), 0)]
 
-namespace TriInspector.TypeProcessors
+namespace KDebugger.Plugins.TriInspector.TypeProcessors
 {
     public class TriRegisterUnitySerializedFieldsTypeProcessor : TriTypeProcessor
     {

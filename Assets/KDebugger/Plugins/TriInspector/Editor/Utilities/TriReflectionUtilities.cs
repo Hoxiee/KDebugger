@@ -2,9 +2,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using UnityEditor;
 
-namespace TriInspector.Utilities
+namespace KDebugger.Plugins.TriInspector.Utilities
 {
     internal static class TriReflectionUtilities
     {
@@ -112,7 +111,7 @@ namespace TriInspector.Utilities
 
         public static Type GetUnityEditorTypeByFullName(string name)
         {
-            return GetTypeByFullName(name, typeof(Editor).Assembly);
+            return GetTypeByFullName(name, typeof(UnityEditor.Editor).Assembly);
         }
 
         public static Type GetTypeByFullName(string name, Assembly assembly)

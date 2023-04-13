@@ -1,7 +1,7 @@
-﻿using KDebugger.Services.Settings;
+﻿using KDebugger.Plugins.TriInspector;
+using KDebugger.Services.Settings;
 using KDebugger.Setup.Base;
 using KDebugger.Utilities;
-using TriInspector;
 using UnityEngine;
 using UnityEngine.UI;
 

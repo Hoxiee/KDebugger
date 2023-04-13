@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
-using TriInspector.Resolvers;
+using KDebugger.Plugins.TriInspector.Resolvers;
 using UnityEngine;
 
-namespace TriInspector.Elements
+namespace KDebugger.Plugins.TriInspector.Elements
 {
     public class TriTabGroupElement : TriHeaderGroupBaseElement
     {

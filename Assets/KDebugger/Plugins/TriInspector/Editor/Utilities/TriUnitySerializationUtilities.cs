@@ -5,7 +5,7 @@ using System.Reflection;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace TriInspector.Utilities
+namespace KDebugger.Plugins.TriInspector.Utilities
 {
     internal static class TriUnitySerializationUtilities
     {

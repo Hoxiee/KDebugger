@@ -1,11 +1,11 @@
-﻿using TriInspector;
-using TriInspector.Drawers;
-using TriInspector.Elements;
-using TriInspector.Resolvers;
+﻿using KDebugger.Plugins.TriInspector;
+using KDebugger.Plugins.TriInspector.Drawers;
+using KDebugger.Plugins.TriInspector.Elements;
+using KDebugger.Plugins.TriInspector.Resolvers;
 
 [assembly: RegisterTriAttributeDrawer(typeof(DropdownDrawer<>), TriDrawerOrder.Decorator)]
 
-namespace TriInspector.Drawers
+namespace KDebugger.Plugins.TriInspector.Drawers
 {
     public class DropdownDrawer<T> : TriAttributeDrawer<DropdownAttribute>
     {

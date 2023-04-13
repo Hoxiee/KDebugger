@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using TriInspector;
-using TriInspector.TypeProcessors;
-using TriInspector.Utilities;
+using KDebugger.Plugins.TriInspector;
+using KDebugger.Plugins.TriInspector.TypeProcessors;
+using KDebugger.Plugins.TriInspector.Utilities;
 
 [assembly: RegisterTriTypeProcessor(typeof(TriSortPropertiesTypeProcessor), 10000)]
 
-namespace TriInspector.TypeProcessors
+namespace KDebugger.Plugins.TriInspector.TypeProcessors
 {
     public class TriSortPropertiesTypeProcessor : TriTypeProcessor
     {

@@ -1,11 +1,11 @@
 ﻿using System;
 using JetBrains.Annotations;
-using TriInspector.Resolvers;
-using TriInspector.Utilities;
+using KDebugger.Plugins.TriInspector.Resolvers;
+using KDebugger.Plugins.TriInspector.Utilities;
 using UnityEditor;
 using UnityEngine;
 
-namespace TriInspector.Elements
+namespace KDebugger.Plugins.TriInspector.Elements
 {
     public class TriBoxGroupElement : TriHeaderGroupBaseElement
     {
@@ -59,7 +59,6 @@ namespace TriInspector.Elements
                         if (childrenProperty.ValueType == typeof(bool))
                         {
                             _toggleProperty = childrenProperty;
-                            
                         }
                     }
                 }

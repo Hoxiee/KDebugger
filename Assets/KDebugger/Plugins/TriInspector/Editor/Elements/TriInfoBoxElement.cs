@@ -1,9 +1,9 @@
-﻿using TriInspector.Utilities;
-using TriInspectorUnityInternalBridge;
+﻿using KDebugger.Plugins.TriInspector.UnityInternalAPIEditorBridge012;
+using KDebugger.Plugins.TriInspector.Utilities;
 using UnityEditor;
 using UnityEngine;
 
-namespace TriInspector.Elements
+namespace KDebugger.Plugins.TriInspector.Elements
 {
     public class TriInfoBoxElement : TriElement
     {

@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace TriInspector.Resolvers
+namespace KDebugger.Plugins.TriInspector.Resolvers
 {
     internal sealed class ErrorActionResolver : ActionResolver
     {

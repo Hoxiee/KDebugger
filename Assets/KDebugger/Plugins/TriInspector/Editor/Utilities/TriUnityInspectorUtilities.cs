@@ -1,7 +1,7 @@
 ﻿using System.Reflection;
 using UnityEngine;
 
-namespace TriInspector.Utilities
+namespace KDebugger.Plugins.TriInspector.Utilities
 {
     public class TriUnityInspectorUtilities
     {

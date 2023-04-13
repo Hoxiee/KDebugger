@@ -1,10 +1,10 @@
-﻿using TriInspector;
-using TriInspector.Processors;
-using TriInspector.Resolvers;
+﻿using KDebugger.Plugins.TriInspector;
+using KDebugger.Plugins.TriInspector.Processors;
+using KDebugger.Plugins.TriInspector.Resolvers;
 
 [assembly: RegisterTriPropertyHideProcessor(typeof(HideIfProcessor))]
 
-namespace TriInspector.Processors
+namespace KDebugger.Plugins.TriInspector.Processors
 {
     public class HideIfProcessor : TriPropertyHideProcessor<HideIfAttribute>
     {

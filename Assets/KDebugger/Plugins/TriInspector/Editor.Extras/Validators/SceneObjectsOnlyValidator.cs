@@ -1,11 +1,11 @@
-﻿using TriInspector;
-using TriInspector.Validators;
+﻿using KDebugger.Plugins.TriInspector;
+using KDebugger.Plugins.TriInspector.Validators;
 using UnityEditor;
 using UnityEngine;
 
 [assembly: RegisterTriAttributeValidator(typeof(SceneObjectsOnlyValidator))]
 
-namespace TriInspector.Validators
+namespace KDebugger.Plugins.TriInspector.Validators
 {
     public class SceneObjectsOnlyValidator : TriAttributeValidator<SceneObjectsOnlyAttribute>
     {

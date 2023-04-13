@@ -1,10 +1,10 @@
-﻿using TriInspector;
-using TriInspector.Elements;
-using TriInspector.GroupDrawers;
+﻿using KDebugger.Plugins.TriInspector;
+using KDebugger.Plugins.TriInspector.Elements;
+using KDebugger.Plugins.TriInspector.GroupDrawers;
 
 [assembly: RegisterTriGroupDrawer(typeof(TriVerticalGroupDrawer))]
 
-namespace TriInspector.GroupDrawers
+namespace KDebugger.Plugins.TriInspector.GroupDrawers
 {
     public class TriVerticalGroupDrawer : TriGroupDrawer<DeclareVerticalGroupAttribute>
     {

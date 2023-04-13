@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Reflection;
-using TriInspector;
-using TriInspector.TypeProcessors;
+using KDebugger.Plugins.TriInspector;
+using KDebugger.Plugins.TriInspector.TypeProcessors;
 using UnityEngine;
 
 [assembly: RegisterTriTypeProcessor(typeof(TriRectOffsetTypeProcessor), 1)]
 
-namespace TriInspector.TypeProcessors
+namespace KDebugger.Plugins.TriInspector.TypeProcessors
 {
     public class TriRectOffsetTypeProcessor : TriTypeProcessor
     {
