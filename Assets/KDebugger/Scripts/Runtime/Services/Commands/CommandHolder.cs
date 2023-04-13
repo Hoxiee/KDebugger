@@ -7,11 +7,11 @@ using KDebugger.Services.EventBus;
 using KDebugger.Workflow;
 using UnityEngine;
 
-namespace KDebugger.Services.Command
+namespace KDebugger.Services.Commands
 {
     [HideMonoScript]
     [CreateAssetMenu(menuName = "KDebugger/_Internal/Command Holder", fileName = "Command Holder", order = 111)]
-    public sealed class Commands : DebugScriptableObject, IDebugService
+    public sealed class CommandHolder : DebugScriptableObject, IDebugService
     {
         [Tooltip("List of commands to invoke.")]
         [ListDrawerSettings(AlwaysExpanded = true)]

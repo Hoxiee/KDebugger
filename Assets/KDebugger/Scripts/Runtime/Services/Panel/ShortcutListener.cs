@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Services.Command;
+using KDebugger.Services.Commands;
 using KDebugger.Services.Settings;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -16,7 +16,7 @@ namespace KDebugger.Services.Panel
     {
         private KSettings _settings;
         private DebugPanel _debugPanel;
-        private Commands _commands;
+        private CommandHolder _commands;
         
         private KSettings.ShortcutSettings.KeyboardShortcut[] _shortcuts;
 
@@ -24,7 +24,7 @@ namespace KDebugger.Services.Panel
         {
             _settings = KDebugServices.Resolve<KSettings>();
             _debugPanel = KDebugServices.Resolve<DebugPanel>();
-            _commands = KDebugServices.Resolve<Commands>();
+            _commands = KDebugServices.Resolve<CommandHolder>();
             
             _shortcuts = _settings.Shortcuts.AllShortcuts;
         }

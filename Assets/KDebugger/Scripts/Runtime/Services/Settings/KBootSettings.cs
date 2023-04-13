@@ -2,7 +2,7 @@
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Core.Theme;
 using KDebugger.Plugins.TriInspector;
-using KDebugger.Services.Command;
+using KDebugger.Services.Commands;
 using KDebugger.Services.Panel;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -43,7 +43,7 @@ namespace KDebugger.Services.Settings
         
         [Title("Scriptable Objects")]
         [Required] [InlineEditor]
-        [SerializeField] private Commands _commands;
+        [SerializeField] private CommandHolder _commands;
         
         [Required] [InlineEditor]
         [SerializeField] private StyleSheet _styleSheet;
@@ -63,7 +63,7 @@ namespace KDebugger.Services.Settings
         /// <summary>
         /// Current command holder.
         /// </summary>
-        public Commands Commands => _commands;
+        public CommandHolder Commands => _commands;
 
         /// <summary>
         /// Current style sheet.
