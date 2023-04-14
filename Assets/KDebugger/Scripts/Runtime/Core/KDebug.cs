@@ -17,6 +17,7 @@ namespace KDebugger.Core
     {
         public static bool Initialized { get; private set; }
         public static DebugServices Services { get; private set; }
+        public static TabContainer Tabs { get; private set; }
         
         private static KBootSettings _bootSettings;
         private static DebugPanel _debugPanel;
@@ -158,6 +159,11 @@ namespace KDebugger.Core
         private static void Register_Commands()
         {
             Services.RegisterInstance(_bootSettings.Commands);
+        }
+        
+        public sealed class TabContainer
+        {
+            
         }
     }
 }
