@@ -21,4 +21,4 @@ MonoBehaviour:
     _eventToCall: OpenDebugPanel
   - _name: Close Debug Panel
     _alias: debug_panel.close
-    _eventToCall: ToggleDebugPanel
+    _eventToCall: CloseDebugPanel

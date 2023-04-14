@@ -1,5 +1,4 @@
 ﻿using KDebugger.Core;
-using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Settings;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -19,7 +18,7 @@ namespace KDebugger.Utilities
 
         public static void EnsureEventSystem()
         {
-            if (!KDebugServices.Resolve<KSettings>().UI.AutoGenEventSystem) return;
+            if (!KDebug.Services.Resolve<KSettings>().UI.AutoGenEventSystem) return;
             if (EventSystem.current) return;
 
             var eventSystem = Object.FindObjectOfType<EventSystem>();

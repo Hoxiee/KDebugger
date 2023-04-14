@@ -1,15 +1,11 @@
 ﻿using System;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Core.Theme;
+using KDebugger.Core.Styling;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Commands;
 using KDebugger.Services.Panel;
 using KDebugger.Workflow;
 using UnityEngine;
-
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
 
 namespace KDebugger.Services.Settings
 {
@@ -27,7 +23,7 @@ namespace KDebugger.Services.Settings
         [GroupNext("Tabs"), Tab("Main")]
         [SerializeField] private bool _autoInitialize = true;
         
-        [Title("Override Settings")] [Dropdown(nameof(SettingsObjects))]
+        [Title("Override Settings")]
         [SerializeField] private KSettings _settings;
         
         [GroupNext("Tabs/Override Settings")]
@@ -46,7 +42,7 @@ namespace KDebugger.Services.Settings
         [SerializeField] private CommandHolder _commands;
         
         [Required] [InlineEditor]
-        [SerializeField] private StyleSheet _styleSheet;
+        [SerializeField] private Theme _theme;
 
         private KSettings _currentSettings;
         
@@ -68,7 +64,7 @@ namespace KDebugger.Services.Settings
         /// <summary>
         /// Current style sheet.
         /// </summary>
-        public StyleSheet StyleSheet => _styleSheet;
+        public Theme Theme => _theme;
         
         /// <summary>
         /// The current KDebugger settings.
@@ -76,10 +72,6 @@ namespace KDebugger.Services.Settings
         public KSettings CurrentSettings => _currentSettings
             ? _currentSettings
             : _currentSettings = GetCurrentSettings();
-
-#if UNITY_EDITOR
-        private TriDropdownList<KSettings> SettingsObjects => GetAllSettings();
-#endif
         
         /// <summary>
         /// Returns instance of boot settings from path.
@@ -123,30 +115,6 @@ namespace KDebugger.Services.Settings
         {
             return settings ? settings : _settings;
         }
-
-#if UNITY_EDITOR
-        private static TriDropdownList<KSettings> GetAllSettings(bool includeEmptyFirstEntry = false)
-        {
-            var list = new TriDropdownList<KSettings>();
-            
-            if (includeEmptyFirstEntry)
-            {
-                list.Add("[Not Override]", null);
-            }
-            
-            var guids = AssetDatabase.FindAssets("t:KSettings");
-                
-            foreach (var guid in guids)
-            {
-                var path = AssetDatabase.GUIDToAssetPath(guid);
-                var obj = AssetDatabase.LoadAssetAtPath<KSettings>(path);
-                    
-                list.Add(obj.name, obj);
-            }
-                
-            return list;
-        }
-#endif
         
         /// <summary>
         /// Contains settings for each platform override.
@@ -154,25 +122,12 @@ namespace KDebugger.Services.Settings
         [Serializable]
         public sealed class SettingOverride
         {
-            [Dropdown(nameof(SettingsObjects))]
             [SerializeField] private KSettings _editorSettings;
-            
-            [Dropdown(nameof(SettingsObjects))]
             [SerializeField] private KSettings _windowsSettings;
-            
-            [Dropdown(nameof(SettingsObjects))]
             [SerializeField] private KSettings _osxSettings;
-            
-            [Dropdown(nameof(SettingsObjects))]
             [SerializeField] private KSettings _linuxSettings;
-            
-            [Dropdown(nameof(SettingsObjects))]
             [SerializeField] private KSettings _webglSettings;
-            
-            [Dropdown(nameof(SettingsObjects))]
             [SerializeField] private KSettings _androidSettings;
-            
-            [Dropdown(nameof(SettingsObjects))]
             [SerializeField] private KSettings _iosSettings;
             
             public KSettings EditorSettings => _editorSettings;
@@ -182,10 +137,6 @@ namespace KDebugger.Services.Settings
             public KSettings WebglSettings => _webglSettings;
             public KSettings AndroidSettings => _androidSettings;
             public KSettings IOSSettings => _iosSettings;
-            
-#if UNITY_EDITOR
-            private TriDropdownList<KSettings> SettingsObjects => GetAllSettings(true);
-#endif
         }
     }
 }

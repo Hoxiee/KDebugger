@@ -1,4 +1,4 @@
-﻿using KDebugger.Core.ServiceLocator;
+﻿using KDebugger.Core;
 using KDebugger.Services.Settings;
 using UnityEngine;
 
@@ -10,9 +10,9 @@ namespace KDebugger.Setup.Base
         private KSettings _settings;
         private TConcrete _component;
         
-        protected KSettings Settings => _settings ? _settings : _settings = KDebugServices.Resolve<KSettings>();
+        protected KSettings Settings => _settings ? _settings : _settings = KDebug.Services.Resolve<KSettings>();
         protected TConcrete Component => _component ? _component : _component = GetComponent<TConcrete>();
-        
+
 #if !UNITY_EDITOR
         private void Awake()
         {

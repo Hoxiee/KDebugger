@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using KDebugger.Core;
 using KDebugger.Core.Components;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.ShizoGames.Utilities.Scripts;
+using KDebugger.Services.EventBus;
 using KDebugger.Services.Settings;
 using KDebugger.Workflow;
 using KDebugger.Workflow.Events.Shortcuts.Panel;
@@ -27,7 +29,7 @@ namespace KDebugger.Services.Panel
         [SerializeField] private Button _closeButton;
         [SerializeField] private Animation _animation;
         
-        private EventBus.Impl.EventBus _eventBus;
+        private IEventBus _eventBus;
         private KSettings _settings;
         
         private bool? _cursorVisible;
@@ -63,24 +65,36 @@ namespace KDebugger.Services.Panel
         
         private void Awake()
         {
-            _eventBus = KDebugServices.Resolve<EventBus.Impl.EventBus>();
-            _settings = KDebugServices.Resolve<KSettings>();
+            _panelContainer.gameObject.SetActive(false);
             
-            _closeButton.onClick.AddListener(Invisible);
-        }
-        
-        public override void OnEnabled()
-        {
+            _eventBus = KDebug.Services.Resolve<IEventBus>();
+            _settings = KDebug.Services.Resolve<KSettings>();
+
+            if (_closeButton)
+            {
+                _closeButton.onClick.AddListener(Invisible);
+            }
+            
             _eventBus.Subscribe<OpenDebugPanel>(Visible);
             _eventBus.Subscribe<CloseDebugPanel>(Invisible);
             _eventBus.Subscribe<ToggleDebugPanel>(ToggleVisibility);
         }
-        
-        public override void OnDisabled()
+
+        private void OnDestroy()
         {
             _eventBus.Unsubscribe<OpenDebugPanel>(Visible);
             _eventBus.Unsubscribe<CloseDebugPanel>(Invisible);
             _eventBus.Unsubscribe<ToggleDebugPanel>(ToggleVisibility);
+        }
+
+        public override void OnEnabled()
+        {
+            
+        }
+        
+        public override void OnDisabled()
+        {
+            
         }
         
         public void AddEscapeLocker(Object @object)
@@ -109,7 +123,7 @@ namespace KDebugger.Services.Panel
         
         public void ToggleVisibility()
         {
-            ChangeVisibility(!gameObject.activeSelf);
+            ChangeVisibility(!IsVisible);
         }
         
         public void ChangeVisibility(bool visible)
@@ -128,7 +142,7 @@ namespace KDebugger.Services.Panel
             
             if (visible)
             {
-                _blocker = UIUtility.CreateBlocker(_panelCanvas, _panelContainer.RectTransform);
+                _blocker = UIUtility.CreateBlocker(_panelCanvas, _panelCanvas.transform as RectTransform);
                 
                 if (_settings.UI.AutoShowCursor)
                 {

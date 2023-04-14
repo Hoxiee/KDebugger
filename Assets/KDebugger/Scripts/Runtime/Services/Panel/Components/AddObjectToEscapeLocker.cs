@@ -1,4 +1,4 @@
-﻿using KDebugger.Core.ServiceLocator;
+﻿using KDebugger.Core;
 using KDebugger.Workflow;
 
 namespace KDebugger.Services.Panel.Components
@@ -9,15 +9,15 @@ namespace KDebugger.Services.Panel.Components
         
         private void Awake()
         {
-            _debugPanel = KDebugServices.Resolve<DebugPanel>();
+            _debugPanel = KDebug.Services.Resolve<DebugPanel>();
         }
         
-        private void OnEnable()
+        public override void OnEnabled()
         {
             _debugPanel.AddEscapeLocker(this);
         }
         
-        private void OnDisable()
+        public override void OnDisabled()
         {
             _debugPanel.RemoveEscapeLocker(this);
         }

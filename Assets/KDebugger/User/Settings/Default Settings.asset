@@ -18,7 +18,7 @@ MonoBehaviour:
   _ui:
     _autoShowCursor: 1
     _autoGenEventSystem: 1
-    _generatedInputSystemType: 0
+    _generatedInputSystemType: 1
     _showVersion: 1
     _enableAnimations: 1
     _openPanelAnimation: 1
@@ -26,7 +26,7 @@ MonoBehaviour:
     _setup:
       _enabled: 1
       _liveUpdateInEditor: 1
-      _layer: 5
+      _layer: 0
       _scrollSensitivity: 15
       _graphic:
         _sortingOrder: 20000
@@ -64,10 +64,7 @@ MonoBehaviour:
     _closePanelOnEscape: 1
     _allShortcuts:
     - _action: debug_panel.toggle
-      _modifiers: 5
-      _key: 260
-    - _action: debug_panel.toggle
-      _modifiers: 1
-      _key: 260
+      _modifiers: 0
+      _key: 9
   _other:
     _fpsCounterPollingTime: 0.5

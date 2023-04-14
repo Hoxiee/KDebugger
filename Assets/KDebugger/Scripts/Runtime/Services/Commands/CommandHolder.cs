@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using KDebugger.Core;
 using KDebugger.Core.Attributes;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
@@ -72,24 +74,27 @@ namespace KDebugger.Services.Commands
             public string Alias => _alias;
             
             private IEventBus _eventBus;
+            private Type _event;
             
             /// <summary>
             /// Executes the command by calling the specified event on the event bus.
             /// </summary>
             public void Execute()
             {
-                _eventBus ??= KDebugServices.Resolve<IEventBus>();
+                _eventBus ??= KDebug.Services.Resolve<IEventBus>();
                 
-                var eventType = Type.GetType(_eventToCall, false);
+                _event ??= AppDomain.CurrentDomain.GetAssemblies()
+                    .SelectMany(t => t.GetTypes())
+                    .FirstOrDefault(t => t.Name == _eventToCall);
                 
-                if (eventType == null)
+                if (_event == null)
                 {
                     Debug.LogError($"Shortcut event \"{_eventToCall}\" is not found and cannot be called");
                     
                     return;
                 }
                 
-                _eventBus.Fire(Type.GetType(_eventToCall));
+                _eventBus.Fire(_event);
             }
         }
     }

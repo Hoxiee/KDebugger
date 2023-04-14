@@ -10,7 +10,5 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0e880c85a213476a93498aa5bf5b1697, type: 3}
-  m_Name: Default ColorSheet
+  m_Name: Default Dark Theme
   m_EditorClassIdentifier: 
-  _primaryColor: {r: 1, g: 0.95755863, b: 0, a: 0}
-  <SecondaryColor>k__BackingField: {r: 1, g: 0, b: 0, a: 0}

@@ -6,9 +6,9 @@ using Object = UnityEngine.Object;
 namespace KDebugger.Core.ServiceLocator
 {
     /// <summary>
-    /// A static class that provides methods for registering and resolving debug services.
+    /// A class that provides methods for registering and resolving debug services.
     /// </summary>
-    public static class KDebugServices
+    public sealed class DebugServices
     {
         /// <summary>
         /// Registers a debug service interface with its implementation.
@@ -18,7 +18,7 @@ namespace KDebugger.Core.ServiceLocator
         /// <remarks>
         /// The implementation of the debug service is created using Activator.CreateInstance.
         /// </remarks>
-        public static void Register<TService, TImpl>() where TService : IDebugService where TImpl : TService
+        public void Register<TService, TImpl>() where TService : IDebugService where TImpl : TService
         {
             if (!KDebugIsInitialized()) return;
             
@@ -30,7 +30,7 @@ namespace KDebugger.Core.ServiceLocator
         /// </summary>
         /// <typeparam name="TService">The debug service interface to register.</typeparam>
         /// <param name="instance">The instance of the debug service to register.</param>
-        public static void RegisterInstance<TService>(TService instance) where TService : IDebugService
+        public void RegisterInstance<TService>(TService instance) where TService : IDebugService
         {
             if (!KDebugIsInitialized()) return;
             
@@ -44,7 +44,7 @@ namespace KDebugger.Core.ServiceLocator
         /// <param name="prefab">The debug prefab to register as a service.</param>
         /// <param name="parent">The parent transform to instantiate the debug prefab under.</param>
         /// <param name="name">The name to assign to the instantiated debug prefab.</param>
-        public static void RegisterPrefab<TService>(TService prefab, Transform parent, string name) 
+        public void RegisterPrefab<TService>(TService prefab, Transform parent, string name) 
             where TService : DebugBehaviour, IDebugService
         {
             if (!KDebugIsInitialized()) return;
@@ -60,7 +60,7 @@ namespace KDebugger.Core.ServiceLocator
         /// </summary>
         /// <typeparam name="TService">The debug service interface to resolve.</typeparam>
         /// <returns>The resolved instance of the debug service interface.</returns>
-        public static TService Resolve<TService>() where TService : IDebugService
+        public TService Resolve<TService>() where TService : IDebugService
         {
             if (!KDebugIsInitialized()) return default;
             

@@ -1,5 +1,4 @@
-﻿using KDebugger.Core.ServiceLocator;
-using KDebugger.Plugins.UnityTweens2;
+﻿using KDebugger.Plugins.UnityTweens2;
 using KDebugger.Services.Settings;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -18,7 +17,7 @@ namespace KDebugger.Core.Components
         
         private void Awake()
         {
-            _settings = KDebugServices.Resolve<KSettings>();
+            _settings = KDebug.Services.Resolve<KSettings>();
             
             CanvasGroup = GetComponent<CanvasGroup>();
         }

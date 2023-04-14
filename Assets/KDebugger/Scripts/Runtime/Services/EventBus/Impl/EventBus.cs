@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace KDebugger.Services.EventBus.Impl
+namespace KDebugger.Services.EventBus
 {
     public sealed class EventBus : IEventBus
     {

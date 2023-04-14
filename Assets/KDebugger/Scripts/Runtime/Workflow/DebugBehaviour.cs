@@ -7,7 +7,7 @@ namespace KDebugger.Workflow
         private bool _setup;
         private RectTransform _rectTransform;
         
-        internal bool WorkIfDisabled { get; private set; }
+        internal virtual bool WorkIfDisabled => false;
         
         public RectTransform RectTransform => _rectTransform ??= transform as RectTransform;
         
@@ -31,11 +31,6 @@ namespace KDebugger.Workflow
             DebugBehaviourUpdater.RemoveFromLoop(this);
             
             _setup = false;
-        }
-        
-        protected void SetWorkIfDisabled(bool workIfDisabled = true)
-        {
-            WorkIfDisabled = workIfDisabled;
         }
         
         public virtual void OnEnabled() { }

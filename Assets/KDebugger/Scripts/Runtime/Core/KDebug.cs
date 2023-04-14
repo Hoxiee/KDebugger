@@ -1,7 +1,6 @@
 using System;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.EventBus;
-using KDebugger.Services.EventBus.Impl;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Settings;
 using KDebugger.Services.TabSystem;
@@ -17,6 +16,7 @@ namespace KDebugger.Core
     public static class KDebug
     {
         public static bool Initialized { get; private set; }
+        public static DebugServices Services { get; private set; }
         
         private static KBootSettings _bootSettings;
         private static DebugPanel _debugPanel;
@@ -41,6 +41,8 @@ namespace KDebugger.Core
         public static void Init()
         {
             if (Initialized) return;
+            
+            Services = new DebugServices();
             
             var container = new GameObject("[KDEBUGGER]");
             container.AddComponent<DebugBehaviourUpdater>();
@@ -131,31 +133,31 @@ namespace KDebugger.Core
         {
             Register_Settings();
             Register_EventBus();
-            Register_DebugPanel();
             Register_Commands();
+            Register_DebugPanel();
         }
         
         private static void Register_Settings()
         {
-            KDebugServices.RegisterInstance(_bootSettings);
-            KDebugServices.RegisterInstance(_bootSettings.CurrentSettings);
+            Services.RegisterInstance(_bootSettings);
+            Services.RegisterInstance(_bootSettings.CurrentSettings);
         }
         
         private static void Register_EventBus()
         {
-            KDebugServices.Register<IEventBus, EventBus>();
+            Services.Register<IEventBus, EventBus>();
         }
         
         private static void Register_DebugPanel()
         {
-            KDebugServices.RegisterPrefab(_bootSettings.DebugPanelPrefab, _container, "Debug Panel");
+            Services.RegisterPrefab(_bootSettings.DebugPanelPrefab, _container, "Debug Panel");
 
-            _debugPanel = KDebugServices.Resolve<DebugPanel>();
+            _debugPanel = Services.Resolve<DebugPanel>();
         }
         
         private static void Register_Commands()
         {
-            KDebugServices.RegisterInstance(_bootSettings.Commands);
+            Services.RegisterInstance(_bootSettings.Commands);
         }
     }
 }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Boot Settings
   m_EditorClassIdentifier: 
   _autoInitialize: 1
-  _settings: {fileID: 0}
+  _settings: {fileID: 11400000, guid: 1ebe18e0b4c66c74a8b9f77c0b9093dc, type: 2}
   _override: 0
   _overrides:
     _editorSettings: {fileID: 0}
@@ -23,6 +23,6 @@ MonoBehaviour:
     _webglSettings: {fileID: 0}
     _androidSettings: {fileID: 0}
     _iosSettings: {fileID: 0}
-  _debugPanelPrefab: {fileID: 0}
-  _commands: {fileID: 0}
-  _styleSheet: {fileID: 0}
+  _debugPanelPrefab: {fileID: 4221402767783682820, guid: 14f208e04cd89dc42ac06adf1f0252dd, type: 3}
+  _commands: {fileID: 11400000, guid: 3272a2975bcc2834b8155911b9734ac5, type: 2}
+  _theme: {fileID: 0}

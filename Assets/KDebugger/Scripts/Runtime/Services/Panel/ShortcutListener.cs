@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using KDebugger.Core.ServiceLocator;
+using KDebugger.Core;
 using KDebugger.Services.Commands;
 using KDebugger.Services.Settings;
 using KDebugger.Workflow;
@@ -12,24 +12,26 @@ using UnityEngine.InputSystem;
 
 namespace KDebugger.Services.Panel
 {
-    public sealed class KShortcutListener : DebugBehaviour
+    [RequireComponent(typeof(DebugPanel))]
+    public sealed class ShortcutListener : DebugBehaviour
     {
         private KSettings _settings;
         private DebugPanel _debugPanel;
         private CommandHolder _commands;
         
         private KSettings.ShortcutSettings.KeyboardShortcut[] _shortcuts;
-
+        
         private void Awake()
         {
-            _settings = KDebugServices.Resolve<KSettings>();
-            _debugPanel = KDebugServices.Resolve<DebugPanel>();
-            _commands = KDebugServices.Resolve<CommandHolder>();
+            _settings = KDebug.Services.Resolve<KSettings>();
+            _commands = KDebug.Services.Resolve<CommandHolder>();
+            
+            _debugPanel = GetComponent<DebugPanel>();
             
             _shortcuts = _settings.Shortcuts.AllShortcuts;
         }
         
-        private void Update()
+        public override void OnTick()
         {
             UpdateSuitableInputSystem();
         }

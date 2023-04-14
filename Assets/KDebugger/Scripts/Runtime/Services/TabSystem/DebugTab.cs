@@ -1,5 +1,4 @@
-﻿using System;
-using KDebugger.Workflow;
+﻿using KDebugger.Workflow;
 using UnityEngine;
 
 namespace KDebugger.Services.TabSystem
