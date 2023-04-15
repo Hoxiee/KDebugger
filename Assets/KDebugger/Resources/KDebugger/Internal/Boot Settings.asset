@@ -25,4 +25,5 @@ MonoBehaviour:
     _iosSettings: {fileID: 0}
   _debugPanelPrefab: {fileID: 4221402767783682820, guid: 14f208e04cd89dc42ac06adf1f0252dd, type: 3}
   _commands: {fileID: 11400000, guid: 3272a2975bcc2834b8155911b9734ac5, type: 2}
-  _theme: {fileID: 0}
+  _themeEntries: {fileID: 11400000, guid: e2809f427d9e8514d9bb84c2b14ba673, type: 2}
+  _theme: {fileID: 11400000, guid: b3eb590910c41524e86ec889ed173fe2, type: 2}

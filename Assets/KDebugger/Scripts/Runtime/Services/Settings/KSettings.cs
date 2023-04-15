@@ -262,8 +262,10 @@ namespace KDebugger.Services.Settings
             
             public enum InputSystemType
             {
+                LegacyInputSystem,
+#if ENABLE_INPUT_SYSTEM
                 NewInputSystem,
-                LegacyInputSystem
+#endif
             }
         }
         
@@ -273,8 +275,7 @@ namespace KDebugger.Services.Settings
             [SerializeField] private bool _enable = true;
             [SerializeField] private bool _closePanelOnEscape = true;
             
-            [InfoBox("The list contains conflicting shortcuts.", TriMessageType.Error, nameof(HasSameShortcuts))]
-            [InfoBox("Commands holder not found in the boot settings.", TriMessageType.Error, nameof(HasCommands))]
+            [ValidateInput(nameof(ValidateShortcutList))]
             [PropertySpace] [ListDrawerSettings(AlwaysExpanded = true, Draggable = true)]
             [SerializeField] private KeyboardShortcut[] _allShortcuts;
             
@@ -284,11 +285,35 @@ namespace KDebugger.Services.Settings
             public KeyboardShortcut[] AllShortcuts => _allShortcuts;
 
 #if UNITY_EDITOR
-            private bool HasCommands => !KBootSettings.GetInstance().Commands;
-            
-            private bool HasSameShortcuts => _allShortcuts
-                .GroupBy(x => new { x.Alt, x.Ctrl, x.Shift, x.Key })
-                .Any(g => g.Count() > 1);
+            private TriValidationResult ValidateShortcutList()
+            {
+                var bootSettings = KBootSettings.GetInstance();
+
+                if (!bootSettings)
+                {
+                    return TriValidationResult.Error("BootSettings was not found.");
+                }
+
+                var commands = bootSettings.Commands;
+
+                if (!commands)
+                {
+                    return TriValidationResult.Error("CommandHolder is not set in BootSettings.");
+                }
+                
+                if (_allShortcuts == null || _allShortcuts.Length == 0)
+                {
+                    return TriValidationResult.Info("The list contains no shortcuts.");
+                }
+                
+                var hasDuplicates = _allShortcuts
+                    .GroupBy(x => new { x.Alt, x.Ctrl, x.Shift, x.Key })
+                    .Any(g => g.Count() > 1);
+                
+                return hasDuplicates 
+                    ? TriValidationResult.Warning("The list contains conflicting shortcuts.") 
+                    : TriValidationResult.Valid;
+            }
 #endif
             
             [DeclareBoxGroup("Box", HideTitle = true)]

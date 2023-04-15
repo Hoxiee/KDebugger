@@ -23,14 +23,20 @@ namespace KDebugger.Services.Settings
         [GroupNext("Tabs"), Tab("Main")]
         [SerializeField] private bool _autoInitialize = true;
         
-        [Title("Override Settings")]
+        [Title("Settings")]
+        [Required]
         [SerializeField] private KSettings _settings;
         
-        [GroupNext("Tabs/Override Settings")]
+        [Group("Tabs/Override Settings")]
         [SerializeField] private bool _override;
         
+        [Group("Tabs/Override Settings")]
         [InlineProperty, HideLabel]
         [SerializeField] private SettingOverride _overrides;
+        
+        [Title("Styling")]
+        [Required] [InlineEditor]
+        [SerializeField] private Theme _theme;
         
         [GroupNext("Tabs"), Tab("Components")]
         [Title("Prefabs")]
@@ -42,7 +48,7 @@ namespace KDebugger.Services.Settings
         [SerializeField] private CommandHolder _commands;
         
         [Required] [InlineEditor]
-        [SerializeField] private Theme _theme;
+        [SerializeField] private ThemeDefinition _themeDefinition;
 
         private KSettings _currentSettings;
         
@@ -62,7 +68,12 @@ namespace KDebugger.Services.Settings
         public CommandHolder Commands => _commands;
 
         /// <summary>
-        /// Current style sheet.
+        /// Current theme entries.
+        /// </summary>
+        public ThemeDefinition ThemeDefinition => _themeDefinition;
+
+        /// <summary>
+        /// Current theme.
         /// </summary>
         public Theme Theme => _theme;
         

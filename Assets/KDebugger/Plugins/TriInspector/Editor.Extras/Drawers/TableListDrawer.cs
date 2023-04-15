@@ -125,7 +125,7 @@ namespace KDebugger.Plugins.TriInspector.Drawers
                     _heightDirty = true;
                     _treeView.multiColumnHeader.ResizeToFit();
                 }
-
+                
                 if (Event.current.type == EventType.Repaint)
                 {
                     ReorderableListProxy.defaultBehaviours.boxBackground.Draw(elementsRect,
@@ -181,16 +181,20 @@ namespace KDebugger.Plugins.TriInspector.Drawers
         {
             private readonly TriProperty _property;
             private readonly TriElement _cellElementContainer;
+            private readonly TableListAttribute _attribute;
             private readonly ReorderableList _listGui;
             private readonly TableListPropertyOverrideContext _propertyOverrideContext;
 
             private bool _wasRendered;
+            private int? _crutchCounter;
 
             public Action<int> SelectionChangedCallback;
 
             public TableMultiColumnTreeView(TriProperty property, TriElement container, ReorderableList listGui)
                 : base(new TreeViewState(), new TableColumnHeader())
             {
+                property.TryGetAttribute(out _attribute);
+                
                 _property = property;
                 _cellElementContainer = container;
                 _listGui = listGui;
@@ -238,34 +242,53 @@ namespace KDebugger.Plugins.TriInspector.Drawers
                     {
                         var rowChildProperty = _property.ArrayElementProperties[index];
                         root.AddChild(new TableTreeItem(index, rowChildProperty));
-
+                        
                         if (index == 0)
                         {
-                            foreach (var kvp in ((TableRowElement) (_cellElementContainer.GetChild(0))).Elements)
+                            var elements = ((TableRowElement) (_cellElementContainer.GetChild(0))).Elements;
+
+                            for (var i = 0; i < elements.Count; i++)
                             {
-                                columns.Add(new MultiColumnHeaderState.Column
+                                rowChildProperty.ChildrenProperties[i].TryGetAttribute(out TableElementSettingsAttribute attr);
+                                
+                                var column = new MultiColumnHeaderState.Column
                                 {
-                                    headerContent = kvp.Value,
-                                    headerTextAlignment = TextAlignment.Center,
+                                    allowToggleVisibility = _attribute.AllowToggleVisibility,
+                                    headerContent = elements[i].Value,
+                                    headerTextAlignment = _attribute.HeaderAlignment,
                                     autoResize = true,
                                     canSort = false,
-                                });
+                                };
+
+                                if (attr?.MinSize > 0)
+                                {
+                                    column.minWidth = attr.MinSize;
+                                }
+                                
+                                if (attr?.MaxSize > 0)
+                                {
+                                    column.maxWidth = attr.MaxSize;
+                                }
+                                                                
+                                columns.Add(column);
                             }
                         }
                     }
                 }
-
+                
                 if (root.children == null)
                 {
                     root.AddChild(new TableTreeEmptyItem());
                 }
-
+                
                 if (multiColumnHeader.state == null ||
                     multiColumnHeader.state.columns.Length == 1)
                 {
                     multiColumnHeader.state = new MultiColumnHeaderState(columns.ToArray());
                 }
 
+                _crutchCounter = 0;
+                
                 return root;
             }
 
@@ -278,9 +301,11 @@ namespace KDebugger.Plugins.TriInspector.Drawers
 
                 var height = 0f;
                 var rowElement = (TableRowElement) _cellElementContainer.GetChild(row);
-
-                foreach (var visibleColumnIndex in multiColumnHeader.state.visibleColumns)
+                
+                for (var i = 0; i < multiColumnHeader.state.visibleColumns.Length - 1; i++)
                 {
+                    var visibleColumnIndex = multiColumnHeader.state.visibleColumns[i];
+                    
                     var cellWidth = _wasRendered
                         ? multiColumnHeader.GetColumnRect(visibleColumnIndex).width
                         : Width / Mathf.Max(1, multiColumnHeader.state.visibleColumns.Length);
@@ -294,7 +319,7 @@ namespace KDebugger.Plugins.TriInspector.Drawers
 
                 return height + EditorGUIUtility.standardVerticalSpacing * 2;
             }
-
+            
             protected override void RowGUI(RowGUIArgs args)
             {
                 if (args.item is TableTreeEmptyItem)
@@ -330,6 +355,21 @@ namespace KDebugger.Plugins.TriInspector.Drawers
                     }
                 }
 
+                // This is a crutch, please be understanding.
+                if (_crutchCounter.HasValue)
+                {
+                    if (_crutchCounter < 25)
+                    {
+                        multiColumnHeader.ResizeToFit();
+
+                        _crutchCounter++;
+                    }
+                    else
+                    {
+                        _crutchCounter = null;
+                    }
+                }
+                
                 _wasRendered = true;
             }
         }

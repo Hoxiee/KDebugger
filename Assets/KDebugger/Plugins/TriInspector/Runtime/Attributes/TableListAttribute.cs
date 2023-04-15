@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Diagnostics;
+using UnityEngine;
 
 namespace KDebugger.Plugins.TriInspector
 {
@@ -7,5 +8,7 @@ namespace KDebugger.Plugins.TriInspector
     [Conditional("UNITY_EDITOR")]
     public class TableListAttribute : ListDrawerSettingsAttribute
     {
+        public bool AllowToggleVisibility { get; set; } = true;
+        public TextAlignment HeaderAlignment { get; set; } = TextAlignment.Center;
     }
 }
