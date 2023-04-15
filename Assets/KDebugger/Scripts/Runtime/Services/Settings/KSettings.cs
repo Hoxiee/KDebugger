@@ -276,14 +276,14 @@ namespace KDebugger.Services.Settings
             [SerializeField] private bool _closePanelOnEscape = true;
             
             [ValidateInput(nameof(ValidateShortcutList))]
-            [PropertySpace] [ListDrawerSettings(AlwaysExpanded = true, Draggable = true)]
+            [PropertySpace] [TableList(AlwaysExpanded = true, AllowToggleVisibility = false)]
             [SerializeField] private KeyboardShortcut[] _allShortcuts;
             
             public bool Enable => _enable;
             public bool ClosePanelOnEscape => _closePanelOnEscape;
             
             public KeyboardShortcut[] AllShortcuts => _allShortcuts;
-
+            
 #if UNITY_EDITOR
             private TriValidationResult ValidateShortcutList()
             {
@@ -316,23 +316,18 @@ namespace KDebugger.Services.Settings
             }
 #endif
             
-            [DeclareBoxGroup("Box", HideTitle = true)]
-            [DeclareHorizontalGroup("Box/Modifiers", Sizes = new float[] {150})]
             [Serializable]
             public class KeyboardShortcut
             {
-                [Group("Box")]
-                [Dropdown(nameof(ActionValues))]
-                [SerializeField] private string _action;
-
-                [GroupNext("Box/Modifiers")]
-                [PropertySpace(8)]
-                [HideLabel] [EnumToggleButtons]
+                [EnumToggleButtons]
+                [TableElementSettings(MinSize = 120, MaxSize = 120)]
                 [SerializeField] private Modifiers _modifiers = 0;
                 
-                [PropertySpace(8)]
-                [HideLabel]
+                [TableElementSettings(MinSize = 70, MaxSize = 70)]
                 [SerializeField] private KeyCode _key;
+                
+                [Dropdown(nameof(ActionValues))]
+                [SerializeField] private string _action;
 
                 public string Action => _action;
                 
