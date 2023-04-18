@@ -18,7 +18,9 @@ namespace KDebugger.Utilities
 
         public static void EnsureEventSystem()
         {
-            if (!KDebug.Services.Resolve<KSettings>().UI.AutoGenEventSystem) return;
+            var settings = KDebug.Services.Resolve<KSettings>();
+            
+            if (!settings.UI.AutoGenEventSystem) return;
             if (EventSystem.current) return;
 
             var eventSystem = Object.FindObjectOfType<EventSystem>();

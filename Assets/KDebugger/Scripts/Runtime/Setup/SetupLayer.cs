@@ -12,6 +12,28 @@ namespace KDebugger.Setup
     {
         [SerializeField] private bool _setupForAllChildren;
         
+        public bool SetupForAllChildren
+        {
+            get => _setupForAllChildren;
+            set
+            {
+                if (value)
+                {
+                    Setup(Component, Settings);
+                }
+                
+                _setupForAllChildren = value;
+            }
+        }
+        
+        private void OnTransformChildrenChanged()
+        {
+            if (_setupForAllChildren)
+            {
+                Setup(Component, Settings);
+            }
+        }
+        
         protected override void Setup(MonoBehaviour component, KSettings settings)
         {
             if (_setupForAllChildren)

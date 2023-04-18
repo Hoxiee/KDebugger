@@ -162,9 +162,9 @@ namespace KDebugger.Plugins.ShizoGames.Extensions
             {
                 transform.gameObject.layer = layer;
                 
-                foreach (Transform o in transform)
+                foreach (Transform target in transform)
                 {
-                    SetLayerRecursive(o, layer);
+                    SetLayerRecursive(target, layer);
                 }
             }
         }

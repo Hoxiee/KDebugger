@@ -1,4 +1,6 @@
-﻿using KDebugger.Plugins.TriInspector;
+﻿using System;
+using System.Linq;
+using KDebugger.Plugins.TriInspector;
 using KDebugger.Plugins.TriInspector.Processors;
 using KDebugger.Plugins.TriInspector.Resolvers;
 
@@ -27,7 +29,16 @@ namespace KDebugger.Plugins.TriInspector.Processors
         public sealed override bool IsHidden(TriProperty property)
         {
             var val = _conditionResolver.GetValue(property);
-            var equal = val?.Equals(Attribute.Value) ?? Attribute.Value == null;
+
+            var equal = Attribute.ConditionType switch
+            {
+                ConditionType.And => Attribute.Values.All(t => val?.Equals(t) ?? Attribute.Values == null),
+                ConditionType.Or => Attribute.Values.Any(t => val?.Equals(t) ?? Attribute.Values == null),
+                ConditionType.AndNot => !Attribute.Values.All(t => val?.Equals(t) ?? Attribute.Values == null),
+                ConditionType.OrNot => !Attribute.Values.Any(t => val?.Equals(t) ?? Attribute.Values == null),
+                _ => throw new ArgumentOutOfRangeException(),
+            };
+
             return equal != Attribute.Inverse;
         }
     }

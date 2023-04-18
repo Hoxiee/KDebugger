@@ -1,5 +1,6 @@
 using System;
 using KDebugger.Core.ServiceLocator;
+using KDebugger.Services.DebugCamera;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Settings;
@@ -13,6 +14,7 @@ using Object = UnityEngine.Object;
 
 namespace KDebugger.Core
 {
+    [DefaultExecutionOrder(-31999)]
     public static class KDebug
     {
         public static bool Initialized { get; private set; }
@@ -36,18 +38,31 @@ namespace KDebugger.Core
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void PreInit()
         {
-            _bootSettings = KBootSettings.GetInstance();
+            KBootSettings.TryGetInstance(out _bootSettings);
         }
         
+        /// <summary>
+        /// Used to initialize all objects and services necessary for KDebugger to work.
+        /// </summary>
         public static void Init()
         {
             if (Initialized) return;
+            
+            if (!_bootSettings)
+            {
+                if (!KBootSettings.TryGetInstance(out _bootSettings))
+                {
+                    Debug.LogError($"[KDEBUGGER][Init] Error when initialization! <color=yellow>BootSettings</color> not found.\n" +
+                                   $"<color=yellow>BootSettings</color> cannot be found in the path: \"{KBootSettings.RESOURCES_PATH}\"");
+                    
+                    return;
+                }
+            }
             
             Services = new DebugServices();
             
             var container = new GameObject("[KDEBUGGER]");
             container.AddComponent<DebugBehaviourUpdater>();
-            container.AddComponent<SetupLayer>();
             
             Object.DontDestroyOnLoad(container);
             
@@ -62,6 +77,8 @@ namespace KDebugger.Core
         {
             RegisterServices();
             
+            SetupLayer();
+            
             EnsureEventSystem();
             EnsureExamples();
         }
@@ -69,8 +86,10 @@ namespace KDebugger.Core
         public static void Dispose()
         {
             if (!Initialized) return;
-
+            
             Object.Destroy(_container.gameObject);
+            
+            Services = null;
             
             _container = null;
             _bootSettings = null;
@@ -90,6 +109,11 @@ namespace KDebugger.Core
             // var tab = _debugPanel.TabController;
             
             return null;
+        }
+
+        private static void SetupLayer()
+        {
+            _container.gameObject.AddComponent<SetupLayer>().SetupForAllChildren = true;
         }
         
         private static void EnsureEventSystem()
@@ -135,6 +159,7 @@ namespace KDebugger.Core
             Register_Settings();
             Register_EventBus();
             Register_Commands();
+            Register_DebugCamera();
             Register_DebugPanel();
         }
         
@@ -148,6 +173,29 @@ namespace KDebugger.Core
         {
             Services.Register<IEventBus, EventBus>();
         }
+
+        private static void Register_Commands()
+        {
+            Services.RegisterInstance(_bootSettings.Commands);
+        }
+
+        private static void Register_DebugCamera()
+        {
+            if (_bootSettings.CurrentSettings.UI.Setup.Canvas.RenderMode == RenderMode.ScreenSpaceCamera && 
+                _bootSettings.CurrentSettings.UI.Setup.Canvas.DebugCamera)
+            {
+                var camera = Object.Instantiate(_bootSettings.CurrentSettings.UI.Setup.Canvas.DebugCamera, _container);
+                
+                camera.name = "Debug Camera";
+                camera.cullingMask = 1 << _bootSettings.CurrentSettings.UI.Setup.Layer;
+                
+                Services.RegisterInstance<IDebugCamera>(new DebugCamera(camera));
+            }
+            else
+            {
+                Services.RegisterInstance<IDebugCamera>(new DebugCamera(Camera.main));
+            }
+        }
         
         private static void Register_DebugPanel()
         {
@@ -155,12 +203,7 @@ namespace KDebugger.Core
 
             _debugPanel = Services.Resolve<DebugPanel>();
         }
-        
-        private static void Register_Commands()
-        {
-            Services.RegisterInstance(_bootSettings.Commands);
-        }
-        
+
         public sealed class TabContainer
         {
             

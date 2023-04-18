@@ -33,11 +33,7 @@ namespace KDebugger.Services.Settings
         [Group("Tabs/Override Settings")]
         [InlineProperty, HideLabel]
         [SerializeField] private SettingOverride _overrides;
-        
-        [Title("Styling")]
-        [Required] [InlineEditor]
-        [SerializeField] private Theme _theme;
-        
+
         [GroupNext("Tabs"), Tab("Components")]
         [Title("Prefabs")]
         [Required]
@@ -73,11 +69,6 @@ namespace KDebugger.Services.Settings
         public ThemeDefinition ThemeDefinition => _themeDefinition;
 
         /// <summary>
-        /// Current theme.
-        /// </summary>
-        public Theme Theme => _theme;
-        
-        /// <summary>
         /// The current KDebugger settings.
         /// </summary>
         public KSettings CurrentSettings => _currentSettings
@@ -91,6 +82,17 @@ namespace KDebugger.Services.Settings
         internal static KBootSettings GetInstance()
         {
             return Resources.Load<KBootSettings>(RESOURCES_PATH);
+        }
+        
+        /// <summary>
+        /// Returns instance of boot settings from path.
+        /// </summary>
+        /// <returns>BootSettings instance.</returns>
+        internal static bool TryGetInstance(out KBootSettings bootSettings)
+        {
+            bootSettings = Resources.Load<KBootSettings>(RESOURCES_PATH);
+            
+            return bootSettings;
         }
         
         /// <summary>

@@ -8,7 +8,10 @@ using KDebugger.Services.Settings;
 using KDebugger.Workflow;
 using UnityEngine;
 using UnityEngine.UI;
-using Debug = UnityEngine.Debug;
+
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 namespace KDebugger.Core.Styling
 {
@@ -16,9 +19,15 @@ namespace KDebugger.Core.Styling
     [CreateAssetMenu(menuName = "KDebugger/Theme", fileName = "New Theme", order = 111)]
     public sealed class Theme : DebugScriptableObject, IDebugService
     {
+        [ValidateInput(nameof(ValidateName))]
+        [SerializeField] private string _name;
+        
+        [Space]
         [HideLabel] [ValidateInput(nameof(ValidateThemeEntries))]
         [TableList(Draggable = false, AlwaysExpanded = true, HideAddButton = true, HideRemoveButton = true, AllowToggleVisibility = false)]
         [SerializeField] private List<ThemeEntry> _entries = new List<ThemeEntry>();
+        
+        public string Name => _name;
         
 #if UNITY_EDITOR
         private void Reset()
@@ -27,47 +36,60 @@ namespace KDebugger.Core.Styling
             
             Refresh();
         }
-
-        private TriValidationResult ValidateThemeEntries()
+        
+        private TriValidationResult ValidateName()
         {
-            var bootSettings = KBootSettings.GetInstance();
-
-            if (!bootSettings)
+            if (string.IsNullOrEmpty(_name))
             {
-                return TriValidationResult.Error("BootSettings was not found.");
+                return TriValidationResult.Warning("Theme name cannot be empty.");
             }
-
-            var themeEntries = bootSettings.ThemeDefinition;
-
-            if (!themeEntries)
+            
+            var guids = AssetDatabase.FindAssets("t:Theme");
+                    
+            foreach (var guid in guids)
             {
-                return TriValidationResult.Error("ThemeEntries is not set in BootSettings.");
+                var theme = AssetDatabase.LoadAssetAtPath<Theme>(AssetDatabase.GUIDToAssetPath(guid));
+
+                if (this != theme && theme.Name == Name)
+                {
+                    return TriValidationResult.Error("This name is already used in another theme.");
+                }
             }
             
             return TriValidationResult.Valid;
         }
+
+        private TriValidationResult ValidateThemeEntries()
+        {
+            if (!KBootSettings.TryGetInstance(out var bootSettings))
+            {
+                return TriValidationResult.Error("BootSettings was not found.");
+            }
+            
+            return bootSettings.ThemeDefinition 
+                ? TriValidationResult.Valid 
+                : TriValidationResult.Error("ThemeEntries is not set in BootSettings.");
+        }
 #endif
         
+        /// <summary>
+        /// Updates all available theme entries using the ThemeDefinition specified in BootSettings.
+        /// </summary>
+        /// <remarks>
+        /// Only works if UNITY_EDITOR is defined.
+        /// </remarks>
         [Conditional("UNITY_EDITOR")]
         internal void Refresh()
         {
 #if UNITY_EDITOR
             var cachedEntries = _entries.ToArray();
             
-            var bootSettings = KBootSettings.GetInstance();
-
-            if (!bootSettings)
-            {
-                return;
-            }
+            if (!KBootSettings.TryGetInstance(out var bootSettings)) return;
 
             var themeEntries = bootSettings.ThemeDefinition;
 
-            if (!themeEntries)
-            {
-                return;
-            }
-            
+            if (!themeEntries) return;
+
             var definitions = themeEntries.Colors;
             
             _entries.Clear();
@@ -95,34 +117,41 @@ namespace KDebugger.Core.Styling
         [Serializable]
         public sealed class ThemeEntry
         {
-            [DisplayAsString] [TableElementSettings(MinSize = 125)]
+            [TableElementSettings(MinSize = 150)]
+            [DisplayAsString]
             [SerializeField] private string _name;
             
-            [ShowIf(nameof(_type), DefinitionType.ColorWithImage)]
-            [LabelText("Img.")] [TableElementSettings(MinSize = 45, MaxSize = 45)]
+            [ShowIf(nameof(_type), ConditionType.Or, DefinitionType.ColorWithImage, DefinitionType.SelectableWithImage)]
+            [TableElementSettings(MinSize = 45, MaxSize = 45)]
+            [LabelText("Img.")]
             [SerializeField] private Image _image;
             
-            [LabelText("Norm.")] [TableElementSettings(MinSize = 45, MaxSize = 45)]
+            [TableElementSettings(MinSize = 45, MaxSize = 45)]
+            [LabelText("Norm.")]
             [SerializeField] private Color _normal = Color.white;
             
-            [ShowIf(nameof(_type), DefinitionType.Selectable)]
-            [LabelText("High.")] [TableElementSettings(MinSize = 45, MaxSize = 45)]
+            [ShowIf(nameof(_type), ConditionType.Or, DefinitionType.Selectable, DefinitionType.SelectableWithImage)]
+            [TableElementSettings(MinSize = 45, MaxSize = 45)]
+            [LabelText("High.")]
             [SerializeField] private Color _highlighted = new Color32(245, 245, 245, 255);
             
-            [ShowIf(nameof(_type), DefinitionType.Selectable)]
-            [LabelText("Press.")] [TableElementSettings(MinSize = 45, MaxSize = 45)]
+            [ShowIf(nameof(_type), ConditionType.Or, DefinitionType.Selectable, DefinitionType.SelectableWithImage)]
+            [TableElementSettings(MinSize = 45, MaxSize = 45)]
+            [LabelText("Press.")]
             [SerializeField] private Color _pressed = new Color32(200, 200, 200, 255);
             
-            [ShowIf(nameof(_type), DefinitionType.Selectable)]
-            [LabelText("Sel.")] [TableElementSettings(MinSize = 45, MaxSize = 45)]
+            [ShowIf(nameof(_type), ConditionType.Or, DefinitionType.Selectable, DefinitionType.SelectableWithImage)]
+            [TableElementSettings(MinSize = 45, MaxSize = 45)]
+            [LabelText("Sel.")]
             [SerializeField] private Color _selected = new Color32(245, 245, 245, 255);
             
-            [ShowIf(nameof(_type), DefinitionType.Selectable)]
-            [LabelText("Dsbld.")] [TableElementSettings(MinSize = 45, MaxSize = 45)]
+            [ShowIf(nameof(_type), ConditionType.Or, DefinitionType.Selectable, DefinitionType.SelectableWithImage)]
+            [TableElementSettings(MinSize = 45, MaxSize = 45)]
+            [LabelText("Dsbld.")]
             [SerializeField] private Color _disabled = new Color32(200, 200, 200, 128);
             
             private DefinitionType _type;
-
+            
             public DefinitionType Type => _type;
             public string Name => _name;
             
@@ -137,6 +166,7 @@ namespace KDebugger.Core.Styling
                 Color,
                 ColorWithImage,
                 Selectable,
+                SelectableWithImage,
             }
         }
     }

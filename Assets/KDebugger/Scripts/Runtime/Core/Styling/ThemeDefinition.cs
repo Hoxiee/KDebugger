@@ -23,11 +23,10 @@ namespace KDebugger.Core.Styling
         private void RefreshAllThemes()
         {
             var guids = AssetDatabase.FindAssets("t:Theme");
-            var paths = guids.Select(AssetDatabase.GUIDToAssetPath);
             
-            foreach (var path in paths)
+            foreach (var guid in guids)
             {
-                var theme = AssetDatabase.LoadAssetAtPath<Theme>(path);
+                var theme = AssetDatabase.LoadAssetAtPath<Theme>(AssetDatabase.GUIDToAssetPath(guid));
                 
                 theme.Refresh();
             }
@@ -43,12 +42,10 @@ namespace KDebugger.Core.Styling
             {
                 return TriValidationResult.Error("The list contains conflicting entries.");
             }
-            else
-            {
-                RefreshAllThemes();
-                
-                return TriValidationResult.Valid;
-            }
+            
+            RefreshAllThemes();
+            
+            return TriValidationResult.Valid;
         }
 #endif
         

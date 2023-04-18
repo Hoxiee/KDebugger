@@ -1,11 +1,16 @@
 ﻿using System;
 using System.Linq;
 using KDebugger.Core.ServiceLocator;
+using KDebugger.Core.Styling;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.TabSystem;
 using KDebugger.Workflow;
 using UnityEngine;
 using UnityEngine.UI;
+
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 #if ENABLE_INPUT_SYSTEM
 using KDebugger.Plugins.ShizoGames.Extensions;
@@ -26,13 +31,16 @@ namespace KDebugger.Services.Settings
         [ListDrawerSettings(AlwaysExpanded = true)]
         [SerializeField] private DebugTab[] _tabs = Array.Empty<DebugTab>();
         
-        [Group("Tabs"), Tab("UI")] [InlineProperty, HideLabel]
+        [Group("Tabs"), Tab("UI")]
+        [InlineProperty, HideLabel]
         [SerializeField] private UISettings _ui = new UISettings();
         
-        [Group("Tabs"), Tab("Shortcuts")] [InlineProperty, HideLabel]
+        [Group("Tabs"), Tab("Shortcuts")]
+        [InlineProperty, HideLabel]
         [SerializeField] private ShortcutSettings _shortcuts = new ShortcutSettings();
         
-        [Group("Tabs"), Tab("Other")] [InlineProperty, HideLabel]
+        [Group("Tabs"), Tab("Other")]
+        [InlineProperty, HideLabel]
         [SerializeField] private OtherSettings _other = new OtherSettings();
         
         public bool EnableExamples => _enableExamples;
@@ -44,8 +52,8 @@ namespace KDebugger.Services.Settings
         public OtherSettings Other => _other;
         
         [DeclareFoldoutGroup("Setup")]
-        [DeclareFoldoutGroup("InfoPanel")]
-        [DeclareFoldoutGroup("OpeningButton")]
+        [DeclareFoldoutGroup("Info Panel")]
+        [DeclareFoldoutGroup("Opening Button")]
         [Serializable]
         public sealed class UISettings
         {
@@ -58,7 +66,11 @@ namespace KDebugger.Services.Settings
                 InputSystemType.LegacyInputSystem;
 #endif
             
-            [Title("Visual")]
+            [Title("Styling")]
+            [Dropdown(nameof(ThemeList))]
+            [SerializeField] private Theme _theme;
+            
+            [Space]
             [SerializeField] private bool _showVersion = true;
             [SerializeField] private bool _enableAnimations = true;
             [SerializeField] private bool _openPanelAnimation = true;
@@ -69,11 +81,13 @@ namespace KDebugger.Services.Settings
             [InlineProperty, HideLabel] [Group("Setup")]
             [SerializeField] private SetupSettings _setup = new SetupSettings();
             
-            [InlineProperty, HideLabel] [Group("InfoPanel")]
+            [InlineProperty, HideLabel] [Group("Info Panel")]
             [SerializeField] private InfoPanelSettings _infoPanel = new InfoPanelSettings();
             
-            [InlineProperty, HideLabel] [Group("OpeningButton")]
+            [InlineProperty, HideLabel] [Group("Opening Button")]
             [SerializeField] private OpeningButtonSettings _openingButton = new OpeningButtonSettings();
+            
+            public Theme Theme => _theme;
             
             public bool AutoShowCursor => _autoShowCursor;
             public bool AutoGenEventSystem => _autoGenEventSystem;
@@ -89,15 +103,38 @@ namespace KDebugger.Services.Settings
             public InfoPanelSettings InfoPanel => _infoPanel;
             public OpeningButtonSettings OpeningButton => _openingButton;
             
+#if UNITY_EDITOR
+            private TriDropdownList<Theme> ThemeList
+            {
+                get
+                {
+                    var list = new TriDropdownList<Theme>();
+                    
+                    var guids = AssetDatabase.FindAssets("t:Theme");
+                    
+                    foreach (var guid in guids)
+                    {
+                        var theme = AssetDatabase.LoadAssetAtPath<Theme>(AssetDatabase.GUIDToAssetPath(guid));
+                        
+                        if (!string.IsNullOrEmpty(theme.Name))
+                        {
+                            list.Add(theme.Name, theme);
+                        }
+                    }
+                    
+                    return list;
+                }
+            }
+#endif
+            
             [Serializable]
             [DeclareTabGroup("Setup Tabs")]
             public sealed class SetupSettings
             {
-                [SerializeField] private bool _enabled = true;
                 [SerializeField] private bool _liveUpdateInEditor = true;
                 
-                [GroupNext("Setup Tabs"), Tab("Main")]
                 [Title("Object")]
+                [GroupNext("Setup Tabs"), Tab("Main")]
                 [SerializeField, Layer] private int _layer;
                 
                 [Title("Scroll Rect")]
@@ -107,17 +144,15 @@ namespace KDebugger.Services.Settings
                 [InlineProperty, HideLabel]
                 [SerializeField] private GraphicSetup _graphic = new GraphicSetup();
                 
-                [DrawWithUnity]
+                [Title("Canvas")]
                 [GroupNext("Setup Tabs"), Tab("Canvas")]
                 [InlineProperty, HideLabel]
-                [Title("Canvas")]
                 [SerializeField] private CanvasSetup _canvas = new CanvasSetup();
                 
-                [InlineProperty, HideLabel]
                 [Title("Canvas Scaler")]
+                [InlineProperty, HideLabel]
                 [SerializeField] private CanvasScalerSetup _canvasScaler = new CanvasScalerSetup();
-
-                public bool Enabled => _enabled;
+                
                 public bool LiveUpdateInEditor => _liveUpdateInEditor;
                 
                 public LayerMask Layer => _layer;
@@ -141,11 +176,19 @@ namespace KDebugger.Services.Settings
                 {
                     [SerializeField] private RenderMode _renderMode = RenderMode.ScreenSpaceOverlay;
                     
-                    [ShowIf(nameof(_renderMode), RenderMode.ScreenSpaceOverlay)]
-                    [SerializeField] private Camera _camera;
+                    [PropertySpace(SpaceBefore = 8f)]
+                    [ShowIf(nameof(_renderMode), RenderMode.ScreenSpaceCamera)]
+                    [InfoBox("Leave the field blank to use the default camera.", visibleIf: nameof(NotHaveDebugCamera))]
+                    [InlineEditor, AssetsOnly]
+                    [SerializeField] private Camera _debugCamera;
                     
                     public RenderMode RenderMode => _renderMode;
-                    public Camera Camera => _camera;
+                    
+                    public Camera DebugCamera => _debugCamera;
+                    
+#if UNITY_EDITOR
+                    private bool NotHaveDebugCamera => !_debugCamera && _renderMode == RenderMode.ScreenSpaceCamera;
+#endif
                 }
                 
                 [Serializable]
@@ -194,6 +237,7 @@ namespace KDebugger.Services.Settings
                 }
             }
             
+            [DeclareFoldoutGroup("Elements")]
             [Serializable]
             public sealed class InfoPanelSettings
             {
@@ -201,6 +245,8 @@ namespace KDebugger.Services.Settings
                 [SerializeField] private float _refreshRate = 0.25f;
                 
                 [Space]
+                [Group("Elements")]
+                [InlineProperty, HideLabel]
                 [SerializeField] private InfoBarElements _elements = new InfoBarElements();
                 
                 public bool Enabled => _enabled;
@@ -287,9 +333,7 @@ namespace KDebugger.Services.Settings
 #if UNITY_EDITOR
             private TriValidationResult ValidateShortcutList()
             {
-                var bootSettings = KBootSettings.GetInstance();
-
-                if (!bootSettings)
+                if (!KBootSettings.TryGetInstance(out var bootSettings))
                 {
                     return TriValidationResult.Error("BootSettings was not found.");
                 }
@@ -326,7 +370,7 @@ namespace KDebugger.Services.Settings
                 [TableElementSettings(MinSize = 70, MaxSize = 70)]
                 [SerializeField] private KeyCode _key;
                 
-                [Dropdown(nameof(ActionValues))]
+                [Dropdown(nameof(ActionList), ValidationMessageType = TriMessageType.None)]
                 [SerializeField] private string _action;
 
                 public string Action => _action;
@@ -345,15 +389,16 @@ namespace KDebugger.Services.Settings
 #endif
 
 #if UNITY_EDITOR
-                private TriDropdownList<string> ActionValues
+                private TriDropdownList<string> ActionList
                 {
                     get
                     {
-                        var list = new TriDropdownList<string>();
+                        var list = new TriDropdownList<string>
+                        {
+                            { "[None]", string.Empty }
+                        };
                         
-                        var bootSettings = KBootSettings.GetInstance();
-                        
-                        if (!bootSettings) return list;
+                        if (!KBootSettings.TryGetInstance(out var bootSettings)) return list;
                         
                         var commands = bootSettings.Commands;
                         

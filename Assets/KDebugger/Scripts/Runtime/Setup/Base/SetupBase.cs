@@ -12,14 +12,16 @@ namespace KDebugger.Setup.Base
         
         protected KSettings Settings => _settings ? _settings : _settings = KDebug.Services.Resolve<KSettings>();
         protected TConcrete Component => _component ? _component : _component = GetComponent<TConcrete>();
-
-#if !UNITY_EDITOR
+        
         private void Awake()
         {
+#if UNITY_EDITOR
+            if (!Application.isPlaying) return;
+#endif
+            
             Setup(Component, Settings);
         }
-#endif
-        
+
         protected abstract void Setup(TConcrete component, KSettings settings);
         
 #if UNITY_EDITOR
@@ -27,14 +29,12 @@ namespace KDebugger.Setup.Base
         {
             if (Application.isPlaying) return;
             
-            var bootSettings = KBootSettings.GetInstance();
-            
-            if (!bootSettings) return;
+            if (!KBootSettings.TryGetInstance(out var bootSettings)) return;
             
             var settings = bootSettings.CurrentSettings;
             
-            if (!settings) return;
-            if (!settings.UI.Setup.LiveUpdateInEditor) return;
+            if (!bootSettings.CurrentSettings) return;
+            if (!bootSettings.CurrentSettings.UI.Setup.LiveUpdateInEditor) return;
             
             _settings = settings;
             

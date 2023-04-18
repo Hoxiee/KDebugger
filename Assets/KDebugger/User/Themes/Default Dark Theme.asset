@@ -12,32 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e880c85a213476a93498aa5bf5b1697, type: 3}
   m_Name: Default Dark Theme
   m_EditorClassIdentifier: 
-  _colors:
-  - _name: 
+  _name: Default Dark Theme
+  _entries:
+  - _name: a
     _image: {fileID: 0}
-    _normal: {r: 0, g: 0, b: 0, a: 0}
-    _highlighted: {r: 0, g: 0, b: 0, a: 0}
-    _pressed: {r: 0, g: 0, b: 0, a: 0}
-    _selected: {r: 0, g: 0, b: 0, a: 0}
-    _disabled: {r: 0, g: 0, b: 0, a: 0}
-  - _name: 
+    _normal: {r: 1, g: 1, b: 1, a: 1}
+    _highlighted: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    _pressed: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    _selected: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    _disabled: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+  - _name: b
     _image: {fileID: 0}
-    _normal: {r: 0, g: 0, b: 0, a: 0}
-    _highlighted: {r: 0, g: 0, b: 0, a: 0}
-    _pressed: {r: 0, g: 0, b: 0, a: 0}
-    _selected: {r: 0, g: 0, b: 0, a: 0}
-    _disabled: {r: 0, g: 0, b: 0, a: 0}
-  - _name: 
+    _normal: {r: 1, g: 1, b: 1, a: 1}
+    _highlighted: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    _pressed: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    _selected: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    _disabled: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+  - _name: c
     _image: {fileID: 0}
-    _normal: {r: 0, g: 0, b: 0, a: 0}
-    _highlighted: {r: 0, g: 0, b: 0, a: 0}
-    _pressed: {r: 0, g: 0, b: 0, a: 0}
-    _selected: {r: 0, g: 0, b: 0, a: 0}
-    _disabled: {r: 0, g: 0, b: 0, a: 0}
-  - _name: 
+    _normal: {r: 1, g: 1, b: 1, a: 1}
+    _highlighted: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    _pressed: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    _selected: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    _disabled: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+  - _name: d
     _image: {fileID: 0}
-    _normal: {r: 1, g: 0, b: 0, a: 0}
-    _highlighted: {r: 0, g: 0, b: 0, a: 0}
-    _pressed: {r: 0, g: 0, b: 0, a: 0}
-    _selected: {r: 0, g: 0, b: 0, a: 0}
-    _disabled: {r: 0, g: 0, b: 0, a: 0}
+    _normal: {r: 1, g: 1, b: 1, a: 1}
+    _highlighted: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    _pressed: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    _selected: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    _disabled: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
