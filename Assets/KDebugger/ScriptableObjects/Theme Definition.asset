@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Theme Definition
   m_EditorClassIdentifier: 
   _entries:
-  - _type: 0
+  - _type: 3
     _name: a
   - _type: 1
     _name: b
