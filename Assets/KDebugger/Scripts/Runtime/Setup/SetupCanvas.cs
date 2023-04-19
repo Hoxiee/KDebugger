@@ -8,7 +8,7 @@ namespace KDebugger.Setup
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Canvas))]
-    [AddComponentMenu("KDebugger/Setup/Setup Canvas")]
+    [AddComponentMenu(MenuPaths.SETUP + "Setup Canvas")]
     public sealed class SetupCanvas : SetupBase<Canvas>
     {
         [SerializeField] private int _sortOrderIncrement;

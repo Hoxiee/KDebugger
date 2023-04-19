@@ -1,0 +1,12 @@
+﻿namespace KDebugger
+{
+    public static class MenuPaths
+    {
+        public const string ROOT = "KDebugger/";
+        public const string INTERNAL = ROOT + "_Internal/";
+        
+        public const string SETUP = ROOT + "Setup/";
+        public const string PANEL = ROOT + "Panel/";
+        public const string STYLING = ROOT + "Styling/";
+    }
+}

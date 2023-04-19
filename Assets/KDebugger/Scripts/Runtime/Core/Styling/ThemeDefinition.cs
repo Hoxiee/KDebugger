@@ -8,8 +8,10 @@ using UnityEngine;
 
 namespace KDebugger.Core.Styling
 {
+#if KDEBUGGER_DEV
+    [CreateAssetMenu(menuName = MenuPaths.INTERNAL + "Theme Definition", fileName = "Theme Definition", order = 111)]
+#endif
     [HideMonoScript]
-    [CreateAssetMenu(menuName = "KDebugger/Internal/Theme Definition", fileName = "Theme Definition", order = 111)]
     public sealed class ThemeDefinition : DebugScriptableObject
     {
         [TableList(AlwaysExpanded = true)]
@@ -58,7 +60,6 @@ namespace KDebugger.Core.Styling
             [SerializeField] private string _name;
             
 #if UNITY_EDITOR
-            // public Theme.ThemeEntry.DefinitionType Type => _type;
             public string Name => _name;
 #endif
             

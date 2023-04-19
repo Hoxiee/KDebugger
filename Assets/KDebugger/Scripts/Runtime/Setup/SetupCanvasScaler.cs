@@ -7,7 +7,7 @@ namespace KDebugger.Setup
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(CanvasScaler))]
-    [AddComponentMenu("KDebugger/Setup/Setup CanvasScaler")]
+    [AddComponentMenu(MenuPaths.SETUP + "Setup CanvasScaler")]
     public sealed class SetupCanvasScaler : SetupBase<CanvasScaler>
     {
         protected override void Setup(CanvasScaler component, KSettings settings)

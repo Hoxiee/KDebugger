@@ -11,7 +11,7 @@ namespace KDebugger.Setup
     [DeclareToggleGroup("Mobile", Title = "Mobile Override")]
     [DisallowMultipleComponent]
     [RequireComponent(typeof(ScrollRect))]
-    [AddComponentMenu("KDebugger/Setup/Setup ScrollRect")]
+    [AddComponentMenu(MenuPaths.SETUP + "Setup ScrollRect")]
     public sealed class SetupScrollRect : SetupBase<ScrollRect>
     {
         [GroupNext("Standalone")]

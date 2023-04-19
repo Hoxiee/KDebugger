@@ -7,7 +7,7 @@ namespace KDebugger.Setup
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(MonoBehaviour))]
-    [AddComponentMenu("KDebugger/Setup/Setup Layer")]
+    [AddComponentMenu(MenuPaths.SETUP + "Setup Layer")]
     public class SetupLayer : SetupBase<MonoBehaviour>
     {
         [SerializeField] private bool _setupForAllChildren;

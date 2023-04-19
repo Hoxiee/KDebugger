@@ -9,10 +9,12 @@ using UnityEngine;
 
 namespace KDebugger.Services.Settings
 {
+#if KDEBUGGER_DEV
+    [CreateAssetMenu(menuName = MenuPaths.INTERNAL + "Boot Settings", fileName = "Boot Settings", order = 111)]
+#endif
     [HideMonoScript]
     [DeclareTabGroup("Tabs")]
     [DeclareToggleGroup("Tabs/Override Settings", Title = "Override")]
-    [CreateAssetMenu(menuName = "KDebugger/_Internal/Boot Settings", fileName = "Boot Settings", order = 111)]
     public sealed class KBootSettings : DebugScriptableObject, IDebugService
     {
         /// <summary>

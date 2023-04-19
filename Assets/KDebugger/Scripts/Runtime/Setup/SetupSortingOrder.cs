@@ -7,7 +7,7 @@ namespace KDebugger.Setup
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(MaskableGraphic))]
-    [AddComponentMenu("KDebugger/Setup/Setup Sorting Order")]
+    [AddComponentMenu(MenuPaths.SETUP + "Setup Sorting Order")]
     public class SetupSortingOrder : SetupBase<MaskableGraphic>
     {
         [SerializeField] private int _increment;

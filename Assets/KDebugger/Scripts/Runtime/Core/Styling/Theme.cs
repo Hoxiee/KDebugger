@@ -16,7 +16,7 @@ using UnityEditor;
 namespace KDebugger.Core.Styling
 {
     [HideMonoScript]
-    [CreateAssetMenu(menuName = "KDebugger/Theme", fileName = "New Theme", order = 111)]
+    [CreateAssetMenu(menuName = MenuPaths.ROOT + "Theme", fileName = "New Theme", order = 111)]
     public sealed class Theme : DebugScriptableObject, IDebugService
     {
         [ValidateInput(nameof(ValidateName))]

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace KDebugger.Core.Styling.Binders
 {
-    [AddComponentMenu("KDebugger/Styling/Image Color Binder")]
+    [AddComponentMenu(MenuPaths.STYLING + "Binders/Image Color Binder")]
     public class ImageColorBinder : DebugBehaviour
     {
         
