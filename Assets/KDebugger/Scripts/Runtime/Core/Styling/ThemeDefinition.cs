@@ -24,7 +24,7 @@ namespace KDebugger.Core.Styling
         [ContextMenu("Refresh All Themes")]
         private void RefreshAllThemes()
         {
-            var guids = AssetDatabase.FindAssets("t:Theme");
+            var guids = AssetDatabase.FindAssets($"t:{nameof(Theme)}");
             
             foreach (var guid in guids)
             {

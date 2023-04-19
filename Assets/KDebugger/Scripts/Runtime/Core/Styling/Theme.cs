@@ -23,7 +23,7 @@ namespace KDebugger.Core.Styling
         [SerializeField] private string _name;
         
         [Space]
-        [HideLabel] [ValidateInput(nameof(ValidateThemeEntries))]
+        [ValidateInput(nameof(ValidateThemeEntries))] [HideLabel]
         [TableList(Draggable = false, AlwaysExpanded = true, HideAddButton = true, HideRemoveButton = true, AllowToggleVisibility = false)]
         [SerializeField] private List<ThemeEntry> _entries = new List<ThemeEntry>();
         
@@ -44,7 +44,7 @@ namespace KDebugger.Core.Styling
                 return TriValidationResult.Warning("Theme name cannot be empty.");
             }
             
-            var guids = AssetDatabase.FindAssets("t:Theme");
+            var guids = AssetDatabase.FindAssets($"t:{nameof(Theme)}");
                     
             foreach (var guid in guids)
             {
