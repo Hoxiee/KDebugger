@@ -124,8 +124,11 @@ namespace KDebugger.Core.Styling
                 
                 entries.Add(definition);
             }
-
-            _entries = entries;
+            
+            foreach (var entry in entries)
+            {
+                _entries.Add(entry);
+            }
 #endif
         }
         
@@ -136,7 +139,7 @@ namespace KDebugger.Core.Styling
             [DisplayAsString]
             [SerializeField] private string _name;
             
-            [ShowIf(nameof(_type), ConditionType.Or, DefinitionType.ColorWithImage, DefinitionType.SelectableWithImage)]
+            [ShowIf(nameof(_type), DefinitionType.ColorWithImage)]
             [TableElementSettings(MinSize = 45, MaxSize = 45)]
             [LabelText("Img.")]
             [SerializeField] private Sprite _image;
@@ -145,22 +148,22 @@ namespace KDebugger.Core.Styling
             [LabelText("Norm.")]
             [SerializeField] private Color _normal = Color.white;
             
-            [ShowIf(nameof(_type), ConditionType.Or, DefinitionType.Selectable, DefinitionType.SelectableWithImage)]
+            [ShowIf(nameof(_type), DefinitionType.Selectable)]
             [TableElementSettings(MinSize = 45, MaxSize = 45)]
             [LabelText("High.")]
             [SerializeField] private Color _highlighted = new Color32(245, 245, 245, 255);
             
-            [ShowIf(nameof(_type), ConditionType.Or, DefinitionType.Selectable, DefinitionType.SelectableWithImage)]
+            [ShowIf(nameof(_type), DefinitionType.Selectable)]
             [TableElementSettings(MinSize = 45, MaxSize = 45)]
             [LabelText("Press.")]
             [SerializeField] private Color _pressed = new Color32(200, 200, 200, 255);
             
-            [ShowIf(nameof(_type), ConditionType.Or, DefinitionType.Selectable, DefinitionType.SelectableWithImage)]
+            [ShowIf(nameof(_type), DefinitionType.Selectable)]
             [TableElementSettings(MinSize = 45, MaxSize = 45)]
             [LabelText("Sel.")]
             [SerializeField] private Color _selected = new Color32(245, 245, 245, 255);
             
-            [ShowIf(nameof(_type), ConditionType.Or, DefinitionType.Selectable, DefinitionType.SelectableWithImage)]
+            [ShowIf(nameof(_type), DefinitionType.Selectable)]
             [TableElementSettings(MinSize = 45, MaxSize = 45)]
             [LabelText("Dsbld.")]
             [SerializeField] private Color _disabled = new Color32(200, 200, 200, 128);
@@ -187,7 +190,6 @@ namespace KDebugger.Core.Styling
                 Color,
                 ColorWithImage,
                 Selectable,
-                SelectableWithImage,
             }
         }
     }

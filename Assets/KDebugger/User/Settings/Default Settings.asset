@@ -18,7 +18,7 @@ MonoBehaviour:
     _autoShowCursor: 1
     _autoGenEventSystem: 1
     _generatedInputSystemType: 0
-    _theme: {fileID: 11400000, guid: b3eb590910c41524e86ec889ed173fe2, type: 2}
+    _theme: {fileID: 11400000, guid: f5080f66c5b6a114b824d8f4a662e7e7, type: 2}
     _showVersion: 1
     _enableAnimations: 1
     _openPanelAnimation: 1
