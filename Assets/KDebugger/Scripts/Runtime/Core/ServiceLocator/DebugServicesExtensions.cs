@@ -1,31 +1,36 @@
 ﻿using System;
 using System.Linq;
 using System.Reflection;
-using UnityEngine;
 
 namespace KDebugger.Core.ServiceLocator
 {
-    public static class DebugServicesExtensions
+    internal static class DebugServicesExtensions
     {
-        public static void ProcessServiceAttributes(this MonoBehaviour monoBehaviour)
+        public static void EnsureServicesWithAttributes(this object obj)
         {
-            ProcessServiceAttributesForFields(monoBehaviour);
+            ProcessServiceAttributesForFields(obj);
         }
 
-        private static void ProcessServiceAttributesForFields(MonoBehaviour monoBehaviour)
+        private static void ProcessServiceAttributesForFields(object obj)
         {
             const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance |
                                        BindingFlags.CreateInstance | BindingFlags.Static | BindingFlags.GetField;
             
-            var fields = monoBehaviour.GetType()
+            var fields = obj.GetType()
                 .GetFields(flags)
                 .Where(field => Attribute.IsDefined(field, typeof(ResolveAttribute)));
 
             foreach (var field in fields)
             {
-                // var service = KDebug.Services.Resolve();
+                var attribute = (ResolveAttribute) Attribute.GetCustomAttribute(field, typeof(ResolveAttribute));
                 
-                // field.SetValue(monoBehaviour, );
+                if (attribute.Cache && field.GetValue(obj) != null) continue;
+                
+                var service = KDebug.Services.Resolve(field.FieldType);
+                
+                if (service == default) return;
+                
+                field.SetValue(obj, service);
             }
         }
     }

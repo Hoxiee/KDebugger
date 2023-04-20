@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using KDebugger.Workflow;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -10,6 +11,8 @@ namespace KDebugger.Core.ServiceLocator
     /// </summary>
     public sealed class DebugServices
     {
+        private readonly Dictionary<Type, IDebugService> _services = new Dictionary<Type, IDebugService>();
+        
         /// <summary>
         /// Registers a debug service interface with its implementation.
         /// </summary>
@@ -22,9 +25,9 @@ namespace KDebugger.Core.ServiceLocator
         {
             if (!KDebugIsInitialized()) return;
             
-            Implementation<TService>.ServiceInstance = Activator.CreateInstance<TImpl>();
+            _services[typeof(TService)] = Activator.CreateInstance<TImpl>();
         }
-        
+
         /// <summary>
         /// Registers an instance of a debug service interface.
         /// </summary>
@@ -34,7 +37,7 @@ namespace KDebugger.Core.ServiceLocator
         {
             if (!KDebugIsInitialized()) return;
             
-            Implementation<TService>.ServiceInstance = instance;
+            _services[typeof(TService)] = instance;
         }
         
         /// <summary>
@@ -44,54 +47,63 @@ namespace KDebugger.Core.ServiceLocator
         /// <param name="prefab">The debug prefab to register as a service.</param>
         /// <param name="parent">The parent transform to instantiate the debug prefab under.</param>
         /// <param name="name">The name to assign to the instantiated debug prefab.</param>
-        public void RegisterPrefab<TService>(TService prefab, Transform parent, string name) 
+        public void RegisterPrefab<TService>(TService prefab, Transform parent, string name)
             where TService : DebugBehaviour, IDebugService
         {
             if (!KDebugIsInitialized()) return;
-            
+
             var obj = Object.Instantiate(prefab, parent);
             obj.name = string.IsNullOrEmpty(name) ? obj.name : name;
-            
-            Implementation<TService>.ServiceInstance = obj;
+
+            _services[typeof(TService)] = obj;
         }
         
         /// <summary>
-        /// Resolves an instance of a debug service interface.
+        /// Resolves an instance of a service.
         /// </summary>
-        /// <typeparam name="TService">The debug service interface to resolve.</typeparam>
-        /// <returns>The resolved instance of the debug service interface.</returns>
+        /// <typeparam name="TService">The service to resolve.</typeparam>
+        /// <returns>The resolved instance of the service.</returns>
         public TService Resolve<TService>() where TService : IDebugService
         {
             if (!KDebugIsInitialized()) return default;
+
+            if (_services.TryGetValue(typeof(TService), out var service))
+            {
+                return (TService)service;
+            }
+
+            Debug.LogError($"[KDEBUGGER][SERVICES] Service {typeof(TService).Name} is not registered");
             
-            return Implementation<TService>.ServiceInstance;
+            return default;
         }
         
         /// <summary>
-        /// Resolves an instance of a debug service interface.
+        /// Resolves an instance of a service.
         /// </summary>
-        /// <param name="service">The debug service interface to resolve.</param>
-        /// <returns>The resolved instance of the debug service interface.</returns>
-        public IDebugService Resolve(IDebugService service)
+        /// <param name="service">The service type to resolve.</param>
+        /// <returns>The resolved instance of the service.</returns>
+        public IDebugService Resolve(Type service)
         {
             if (!KDebugIsInitialized()) return default;
-            
-            return Implementation<IDebugService>.ServiceInstance;
-        }
 
+            if (_services.TryGetValue(service, out var result))
+            {
+                return result;
+            }
+
+            Debug.LogError($"[KDEBUGGER][SERVICES] Service {service.Name} is not registered");
+            
+            return default;
+        }
+        
         private static bool KDebugIsInitialized()
         {
             if (!KDebug.Initialized)
             {
-                Debug.LogError("KDebug is not initialized");
+                Debug.LogError("[KDEBUGGER][SERVICES] KDebug is not initialized. You can manually initialize KDebug using the KDebug.Init()");
             }
             
             return KDebug.Initialized;
-        }
-        
-        private static class Implementation<TService> where TService : IDebugService
-        {
-            public static TService ServiceInstance;
         }
     }
 }

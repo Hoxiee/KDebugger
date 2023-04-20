@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using KDebugger.Core;
 using KDebugger.Core.Logger;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
@@ -61,9 +60,7 @@ namespace KDebugger.Services.Commands
             
             [Space]
             [Tooltip("The event on the event bus that must be called when the Execute method is triggered.")]
-            // [InterfaceSelection(typeof(IDebugShortcutEvent))]
-            // [SerializeField] private string _eventToCall;
-            [SerializeReference] private IDebugShortcutEvent _eventToCall = null;
+            [SerializeReference] private IDebugShortcutEvent _event = null;
             
             /// <summary>
             /// Gets the name of the command.
@@ -74,26 +71,25 @@ namespace KDebugger.Services.Commands
             /// Gets the alias of the command.
             /// </summary>
             public string Alias => _alias;
-
-            private IDebugLogger _logger;
-            private IEventBus _eventBus;
+            
+            [Resolve(true)] private IDebugLogger _logger;
+            [Resolve(true)] private IEventBus _eventBus;
             
             /// <summary>
             /// Executes the command by calling the specified event on the event bus.
             /// </summary>
             public void Execute()
             {
-                _logger ??= KDebug.Services.Resolve<IDebugLogger>();
-                _eventBus ??= KDebug.Services.Resolve<IEventBus>();
+                this.EnsureServicesWithAttributes();
                 
-                if (_eventToCall == null)
+                if (_event == null)
                 {
                     _logger.LogError("Shortcut event", $"\"{_name}\"", "is empty.");
                     
                     return;
                 }
                 
-                _eventBus.Fire(_eventToCall.GetType());
+                _eventBus.Fire(_event.GetType());
             }
         }
     }

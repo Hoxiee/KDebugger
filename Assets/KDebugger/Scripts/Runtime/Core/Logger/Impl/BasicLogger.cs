@@ -1,16 +1,26 @@
 ﻿using System;
 using System.Text;
+using KDebugger.Plugins.TriInspector;
 using UnityEngine;
 
 namespace KDebugger.Core.Logger
 {
+    [DeclareToggleGroup("Override Colors")]
     [Serializable]
     internal sealed class BasicLogger : IDebugLogger
     {
         [field: SerializeField] public string Prefix { get; private set; } = "KDEBUGGER";
         [field: SerializeField] public Color PrefixColor { get; private set; } = Color.green;
-
+        
+        [Space]
+        [SerializeField] private Color _logColor = Color.white;
+        [SerializeField] private Color _warningColor = Color.yellow;
+        [SerializeField] private Color _errorColor = Color.red;
+        
         private string PrefixColorHex => ColorUtility.ToHtmlStringRGB(PrefixColor);
+        private string LogColorHex => ColorUtility.ToHtmlStringRGB(_logColor);
+        private string WarningColorHex => ColorUtility.ToHtmlStringRGB(_warningColor);
+        private string ErrorColorHex => ColorUtility.ToHtmlStringRGB(_errorColor);
         
         public void Log(params object[] args)
         {
@@ -42,41 +52,39 @@ namespace KDebugger.Core.Logger
             LogInternal(LogType.Error, args, color);
         }
         
-        private void LogInternal(LogType logType, object[] args, Color color = default)
+        private void LogInternal(LogType logType, object[] args, Color? color = null)
         {
-            var hasColor = color != default;
-            var hexColor = ColorUtility.ToHtmlStringRGB(color);
             var sb = new StringBuilder();
-
-            if (hasColor)
+            
+            if (color.HasValue)
             {
-                sb.Append($"<color={hexColor}>");
+                sb.Append($"<color=#{ColorUtility.ToHtmlStringRGB(color.Value)}>");
             }
             
-            sb.Append($"[<color={PrefixColorHex}>{Prefix}</color>]");
+            sb.Append($"<color=#{PrefixColorHex}>[<b>{Prefix}</b>]</color>");
             
             foreach (var msg in args)
             {
                 sb.Append($" {msg}");
             }
             
-            if (hasColor)
+            if (color.HasValue)
             {
                 sb.Append("</color>");
             }
-
+            
             var message = sb.ToString();
             
             switch (logType)
             {
                 case LogType.Log:
-                    Debug.Log(message);
+                    Debug.Log($"<color=#{LogColorHex}>{message}</color>");
                     break;
                 case LogType.Warning:
-                    Debug.LogWarning(message);
+                    Debug.LogWarning($"<color=#{WarningColorHex}>{message}</color>");
                     break;
                 case LogType.Error:
-                    Debug.LogError(message);
+                    Debug.LogError($"<color=#{ErrorColorHex}>{message}</color>");
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(logType), logType, null);

@@ -14,7 +14,7 @@ namespace KDebugger.Workflow
         
         private void Awake()
         {
-            this.ProcessServiceAttributes();
+            this.EnsureServicesWithAttributes();
             
             OnAwake();
         }
