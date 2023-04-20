@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using KDebugger.Core;
+using KDebugger.Core.Logger;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.EventBus;
@@ -73,7 +74,8 @@ namespace KDebugger.Services.Commands
             /// Gets the alias of the command.
             /// </summary>
             public string Alias => _alias;
-            
+
+            private IDebugLogger _logger;
             private IEventBus _eventBus;
             
             /// <summary>
@@ -81,16 +83,17 @@ namespace KDebugger.Services.Commands
             /// </summary>
             public void Execute()
             {
+                _logger ??= KDebug.Services.Resolve<IDebugLogger>();
                 _eventBus ??= KDebug.Services.Resolve<IEventBus>();
                 
                 if (_eventToCall == null)
                 {
-                    Debug.LogError($"Shortcut event \"{_name}\" is empty.");
+                    _logger.LogError("Shortcut event", $"\"{_name}\"", "is empty.");
                     
                     return;
                 }
                 
-                _eventBus.Fire(_eventToCall);
+                _eventBus.Fire(_eventToCall.GetType());
             }
         }
     }
