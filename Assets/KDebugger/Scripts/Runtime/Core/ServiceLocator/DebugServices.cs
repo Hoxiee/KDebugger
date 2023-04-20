@@ -67,6 +67,18 @@ namespace KDebugger.Core.ServiceLocator
             return Implementation<TService>.ServiceInstance;
         }
         
+        /// <summary>
+        /// Resolves an instance of a debug service interface.
+        /// </summary>
+        /// <param name="service">The debug service interface to resolve.</param>
+        /// <returns>The resolved instance of the debug service interface.</returns>
+        public IDebugService Resolve(IDebugService service)
+        {
+            if (!KDebugIsInitialized()) return default;
+            
+            return Implementation<IDebugService>.ServiceInstance;
+        }
+
         private static bool KDebugIsInitialized()
         {
             if (!KDebug.Initialized)

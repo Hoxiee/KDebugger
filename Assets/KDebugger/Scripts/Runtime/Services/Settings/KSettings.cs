@@ -110,7 +110,7 @@ namespace KDebugger.Services.Settings
                 {
                     var list = new TriDropdownList<Theme>();
                     
-                    var guids = AssetDatabase.FindAssets("t:Theme");
+                    var guids = AssetDatabase.FindAssets($"t:{nameof(Theme)}");
                     
                     foreach (var guid in guids)
                     {
@@ -367,7 +367,7 @@ namespace KDebugger.Services.Settings
                 [TableElementSettings(MinSize = 120, MaxSize = 120)]
                 [SerializeField] private Modifiers _modifiers = 0;
                 
-                [TableElementSettings(MinSize = 70, MaxSize = 70)]
+                [TableElementSettings(MinSize = 80, MaxSize = 80)]
                 [SerializeField] private KeyCode _key;
                 
                 [Dropdown(nameof(ActionList), ValidationMessageType = TriMessageType.None)]

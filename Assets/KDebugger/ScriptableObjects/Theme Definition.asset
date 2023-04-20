@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Theme Definition
   m_EditorClassIdentifier: 
   _entries:
-  - _type: 3
+  - _type: 0
     _name: a
   - _type: 1
     _name: b
   - _type: 2
     _name: c
+  - _type: 3
+    _name: d

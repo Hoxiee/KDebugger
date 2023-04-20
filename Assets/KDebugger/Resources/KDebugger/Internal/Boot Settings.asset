@@ -23,6 +23,19 @@ MonoBehaviour:
     _webglSettings: {fileID: 0}
     _androidSettings: {fileID: 0}
     _iosSettings: {fileID: 0}
+  _eventBus:
+    id: 0
+  _logger:
+    id: 1
   _debugPanelPrefab: {fileID: 4221402767783682820, guid: 14f208e04cd89dc42ac06adf1f0252dd, type: 3}
   _commands: {fileID: 11400000, guid: 3272a2975bcc2834b8155911b9734ac5, type: 2}
   _themeDefinition: {fileID: 11400000, guid: e2809f427d9e8514d9bb84c2b14ba673, type: 2}
+  references:
+    version: 1
+    00000000:
+      type: {class: BasicEventBus, ns: KDebugger.Services.EventBus, asm: KDebugger}
+    00000001:
+      type: {class: BasicLogger, ns: KDebugger.Core.Logger, asm: KDebugger}
+      data:
+        <Prefix>k__BackingField: KDEBUGGER
+        <PrefixColor>k__BackingField: {r: 0, g: 1, b: 0, a: 1}

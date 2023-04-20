@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using KDebugger.Core.ServiceLocator;
+using UnityEngine;
 
 namespace KDebugger.Workflow
 {
@@ -10,6 +11,18 @@ namespace KDebugger.Workflow
         internal virtual bool WorkIfDisabled => false;
         
         public RectTransform RectTransform => _rectTransform ??= transform as RectTransform;
+        
+        private void Awake()
+        {
+            this.ProcessServiceAttributes();
+            
+            OnAwake();
+        }
+        
+        private void Start()
+        {
+            OnStart();
+        }
         
         private void OnEnable()
         {
@@ -32,9 +45,11 @@ namespace KDebugger.Workflow
             
             _setup = false;
         }
-        
-        public virtual void OnEnabled() { }
-        public virtual void OnDisabled() { }
+
+        protected virtual void OnAwake() { }
+        protected virtual void OnStart() { }
+        protected virtual void OnEnabled() { }
+        protected virtual void OnDisabled() { }
         
         public virtual void OnTick() { }
         public virtual void OnFixedTick() { }

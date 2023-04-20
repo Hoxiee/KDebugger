@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using KDebugger.Core;
-using KDebugger.Core.Attributes;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.EventBus;
@@ -62,8 +60,9 @@ namespace KDebugger.Services.Commands
             
             [Space]
             [Tooltip("The event on the event bus that must be called when the Execute method is triggered.")]
-            [InterfaceSelection(typeof(IDebugShortcutEvent))]
-            [SerializeField] private string _eventToCall;
+            // [InterfaceSelection(typeof(IDebugShortcutEvent))]
+            // [SerializeField] private string _eventToCall;
+            [SerializeReference] private IDebugShortcutEvent _eventToCall = null;
             
             /// <summary>
             /// Gets the name of the command.
@@ -76,7 +75,6 @@ namespace KDebugger.Services.Commands
             public string Alias => _alias;
             
             private IEventBus _eventBus;
-            private Type _event;
             
             /// <summary>
             /// Executes the command by calling the specified event on the event bus.
@@ -85,18 +83,14 @@ namespace KDebugger.Services.Commands
             {
                 _eventBus ??= KDebug.Services.Resolve<IEventBus>();
                 
-                _event ??= AppDomain.CurrentDomain.GetAssemblies()
-                    .SelectMany(t => t.GetTypes())
-                    .FirstOrDefault(t => t.Name == _eventToCall);
-                
-                if (_event == null)
+                if (_eventToCall == null)
                 {
-                    Debug.LogError($"Shortcut event \"{_eventToCall}\" is not found and cannot be called");
+                    Debug.LogError($"Shortcut event \"{_name}\" is empty.");
                     
                     return;
                 }
                 
-                _eventBus.Fire(_event);
+                _eventBus.Fire(_eventToCall);
             }
         }
     }

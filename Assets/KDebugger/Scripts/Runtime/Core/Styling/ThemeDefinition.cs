@@ -21,6 +21,12 @@ namespace KDebugger.Core.Styling
         public IReadOnlyList<Theme.ThemeEntry> Colors => _entries.Select(t => t.ToColorDefinition()).ToList();
         
 #if UNITY_EDITOR
+        [ContextMenu("Process All Binders")]
+        private void ProcessAllBinders()
+        {
+            // TODO: Make ProcessAllBinders()
+        }
+        
         [ContextMenu("Refresh All Themes")]
         private void RefreshAllThemes()
         {

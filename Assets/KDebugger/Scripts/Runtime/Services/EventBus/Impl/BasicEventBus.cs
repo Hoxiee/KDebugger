@@ -3,7 +3,10 @@ using System.Collections.Generic;
 
 namespace KDebugger.Services.EventBus
 {
-    public sealed class EventBus : IEventBus
+    /// <summary>
+    /// Basic implementation of the IEventBus.
+    /// </summary>
+    public sealed class BasicEventBus : IEventBus
     {
         private readonly Dictionary<Type, List<Delegate>> _subscribers = new Dictionary<Type, List<Delegate>>();
         

@@ -1,8 +1,10 @@
 ﻿using System;
+using KDebugger.Core.Logger;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Core.Styling;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Commands;
+using KDebugger.Services.EventBus;
 using KDebugger.Services.Panel;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -36,7 +38,11 @@ namespace KDebugger.Services.Settings
         [InlineProperty, HideLabel]
         [SerializeField] private SettingOverride _overrides;
 
-        [GroupNext("Tabs"), Tab("Components")]
+        [GroupNext("Tabs"), Tab("Internal")]
+        [Title("Implementations")]
+        [SerializeReference] private IEventBus _eventBus;
+        [SerializeReference] private IDebugLogger _logger;
+
         [Title("Prefabs")]
         [Required]
         [SerializeField] private DebugPanel _debugPanelPrefab;
@@ -56,19 +62,29 @@ namespace KDebugger.Services.Settings
         public bool AutoInitialize => _autoInitialize;
         
         /// <summary>
+        /// Selected IEventBus implementation.
+        /// </summary>
+        internal IEventBus EventBusImpl => _eventBus;
+        
+        /// <summary>
+        /// Selected IDebugLogger implementation.
+        /// </summary>
+        internal IDebugLogger LoggerImpl => _logger;
+        
+        /// <summary>
         /// The DebugPanel prefab to be instantiated when KDebugger is initialized.
         /// </summary>
-        public DebugPanel DebugPanelPrefab => _debugPanelPrefab;
+        internal DebugPanel DebugPanelPrefab => _debugPanelPrefab;
         
         /// <summary>
         /// Current command holder.
         /// </summary>
-        public CommandHolder Commands => _commands;
-
+        internal CommandHolder Commands => _commands;
+        
         /// <summary>
         /// Current theme entries.
         /// </summary>
-        public ThemeDefinition ThemeDefinition => _themeDefinition;
+        internal ThemeDefinition ThemeDefinition => _themeDefinition;
 
         /// <summary>
         /// The current KDebugger settings.
@@ -90,7 +106,7 @@ namespace KDebugger.Services.Settings
         /// Returns instance of boot settings from path.
         /// </summary>
         /// <returns>BootSettings instance.</returns>
-        internal static bool TryGetInstance(out KBootSettings bootSettings)
+        public static bool TryGetInstance(out KBootSettings bootSettings)
         {
             bootSettings = Resources.Load<KBootSettings>(RESOURCES_PATH);
             

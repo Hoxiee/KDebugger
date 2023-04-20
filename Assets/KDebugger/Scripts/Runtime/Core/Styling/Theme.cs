@@ -7,7 +7,6 @@ using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Settings;
 using KDebugger.Workflow;
 using UnityEngine;
-using UnityEngine.UI;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -28,6 +27,22 @@ namespace KDebugger.Core.Styling
         [SerializeField] private List<ThemeEntry> _entries = new List<ThemeEntry>();
         
         public string Name => _name;
+        
+        public bool TryGetEntry(string key, out ThemeEntry entry)
+        {
+            var result = _entries.FirstOrDefault(t => t.Name == key);
+            
+            if (result == null)
+            {
+                entry = null;
+                
+                return false;
+            }
+            
+            entry = result;
+            
+            return true;
+        }
         
 #if UNITY_EDITOR
         private void Reset()
@@ -124,7 +139,7 @@ namespace KDebugger.Core.Styling
             [ShowIf(nameof(_type), ConditionType.Or, DefinitionType.ColorWithImage, DefinitionType.SelectableWithImage)]
             [TableElementSettings(MinSize = 45, MaxSize = 45)]
             [LabelText("Img.")]
-            [SerializeField] private Image _image;
+            [SerializeField] private Sprite _image;
             
             [TableElementSettings(MinSize = 45, MaxSize = 45)]
             [LabelText("Norm.")]
@@ -154,6 +169,12 @@ namespace KDebugger.Core.Styling
             
             public DefinitionType Type => _type;
             public string Name => _name;
+            public Sprite Image => _image;
+            public Color Normal => _normal;
+            public Color Highlighted => _highlighted;
+            public Color Pressed => _pressed;
+            public Color Selected => _selected;
+            public Color Disabled => _disabled;
             
             public ThemeEntry(DefinitionType type, string name)
             {

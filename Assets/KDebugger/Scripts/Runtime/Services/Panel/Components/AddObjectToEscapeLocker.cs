@@ -26,15 +26,15 @@ namespace KDebugger.Services.Panel.Components
             
             _debugPanel.RemoveEscapeLocker(this);
         }
-        
-        public override void OnEnabled()
+
+        protected override void OnEnabled()
         {
             if (_mode != WorkMode.OnEnableOrDisable) return;
             
             _debugPanel.AddEscapeLocker(this);
         }
-        
-        public override void OnDisabled()
+
+        protected override void OnDisabled()
         {
             if (_mode != WorkMode.OnEnableOrDisable) return;
             

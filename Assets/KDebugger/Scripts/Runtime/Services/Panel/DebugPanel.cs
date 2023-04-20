@@ -7,7 +7,7 @@ using KDebugger.Plugins.ShizoGames.Utilities.Scripts;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Settings;
 using KDebugger.Workflow;
-using KDebugger.Workflow.Events.Shortcuts.Panel;
+using KDebugger.Workflow.Shortcuts.Panel;
 using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
@@ -87,12 +87,12 @@ namespace KDebugger.Services.Panel
             _eventBus.Unsubscribe<ToggleDebugPanel>(ToggleVisibility);
         }
 
-        public override void OnEnabled()
+        protected override void OnEnabled()
         {
             
         }
-        
-        public override void OnDisabled()
+
+        protected override void OnDisabled()
         {
             
         }

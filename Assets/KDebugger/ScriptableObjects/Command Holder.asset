@@ -15,10 +15,24 @@ MonoBehaviour:
   _commands:
   - _name: Toggle Debug Panel Visibility
     _alias: debug_panel.toggle
-    _eventToCall: ToggleDebugPanel
+    _eventToCall:
+      id: 0
   - _name: Open Debug Panel
     _alias: debug_panel.open
-    _eventToCall: OpenDebugPanel
+    _eventToCall:
+      id: 1
   - _name: Close Debug Panel
     _alias: debug_panel.close
-    _eventToCall: CloseDebugPanel
+    _eventToCall:
+      id: 2
+  references:
+    version: 1
+    00000000:
+      type: {class: ToggleDebugPanel, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      data: {}
+    00000001:
+      type: {class: OpenDebugPanel, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      data: {}
+    00000002:
+      type: {class: CloseDebugPanel, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      data: {}

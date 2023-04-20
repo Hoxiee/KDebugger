@@ -86,7 +86,7 @@ namespace KDebugger.Plugins.TriInspector.Elements
             };
             var contentRect = new Rect(position)
             {
-                yMin = position.yMin + headerRect.height,
+                yMin = position.yMin + headerRect.height + 2,
             };
 
             if (_props.inline)
@@ -103,6 +103,9 @@ namespace KDebugger.Plugins.TriInspector.Elements
             }
             else
             {
+                headerLabelRect.x += 12;
+                headerLabelRect.width -= 12;
+                
                 TriEditorGUI.Foldout(headerLabelRect, _property);
 
                 if (_showReferencePicker)

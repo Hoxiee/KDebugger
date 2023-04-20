@@ -1,7 +1,6 @@
 using System;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.DebugCamera;
-using KDebugger.Services.EventBus;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Settings;
 using KDebugger.Services.TabSystem;
@@ -52,7 +51,7 @@ namespace KDebugger.Core
             {
                 if (!KBootSettings.TryGetInstance(out _bootSettings))
                 {
-                    Debug.LogError($"[KDEBUGGER][Init] Error when initialization! <color=yellow>BootSettings</color> not found.\n" +
+                    Debug.LogError($"[KDEBUGGER] Error when initialization! <color=yellow>BootSettings</color> not found.\n" +
                                    $"<color=yellow>BootSettings</color> cannot be found in the path: \"{KBootSettings.RESOURCES_PATH}\"");
                     
                     return;
@@ -157,6 +156,8 @@ namespace KDebugger.Core
         private static void RegisterServices()
         {
             Register_Settings();
+            
+            Register_Logger();
             Register_EventBus();
             Register_Commands();
             Register_DebugCamera();
@@ -169,16 +170,21 @@ namespace KDebugger.Core
             Services.RegisterInstance(_bootSettings.CurrentSettings);
         }
         
+        private static void Register_Logger()
+        {
+            Services.RegisterInstance(_bootSettings.LoggerImpl);
+        }
+        
         private static void Register_EventBus()
         {
-            Services.Register<IEventBus, EventBus>();
+            Services.RegisterInstance(_bootSettings.EventBusImpl);
         }
-
+        
         private static void Register_Commands()
         {
             Services.RegisterInstance(_bootSettings.Commands);
         }
-
+        
         private static void Register_DebugCamera()
         {
             if (_bootSettings.CurrentSettings.UI.Setup.Canvas.RenderMode == RenderMode.ScreenSpaceCamera && 
@@ -203,7 +209,7 @@ namespace KDebugger.Core
 
             _debugPanel = Services.Resolve<DebugPanel>();
         }
-
+        
         public sealed class TabContainer
         {
             
