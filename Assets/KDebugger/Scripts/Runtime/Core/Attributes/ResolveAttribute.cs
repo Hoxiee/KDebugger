@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace KDebugger.Core.ServiceLocator
+namespace KDebugger.Core
 {
     [AttributeUsage(AttributeTargets.Field)]
     public class ResolveAttribute : Attribute

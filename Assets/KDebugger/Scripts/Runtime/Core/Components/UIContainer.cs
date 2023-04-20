@@ -13,12 +13,10 @@ namespace KDebugger.Core.Components
         
         public CanvasGroup CanvasGroup { get; private set; }
         
-        private KSettings _settings;
-        
-        private void Awake()
+        [Resolve] private KSettings _settings;
+
+        protected override void Awaked()
         {
-            _settings = KDebug.Services.Resolve<KSettings>();
-            
             CanvasGroup = GetComponent<CanvasGroup>();
         }
         

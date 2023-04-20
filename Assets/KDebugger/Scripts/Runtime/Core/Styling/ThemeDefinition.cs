@@ -18,7 +18,7 @@ namespace KDebugger.Core.Styling
         [ValidateInput(nameof(ValidateEntriesList))]
         [SerializeField] private List<ThemeEntryDefinition> _entries = new List<ThemeEntryDefinition>();
         
-        public IReadOnlyList<Theme.ThemeEntry> Colors => _entries.Select(t => t.ToColorDefinition()).ToList();
+        public IReadOnlyList<Theme.ThemeEntry> Entries => _entries.Select(t => t.ToColorDefinition()).ToList();
         
 #if UNITY_EDITOR
         [ContextMenu("Process All Binders")]

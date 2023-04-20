@@ -15,17 +15,15 @@ namespace KDebugger.Services.Panel
     [RequireComponent(typeof(DebugPanel))]
     public sealed class ShortcutListener : DebugBehaviour
     {
-        private KSettings _settings;
+        [Resolve] private KSettings _settings;
+        [Resolve] private CommandHolder _commands;
+        
         private DebugPanel _debugPanel;
-        private CommandHolder _commands;
         
         private KSettings.ShortcutSettings.KeyboardShortcut[] _shortcuts;
         
-        private void Awake()
+        protected override void Awaked()
         {
-            _settings = KDebug.Services.Resolve<KSettings>();
-            _commands = KDebug.Services.Resolve<CommandHolder>();
-            
             _debugPanel = GetComponent<DebugPanel>();
             
             _shortcuts = _settings.Shortcuts.AllShortcuts;

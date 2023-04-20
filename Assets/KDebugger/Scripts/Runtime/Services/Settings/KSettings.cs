@@ -59,6 +59,10 @@ namespace KDebugger.Services.Settings
         {
             [SerializeField] private bool _autoShowCursor = true;
             [SerializeField] private bool _autoGenEventSystem = true;
+
+#if (ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER) || (!ENABLE_INPUT_SYSTEM && ENABLE_LEGACY_INPUT_MANAGER)
+            [ReadOnly]
+#endif
             [SerializeField] private InputSystemType _generatedInputSystemType =
 #if ENABLE_INPUT_SYSTEM
                 InputSystemType.NewInputSystem;
@@ -91,6 +95,7 @@ namespace KDebugger.Services.Settings
             
             public bool AutoShowCursor => _autoShowCursor;
             public bool AutoGenEventSystem => _autoGenEventSystem;
+            
             public InputSystemType GeneratedInputSystemType => _generatedInputSystemType;
             
             public bool ShowVersion => _showVersion;

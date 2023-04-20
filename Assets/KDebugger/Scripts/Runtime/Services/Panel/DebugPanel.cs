@@ -29,8 +29,8 @@ namespace KDebugger.Services.Panel
         [SerializeField] private Button _closeButton;
         [SerializeField] private Animation _animation;
         
-        private IEventBus _eventBus;
-        private KSettings _settings;
+        [Resolve] private IEventBus _eventBus;
+        [Resolve] private KSettings _settings;
         
         private bool? _cursorVisible;
         private CursorLockMode? _cursorLockMode;
@@ -62,13 +62,10 @@ namespace KDebugger.Services.Panel
                 return isLocked;
             }
         }
-        
-        private void Awake()
+
+        protected override void Awaked()
         {
             _panelContainer.gameObject.SetActive(false);
-            
-            _eventBus = KDebug.Services.Resolve<IEventBus>();
-            _settings = KDebug.Services.Resolve<KSettings>();
 
             if (_closeButton)
             {
@@ -79,20 +76,20 @@ namespace KDebugger.Services.Panel
             _eventBus.Subscribe<CloseDebugPanel>(Invisible);
             _eventBus.Subscribe<ToggleDebugPanel>(ToggleVisibility);
         }
-
-        private void OnDestroy()
+        
+        protected override void Destroyed()
         {
             _eventBus.Unsubscribe<OpenDebugPanel>(Visible);
             _eventBus.Unsubscribe<CloseDebugPanel>(Invisible);
             _eventBus.Unsubscribe<ToggleDebugPanel>(ToggleVisibility);
         }
 
-        protected override void OnEnabled()
+        protected override void Enabled()
         {
             
         }
 
-        protected override void OnDisabled()
+        protected override void Disabled()
         {
             
         }

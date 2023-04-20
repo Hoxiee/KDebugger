@@ -9,32 +9,30 @@ namespace KDebugger.Services.Panel.Components
     {
         [SerializeField] private WorkMode _mode = WorkMode.OnEnableOrDisable;
         
-        private DebugPanel _debugPanel;
-        
-        private void Awake()
+        [Resolve] private DebugPanel _debugPanel;
+
+        protected override void Awaked()
         {
-            _debugPanel = KDebug.Services.Resolve<DebugPanel>();
-            
             if (_mode != WorkMode.OnAwakeOrOnDestroy) return;
             
             _debugPanel.AddEscapeLocker(this);
         }
-        
-        private void OnDestroy()
+
+        protected override void Destroyed()
         {
             if (_mode != WorkMode.OnAwakeOrOnDestroy) return;
             
             _debugPanel.RemoveEscapeLocker(this);
         }
 
-        protected override void OnEnabled()
+        protected override void Enabled()
         {
             if (_mode != WorkMode.OnEnableOrDisable) return;
             
             _debugPanel.AddEscapeLocker(this);
         }
 
-        protected override void OnDisabled()
+        protected override void Disabled()
         {
             if (_mode != WorkMode.OnEnableOrDisable) return;
             

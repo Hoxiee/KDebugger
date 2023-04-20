@@ -65,5 +65,8 @@ MonoBehaviour:
     - _modifiers: 0
       _key: 96
       _action: debug_panel.toggle
+    - _modifiers: 0
+      _key: 9
+      _action: debug_panel.open_tab.system
   _other:
     _fpsCounterPollingTime: 0.5

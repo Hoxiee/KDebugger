@@ -38,4 +38,7 @@ MonoBehaviour:
       type: {class: BasicLogger, ns: KDebugger.Core.Logger, asm: KDebugger}
       data:
         <Prefix>k__BackingField: KDEBUGGER
-        <PrefixColor>k__BackingField: {r: 0, g: 1, b: 0, a: 1}
+        <PrefixColor>k__BackingField: {r: 0.70342875, g: 0, b: 1, a: 1}
+        _logColor: {r: 1, g: 1, b: 1, a: 1}
+        _warningColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+        _errorColor: {r: 1, g: 0, b: 0, a: 0}

@@ -15,18 +15,23 @@ namespace KDebugger.Workflow
         private void Awake()
         {
             this.EnsureServicesWithAttributes();
-            
-            OnAwake();
+
+            Awaked();
         }
         
         private void Start()
         {
-            OnStart();
+            Started();
         }
-        
+
+        private void OnDestroy()
+        {
+            Destroyed();
+        }
+
         private void OnEnable()
         {
-            OnEnabled();
+            Enabled();
             
             if (_setup) return;
             
@@ -37,7 +42,7 @@ namespace KDebugger.Workflow
         
         private void OnDisable()
         {
-            OnDisabled();
+            Disabled();
             
             if (!_setup) return;
             
@@ -45,11 +50,12 @@ namespace KDebugger.Workflow
             
             _setup = false;
         }
-
-        protected virtual void OnAwake() { }
-        protected virtual void OnStart() { }
-        protected virtual void OnEnabled() { }
-        protected virtual void OnDisabled() { }
+        
+        protected virtual void Awaked() { }
+        protected virtual void Started() { }
+        protected virtual void Enabled() { }
+        protected virtual void Disabled() { }
+        protected virtual void Destroyed() { }
         
         public virtual void OnTick() { }
         public virtual void OnFixedTick() { }

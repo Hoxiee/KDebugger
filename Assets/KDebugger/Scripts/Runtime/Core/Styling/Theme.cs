@@ -105,7 +105,7 @@ namespace KDebugger.Core.Styling
 
             if (!themeEntries) return;
 
-            var definitions = themeEntries.Colors;
+            var definitions = themeEntries.Entries;
             
             _entries.Clear();
 
