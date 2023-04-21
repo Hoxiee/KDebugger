@@ -9,9 +9,11 @@ namespace KDebugger.Core.Styling.Binding
     public sealed class ThemeBinder : DebugBehaviour
     {
         [Dropdown(nameof(KeyValues))]
+        [OnValueChanged(nameof(Process))]
         [SerializeField] private string _key;
         
         [ValidateInput(nameof(BinderValidator))]
+        [OnValueChanged(nameof(Process))]
         [SerializeReference] private BinderBase _binder;
         
         [Resolve] private KSettings _settings;
@@ -20,6 +22,21 @@ namespace KDebugger.Core.Styling.Binding
         private Theme.ThemeEntry _entry;
         
 #if UNITY_EDITOR
+        [ContextMenu("Process")]
+        private void Process()
+        {
+            if (!KBootSettings.TryGetInstance(out var bootSettings)) return;
+            
+            var settings = bootSettings.CurrentSettings;
+            
+            if (!settings) return;
+            
+            if (!settings.UI.Theme.TryGetEntry(_key, out var entry)) return;
+            
+            _binder.Init(this, bootSettings.LoggerImpl);
+            _binder.Bind(entry);
+        }
+        
         private TriDropdownList<string> KeyValues
         {
             get
@@ -61,7 +78,7 @@ namespace KDebugger.Core.Styling.Binding
         {
             if (_entry == null && !_settings.UI.Theme.TryGetEntry(_key, out _entry)) return;
 
-            _binder.Init(this);
+            _binder.Init(this, _logger);
             _binder.Bind(_entry);
         }
         

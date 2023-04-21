@@ -17,7 +17,7 @@ namespace KDebugger.Core
     public static class KDebug
     {
         public static bool Initialized { get; private set; }
-        public static DebugServices Services { get; private set; }
+        public static DebugServices Services { get; private set; } = new DebugServices();
         public static TabContainer Tabs { get; private set; }
         
         private static KBootSettings _bootSettings;
@@ -58,8 +58,6 @@ namespace KDebugger.Core
                 }
             }
             
-            Services = new DebugServices();
-            
             var container = new GameObject("[KDEBUGGER]");
             container.AddComponent<DebugBehaviourUpdater>();
             
@@ -87,13 +85,21 @@ namespace KDebugger.Core
             if (!Initialized) return;
             
             Object.Destroy(_container.gameObject);
-            
-            Services = null;
-            
+
             _container = null;
             _bootSettings = null;
             
             Initialized = false;
+        }
+
+        public static bool CheckAndLogIfNotInitialized()
+        {
+            if (!Initialized)
+            {
+                Debug.LogError("[KDEBUGGER] KDebug is not initialized. You can manually initialize KDebug using the KDebug.Init()");
+            }
+            
+            return !Initialized;
         }
         
         public static DebugTab Tab<T>() where T : DebugTab

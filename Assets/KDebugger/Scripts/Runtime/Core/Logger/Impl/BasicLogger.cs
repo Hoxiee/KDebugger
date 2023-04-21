@@ -7,7 +7,7 @@ namespace KDebugger.Core.Logger
 {
     [DeclareToggleGroup("Override Colors")]
     [Serializable]
-    internal sealed class BasicLogger : IDebugLogger
+    public sealed class BasicLogger : IDebugLogger
     {
         [field: SerializeField] public string Prefix { get; private set; } = "KDEBUGGER";
         [field: SerializeField] public Color PrefixColor { get; private set; } = Color.green;

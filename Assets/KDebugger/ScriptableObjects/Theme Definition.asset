@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: Theme Definition
   m_EditorClassIdentifier: 
   _entries:
-  - _type: 1
-    _name: test
-  - _type: 0
-    _name: testa please
+  - _name: 'Panel : Background'
+    _type: 1
+  - _name: 'Panel : Side : Background'
+    _type: 1
+  - _name: 'Panel : InfoBar : Background'
+    _type: 0

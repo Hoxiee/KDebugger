@@ -23,7 +23,7 @@ namespace KDebugger.Core.ServiceLocator
         /// </remarks>
         public void Register<TService, TImpl>() where TService : IDebugService where TImpl : TService
         {
-            if (!KDebugIsInitialized()) return;
+            if (KDebug.CheckAndLogIfNotInitialized()) return;
             
             _services[typeof(TService)] = Activator.CreateInstance<TImpl>();
         }
@@ -35,7 +35,7 @@ namespace KDebugger.Core.ServiceLocator
         /// <param name="instance">The instance of the debug service to register.</param>
         public void RegisterInstance<TService>(TService instance) where TService : IDebugService
         {
-            if (!KDebugIsInitialized()) return;
+            if (KDebug.CheckAndLogIfNotInitialized()) return;
             
             _services[typeof(TService)] = instance;
         }
@@ -50,7 +50,7 @@ namespace KDebugger.Core.ServiceLocator
         public void RegisterPrefab<TService>(TService prefab, Transform parent, string name)
             where TService : DebugBehaviour, IDebugService
         {
-            if (!KDebugIsInitialized()) return;
+            if (KDebug.CheckAndLogIfNotInitialized()) return;
 
             var obj = Object.Instantiate(prefab, parent);
             obj.name = string.IsNullOrEmpty(name) ? obj.name : name;
@@ -65,7 +65,7 @@ namespace KDebugger.Core.ServiceLocator
         /// <returns>The resolved instance of the service.</returns>
         public TService Resolve<TService>() where TService : IDebugService
         {
-            if (!KDebugIsInitialized()) return default;
+            if (KDebug.CheckAndLogIfNotInitialized()) return default;
 
             if (_services.TryGetValue(typeof(TService), out var service))
             {
@@ -84,7 +84,7 @@ namespace KDebugger.Core.ServiceLocator
         /// <returns>The resolved instance of the service.</returns>
         public IDebugService Resolve(Type service)
         {
-            if (!KDebugIsInitialized()) return default;
+            if (KDebug.CheckAndLogIfNotInitialized()) return default;
 
             if (_services.TryGetValue(service, out var result))
             {
@@ -94,16 +94,6 @@ namespace KDebugger.Core.ServiceLocator
             Debug.LogError($"[KDEBUGGER][SERVICES] Service {service.Name} is not registered");
             
             return default;
-        }
-        
-        private static bool KDebugIsInitialized()
-        {
-            if (!KDebug.Initialized)
-            {
-                Debug.LogError("[KDEBUGGER][SERVICES] KDebug is not initialized. You can manually initialize KDebug using the KDebug.Init()");
-            }
-            
-            return KDebug.Initialized;
         }
     }
 }

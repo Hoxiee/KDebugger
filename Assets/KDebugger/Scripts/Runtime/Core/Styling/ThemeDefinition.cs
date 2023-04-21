@@ -14,19 +14,13 @@ namespace KDebugger.Core.Styling
     [HideMonoScript]
     public sealed class ThemeDefinition : DebugScriptableObject
     {
-        [TableList(AlwaysExpanded = true)]
+        [ListDrawerSettings(AlwaysExpanded = true)]
         [ValidateInput(nameof(ValidateEntriesList))]
         [SerializeField] private List<ThemeEntryDefinition> _entries = new List<ThemeEntryDefinition>();
         
         public IReadOnlyList<ThemeEntryDefinition> Entries => _entries;
         
 #if UNITY_EDITOR
-        [ContextMenu("Process All Binders")]
-        private void ProcessAllBinders()
-        {
-            // TODO: Make ProcessAllBinders()
-        }
-        
         [ContextMenu("Refresh All Themes")]
         private void RefreshAllThemes()
         {
@@ -57,13 +51,16 @@ namespace KDebugger.Core.Styling
         }
 #endif
         
+        [DeclareHorizontalGroup("Group", Sizes = new float[] { 0, 125 })]
         [Serializable]
         public sealed class ThemeEntryDefinition
         {
-            [TableElementSettings(MinSize = 115, MaxSize = 115)]
-            [SerializeField] private Theme.ThemeEntry.DefinitionType _type;
-            
+            [GroupNext("Group")]
+            [HideLabel]
             [SerializeField] private string _name;
+            
+            [HideLabel]
+            [SerializeField] private Theme.ThemeEntry.DefinitionType _type;
             
             public Theme.ThemeEntry.DefinitionType Type => _type;
             public string Name => _name;

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace KDebugger.Core.Logger
 {
-    internal interface IDebugLogger : IDebugService
+    public interface IDebugLogger : IDebugService
     {
         public string Prefix { get; }
         public Color PrefixColor { get; }

@@ -1,22 +1,14 @@
 ﻿using System;
-using KDebugger.Core.Logger;
 using UnityEngine.UI;
 
 namespace KDebugger.Core.Styling.Binding
 {
     [Serializable]
-    public sealed class SelectableBinder : BinderBase
+    public sealed class SelectableBinder : BinderBaseWith<Selectable>
     {
-        private Selectable _component;
-
-        public override Type ComponentType => typeof(Selectable);
-
-        protected override void OnInit(ThemeBinder binder)
+        protected override void OnInit()
         {
-            if (!binder.TryGetComponent(out _component))
-            {
-                KDebug.Services.Resolve<IDebugLogger>().LogError(_component.GetType().Name, "component not found");
-            }
+            if (!HasComponent) return;
         }
         
         protected override void OnDispose()
@@ -25,9 +17,9 @@ namespace KDebugger.Core.Styling.Binding
         
         protected override void OnBind(Theme.ThemeEntry entry)
         {
-            if (!_component) return;
+            if (!Component) return;
 
-            _component.colors = new ColorBlock
+            Component.colors = new ColorBlock
             {
                 normalColor = entry.Normal,
                 highlightedColor = entry.Highlighted,

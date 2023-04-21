@@ -1,4 +1,5 @@
-﻿using KDebugger.Core.ServiceLocator;
+﻿using KDebugger.Core;
+using KDebugger.Core.ServiceLocator;
 using UnityEngine;
 
 namespace KDebugger.Workflow
@@ -14,6 +15,8 @@ namespace KDebugger.Workflow
         
         private void Awake()
         {
+            if (!KDebug.Initialized) return;
+
             this.EnsureServicesWithAttributes();
 
             Awaked();
@@ -21,16 +24,22 @@ namespace KDebugger.Workflow
         
         private void Start()
         {
+            if (!KDebug.Initialized) return;
+            
             Started();
         }
 
         private void OnDestroy()
         {
+            if (!KDebug.Initialized) return;
+            
             Destroyed();
         }
 
         private void OnEnable()
         {
+            if (!KDebug.Initialized) return;
+            
             Enabled();
             
             if (_setup) return;
@@ -42,6 +51,8 @@ namespace KDebugger.Workflow
         
         private void OnDisable()
         {
+            if (!KDebug.Initialized) return;
+            
             Disabled();
             
             if (!_setup) return;
