@@ -105,13 +105,11 @@ namespace KDebugger.Core.Styling
 
             if (!themeEntries) return;
 
-            var definitions = themeEntries.Entries;
-            
             _entries.Clear();
 
             var entries = new List<ThemeEntry>();
             
-            foreach (var definition in definitions)
+            foreach (var definition in themeEntries.Entries)
             {
                 var entry = cachedEntries.FirstOrDefault(t => t.Type == definition.Type && t.Name == definition.Name);
                 
@@ -122,7 +120,7 @@ namespace KDebugger.Core.Styling
                     continue;
                 }
                 
-                entries.Add(definition);
+                entries.Add(new ThemeEntry(definition)); 
             }
             
             foreach (var entry in entries)
@@ -135,7 +133,8 @@ namespace KDebugger.Core.Styling
         [Serializable]
         public sealed class ThemeEntry
         {
-            [TableElementSettings(MinSize = 150)]
+            [SerializeField, HideInInspector] private DefinitionType _type;
+            
             [DisplayAsString]
             [SerializeField] private string _name;
             
@@ -167,9 +166,7 @@ namespace KDebugger.Core.Styling
             [TableElementSettings(MinSize = 45, MaxSize = 45)]
             [LabelText("Dsbld.")]
             [SerializeField] private Color _disabled = new Color32(200, 200, 200, 128);
-            
-            private DefinitionType _type;
-            
+
             public DefinitionType Type => _type;
             public string Name => _name;
             public Sprite Image => _image;
@@ -183,6 +180,12 @@ namespace KDebugger.Core.Styling
             {
                 _type = type;
                 _name = name;
+            }
+            
+            public ThemeEntry(ThemeDefinition.ThemeEntryDefinition definition)
+            {
+                _type = definition.Type;
+                _name = definition.Name;
             }
             
             public enum DefinitionType

@@ -18,7 +18,7 @@ namespace KDebugger.Core.Styling
         [ValidateInput(nameof(ValidateEntriesList))]
         [SerializeField] private List<ThemeEntryDefinition> _entries = new List<ThemeEntryDefinition>();
         
-        public IReadOnlyList<Theme.ThemeEntry> Entries => _entries.Select(t => t.ToColorDefinition()).ToList();
+        public IReadOnlyList<ThemeEntryDefinition> Entries => _entries;
         
 #if UNITY_EDITOR
         [ContextMenu("Process All Binders")]
@@ -58,21 +58,15 @@ namespace KDebugger.Core.Styling
 #endif
         
         [Serializable]
-        private sealed class ThemeEntryDefinition
+        public sealed class ThemeEntryDefinition
         {
             [TableElementSettings(MinSize = 115, MaxSize = 115)]
             [SerializeField] private Theme.ThemeEntry.DefinitionType _type;
             
             [SerializeField] private string _name;
             
-#if UNITY_EDITOR
+            public Theme.ThemeEntry.DefinitionType Type => _type;
             public string Name => _name;
-#endif
-            
-            public Theme.ThemeEntry ToColorDefinition()
-            {
-                return new Theme.ThemeEntry(_type, _name);
-            }
         }
     }
 }

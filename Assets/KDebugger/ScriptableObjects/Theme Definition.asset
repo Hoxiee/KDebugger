@@ -15,3 +15,5 @@ MonoBehaviour:
   _entries:
   - _type: 1
     _name: test
+  - _type: 2
+    _name: testa please
