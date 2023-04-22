@@ -19,13 +19,17 @@ namespace KDebugger.Core.Styling.Binding
         {
             if (!Component) return;
 
+            var oldColors = Component.colors;
+            
             Component.colors = new ColorBlock
             {
                 normalColor = entry.Normal,
                 highlightedColor = entry.Highlighted,
                 selectedColor = entry.Selected,
                 pressedColor = entry.Pressed,
-                disabledColor = entry.Disabled
+                disabledColor = entry.Disabled,
+                colorMultiplier = oldColors.colorMultiplier,
+                fadeDuration = oldColors.fadeDuration
             };
         }
     }

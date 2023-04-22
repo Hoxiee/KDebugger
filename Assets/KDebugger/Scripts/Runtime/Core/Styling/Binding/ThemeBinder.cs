@@ -26,12 +26,14 @@ namespace KDebugger.Core.Styling.Binding
         private void Process()
         {
             if (!KBootSettings.TryGetInstance(out var bootSettings)) return;
-            
+
             var settings = bootSettings.CurrentSettings;
             
             if (!settings) return;
             
             if (!settings.UI.Theme.TryGetEntry(_key, out var entry)) return;
+            
+            if (_binder == null) return;
             
             _binder.Init(this, bootSettings.LoggerImpl);
             _binder.Bind(entry);
