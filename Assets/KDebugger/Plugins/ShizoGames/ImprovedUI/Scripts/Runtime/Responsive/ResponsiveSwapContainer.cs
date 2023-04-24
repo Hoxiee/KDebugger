@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using KDebugger.Plugins.ShizoGames.ImprovedUI.Scripts.Runtime.Responsive.Base;
-using KDebugger.Plugins.ShizoGames.Utilities.Scripts;
+using KDebugger.Plugins.ShizoGames.Utilities;
 using UnityEngine;
 using UnityEngine.UI;
 

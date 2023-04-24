@@ -1,4 +1,5 @@
 ﻿using System;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace KDebugger.Core.Styling.Binding
@@ -6,6 +7,8 @@ namespace KDebugger.Core.Styling.Binding
     [Serializable]
     public sealed class SelectableBinder : BinderBaseWith<Selectable>
     {
+        [SerializeField] private ColorBlock _colors;
+        
         protected override void OnInit()
         {
             if (!HasComponent) return;
@@ -13,24 +16,14 @@ namespace KDebugger.Core.Styling.Binding
         
         protected override void OnDispose()
         {
+            if (!HasComponent) return;
         }
         
-        protected override void OnBind(Theme.ThemeEntry entry)
+        protected override void OnBind()
         {
             if (!Component) return;
-
-            var oldColors = Component.colors;
             
-            Component.colors = new ColorBlock
-            {
-                normalColor = entry.Normal,
-                highlightedColor = entry.Highlighted,
-                selectedColor = entry.Selected,
-                pressedColor = entry.Pressed,
-                disabledColor = entry.Disabled,
-                colorMultiplier = oldColors.colorMultiplier,
-                fadeDuration = oldColors.fadeDuration
-            };
+            Component.colors = _colors;
         }
     }
 }

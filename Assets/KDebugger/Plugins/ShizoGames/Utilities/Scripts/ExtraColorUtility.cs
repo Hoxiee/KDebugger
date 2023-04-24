@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace KDebugger.Plugins.ShizoGames.Utilities.Scripts
+namespace KDebugger.Plugins.ShizoGames.Utilities
 {
     /// <summary>
     /// A utility class for working with colors in Unity.

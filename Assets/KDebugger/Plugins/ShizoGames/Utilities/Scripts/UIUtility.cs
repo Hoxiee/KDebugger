@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
-namespace KDebugger.Plugins.ShizoGames.Utilities.Scripts
+namespace KDebugger.Plugins.ShizoGames.Utilities
 {
     /// <summary>
     /// Utilities for interacting with the user interface.

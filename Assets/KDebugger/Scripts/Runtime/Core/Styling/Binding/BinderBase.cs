@@ -1,16 +1,16 @@
 ﻿using System;
-using KDebugger.Core.Logger;
+using KDebugger.Services.Logger;
 using UnityEngine;
 
 namespace KDebugger.Core.Styling.Binding
 {
-    public abstract class BinderBaseWith<T> : BinderBase where T : MonoBehaviour
+    public abstract class BinderBaseWith<T> : BinderBase where T : Behaviour
     {
         public override Type ComponentType => typeof(T);
         
         private T _component;
         
-        protected T Component => _component ? _component : Binder.GetComponent<T>();
+        protected T Component => _component ? _component : ThemeBinder.GetComponent<T>();
         
         protected bool HasComponent
         {
@@ -31,14 +31,14 @@ namespace KDebugger.Core.Styling.Binding
     
     public abstract class BinderBase : IDisposable
     {
-        protected ThemeBinder Binder { get; private set; }
+        protected ThemeBinder ThemeBinder { get; private set; }
         protected IDebugLogger Logger { get; private set; }
         
         public abstract Type ComponentType { get; }
-
-        public void Init(ThemeBinder binder, IDebugLogger logger)
+        
+        public void Init(ThemeBinder themeBinder, IDebugLogger logger)
         {
-            Binder = binder;
+            ThemeBinder = themeBinder;
             Logger = logger;
             
             OnInit();
@@ -49,13 +49,13 @@ namespace KDebugger.Core.Styling.Binding
             OnDispose();
         }
         
-        public void Bind(Theme.ThemeEntry entry)
+        public void Bind()
         {
-            OnBind(entry);
+            OnBind();
         }
         
         protected abstract void OnInit();
         protected abstract void OnDispose();
-        protected abstract void OnBind(Theme.ThemeEntry entry);
+        protected abstract void OnBind();
     }
 }

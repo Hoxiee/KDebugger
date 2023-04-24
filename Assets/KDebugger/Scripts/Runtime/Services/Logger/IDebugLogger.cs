@@ -1,7 +1,7 @@
 ﻿using KDebugger.Core.ServiceLocator;
 using UnityEngine;
 
-namespace KDebugger.Core.Logger
+namespace KDebugger.Services.Logger
 {
     public interface IDebugLogger : IDebugService
     {

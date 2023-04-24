@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace KDebugger.Plugins.ShizoGames.Utilities.Scripts
+namespace KDebugger.Plugins.ShizoGames.Utilities
 {
     /// <summary>
     /// Utility class for monitoring changes in screen resolution and orientation.

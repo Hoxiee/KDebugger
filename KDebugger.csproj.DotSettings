@@ -2,6 +2,7 @@
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cplugins_005Cmarkupattributes_005Ccore/@EntryIndexedValue">True</s:Boolean>
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cplugins_005Cmarkupattributes_005Ccore_005Cruntime/@EntryIndexedValue">True</s:Boolean>
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cplugins_005Cshizogames_005Cextensions_005Cscripts/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cplugins_005Cshizogames_005Cutilities_005Cscripts/@EntryIndexedValue">True</s:Boolean>
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cplugins_005Ctriinspector_005Cruntime/@EntryIndexedValue">True</s:Boolean>
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cplugins_005Ctriinspector_005Cruntime_005Cattributes/@EntryIndexedValue">True</s:Boolean>
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cplugins_005Ctri_002Dinspector_005Ceditor_002Eintegrations/@EntryIndexedValue">False</s:Boolean>
@@ -19,5 +20,7 @@
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cscripts_005Cruntime_005Ccore_005Cservices_005Ceventbus_005Cimpl/@EntryIndexedValue">True</s:Boolean>
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cscripts_005Cruntime_005Ccore_005Cstyling_005Cbinding_005Cbinders/@EntryIndexedValue">True</s:Boolean>
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cscripts_005Cruntime_005Ccore_005Cstyling_005Cbinding_005Cimpl/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cscripts_005Cruntime_005Ccore_005Cstyling_005Fold_005Cbinding_005Cbinders/@EntryIndexedValue">True</s:Boolean>
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cscripts_005Cruntime_005Cservices_005Cdebugcamera_005Cimpl/@EntryIndexedValue">True</s:Boolean>
-	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cscripts_005Cruntime_005Cservices_005Ceventbus_005Cimpl/@EntryIndexedValue">True</s:Boolean></wpf:ResourceDictionary>
+	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cscripts_005Cruntime_005Cservices_005Ceventbus_005Cimpl/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cscripts_005Cruntime_005Cservices_005Clogger_005Cimpl/@EntryIndexedValue">True</s:Boolean></wpf:ResourceDictionary>

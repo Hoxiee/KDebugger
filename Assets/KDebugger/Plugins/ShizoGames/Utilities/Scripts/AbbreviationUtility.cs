@@ -1,4 +1,4 @@
-﻿namespace KDebugger.Plugins.ShizoGames.Utilities.Scripts
+﻿namespace KDebugger.Plugins.ShizoGames.Utilities
 {
     /// <summary>
     /// Provides utility methods for abbreviating numeric values.

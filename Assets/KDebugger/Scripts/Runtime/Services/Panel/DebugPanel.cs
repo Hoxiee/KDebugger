@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using KDebugger.Core;
 using KDebugger.Core.Components;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Plugins.ShizoGames.Utilities.Scripts;
+using KDebugger.Plugins.ShizoGames.Utilities;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Settings;
 using KDebugger.Workflow;

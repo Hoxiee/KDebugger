@@ -9,21 +9,31 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb4bfdb332a64a02a2c07328b21881a6, type: 3}
+  m_Script: {fileID: 11500000, guid: b9e4e70d496c4f1b9c2bcdfc93829565, type: 3}
   m_Name: Theme Definition
   m_EditorClassIdentifier: 
   _entries:
   - _name: 'Panel : Background'
-    _type: 1
+    _type: KDebugger.Core.Styling.Binding.ColorBinder, KDebugger, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
   - _name: 'Panel : Separator'
-    _type: 0
+    _type: KDebugger.Core.Styling.Binding.ColorBinder, KDebugger, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
   - _name: 'Panel : Side : Background'
-    _type: 1
+    _type: KDebugger.Core.Styling.Binding.ColorWithImageBinder, KDebugger, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
   - _name: 'Panel : InfoBar : Background'
-    _type: 0
-  - _name: KDebugger
-    _type: 0
+    _type: KDebugger.Core.Styling.Binding.ColorWithImageBinder, KDebugger, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - _name: 'KDebugger : Label'
+    _type: KDebugger.Core.Styling.Binding.ColorBinder, KDebugger, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  - _name: 'KDebugger : Label : Font'
+    _type: KDebugger.Core.Styling.Binding.TextMeshProFontBinder, KDebugger, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
   - _name: Accent
-    _type: 0
+    _type: KDebugger.Core.Styling.Binding.ColorBinder, KDebugger, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
   - _name: Button
-    _type: 2
+    _type: KDebugger.Core.Styling.Binding.SelectableBinder, KDebugger, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null

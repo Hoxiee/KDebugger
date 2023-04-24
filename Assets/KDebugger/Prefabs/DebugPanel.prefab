@@ -428,7 +428,7 @@ GameObject:
   - component: {fileID: 1162500514551378565}
   - component: {fileID: 7862974973143627872}
   - component: {fileID: 6158632659057004027}
-  - component: {fileID: 7195635288063439318}
+  - component: {fileID: 1005297134798255386}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -547,7 +547,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &7195635288063439318
+--- !u!114 &1005297134798255386
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -556,16 +556,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 4585898865996312212}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c6c032b0eed428f926557a6cf3ce925, type: 3}
+  m_Script: {fileID: 11500000, guid: 6fda5e50c13244acb44e25c4896e3ba4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _key: 'Panel : InfoBar : Background'
-  _binder:
-    id: 0
-  references:
-    version: 1
-    00000000:
-      type: {class: ImageBinder, ns: KDebugger.Core.Styling.Binding, asm: KDebugger}
 --- !u!1 &5239119524944566574
 GameObject:
   m_ObjectHideFlags: 0
@@ -614,7 +608,7 @@ GameObject:
   - component: {fileID: 6024484192038246837}
   - component: {fileID: 4234638647816212040}
   - component: {fileID: 6433231627278975813}
-  - component: {fileID: 4923328951934052206}
+  - component: {fileID: 4379194808686309752}
   m_Layer: 0
   m_Name: Button
   m_TagString: Untagged
@@ -744,7 +738,7 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
---- !u!114 &4923328951934052206
+--- !u!114 &4379194808686309752
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -753,16 +747,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 6685247898009821182}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c6c032b0eed428f926557a6cf3ce925, type: 3}
+  m_Script: {fileID: 11500000, guid: 6fda5e50c13244acb44e25c4896e3ba4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _key: Button
-  _binder:
-    id: 0
-  references:
-    version: 1
-    00000000:
-      type: {class: SelectableBinder, ns: KDebugger.Core.Styling.Binding, asm: KDebugger}
 --- !u!1 &6772388741728490081
 GameObject:
   m_ObjectHideFlags: 0

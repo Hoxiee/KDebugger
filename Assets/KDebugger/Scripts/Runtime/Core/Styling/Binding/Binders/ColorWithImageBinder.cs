@@ -1,11 +1,15 @@
 ﻿using System;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace KDebugger.Core.Styling.Binding
 {
     [Serializable]
-    public sealed class ImageBinder : BinderBaseWith<Image>
+    public sealed class ColorWithImageBinder : BinderBaseWith<Image>
     {
+        [SerializeField] private Color _color;
+        [SerializeField] private Sprite _image;
+        
         protected override void OnInit()
         {
             if (!HasComponent) return;
@@ -13,18 +17,15 @@ namespace KDebugger.Core.Styling.Binding
         
         protected override void OnDispose()
         {
+            if (!HasComponent) return;
         }
         
-        protected override void OnBind(Theme.ThemeEntry entry)
+        protected override void OnBind()
         {
             if (!Component) return;
-            
-            Component.color = entry.Normal;
-            
-            if (entry.Type == Theme.ThemeEntry.DefinitionType.ColorWithImage)
-            {
-                Component.sprite = entry.Image;
-            }
+
+            Component.color = _color;
+            Component.sprite = _image;
         }
     }
 }

@@ -9,24 +9,68 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e880c85a213476a93498aa5bf5b1697, type: 3}
+  m_Script: {fileID: 11500000, guid: fa5bcd91811a41a98efc712806bd01c9, type: 3}
   m_Name: Default Light Theme
   m_EditorClassIdentifier: 
   _name: Default Light Theme
   _entries:
-  - _name: test
-    _image: {fileID: 21300000, guid: 65f0e363b74cf5845ab8c3fbc14f39ac, type: 3}
-    _normal: {r: 1, g: 1, b: 1, a: 1}
-    _highlighted: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    _pressed: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    _selected: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    _disabled: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    _type: 1
-  - _name: testa please
-    _image: {fileID: 0}
-    _normal: {r: 1, g: 1, b: 1, a: 1}
-    _highlighted: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    _pressed: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    _selected: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    _disabled: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    _type: 2
+  - _name: 'Panel : Background'
+    _binder:
+      id: 0
+  - _name: 'Panel : Separator'
+    _binder:
+      id: 1
+  - _name: 'Panel : Side : Background'
+    _binder:
+      id: 2
+  - _name: 'Panel : InfoBar : Background'
+    _binder:
+      id: 3
+  - _name: 'KDebugger : Label'
+    _binder:
+      id: 4
+  - _name: Accent
+    _binder:
+      id: 5
+  - _name: Button
+    _binder:
+      id: 6
+  references:
+    version: 1
+    00000000:
+      type: {class: ColorBinder, ns: KDebugger.Core.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0, g: 0, b: 0, a: 0}
+    00000001:
+      type: {class: ColorBinder, ns: KDebugger.Core.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0, g: 0, b: 0, a: 0}
+    00000002:
+      type: {class: ColorWithImageBinder, ns: KDebugger.Core.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0, g: 0, b: 0, a: 0}
+        _image: {fileID: 0}
+    00000003:
+      type: {class: ColorWithImageBinder, ns: KDebugger.Core.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0, g: 0, b: 0, a: 0}
+        _image: {fileID: 0}
+    00000004:
+      type: {class: ColorBinder, ns: KDebugger.Core.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0, g: 0, b: 0, a: 0}
+    00000005:
+      type: {class: ColorBinder, ns: KDebugger.Core.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0, g: 0, b: 0, a: 0}
+    00000006:
+      type: {class: SelectableBinder, ns: KDebugger.Core.Styling.Binding, asm: KDebugger}
+      data:
+        _colors:
+          m_NormalColor: {r: 0, g: 0, b: 0, a: 0}
+          m_HighlightedColor: {r: 0, g: 0, b: 0, a: 0}
+          m_PressedColor: {r: 0, g: 0, b: 0, a: 0}
+          m_SelectedColor: {r: 0, g: 0, b: 0, a: 0}
+          m_DisabledColor: {r: 0, g: 0, b: 0, a: 0}
+          m_ColorMultiplier: 0
+          m_FadeDuration: 0

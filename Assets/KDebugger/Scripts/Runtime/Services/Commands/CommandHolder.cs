@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using KDebugger.Core;
-using KDebugger.Core.Logger;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.EventBus;
+using KDebugger.Services.Logger;
 using KDebugger.Workflow;
 using UnityEngine;
 

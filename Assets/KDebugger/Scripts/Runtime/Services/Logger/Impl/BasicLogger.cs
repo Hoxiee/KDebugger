@@ -3,7 +3,7 @@ using System.Text;
 using KDebugger.Plugins.TriInspector;
 using UnityEngine;
 
-namespace KDebugger.Core.Logger
+namespace KDebugger.Services.Logger
 {
     [DeclareToggleGroup("Override Colors")]
     [Serializable]

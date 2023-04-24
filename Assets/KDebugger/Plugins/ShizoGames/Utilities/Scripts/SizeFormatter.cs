@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Globalization;
 
-namespace KDebugger.Plugins.ShizoGames.Utilities.Scripts
+namespace KDebugger.Plugins.ShizoGames.Utilities
 {
     /// <summary>
     /// Provides methods to format file sizes into human-readable strings with appropriate size suffixes.

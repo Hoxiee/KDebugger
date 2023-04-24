@@ -1,14 +1,14 @@
 ﻿using System;
-using KDebugger.Core.Logger;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Core.Styling;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Commands;
 using KDebugger.Services.EventBus;
+using KDebugger.Services.Logger;
 using KDebugger.Services.Panel;
 using KDebugger.Workflow;
 using UnityEngine;
-
+ 
 namespace KDebugger.Services.Settings
 {
 #if KDEBUGGER_DEV
@@ -103,14 +103,30 @@ namespace KDebugger.Services.Settings
         }
         
         /// <summary>
-        /// Returns instance of boot settings from path.
+        /// Returns true if boot settings is loaded.
         /// </summary>
-        /// <returns>BootSettings instance.</returns>
+        /// <param name="bootSettings">BootSettings instance. Null if not assigned.</param>
         public static bool TryGetInstance(out KBootSettings bootSettings)
         {
             bootSettings = Resources.Load<KBootSettings>(RESOURCES_PATH);
             
             return bootSettings;
+        }
+        
+        /// <summary>
+        /// Returns true if KSettings is assigned.
+        /// </summary>
+        /// <param name="settings">KSettings instance. Null if not assigned.</param>
+        public static bool TryGetCurrentSettings(out KSettings settings)
+        {
+            settings = null;
+            
+            if (TryGetInstance(out var instance) && instance.CurrentSettings)
+            {
+                settings = instance.CurrentSettings;
+            }
+            
+            return settings;
         }
         
         /// <summary>
