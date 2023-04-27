@@ -6,60 +6,61 @@ namespace KDebugger.Workflow
 {
     public abstract class DebugBehaviour : MonoBehaviour
     {
-        private bool _setup;
-        private RectTransform _rectTransform;
-        
+        private bool _addedToLoop;
+        private bool _kDebugInitialized;
+
         internal virtual bool WorkIfDisabled => false;
-        
-        public RectTransform RectTransform => _rectTransform ??= transform as RectTransform;
-        
+
         private void Awake()
         {
-            if (!KDebug.Initialized) return;
-
+            _kDebugInitialized = KDebug.Initialized;
+            
+            if (!_kDebugInitialized) return;
+            
             this.EnsureServicesWithAttributes();
-
+            
             Awaked();
         }
         
         private void Start()
         {
-            if (!KDebug.Initialized) return;
+            if (!_kDebugInitialized) return;
             
             Started();
         }
-
+        
         private void OnDestroy()
         {
-            if (!KDebug.Initialized) return;
+            if (!_kDebugInitialized) return;
             
             Destroyed();
         }
-
+        
         private void OnEnable()
         {
-            if (!KDebug.Initialized) return;
+            if (!_kDebugInitialized) return;
             
             Enabled();
             
-            if (_setup) return;
+            if (_addedToLoop) return;
             
             DebugBehaviourUpdater.AddToLoop(this);
             
-            _setup = true;
+            _addedToLoop = true;
         }
         
         private void OnDisable()
         {
-            if (!KDebug.Initialized) return;
+            if (!_kDebugInitialized) return;
             
             Disabled();
             
-            if (!_setup) return;
+            if (!_addedToLoop) return;
+            if (WorkIfDisabled) return;
             
             DebugBehaviourUpdater.RemoveFromLoop(this);
             
-            _setup = false;
+            _addedToLoop = false;
         }
         
         protected virtual void Awaked() { }

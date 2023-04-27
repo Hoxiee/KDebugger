@@ -12,30 +12,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa5bcd91811a41a98efc712806bd01c9, type: 3}
   m_Name: Default Dark Theme
   m_EditorClassIdentifier: 
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _name: Default Dark Theme
   _entries:
-  - _name: 'Panel : Background'
+  - _id: 'Panel : Background'
     _binder:
       id: 0
-  - _name: 'Panel : Separator'
+  - _id: 'Panel : Separator'
     _binder:
       id: 1
-  - _name: 'Panel : Side : Background'
+  - _id: 'Panel : Side : Background'
     _binder:
       id: 2
-  - _name: 'Panel : InfoBar : Background'
+  - _id: 'Panel : InfoBar : Background'
     _binder:
       id: 3
-  - _name: 'KDebugger : Label'
+  - _id: 'KDebugger : Label'
     _binder:
       id: 4
-  - _name: 'KDebugger : Label : Font'
+  - _id: 'KDebugger : Label : Font'
     _binder:
       id: 5
-  - _name: Accent
+  - _id: Accent
     _binder:
       id: 6
-  - _name: Button
+  - _id: Button
     _binder:
       id: 7
   references:
@@ -43,20 +44,20 @@ MonoBehaviour:
     00000000:
       type: {class: ColorBinder, ns: KDebugger.Core.Styling.Binding, asm: KDebugger}
       data:
-        _color: {r: 1, g: 1, b: 1, a: 1}
+        _color: {r: 1, g: 0, b: 0, a: 1}
     00000001:
       type: {class: ColorBinder, ns: KDebugger.Core.Styling.Binding, asm: KDebugger}
       data:
-        _color: {r: 0, g: 0, b: 0, a: 0}
+        _color: {r: 1, g: 1, b: 1, a: 1}
     00000002:
       type: {class: ColorWithImageBinder, ns: KDebugger.Core.Styling.Binding, asm: KDebugger}
       data:
-        _color: {r: 0, g: 0, b: 0, a: 0}
+        _color: {r: 1, g: 1, b: 1, a: 1}
         _image: {fileID: 0}
     00000003:
       type: {class: ColorWithImageBinder, ns: KDebugger.Core.Styling.Binding, asm: KDebugger}
       data:
-        _color: {r: 0, g: 0, b: 0, a: 0}
+        _color: {r: 1, g: 1, b: 1, a: 1}
         _image: {fileID: 0}
     00000004:
       type: {class: ColorBinder, ns: KDebugger.Core.Styling.Binding, asm: KDebugger}
@@ -69,15 +70,12 @@ MonoBehaviour:
     00000006:
       type: {class: ColorBinder, ns: KDebugger.Core.Styling.Binding, asm: KDebugger}
       data:
-        _color: {r: 0.6291294, g: 0, b: 1, a: 1}
+        _color: {r: 1, g: 0, b: 0.92414665, a: 1}
     00000007:
       type: {class: SelectableBinder, ns: KDebugger.Core.Styling.Binding, asm: KDebugger}
       data:
-        _colors:
-          m_NormalColor: {r: 0, g: 0, b: 0, a: 0}
-          m_HighlightedColor: {r: 0, g: 0, b: 0, a: 0}
-          m_PressedColor: {r: 0, g: 0, b: 0, a: 0}
-          m_SelectedColor: {r: 0, g: 0, b: 0, a: 0}
-          m_DisabledColor: {r: 0, g: 0, b: 0, a: 0}
-          m_ColorMultiplier: 0
-          m_FadeDuration: 0
+        _normal: {r: 1, g: 1, b: 1, a: 1}
+        _highlighted: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+        _pressed: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+        _selected: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+        _disabled: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}

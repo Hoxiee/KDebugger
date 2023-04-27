@@ -52,8 +52,8 @@ namespace KDebugger.Services.Settings
         [SerializeField] private CommandHolder _commands;
         
         [Required] [InlineEditor]
-        [SerializeField] private ThemeDefinition _themeDefinition;
-
+        [SerializeField] private ThemeDatabase _themeDatabase;
+        
         private KSettings _currentSettings;
         
         /// <summary>
@@ -84,8 +84,8 @@ namespace KDebugger.Services.Settings
         /// <summary>
         /// Current theme entries.
         /// </summary>
-        internal ThemeDefinition ThemeDefinition => _themeDefinition;
-
+        internal ThemeDatabase ThemeDatabase => _themeDatabase;
+        
         /// <summary>
         /// The current KDebugger settings.
         /// </summary>

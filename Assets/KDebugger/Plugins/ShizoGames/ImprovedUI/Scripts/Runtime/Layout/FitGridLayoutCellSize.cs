@@ -2,7 +2,7 @@
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Scripts.Runtime.Layout
+namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Layout
 {
     [ExecuteInEditMode]
     [DisallowMultipleComponent]

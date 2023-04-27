@@ -1,4 +1,4 @@
-﻿using KDebugger.Plugins.ShizoGames.ImprovedUI.Scripts.Runtime.Components;
+﻿using KDebugger.Plugins.ShizoGames.ImprovedUI.Components;
 using UnityEditor;
 using UnityEditor.UI;
 using UnityEngine;

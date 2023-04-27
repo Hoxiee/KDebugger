@@ -16,6 +16,7 @@ namespace KDebugger.Plugins.TriInspector.GroupDrawers
                 titleMode = attribute.HideTitle
                     ? TriBoxGroupElement.TitleMode.Hidden
                     : TriBoxGroupElement.TitleMode.Normal,
+                showIfEmpty = attribute.ShowIfEmpty,
             });
         }
     }

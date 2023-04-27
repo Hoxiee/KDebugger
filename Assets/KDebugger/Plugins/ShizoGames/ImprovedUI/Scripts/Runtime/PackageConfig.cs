@@ -1,4 +1,4 @@
-﻿namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Scripts.Runtime
+﻿namespace KDebugger.Plugins.ShizoGames.ImprovedUI
 {
     internal static class PackageConfig
     {

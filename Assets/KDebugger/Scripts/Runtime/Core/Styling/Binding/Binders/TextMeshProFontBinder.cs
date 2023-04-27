@@ -1,4 +1,5 @@
 ﻿using System;
+using KDebugger.Plugins.TriInspector;
 using TMPro;
 using UnityEngine;
 
@@ -7,16 +8,16 @@ namespace KDebugger.Core.Styling.Binding
     [Serializable]
     public sealed class TextMeshProFontBinder : BinderBaseWith<TextMeshProUGUI>
     {
+        [HideLabel]
+        [AssetsOnly]
         [SerializeField] private TMP_FontAsset _font;
         
         protected override void OnInit()
         {
-            if (!HasComponent) return;
         }
         
         protected override void OnDispose()
         {
-            if (!HasComponent) return;
         }
         
         protected override void OnBind()
@@ -24,6 +25,10 @@ namespace KDebugger.Core.Styling.Binding
             if (!Component) return;
 
             Component.font = _font;
+        }
+        
+        protected override void OnUnbind()
+        {
         }
     }
 }

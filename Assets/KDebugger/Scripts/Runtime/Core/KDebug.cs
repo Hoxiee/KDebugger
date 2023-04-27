@@ -166,6 +166,7 @@ namespace KDebugger.Core
             Register_Logger();
             Register_EventBus();
             Register_Commands();
+            Register_ThemeDatabase();
             Register_DebugCamera();
             Register_DebugPanel();
         }
@@ -189,6 +190,11 @@ namespace KDebugger.Core
         private static void Register_Commands()
         {
             Services.RegisterInstance(_bootSettings.Commands);
+        }
+        
+        private static void Register_ThemeDatabase()
+        {
+            Services.RegisterInstance(_bootSettings.ThemeDatabase);
         }
         
         private static void Register_DebugCamera()

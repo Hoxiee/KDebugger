@@ -2,7 +2,7 @@
 using KDebugger.Plugins.ShizoGames.Utilities;
 using UnityEngine;
 
-namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Scripts.Runtime.Responsive.Base
+namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Responsive.Base
 {
     [ExecuteInEditMode]
     [RequireComponent(typeof(RectTransform))]

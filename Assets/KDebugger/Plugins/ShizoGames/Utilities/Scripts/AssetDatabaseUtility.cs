@@ -15,6 +15,7 @@ namespace KDebugger.Plugins.ShizoGames.Utilities
         /// Loads all assets with type T using AssetDatabase.
         /// </summary>
         /// <typeparam name="T">Type of assets to be loaded.</typeparam>
+        /// <param name="type">Type of assets to be loaded.</param>
         /// <returns>An array of loaded assets.</returns>
         public static T[] LoadAllAssetsWithType<T>(Type type) where T : Object
         {
@@ -24,9 +25,20 @@ namespace KDebugger.Plugins.ShizoGames.Utilities
             
             foreach (var guid in guids)
             {
-                var theme = AssetDatabase.LoadAssetAtPath<T>(AssetDatabase.GUIDToAssetPath(guid));
+                T instance;
                 
-                list.Add(theme);
+                try
+                {
+                    instance = AssetDatabase.LoadAssetAtPath<T>(AssetDatabase.GUIDToAssetPath(guid));
+                }
+                catch
+                {
+                    continue;
+                }
+                
+                if (instance == null) continue;
+                
+                list.Add(instance);
             }
             
             return list.ToArray();

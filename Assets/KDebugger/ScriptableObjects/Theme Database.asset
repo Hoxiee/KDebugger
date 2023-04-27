@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb536a28f87b4e8092d72686d1956d41, type: 3}
+  m_Name: Theme Database
+  m_EditorClassIdentifier: 
+  _name: KDebugger
+  _currentTheme: {fileID: 11400000, guid: 8dcdb76718a1c6540a74a9bf24534048, type: 2}
+  _definition:
+    _entries:
+    - _id: 'Panel : Background'
+      _type: KDebugger.Core.Styling.Binding.ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: 'Panel : Separator'
+      _type: KDebugger.Core.Styling.Binding.ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: 'Panel : Side : Background'
+      _type: KDebugger.Core.Styling.Binding.ColorWithImageBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: 'Panel : InfoBar : Background'
+      _type: KDebugger.Core.Styling.Binding.ColorWithImageBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: 'KDebugger : Label'
+      _type: KDebugger.Core.Styling.Binding.ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: 'KDebugger : Label : Font'
+      _type: KDebugger.Core.Styling.Binding.TextMeshProFontBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Accent
+      _type: KDebugger.Core.Styling.Binding.ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Button
+      _type: KDebugger.Core.Styling.Binding.SelectableBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+  _themes:
+  - {fileID: 11400000, guid: 8dcdb76718a1c6540a74a9bf24534048, type: 2}
+  - {fileID: 11400000, guid: 4c4f7f91b0bba684f8ca9adb9956c0d1, type: 2}

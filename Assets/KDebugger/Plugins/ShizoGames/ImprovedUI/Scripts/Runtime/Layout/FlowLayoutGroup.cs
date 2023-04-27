@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Scripts.Runtime.Layout
+namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Layout
 {
     [DisallowMultipleComponent]
     [AddComponentMenu(PackageConfig.ADD_COMPONENT_UI_ROOT + "Layout/Flow Layout Group")]

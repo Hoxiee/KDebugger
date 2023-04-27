@@ -10,34 +10,34 @@ namespace KDebugger.Core.Styling.Binding
     [DisallowMultipleComponent]
     public sealed class ThemeBinder : DebugBehaviour
     {
-        [Dropdown(nameof(KeyValues))]
+        [Dropdown(nameof(ThemeNameList))]
         [ValidateInput(nameof(ValidateEntry))]
-        [OnValueChanged(nameof(Process))]
         [SerializeField] private string _key;
         
         [Resolve] private KSettings _settings;
         [Resolve] private IDebugLogger _logger;
+        [Resolve] private ThemeDatabase _themeDatabase;
         
-        private Theme.ThemeEntry _entry;
+        [SerializeField, HideInInspector] private Theme.ThemeEntry _entry;
         
 #if UNITY_EDITOR
-        private TriDropdownList<string> KeyValues
+        private TriDropdownList<string> ThemeNameList
         {
             get
             {
                 var list = new TriDropdownList<string>();
-
+                
                 if (!KBootSettings.TryGetInstance(out var bootSettings)) return list;
-
-                var themeDefinition = bootSettings.ThemeDefinition;
-
+                
+                var themeDefinition = bootSettings.ThemeDatabase;
+                
                 if (!themeDefinition) return list;
-
-                foreach (var entry in themeDefinition.Entries)
+                
+                foreach (var entry in themeDefinition.Definition.Entries)
                 {
-                    list.Add(entry.Name, entry.Name);
+                    list.Add(entry.ID, entry.ID);
                 }
-
+                
                 return list;
             }
         }
@@ -45,50 +45,65 @@ namespace KDebugger.Core.Styling.Binding
         
         protected override void Awaked()
         {
-            if (!_settings.UI.Theme.TryGetEntry(_key, out _entry))
-            {
-                Debug.LogError($"Theme entry \"{_key}\" was not found");
-                
-                return;
-            }
-
-            _entry.Binder.Init(this, _logger);
-            _entry.Binder.Bind();
+            ChangeTheme(_themeDatabase.CurrentTheme);
+            
+            _themeDatabase.ThemeChanged += ChangeTheme;
         }
         
         protected override void Destroyed()
         {
-            if (_entry == null) return;
+            _entry?.Binder.Dispose();
             
-            _entry.Binder.Dispose();
+            _themeDatabase.ThemeChanged -= ChangeTheme;
+        }
+        
+        private void ChangeTheme(Theme theme)
+        {
+            if (!_themeDatabase.CurrentTheme.TryGetEntry(_key, out var entry))
+            {
+                _logger.LogError($"Theme entry \"{_key}\" was not found in \"{_themeDatabase.CurrentTheme.Name}\" theme");
+                
+                return;
+            }
+
+            _entry?.Binder.Unbind();
+            _entry?.Binder.Dispose();
+            
+            _entry = entry;
+            
+            _entry.Binder.Init(this, _logger);
+            _entry.Binder.Bind();
         }
         
 #if UNITY_EDITOR
+        private void OnValidate()
+        {
+            if (Application.isPlaying) return;
+            
+            Process();
+        }
+        
         [ContextMenu("Process")]
         private void Process()
         {
             if (!KBootSettings.TryGetInstance(out var bootSettings)) return;
-            
-            var settings = bootSettings.CurrentSettings;
-            
-            if (!settings) return;
-            
-            if (!settings.UI.Theme.TryGetEntry(_key, out var entry)) return;
-            
-            if (entry.Binder == null) return;
 
+            var themeDatabase = bootSettings.ThemeDatabase;
+            
+            if (!themeDatabase || !themeDatabase.CurrentTheme || !themeDatabase.CurrentTheme.TryGetEntry(_key, out var entry)) return;
+            
             entry.Binder.Init(this, bootSettings.LoggerImpl);
             entry.Binder.Bind();
         }
         
         private TriValidationResult ValidateEntry()
         {
-            if (!KValidationUtility.ValidateCurrentSettings(out var result, out var settings))
+            if (!KValidationUtility.ValidateBootSettings(out var result, out var bootSettings))
             {
                 return result;
             }
             
-            if (!settings.UI.Theme.TryGetEntry(_key, out var entry))
+            if (!bootSettings.ThemeDatabase.CurrentTheme.TryGetEntry(_key, out var entry))
             {
                 return TriValidationResult.Error("Theme entry was not found");
             }
@@ -98,12 +113,7 @@ namespace KDebugger.Core.Styling.Binding
                 return TriValidationResult.Error("Binder is empty");
             }
             
-            if (!TryGetComponent(entry.Binder.ComponentType, out _))
-            {
-                return TriValidationResult.Error($"{entry.Binder?.ComponentType.Name} is required");
-            }
-            
-            return TriValidationResult.Valid;
+            return entry.Binder.Validate();
         }
 #endif
     }

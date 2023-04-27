@@ -2,7 +2,7 @@
 using System.Collections;
 using UnityEngine;
 
-namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Scripts.Runtime.Utility
+namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Utility
 {
     internal static class InterpolationUtility
     {

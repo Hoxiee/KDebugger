@@ -1,9 +1,9 @@
 ﻿using System;
-using KDebugger.Plugins.ShizoGames.ImprovedUI.Scripts.Runtime.Responsive.Base;
+using KDebugger.Plugins.ShizoGames.ImprovedUI.Responsive.Base;
 using KDebugger.Plugins.ShizoGames.Utilities;
 using UnityEngine;
 
-namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Scripts.Runtime.Responsive
+namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Responsive
 {
     [AddComponentMenu(PackageConfig.ADD_COMPONENT_UI_ROOT + "Responsive/Responsive Enable")]
     public class ResponsiveEnable : KResponsive

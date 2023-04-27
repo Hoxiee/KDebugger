@@ -203,7 +203,7 @@ namespace KDebugger.Plugins.TriInspector.Drawers
                 showAlternatingRowBackgrounds = true;
                 showBorder = false;
                 useScrollView = false;
-
+                
                 multiColumnHeader.ResizeToFit();
                 multiColumnHeader.visibleColumnsChanged += header => header.ResizeToFit();
             }

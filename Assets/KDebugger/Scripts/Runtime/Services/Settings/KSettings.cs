@@ -8,10 +8,6 @@ using KDebugger.Workflow;
 using UnityEngine;
 using UnityEngine.UI;
 
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
-
 #if ENABLE_INPUT_SYSTEM
 using KDebugger.Plugins.ShizoGames.Extensions;
 using UnityEngine.InputSystem;
@@ -115,16 +111,11 @@ namespace KDebugger.Services.Settings
                 {
                     var list = new TriDropdownList<Theme>();
                     
-                    var guids = AssetDatabase.FindAssets($"t:{nameof(Theme)}");
+                    if (!KBootSettings.TryGetInstance(out var bootSettings)) return list;
                     
-                    foreach (var guid in guids)
+                    foreach (var theme in bootSettings.ThemeDatabase.Themes)
                     {
-                        var theme = AssetDatabase.LoadAssetAtPath<Theme>(AssetDatabase.GUIDToAssetPath(guid));
-                        
-                        if (!string.IsNullOrEmpty(theme.Name))
-                        {
-                            list.Add(theme.Name, theme);
-                        }
+                        list.Add(theme.Name, theme);
                     }
                     
                     return list;

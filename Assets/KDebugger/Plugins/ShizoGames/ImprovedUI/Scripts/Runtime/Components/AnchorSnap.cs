@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Scripts.Runtime.Components
+namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Components
 {
     /// <summary>
     /// A component that provides functionality to snap a RectTransform's anchor to a predefined grid.

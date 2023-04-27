@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using KDebugger.Core.ServiceLocator;
 using KDebugger.Core.Styling.Binding;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Settings;
@@ -15,23 +14,53 @@ using KDebugger.Plugins.ShizoGames.Utilities;
 
 namespace KDebugger.Core.Styling
 {
-    [CreateAssetMenu(menuName = MenuPaths.ROOT + "Theme", fileName = "New Theme", order = 111)]
-    public sealed class Theme : DebugScriptableObject, IDebugService
+    [CreateAssetMenu(menuName = MenuPaths.ROOT + "Styling/Theme", fileName = "New Theme", order = 111)]
+    public sealed class Theme : DebugScriptableObject
     {
+        [Dropdown(nameof(ThemeDatabaseList))]
+        [OnValueChanged(nameof(ThemeDatabaseChanged))]
+        [SerializeField] private ThemeDatabase _themeDatabase;
+        
         [ValidateInput(nameof(ValidateName))]
         [SerializeField] private string _name;
         
-        [Space]
         [HideLabel]
-        [ValidateInput(nameof(ValidateThemeEntries))]
+        [ValidateInput(nameof(ValidateEntriesList))]
         [ListDrawerSettings(Draggable = false, AlwaysExpanded = true, HideAddButton = true, HideRemoveButton = true)]
         [SerializeField] private List<ThemeEntry> _entries = new List<ThemeEntry>();
         
+        public ThemeDatabase ThemeDatabase => _themeDatabase;
         public string Name => _name;
+        
+#if UNITY_EDITOR
+        private TriDropdownList<ThemeDatabase> ThemeDatabaseList
+        {
+            get
+            {
+                var list = new TriDropdownList<ThemeDatabase>();
+                
+                foreach (var database in AssetDatabaseUtility.LoadAllAssetsWithType<ThemeDatabase>(typeof(ThemeDatabase)))
+                {
+                    list.Add(database.Name, database);
+                }
+                
+                return list;
+            }
+        }
+#endif
+        
+#if UNITY_EDITOR
+        private void Reset()
+        {
+            _entries.Clear();
+            
+            Refresh();
+        }
+#endif
         
         public bool TryGetEntry(string key, out ThemeEntry entry)
         {
-            var result = _entries.FirstOrDefault(t => t.Name == key);
+            var result = _entries.FirstOrDefault(t => t.ID == key);
             
             if (result == null)
             {
@@ -44,103 +73,101 @@ namespace KDebugger.Core.Styling
             
             return true;
         }
-        
-        /// <summary>
-        /// Updates all available theme entries using the ThemeDefinition specified in BootSettings.
-        /// </summary>
+
         /// <remarks>
-        /// Only works if UNITY_EDITOR is defined.
+        /// Only works in unity editor.
         /// </remarks>
         [Conditional("UNITY_EDITOR")]
         internal void Refresh()
         {
 #if UNITY_EDITOR
+            if (!_themeDatabase || _themeDatabase.Definition == null) return;
+            
             var cachedEntries = _entries.ToArray();
-            
-            if (!KBootSettings.TryGetInstance(out var bootSettings)) return;
-            
-            var themeEntries = bootSettings.ThemeDefinition;
-            
-            if (!themeEntries) return;
+            var entries = new List<ThemeEntry>();
             
             _entries.Clear();
             
-            var entries = new List<ThemeEntry>();
-            
-            foreach (var definition in themeEntries.Entries)
+            foreach (var definitionEntry in _themeDatabase.Definition.Entries)
             {
-                var entry = cachedEntries.FirstOrDefault(t => t.Binder.GetType() == definition.Type && t.Name == definition.Name);
+                var result = cachedEntries
+                    .FirstOrDefault(t => t.Binder.GetType() == definitionEntry.Type && t.ID == definitionEntry.ID);
                 
-                if (entry != null)
+                if (result != null)
                 {
-                    entries.Add(entry);
+                    entries.Add(result);
                     
                     continue;
                 }
                 
-                if (definition.Type != null)
+                if (definitionEntry.Type != null)
                 {
-                    entries.Add(new ThemeEntry(definition));
+                    entries.Add(new ThemeEntry(definitionEntry));
                 }
             }
             
             foreach (var entry in entries)
             {
-              _entries.Add(entry);
+                _entries.Add(entry);
             }
 #endif
         }
-
+        
 #if UNITY_EDITOR
+        private void ThemeDatabaseChanged()
+        {
+            Refresh();
+        }
+        
         private TriValidationResult ValidateName()
         {
             if (string.IsNullOrEmpty(_name))
             {
-                return TriValidationResult.Warning("Theme name cannot be empty.");
+                return TriValidationResult.Warning("Name cannot be empty");
             }
                     
             foreach (var theme in AssetDatabaseUtility.LoadAllAssetsWithType<Theme>(typeof(Theme)))
             {
                 if (this != theme && theme.Name == _name)
                 {
-                    return TriValidationResult.Error("This name is already used in another theme.");
+                    return TriValidationResult.Error("This name is already used in another theme");
                 }
             }
             
             return TriValidationResult.Valid;
         }
         
-        private TriValidationResult ValidateThemeEntries()
+        private TriValidationResult ValidateEntriesList()
         {
             if (!KBootSettings.TryGetInstance(out var bootSettings))
             {
-                return TriValidationResult.Error("BootSettings was not found.");
+                return TriValidationResult.Error("BootSettings was not found");
             }
             
-            return bootSettings.ThemeDefinition 
+            return bootSettings.ThemeDatabase
                 ? TriValidationResult.Valid 
-                : TriValidationResult.Error("ThemeEntries is not set in BootSettings.");
+                : TriValidationResult.Error("ThemeDatabase is not set in BootSettings");
         }
 #endif
         
         [DeclareHorizontalGroup("Group")]
-        [DeclareBoxGroup("Group/Binder", Title = "$" + nameof(Name))]
+        [DeclareBoxGroup("Group/Binder", Title = "$" + nameof(ID))]
         [Serializable]
         public sealed class ThemeEntry
         {
-            [DisplayAsString, HideLabel]
-            [SerializeField, HideInInspector] private string _name;
+            [DisplayAsString, HideLabel] [GUIColor("red")]
+            [SerializeField, HideInInspector] private string _id;
             
             [Group("Group/Binder")]
-            [InlineProperty, HideLabel]
+            [InlineProperty, HideLabel] [PropertySpace(0, 4)]
             [SerializeReference, HideReferencePicker] private BinderBase _binder;
             
-            public string Name => _name;
+            public string ID => _id;
             public BinderBase Binder => _binder;
-            
-            public ThemeEntry(ThemeDefinition.ThemeEntryDefinition entry)
+
+            internal ThemeEntry(ThemeDatabase.ThemeDefinition.Entry entry)
             {
-                _name = entry.Name;
+                _id = entry.ID;
                 _binder = Activator.CreateInstance(entry.Type) as BinderBase;
             }
         }

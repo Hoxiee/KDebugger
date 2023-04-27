@@ -1,31 +1,39 @@
 ﻿using System;
+using KDebugger.Plugins.TriInspector;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace KDebugger.Core.Styling.Binding
 {
+    [DeclareHorizontalGroup("Group", Sizes = new float[] { 120 })]
     [Serializable]
     public sealed class ColorWithImageBinder : BinderBaseWith<Image>
     {
-        [SerializeField] private Color _color;
-        [SerializeField] private Sprite _image;
+        [GroupNext("Group")]
+        [HideLabel]
+        [SerializeField] private Sprite _sprite;
+        
+        [HideLabel]
+        [SerializeField] private Color _color = Color.white;
         
         protected override void OnInit()
         {
-            if (!HasComponent) return;
         }
         
         protected override void OnDispose()
         {
-            if (!HasComponent) return;
         }
         
         protected override void OnBind()
         {
             if (!Component) return;
 
+            Component.sprite = _sprite;
             Component.color = _color;
-            Component.sprite = _image;
+        }
+        
+        protected override void OnUnbind()
+        {
         }
     }
 }

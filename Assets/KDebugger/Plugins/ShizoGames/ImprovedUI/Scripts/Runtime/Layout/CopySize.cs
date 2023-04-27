@@ -2,7 +2,7 @@
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Scripts.Runtime.Layout
+namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Layout
 {
     [ExecuteAlways]
     [AddComponentMenu(PackageConfig.ADD_COMPONENT_UI_ROOT + "Layout/Copy Size")]

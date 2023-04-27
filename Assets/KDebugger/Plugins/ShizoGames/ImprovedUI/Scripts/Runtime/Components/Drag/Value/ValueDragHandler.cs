@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Scripts.Runtime.Components.Drag.Value
+namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Components.Drag.Value
 {
     [DisallowMultipleComponent]
     [AddComponentMenu(PackageConfig.ADD_COMPONENT_UI_ROOT + "Drag/Value/Value Drag Handler")]

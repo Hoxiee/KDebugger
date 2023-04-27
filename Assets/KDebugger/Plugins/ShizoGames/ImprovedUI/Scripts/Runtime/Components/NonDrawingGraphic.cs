@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Scripts.Runtime.Components
+namespace KDebugger.Plugins.ShizoGames.ImprovedUI.Components
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(CanvasRenderer))]
