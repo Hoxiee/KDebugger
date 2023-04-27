@@ -151,11 +151,11 @@ namespace KDebugger.Core.Styling
 #endif
         
         [DeclareHorizontalGroup("Group")]
-        [DeclareBoxGroup("Group/Binder", Title = "$" + nameof(ID))]
+        [DeclareBoxGroup("Group/Binder", Title = "$" + nameof(ID), HeaderColor = "#00FFFF")]
         [Serializable]
         public sealed class ThemeEntry
         {
-            [DisplayAsString, HideLabel] [GUIColor("red")]
+            [DisplayAsString, HideLabel]
             [SerializeField, HideInInspector] private string _id;
             
             [Group("Group/Binder")]
