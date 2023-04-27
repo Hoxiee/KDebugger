@@ -9,6 +9,9 @@ namespace KDebugger.Plugins.ShizoGames.Utilities
     /// <summary>
     /// A utility class for working with assets in Unity.
     /// </summary>
+    /// <remarks>
+    /// Only works in unity editor.
+    /// </remarks>
     public static class AssetDatabaseUtility
     {
         /// <summary>
