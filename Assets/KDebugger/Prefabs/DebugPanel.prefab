@@ -616,7 +616,6 @@ GameObject:
   - component: {fileID: 6024484192038246837}
   - component: {fileID: 4234638647816212040}
   - component: {fileID: 6433231627278975813}
-  - component: {fileID: 4379194808686309752}
   m_Layer: 0
   m_Name: Button
   m_TagString: Untagged
@@ -703,11 +702,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_NormalColor: {r: 0.2784314, g: 0.078431375, b: 0.50980395, a: 1}
+    m_HighlightedColor: {r: 0.33333334, g: 0.0627451, b: 0.5882353, a: 1}
+    m_PressedColor: {r: 0.38431373, g: 0.039215688, b: 0.6392157, a: 1}
+    m_SelectedColor: {r: 0.33333334, g: 0.0627451, b: 0.5882353, a: 1}
+    m_DisabledColor: {r: 0.2784314, g: 0.078431375, b: 0.50980395, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -746,27 +745,6 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
---- !u!114 &4379194808686309752
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6685247898009821182}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6fda5e50c13244acb44e25c4896e3ba4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _key: Button
-  _entry:
-    _id: 
-    _binder:
-      id: 0
-  references:
-    version: 1
-    00000000:
-      type: {class: , ns: , asm: }
 --- !u!1 &6772388741728490081
 GameObject:
   m_ObjectHideFlags: 0

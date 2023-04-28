@@ -16,29 +16,29 @@ MonoBehaviour:
   _currentTheme: {fileID: 11400000, guid: 8dcdb76718a1c6540a74a9bf24534048, type: 2}
   _definition:
     _entries:
-    - _id: 'Panel : Background'
-      _type: KDebugger.Core.Styling.Binding.ColorBinder, KDebugger, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null
-    - _id: 'Panel : Separator'
-      _type: KDebugger.Core.Styling.Binding.ColorBinder, KDebugger, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null
-    - _id: 'Panel : Side : Background'
-      _type: KDebugger.Core.Styling.Binding.ColorWithImageBinder, KDebugger, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null
-    - _id: 'Panel : InfoBar : Background'
-      _type: KDebugger.Core.Styling.Binding.ColorWithImageBinder, KDebugger, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null
-    - _id: 'KDebugger : Label'
-      _type: KDebugger.Core.Styling.Binding.ColorBinder, KDebugger, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null
-    - _id: 'KDebugger : Label : Font'
-      _type: KDebugger.Core.Styling.Binding.TextMeshProFontBinder, KDebugger, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null
     - _id: Accent
       _type: KDebugger.Core.Styling.Binding.ColorBinder, KDebugger, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
     - _id: Button
       _type: KDebugger.Core.Styling.Binding.SelectableBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Background
+      _type: KDebugger.Core.Styling.Binding.ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Separator
+      _type: KDebugger.Core.Styling.Binding.ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Side / Background
+      _type: KDebugger.Core.Styling.Binding.ColorWithImageBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / InfoBar / Background
+      _type: KDebugger.Core.Styling.Binding.ColorWithImageBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / KDebugger / Label
+      _type: KDebugger.Core.Styling.Binding.ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / KDebugger / Label Font
+      _type: KDebugger.Core.Styling.Binding.TextMeshProFontBinder, KDebugger, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
   _themes:
   - {fileID: 11400000, guid: 8dcdb76718a1c6540a74a9bf24534048, type: 2}
