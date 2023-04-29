@@ -3,7 +3,7 @@ using KDebugger.Plugins.TriInspector;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace KDebugger.Core.Styling.Binding
+namespace KDebugger.Services.Styling.Binding
 {
     [DeclareVerticalGroup("Group")]
     [DeclareHorizontalGroup("Group/Keys")]
@@ -42,7 +42,19 @@ namespace KDebugger.Core.Styling.Binding
         
         [HideLabel]
         [SerializeField] private Color _disabled = new Color32(200, 200, 200, 128);
-        
+
+        public override object Clone()
+        {
+            return new SelectableBinder
+            {
+                _normal = _normal,
+                _highlighted = _highlighted,
+                _pressed = _pressed,
+                _selected = _selected,
+                _disabled = _disabled,
+            };
+        }
+
         protected override void OnInit()
         {
         }

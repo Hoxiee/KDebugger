@@ -1,18 +1,16 @@
 ﻿using System;
 using KDebugger.Plugins.TriInspector;
-using KDebugger.Services.Logger;
 using UnityEngine;
 
-namespace KDebugger.Core.Styling.Binding
+namespace KDebugger.Services.Styling.Binding
 {
     public abstract class BinderBaseWith<T> : BinderBase where T : Behaviour
     {
         private T _component;
         
-        protected T Component => _component ? _component : ThemeBinder.GetComponent<T>();
-
-#if UNITY_EDITOR
+        protected T Component => _component ? _component : _component = ThemeBinder.GetComponent<T>();
         
+#if UNITY_EDITOR
         internal override TriValidationResult Validate()
         {
             return ValidateComponent();
@@ -39,16 +37,14 @@ namespace KDebugger.Core.Styling.Binding
     }
     
     [Serializable]
-    public abstract class BinderBase : IDisposable
+    public abstract class BinderBase : IDisposable, ICloneable
     {
-        protected ThemeBinder ThemeBinder { get; private set; }
-        protected IDebugLogger Logger { get; private set; }
+        public ThemeBinder ThemeBinder { get; private set; }
         
-        public void Init(ThemeBinder themeBinder, IDebugLogger logger)
+        public void Init(ThemeBinder themeBinder)
         {
             ThemeBinder = themeBinder;
-            Logger = logger;
-            
+                        
             OnInit();
         }
         
@@ -66,6 +62,8 @@ namespace KDebugger.Core.Styling.Binding
         {
             OnUnbind();
         }
+        
+        public abstract object Clone();
         
         protected abstract void OnInit();
         protected abstract void OnDispose();

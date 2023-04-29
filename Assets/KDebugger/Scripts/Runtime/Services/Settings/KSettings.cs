@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Linq;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Core.Styling;
 using KDebugger.Plugins.TriInspector;
+using KDebugger.Services.Styling;
 using KDebugger.Services.TabSystem;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -55,7 +55,7 @@ namespace KDebugger.Services.Settings
         {
             [SerializeField] private bool _autoShowCursor = true;
             [SerializeField] private bool _autoGenEventSystem = true;
-
+            
 #if (ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER) || (!ENABLE_INPUT_SYSTEM && ENABLE_LEGACY_INPUT_MANAGER)
             [ReadOnly]
 #endif

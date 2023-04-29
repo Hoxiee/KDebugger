@@ -1,42 +1,40 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Core.Styling.Binding;
+using KDebugger.Plugins.ShizoGames.Utilities;
 using KDebugger.Plugins.TriInspector;
+using KDebugger.Services.Styling.Binding;
 using KDebugger.Workflow;
 using UnityEngine;
 
-#if UNITY_EDITOR
-using KDebugger.Plugins.ShizoGames.Utilities;
-#endif
-
-namespace KDebugger.Core.Styling
+namespace KDebugger.Services.Styling
 {
-    [HideMonoScript]
     [CreateAssetMenu(menuName = MenuPaths.ROOT + "Styling/Theme Database", fileName = "New ThemeDatabase", order = 111)]
     public sealed class ThemeDatabase : DebugScriptableObject, IDebugService
     {
         [ValidateInput(nameof(ValidateName))]
         [SerializeField] private string _name;
         
+        [Required]
         [Dropdown(nameof(ThemeList))]
+        [OnValueChanged(nameof(RefreshAll))]
         [ValidateInput(nameof(ValidateCurrentTheme))]
         [SerializeField] private Theme _currentTheme;
         
         [InlineProperty, HideLabel]
-        [OnValueChanged(nameof(RefreshAllThemes))]
+        [OnValueChanged(nameof(RefreshAll))]
         [SerializeField] private ThemeDefinition _definition = new ThemeDefinition();
         
         [LabelText("Attached themes")]
         [ValidateInput(nameof(ValidateThemes))]
         [SerializeField, ReadOnly, ShowInEditMode] private List<Theme> _themes = new List<Theme>();
         
-        public event Action<Theme> ThemeChanged; 
+        public event Action<Theme> ThemeChanged;
         
         public string Name => _name;
         public Theme CurrentTheme => _currentTheme;
+        
         public ThemeDefinition Definition => _definition;
         public IReadOnlyList<Theme> Themes => _themes;
         
@@ -56,11 +54,11 @@ namespace KDebugger.Core.Styling
             }
         }
 #endif
-        
+
         public bool TrySetTheme(string theme)
         {
             var result = _themes.FirstOrDefault(t => t.Name == theme);
-            
+
             if (result)
             {
                 _currentTheme = result;
@@ -116,11 +114,27 @@ namespace KDebugger.Core.Styling
         }
         
 #if UNITY_EDITOR
+        private void RefreshAll()
+        {
+            RefreshAllThemes();
+            RefreshAllThemeBinders();
+        }
+        
         private void RefreshAllThemes()
         {
             foreach (var theme in _themes)
             {
                 theme.Refresh();
+            }
+        }
+
+        private void RefreshAllThemeBinders()
+        {
+            var allThemeBinders = Resources.FindObjectsOfTypeAll<ThemeBinder>();
+
+            foreach (var themeBinder in allThemeBinders)
+            {
+                themeBinder.Refresh();
             }
         }
 #endif
@@ -135,7 +149,7 @@ namespace KDebugger.Core.Styling
             
             foreach (var database in AssetDatabaseUtility.LoadAllAssetsWithType<ThemeDatabase>(typeof(ThemeDatabase)))
             {
-                if (this != database && database.Name == _name)
+                if (this != database && database._name == _name)
                 {
                     return TriValidationResult.Error("This name is already used in another theme database");
                 }
@@ -143,10 +157,10 @@ namespace KDebugger.Core.Styling
             
             return TriValidationResult.Valid;
         }
-
+        
         private TriValidationResult ValidateCurrentTheme()
         {
-            if (!_currentTheme || _currentTheme.ThemeDatabase != this)
+            if (!_currentTheme || _currentTheme.AttachedDatabase != this)
             {
                 _currentTheme = null;
             }
@@ -168,7 +182,7 @@ namespace KDebugger.Core.Styling
             
             foreach (var theme in AssetDatabaseUtility.LoadAllAssetsWithType<Theme>(typeof(Theme)))
             {
-                if (theme.ThemeDatabase == this)
+                if (theme.AttachedDatabase == this)
                 {
                     if (_themes.Contains(theme))
                     {
@@ -217,7 +231,7 @@ namespace KDebugger.Core.Styling
             }
 #endif
             
-            [DeclareHorizontalGroup("Group", Sizes = new float[] { 0, 125 })]
+            [DeclareHorizontalGroup("Group", Sizes = new float[] { 0, 150 })]
             [Serializable]
             public sealed class Entry
             {
@@ -225,7 +239,8 @@ namespace KDebugger.Core.Styling
                 [HideLabel]
                 [SerializeField] private string _id;
                 
-                [HideLabel] [Dropdown(nameof(BinderValues))]
+                [HideLabel]
+                [Dropdown(nameof(BinderValues))]
                 [SerializeField] private string _type;
                 
                 public string ID => _id;
@@ -246,7 +261,7 @@ namespace KDebugger.Core.Styling
                                 ? type.Name.Substring(0, type.Name.Length - 6)
                                 : type.Name;
                             
-                            displayName = Regex.Replace(displayName, @"(?<!^)([A-Z])", " $1");
+                            displayName = ThemeUtility.FormatString(displayName);
                             
                             list.Add(displayName, type.AssemblyQualifiedName);
                         }

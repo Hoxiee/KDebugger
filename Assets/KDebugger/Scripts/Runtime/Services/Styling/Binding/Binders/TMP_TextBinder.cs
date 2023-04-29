@@ -1,15 +1,23 @@
 ﻿using System;
 using KDebugger.Plugins.TriInspector;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
-namespace KDebugger.Core.Styling.Binding
+namespace KDebugger.Services.Styling.Binding
 {
     [Serializable]
-    public sealed class ColorBinder : BinderBaseWith<Image>
+    public sealed class TMP_TextBinder : BinderBaseWith<TextMeshProUGUI>
     {
         [HideLabel]
-        [SerializeField] private Color _color = Color.white;
+        [SerializeField] private string _value;
+        
+        public override object Clone()
+        {
+            return new TMP_TextBinder
+            {
+                _value = _value,
+            };
+        }
         
         protected override void OnInit()
         {
@@ -23,7 +31,7 @@ namespace KDebugger.Core.Styling.Binding
         {
             if (!Component) return;
             
-            Component.color = _color;
+            Component.SetText(_value);
         }
         
         protected override void OnUnbind()

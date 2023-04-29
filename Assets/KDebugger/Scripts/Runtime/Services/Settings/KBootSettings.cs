@@ -1,11 +1,11 @@
 ﻿using System;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Core.Styling;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Commands;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Logger;
 using KDebugger.Services.Panel;
+using KDebugger.Services.Styling;
 using KDebugger.Workflow;
 using UnityEngine;
  
