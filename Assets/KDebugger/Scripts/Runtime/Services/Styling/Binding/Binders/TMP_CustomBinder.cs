@@ -9,7 +9,7 @@ namespace KDebugger.Services.Styling.Binding
     [DeclareToggleGroup("Color")]
     [DeclareToggleGroup("Font")]
     [Serializable]
-    public sealed class TMPBinder : BinderBaseWith<TextMeshProUGUI>
+    public sealed class TMP_CustomBinder : BinderBaseWith<TextMeshProUGUI>
     {
         [GroupNext("Text")]
         [SerializeField] private bool _enableText;
@@ -32,7 +32,7 @@ namespace KDebugger.Services.Styling.Binding
 
         public override object Clone()
         {
-            return new TMPBinder
+            return new TMP_CustomBinder
             {
                 _enableText = _enableText,
                 _text = _text,

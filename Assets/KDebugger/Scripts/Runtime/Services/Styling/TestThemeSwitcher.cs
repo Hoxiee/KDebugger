@@ -1,7 +1,4 @@
-﻿using System;
-using KDebugger.Core;
-using KDebugger.Plugins.TriInspector;
-using KDebugger.Services.Styling.Binding;
+﻿using KDebugger.Core;
 using KDebugger.Workflow;
 using UnityEngine;
 

@@ -255,7 +255,7 @@ namespace KDebugger.Services.Styling
                         
                         foreach (var type in typeof(BinderBase).Assembly.GetTypes())
                         {
-                            if (!type.IsSubclassOf(typeof(BinderBase)) || type.IsGenericType) continue;
+                            if (!type.IsSubclassOf(typeof(BinderBase)) || type.IsGenericType || type.IsAbstract) continue;
                             
                             var displayName = type.Name.EndsWith("Binder")
                                 ? type.Name.Substring(0, type.Name.Length - 6)

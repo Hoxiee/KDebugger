@@ -6,14 +6,14 @@ using UnityEngine.UI;
 namespace KDebugger.Services.Styling.Binding
 {
     [Serializable]
-    public sealed class Image_ColorBinder : BinderBaseWith<Image>
+    public sealed class Graphic_ColorBinder : BinderBaseWith<MaskableGraphic>
     {
         [HideLabel]
         [SerializeField] private Color _color = Color.white;
 
         public override object Clone()
         {
-            return new Image_ColorBinder
+            return new Graphic_ColorBinder
             {
                 _color = _color,
             };

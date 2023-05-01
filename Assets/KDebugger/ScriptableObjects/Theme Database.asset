@@ -20,17 +20,16 @@ MonoBehaviour:
       _type: KDebugger.Services.Styling.Binding.Image_ColorWithSpriteBinder, KDebugger,
         Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     - _id: Panel / Base / Separator
-      _type: KDebugger.Services.Styling.Binding.Image_ColorBinder, KDebugger, Version=0.0.0.0,
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
     - _id: Panel / Side / Background
       _type: KDebugger.Services.Styling.Binding.Image_ColorWithSpriteBinder, KDebugger,
         Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     - _id: Panel / InfoBar / Background
-      _type: KDebugger.Services.Styling.Binding.Image_ColorBinder, KDebugger, Version=0.0.0.0,
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
     - _id: Panel / InfoBar / Label
-      _type: KDebugger.Services.Styling.Binding.TMPBinder, KDebugger, Version=0.0.0.0,
+      _type: KDebugger.Services.Styling.Binding.TMP_CustomBinder, KDebugger, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
   _themes:
   - {fileID: 11400000, guid: 8dcdb76718a1c6540a74a9bf24534048, type: 2}
-  - {fileID: 11400000, guid: 7e2e0b541ad21214698ebdb57f44d2ac, type: 2}

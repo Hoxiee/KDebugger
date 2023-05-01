@@ -38,7 +38,7 @@ MonoBehaviour:
         _sprite: {fileID: 0}
         _color: {r: 1, g: 1, b: 1, a: 1}
     00000001:
-      type: {class: Image_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
         _color: {r: 1, g: 1, b: 1, a: 1}
     00000002:
@@ -47,15 +47,10 @@ MonoBehaviour:
         _sprite: {fileID: 0}
         _color: {r: 1, g: 1, b: 1, a: 1}
     00000003:
-      type: {class: Image_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
         _color: {r: 1, g: 1, b: 1, a: 1}
     00000004:
-      type: {class: TMPBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      type: {class: TMP_CustomBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
-        _enableText: 1
-        _text: <color=orange>K</color>DEBUGGER
-        _enableColor: 1
-        _color: {r: 1, g: 1, b: 1, a: 1}
-        _enableFont: 0
-        _font: {fileID: 0}
+        _value: 
