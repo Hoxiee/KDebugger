@@ -40,7 +40,7 @@ MonoBehaviour:
     00000001:
       type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
-        _color: {r: 1, g: 1, b: 1, a: 1}
+        _color: {r: 1, g: 0, b: 0, a: 1}
     00000002:
       type: {class: Image_ColorWithSpriteBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
@@ -53,4 +53,9 @@ MonoBehaviour:
     00000004:
       type: {class: TMP_CustomBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
-        _value: 
+        _enableText: 0
+        _text: 
+        _enableColor: 0
+        _color: {r: 1, g: 1, b: 1, a: 1}
+        _enableFont: 0
+        _font: {fileID: 0}
