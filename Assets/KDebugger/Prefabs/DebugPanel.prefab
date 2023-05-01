@@ -609,7 +609,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0, g: 0.87363625, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -640,7 +640,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / InfoBar / Background
+  _key: Panel / Base / Background
   _entry:
     _id: 
     _binderDefinition:

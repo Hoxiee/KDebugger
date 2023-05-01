@@ -21,6 +21,7 @@ namespace KDebugger.Services.Styling
         [SerializeField] private string _name;
         
         [HideLabel]
+        [OnValueChanged(nameof(RefreshAllThemeBinders))]
         [ListDrawerSettings(Draggable = false, AlwaysExpanded = true, HideAddButton = true, HideRemoveButton = true)]
         [SerializeField] private List<Entry> _entries = new List<Entry>();
         
@@ -71,6 +72,11 @@ namespace KDebugger.Services.Styling
             {
                 _entries.Add(entry);
             }
+        }
+        
+        private void RefreshAllThemeBinders()
+        {
+            _attachedDatabase.RefreshAllThemeBinders();
         }
 #endif
         
@@ -126,22 +132,12 @@ namespace KDebugger.Services.Styling
             public string ID => _id;
             public Type BinderType => _binderDefinition.GetType();
             
-            public BinderBase Binder { get; private set; }
+            public BinderBase Binder => _binderDefinition;
             
             internal Entry(ThemeDatabase.ThemeDefinition.Entry entry)
             {
                 _id = entry.ID;
                 _binderDefinition = Activator.CreateInstance(entry.Type) as BinderBase;
-            }
-            
-            public void ResetBinder()
-            {
-                Binder = null;
-            }
-            
-            public void CreateBinder()
-            {
-                Binder ??= _binderDefinition.Clone() as BinderBase;
             }
         }
     }

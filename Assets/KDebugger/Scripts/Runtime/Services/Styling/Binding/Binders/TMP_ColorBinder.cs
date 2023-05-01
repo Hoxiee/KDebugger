@@ -10,14 +10,6 @@ namespace KDebugger.Services.Styling.Binding
     {
         [HideLabel]
         [SerializeField] private Color _color;
-        
-        public override object Clone()
-        {
-            return new TMP_ColorBinder
-            {
-                _color = _color
-            };
-        }
 
         protected override void OnInit()
         {
@@ -27,14 +19,14 @@ namespace KDebugger.Services.Styling.Binding
         {
         }
         
-        protected override void OnBind()
+        protected override void OnBind(TextMeshProUGUI component)
         {
-            if (!Component) return;
+            if (!component) return;
             
-            Component.color = _color;
+            component.color = _color;
         }
-        
-        protected override void OnUnbind()
+
+        protected override void OnUnbind(TextMeshProUGUI component)
         {
         }
     }

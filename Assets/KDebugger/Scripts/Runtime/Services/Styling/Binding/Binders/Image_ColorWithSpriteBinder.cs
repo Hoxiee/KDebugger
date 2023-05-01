@@ -16,15 +16,6 @@ namespace KDebugger.Services.Styling.Binding
         [HideLabel]
         [SerializeField] private Color _color = Color.white;
 
-        public override object Clone()
-        {
-            return new Image_ColorWithSpriteBinder
-            {
-                _color = _color,
-                _sprite = _sprite,
-            };
-        }
-
         protected override void OnInit()
         {
         }
@@ -33,15 +24,15 @@ namespace KDebugger.Services.Styling.Binding
         {
         }
         
-        protected override void OnBind()
+        protected override void OnBind(Image component)
         {
-            if (!Component) return;
+            if (!component) return;
             
-            Component.sprite = _sprite;
-            Component.color = _color;
+            component.color = _color;
+            component.sprite = _sprite;
         }
-        
-        protected override void OnUnbind()
+
+        protected override void OnUnbind(Image component)
         {
         }
     }

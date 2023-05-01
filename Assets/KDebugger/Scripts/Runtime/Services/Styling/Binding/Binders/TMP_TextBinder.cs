@@ -11,14 +11,6 @@ namespace KDebugger.Services.Styling.Binding
         [HideLabel]
         [SerializeField] private string _value;
         
-        public override object Clone()
-        {
-            return new TMP_TextBinder
-            {
-                _value = _value,
-            };
-        }
-        
         protected override void OnInit()
         {
         }
@@ -27,14 +19,14 @@ namespace KDebugger.Services.Styling.Binding
         {
         }
         
-        protected override void OnBind()
+        protected override void OnBind(TextMeshProUGUI component)
         {
-            if (!Component) return;
+            if (!component) return;
             
-            Component.SetText(_value);
+            component.SetText(_value);
         }
-        
-        protected override void OnUnbind()
+
+        protected override void OnUnbind(TextMeshProUGUI component)
         {
         }
     }

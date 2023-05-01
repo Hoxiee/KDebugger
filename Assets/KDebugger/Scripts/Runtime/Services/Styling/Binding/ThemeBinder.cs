@@ -107,17 +107,13 @@ namespace KDebugger.Services.Styling.Binding
                 return;
             }
             
-            _entry?.Binder?.Unbind();
+            _entry?.Binder?.Unbind(this);
             _entry?.Binder?.Dispose();
-            
-            _entry?.ResetBinder();
-            
+
             _entry = entry;
 
-            _entry.CreateBinder();
-            
-            _entry.Binder.Init(this);
-            _entry.Binder.Bind();
+            _entry.Binder.Init();
+            _entry.Binder.Bind(this);
         }
         
 #if UNITY_EDITOR
@@ -128,11 +124,8 @@ namespace KDebugger.Services.Styling.Binding
             
             if (!_themeDatabase || !_themeDatabase.CurrentTheme || !_themeDatabase.CurrentTheme.TryGetEntry(_key, out var entry)) return;
             
-            entry.ResetBinder();
-            entry.CreateBinder();
-            
-            entry.Binder.Init(this);
-            entry.Binder.Bind();
+            entry.Binder.Init();
+            entry.Binder.Bind(this);
         }
         
         private void OverrideThemeDatabaseChanged()
@@ -195,7 +188,7 @@ namespace KDebugger.Services.Styling.Binding
                 return TriValidationResult.Error("Theme entry was not found");
             }
             
-            return entry.Binder.Validate();
+            return entry.Binder.Validate(this);
         }
 #endif
     }

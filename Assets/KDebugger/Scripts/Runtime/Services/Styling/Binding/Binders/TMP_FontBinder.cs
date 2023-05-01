@@ -12,14 +12,6 @@ namespace KDebugger.Services.Styling.Binding
         [AssetsOnly]
         [SerializeField] private TMP_FontAsset _font;
 
-        public override object Clone()
-        {
-            return new TMP_FontBinder
-            {
-                _font = _font
-            };
-        }
-
         protected override void OnInit()
         {
         }
@@ -27,15 +19,15 @@ namespace KDebugger.Services.Styling.Binding
         protected override void OnDispose()
         {
         }
-        
-        protected override void OnBind()
+
+        protected override void OnBind(TextMeshProUGUI component)
         {
-            if (!Component) return;
+            if (!component) return;
             
-            Component.font = _font;
+            component.font = _font;
         }
-        
-        protected override void OnUnbind()
+
+        protected override void OnUnbind(TextMeshProUGUI component)
         {
         }
     }

@@ -36,7 +36,7 @@ MonoBehaviour:
       type: {class: Image_ColorWithSpriteBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
         _sprite: {fileID: 0}
-        _color: {r: 0.51248217, g: 1, b: 0, a: 1}
+        _color: {r: 1, g: 0, b: 0.6381693, a: 1}
     00000001:
       type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
@@ -49,7 +49,7 @@ MonoBehaviour:
     00000003:
       type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
-        _color: {r: 1, g: 0.8454076, b: 0, a: 1}
+        _color: {r: 0, g: 1, b: 0.051297426, a: 1}
     00000004:
       type: {class: TMP_CustomBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:

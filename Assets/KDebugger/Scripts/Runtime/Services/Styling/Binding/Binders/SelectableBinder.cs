@@ -43,18 +43,6 @@ namespace KDebugger.Services.Styling.Binding
         [HideLabel]
         [SerializeField] private Color _disabled = new Color32(200, 200, 200, 128);
 
-        public override object Clone()
-        {
-            return new SelectableBinder
-            {
-                _normal = _normal,
-                _highlighted = _highlighted,
-                _pressed = _pressed,
-                _selected = _selected,
-                _disabled = _disabled,
-            };
-        }
-
         protected override void OnInit()
         {
         }
@@ -63,13 +51,13 @@ namespace KDebugger.Services.Styling.Binding
         {
         }
         
-        protected override void OnBind()
+        protected override void OnBind(Selectable component)
         {
-            if (!Component) return;
+            if (!component) return;
             
-            var oldColors = Component.colors;
+            var oldColors = component.colors;
             
-            Component.colors = new ColorBlock
+            component.colors = new ColorBlock
             {
                 normalColor = _normal,
                 highlightedColor = _highlighted,
@@ -80,8 +68,8 @@ namespace KDebugger.Services.Styling.Binding
                 fadeDuration = oldColors.fadeDuration
             };
         }
-        
-        protected override void OnUnbind()
+
+        protected override void OnUnbind(Selectable component)
         {
         }
     }

@@ -114,13 +114,13 @@ namespace KDebugger.Services.Styling
         }
         
 #if UNITY_EDITOR
-        private void RefreshAll()
+        internal void RefreshAll()
         {
             RefreshAllThemes();
             RefreshAllThemeBinders();
         }
         
-        private void RefreshAllThemes()
+        internal void RefreshAllThemes()
         {
             foreach (var theme in _themes)
             {
@@ -128,7 +128,7 @@ namespace KDebugger.Services.Styling
             }
         }
 
-        private void RefreshAllThemeBinders()
+        internal void RefreshAllThemeBinders()
         {
             var allThemeBinders = Resources.FindObjectsOfTypeAll<ThemeBinder>();
 

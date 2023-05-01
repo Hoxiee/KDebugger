@@ -6,27 +6,36 @@ namespace KDebugger.Services.Styling.Binding
 {
     public abstract class BinderBaseWith<T> : BinderBase where T : Behaviour
     {
-        private T _component;
-        
-        protected T Component => _component ? _component : _component = ThemeBinder.GetComponent<T>();
-        
-#if UNITY_EDITOR
-        internal override TriValidationResult Validate()
+        protected override void OnBind(ThemeBinder themeBinder)
         {
-            return ValidateComponent();
+            OnBind(themeBinder.GetComponent<T>());
+        }
+        
+        protected override void OnUnbind(ThemeBinder themeBinder)
+        {
+            OnUnbind(themeBinder.GetComponent<T>());
+        }
+
+        protected abstract void OnBind(T component);
+        protected abstract void OnUnbind(T component);
+
+#if UNITY_EDITOR
+        internal override TriValidationResult Validate(ThemeBinder themeBinder)
+        {
+            return ValidateComponent(themeBinder);
         }
         
         /// <remarks>
         /// Only works in unity editor.
         /// </remarks>
-        protected TriValidationResult ValidateComponent()
+        protected TriValidationResult ValidateComponent(ThemeBinder themeBinder)
         {
-            if (!ThemeBinder)
+            if (!themeBinder)
             {
                 return TriValidationResult.Warning("ThemeBinder was not found");
             }
             
-            if (!ThemeBinder.TryGetComponent<T>(out _))
+            if (!themeBinder.TryGetComponent<T>(out _))
             {
                 return TriValidationResult.Error($"{typeof(T).Name} component not found");
             }
@@ -37,14 +46,10 @@ namespace KDebugger.Services.Styling.Binding
     }
     
     [Serializable]
-    public abstract class BinderBase : IDisposable, ICloneable
+    public abstract class BinderBase : IDisposable
     {
-        public ThemeBinder ThemeBinder { get; private set; }
-        
-        public void Init(ThemeBinder themeBinder)
+        public void Init()
         {
-            ThemeBinder = themeBinder;
-                        
             OnInit();
         }
         
@@ -53,22 +58,20 @@ namespace KDebugger.Services.Styling.Binding
             OnDispose();
         }
         
-        public void Bind()
+        public void Bind(ThemeBinder themeBinder)
         {
-            OnBind();
+            OnBind(themeBinder);
         }
         
-        public void Unbind()
+        public void Unbind(ThemeBinder themeBinder)
         {
-            OnUnbind();
+            OnUnbind(themeBinder);
         }
-        
-        public abstract object Clone();
         
         protected abstract void OnInit();
         protected abstract void OnDispose();
-        protected abstract void OnBind();
-        protected abstract void OnUnbind();
+        protected abstract void OnBind(ThemeBinder themeBinder);
+        protected abstract void OnUnbind(ThemeBinder themeBinder);
         
 #if UNITY_EDITOR
         /// <summary>
@@ -77,7 +80,7 @@ namespace KDebugger.Services.Styling.Binding
         /// <remarks>
         /// Only works in unity editor.
         /// </remarks>
-        internal virtual TriValidationResult Validate()
+        internal virtual TriValidationResult Validate(ThemeBinder themeBinder)
         {
             return TriValidationResult.Valid;
         }

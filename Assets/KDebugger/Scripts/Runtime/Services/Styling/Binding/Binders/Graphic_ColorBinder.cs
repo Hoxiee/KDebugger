@@ -11,14 +11,6 @@ namespace KDebugger.Services.Styling.Binding
         [HideLabel]
         [SerializeField] private Color _color = Color.white;
 
-        public override object Clone()
-        {
-            return new Graphic_ColorBinder
-            {
-                _color = _color,
-            };
-        }
-
         protected override void OnInit()
         {
         }
@@ -26,15 +18,15 @@ namespace KDebugger.Services.Styling.Binding
         protected override void OnDispose()
         {
         }
-        
-        protected override void OnBind()
+
+        protected override void OnBind(MaskableGraphic component)
         {
-            if (!Component) return;
+            if (!component) return;
             
-            Component.color = _color;
+            component.color = _color;
         }
-        
-        protected override void OnUnbind()
+
+        protected override void OnUnbind(MaskableGraphic component)
         {
         }
     }
