@@ -30,7 +30,7 @@ MonoBehaviour:
       _graphic:
         _sortingOrder: 20000
       _canvas:
-        _renderMode: 1
+        _renderMode: 0
         _debugCamera: {fileID: 3288612871462493508, guid: 3f244ebe90185b748b8fb4203942c51f, type: 3}
       _canvasScaler:
         _scaleMode: 1

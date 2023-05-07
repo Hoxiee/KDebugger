@@ -6,10 +6,12 @@ using UnityEngine.UI;
 namespace KDebugger.Services.Styling.Binding
 {
     [Serializable]
-    public sealed class Graphic_ColorBinder : BinderBaseWith<MaskableGraphic>
+    public sealed class Graphic_ColorBinder : BinderBaseWith<Graphic>
     {
         [HideLabel]
         [SerializeField] private Color _color = Color.white;
+
+        public Color Color => _color;
 
         protected override void OnInit()
         {
@@ -19,14 +21,14 @@ namespace KDebugger.Services.Styling.Binding
         {
         }
 
-        protected override void OnBind(MaskableGraphic component)
+        protected override void OnBind(Graphic component)
         {
             if (!component) return;
             
             component.color = _color;
         }
 
-        protected override void OnUnbind(MaskableGraphic component)
+        protected override void OnUnbind(Graphic component)
         {
         }
     }

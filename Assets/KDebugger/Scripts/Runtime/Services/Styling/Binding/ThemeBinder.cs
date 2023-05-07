@@ -18,7 +18,7 @@ namespace KDebugger.Services.Styling.Binding
         [Dropdown(nameof(ThemeDatabaseList))]
         [SerializeField] private ThemeDatabase _themeDatabase;
         
-        [Dropdown(nameof(ThemeNameList))]
+        [Dropdown(nameof(ThemeKeyList))]
         [ValidateInput(nameof(ValidateEntry))]
         [SerializeField] private string _key;
         
@@ -40,7 +40,7 @@ namespace KDebugger.Services.Styling.Binding
             }
         }
         
-        private TriDropdownList<string> ThemeNameList
+        private TriDropdownList<string> ThemeKeyList
         {
             get
             {

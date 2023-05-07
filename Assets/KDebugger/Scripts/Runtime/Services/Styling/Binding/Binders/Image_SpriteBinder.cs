@@ -1,15 +1,15 @@
 ﻿using System;
 using KDebugger.Plugins.TriInspector;
-using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace KDebugger.Services.Styling.Binding
 {
     [Serializable]
-    public sealed class TMP_ColorBinder : BinderBaseWith<TextMeshProUGUI>
+    public sealed class Image_SpriteBinder : BinderBaseWith<Image>
     {
         [HideLabel]
-        [SerializeField] private Color _color;
+        [SerializeField] private Sprite _sprite;
 
         protected override void OnInit()
         {
@@ -19,14 +19,14 @@ namespace KDebugger.Services.Styling.Binding
         {
         }
         
-        protected override void OnBind(TextMeshProUGUI component)
+        protected override void OnBind(Image component)
         {
             if (!component) return;
             
-            component.color = _color;
+            component.sprite = _sprite;
         }
 
-        protected override void OnUnbind(TextMeshProUGUI component)
+        protected override void OnUnbind(Image component)
         {
         }
     }

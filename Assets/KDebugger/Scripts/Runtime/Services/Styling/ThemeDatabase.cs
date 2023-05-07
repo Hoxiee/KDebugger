@@ -10,6 +10,7 @@ using UnityEngine;
 
 namespace KDebugger.Services.Styling
 {
+    [HideMonoScript]
     [CreateAssetMenu(menuName = MenuPaths.ROOT + "Styling/Theme Database", fileName = "New ThemeDatabase", order = 111)]
     public sealed class ThemeDatabase : DebugScriptableObject, IDebugService
     {
@@ -240,14 +241,14 @@ namespace KDebugger.Services.Styling
                 [SerializeField] private string _id;
                 
                 [HideLabel]
-                [Dropdown(nameof(BinderValues))]
+                [Dropdown(nameof(BinderTypeValues))]
                 [SerializeField] private string _type;
                 
                 public string ID => _id;
                 public Type Type => Type.GetType(_type);
                 
 #if UNITY_EDITOR
-                private TriDropdownList<string> BinderValues
+                private TriDropdownList<string> BinderTypeValues
                 {
                     get
                     {

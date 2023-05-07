@@ -168,6 +168,7 @@ namespace KDebugger.Core
             Register_Commands();
             Register_ThemeDatabase();
             Register_DebugCamera();
+            
             Register_DebugPanel();
         }
         

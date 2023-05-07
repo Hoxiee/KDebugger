@@ -27,6 +27,7 @@
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cscripts_005Cruntime_005Cservices_005Ceventbus_005Cimpl/@EntryIndexedValue">True</s:Boolean>
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cscripts_005Cruntime_005Cservices_005Clogger_005Cimpl/@EntryIndexedValue">True</s:Boolean>
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cscripts_005Cruntime_005Cservices_005Cstyling_005Cbinding_005Cbinders/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cscripts_005Cruntime_005Cservices_005Cstyling_005Cbinding_005Cbinders_005Ctext/@EntryIndexedValue">True</s:Boolean>
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cscripts_005Cruntime_005Cservices_005Cstyling_005Ctheme/@EntryIndexedValue">False</s:Boolean>
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cscripts_005Cruntime_005Cworkflow_005Cabstractbehaviours/@EntryIndexedValue">True</s:Boolean>
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cscripts_005Cruntime_005Cworkflow_005Cbehaviours/@EntryIndexedValue">True</s:Boolean></wpf:ResourceDictionary>

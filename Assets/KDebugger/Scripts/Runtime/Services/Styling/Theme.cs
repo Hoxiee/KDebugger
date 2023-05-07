@@ -20,7 +20,6 @@ namespace KDebugger.Services.Styling
         [ValidateInput(nameof(ValidateName))]
         [SerializeField] private string _name;
         
-        [HideLabel]
         [OnValueChanged(nameof(RefreshAllThemeBinders))]
         [ListDrawerSettings(Draggable = false, AlwaysExpanded = true, HideAddButton = true, HideRemoveButton = true)]
         [SerializeField] private List<Entry> _entries = new List<Entry>();
@@ -36,6 +35,7 @@ namespace KDebugger.Services.Styling
             Refresh();
         }
         
+        [ContextMenu("Refresh")]
         internal void Refresh()
         {
             if (!_attachedDatabase || _attachedDatabase.Definition == null)
@@ -46,6 +46,7 @@ namespace KDebugger.Services.Styling
             }
             
             var cachedEntries = _entries.ToArray();
+            
             var entries = new List<Entry>();
             
             _entries.Clear();
@@ -95,7 +96,23 @@ namespace KDebugger.Services.Styling
             
             return true;
         }
-
+        
+        public bool TryGetBinder<T>(string key, out T binder) where T : BinderBase
+        {
+            var result = _entries.FirstOrDefault(t => t.ID == key);
+            
+            if (result == null)
+            {
+                binder = null;
+                
+                return false;
+            }
+            
+            binder = result.Binder as T;
+            
+            return binder != null;
+        }
+        
 #if UNITY_EDITOR
         private TriValidationResult ValidateName()
         {
@@ -117,7 +134,7 @@ namespace KDebugger.Services.Styling
 #endif
         
         [DeclareHorizontalGroup("Group")]
-        [DeclareBoxGroup("Group/Binder", Title = "$" + nameof(ID), HeaderColor = "#00FFFF")]
+        [DeclareBoxGroup("Group/Binder", Title = "$" + nameof(ID), HeaderColor = "#FFAA00")]
         [Serializable]
         public sealed class Entry
         {
