@@ -7,7 +7,7 @@ namespace KDebugger.Editor
 {
     public static partial class KDebugEditor
     {
-        public const string COMPILER_DEFINE = "KDebugger";
+        public const string COMPILER_DEFINE = "KDEBUGGER";
 
         public static bool Enabled =>
 #if KDEBUGGER
@@ -17,7 +17,7 @@ namespace KDebugger.Editor
 #endif
 
         public static string RootAssembly => AssetDatabase
-            .FindAssets("KDebugger")
+            .FindAssets("KDEBUGGER")
             .Select(AssetDatabase.GUIDToAssetPath)
             .First(s => s.Contains("KDebugger/KDebugger.asmdef"));
 
