@@ -2,7 +2,7 @@ using KDebugger.Plugins.UnityTweens2.Core;
 using UnityEngine;
 
 namespace KDebugger.Plugins.UnityTweens2 {
-  public static class LightRangeTween {
+  internal static class LightRangeTween {
 
     /// <summary>
     /// Instantiates a tween which changes the <see cref="Light"/>'s range over

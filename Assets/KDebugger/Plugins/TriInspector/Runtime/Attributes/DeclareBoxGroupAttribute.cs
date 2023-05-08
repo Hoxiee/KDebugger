@@ -1,0 +1,21 @@
+﻿using System;
+using System.Diagnostics;
+
+namespace KDebugger.Plugins.TriInspector
+{
+    [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct, AllowMultiple = true)]
+    [Conditional("UNITY_EDITOR")]
+    public class DeclareBoxGroupAttribute : DeclareGroupBaseAttribute
+    {
+        public DeclareBoxGroupAttribute(string path) : base(path)
+        {
+            Title = path;
+        }
+
+        public string Title { get; set; }
+        public bool HideTitle { get; set; }
+        public bool ShowIfEmpty { get; set; }
+        public string HeaderColor { get; set; }
+        public string TitleColor { get; set; }
+    }
+}

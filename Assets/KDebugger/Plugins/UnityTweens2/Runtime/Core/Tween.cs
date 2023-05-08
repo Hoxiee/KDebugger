@@ -10,7 +10,7 @@ namespace KDebugger.Plugins.UnityTweens2.Core {
   /// </summary>
   /// <typeparam name="DriverValueType">The type of the Tweened value.</typeparam>
   /// <typeparam name="ComponentType">The type of the target Component.</typeparam>
-  public abstract class Tween<DriverValueType, ComponentType> : Tween<DriverValueType> where ComponentType : Component {
+  internal abstract class Tween<DriverValueType, ComponentType> : Tween<DriverValueType> where ComponentType : Component {
 
     /// <summary>
     /// A reference to the target componented fetched during the on initialize.
@@ -30,7 +30,7 @@ namespace KDebugger.Plugins.UnityTweens2.Core {
   /// <summary>
   /// Base class for all Tweens with a value type for the driver.
   /// </summary>
-  public abstract class Tween<DriverValueType> : MonoBehaviour, ITween {
+  internal abstract class Tween<DriverValueType> : MonoBehaviour, ITween {
 
     /// <summary>
     /// The value the driver should Tween from.

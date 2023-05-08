@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 namespace KDebugger.Plugins.UnityTweens2 {
-  public static class GraphicAlphaTween {
+  internal static class GraphicAlphaTween {
     public static Tween<float> TweenGraphicAlpha (this Component self, float to, float duration) =>
       Tween<float>.Add<Driver> (self).Finalize (to, duration);
 

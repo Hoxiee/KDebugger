@@ -2,7 +2,7 @@ using KDebugger.Plugins.UnityTweens2.Core;
 using UnityEngine;
 
 namespace KDebugger.Plugins.UnityTweens2 {
-  public static class SpriteRendererColorTween {
+  internal static class SpriteRendererColorTween {
     public static Tween<Color> TweenSpriteRendererColor (this Component self, Color to, float duration) =>
       Tween<Color>.Add<Driver> (self).Finalize (to, duration);
 

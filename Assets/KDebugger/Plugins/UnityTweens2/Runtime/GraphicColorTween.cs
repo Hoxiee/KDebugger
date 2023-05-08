@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 namespace KDebugger.Plugins.UnityTweens2 {
-  public static class GraphicColorTween {
+  internal static class GraphicColorTween {
     public static Tween<Color> TweenGraphicColor (this Component self, Color to, float duration) =>
       Tween<Color>.Add<Driver> (self).Finalize (to, duration);
 

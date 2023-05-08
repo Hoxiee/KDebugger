@@ -2,7 +2,7 @@ using KDebugger.Plugins.UnityTweens2.Core;
 using UnityEngine;
 
 namespace KDebugger.Plugins.UnityTweens2 {
-  public static class LightSpotAngleTween {
+  internal static class LightSpotAngleTween {
 
     /// <summary>
     /// Instantiates a tween which changes the <see cref="Light"/>'s spot angle

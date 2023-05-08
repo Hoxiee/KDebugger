@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9ed73ae78ce4937877a4a82fdfcf917, type: 3}
+  m_Name: Default Settings
+  m_EditorClassIdentifier: 
+  _enableExamples: 1
+  _tabs: []
+  _ui:
+    _autoShowCursor: 1
+    _autoGenEventSystem: 1
+    _generatedInputSystemType: 0
+    _theme: {fileID: 11400000, guid: 8dcdb76718a1c6540a74a9bf24534048, type: 2}
+    _showVersion: 1
+    _enableAnimations: 1
+    _openPanelAnimation: 1
+    _animationDuration: 0.15
+    _setup:
+      _liveUpdateInEditor: 1
+      _layer: 5
+      _scrollSensitivity: 15
+      _graphic:
+        _sortingOrder: 20000
+      _canvas:
+        _renderMode: 0
+        _debugCamera: {fileID: 3288612871462493508, guid: 3f244ebe90185b748b8fb4203942c51f, type: 3}
+      _canvasScaler:
+        _scaleMode: 1
+        _scaleFactor: 1
+        _referenceResolution: {x: 1920, y: 1080}
+        _screenMatchMode: 0
+        _matchWidthOrHeight: 0.75
+        _defaultScreenDPI: 96
+        _fallbackScreenDPI: 96
+        _referencePixelsPerUnit: 100
+    _infoPanel:
+      _enabled: 1
+      _refreshRate: 0.25
+      _elements:
+        Date: 1
+        Time: 1
+        Battery: 1
+        MemoryUsage: 1
+        InGameTime: 1
+    _openingButton:
+      _enabled: 1
+      _autoEnableOnMobile: 1
+      _draggable: 1
+      _strict: 1
+      _alignment: 0
+      _indent: 16
+      _alpha: 1
+  _shortcuts:
+    _enable: 1
+    _closePanelOnEscape: 1
+    _allShortcuts:
+    - _modifiers: 0
+      _key: 96
+      _action: debug_panel.toggle
+    - _modifiers: 0
+      _key: 9
+      _action: debug_panel.open_tab.system
+  _other:
+    _fpsCounterPollingTime: 0.5

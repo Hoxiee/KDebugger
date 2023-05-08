@@ -3,7 +3,7 @@ using KDebugger.Plugins.UnityTweens2.Core;
 using UnityEngine;
 
 namespace KDebugger.Plugins.UnityTweens2 {
-  public static class ValueVector2Tween {
+  internal static class ValueVector2Tween {
     public static Tween<Vector2> TweenValueVector2 (this Component self, Vector2 to, float duration, Action<Vector2> onUpdate) =>
       Tween<Vector2>.Add<Driver> (self).SetOnUpdate (onUpdate).Finalize (to, duration);
 

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 namespace KDebugger.Plugins.UnityTweens2.Core {
-  public static class Easer {
+  internal static class Easer {
     private const float constantA = 1.70158f;
     private const float constantB = constantA * 1.525f;
     private const float constantC = constantA + 1f;

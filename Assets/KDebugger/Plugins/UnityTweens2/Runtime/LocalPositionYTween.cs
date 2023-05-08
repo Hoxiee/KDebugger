@@ -2,7 +2,7 @@ using KDebugger.Plugins.UnityTweens2.Core;
 using UnityEngine;
 
 namespace KDebugger.Plugins.UnityTweens2 {
-  public static class LocalPositionYTween {
+  internal static class LocalPositionYTween {
     public static Tween<float> TweenLocalPositionY (this Component self, float to, float duration) =>
       Tween<float>.Add<Driver> (self).Finalize (to, duration);
 

@@ -6,7 +6,7 @@ namespace KDebugger.Plugins.UnityTweens2 {
   /// <summary>
   /// Tween class to cancel all tweens.
   /// </summary>
-  public static class CancelAllTween {
+  internal static class CancelAllTween {
 
     /// <summary>
     /// Cancels all the tweens on the component's game object.

@@ -3,7 +3,7 @@ namespace KDebugger.Plugins.UnityTweens2.Core {
   /// <summary>
   /// Typeless interface for all core Tween functionality.
   /// </summary>
-  public interface ITween {
+  internal interface ITween {
 
     /// <summary>
     /// Gets the total duration of the tween including the loop count and

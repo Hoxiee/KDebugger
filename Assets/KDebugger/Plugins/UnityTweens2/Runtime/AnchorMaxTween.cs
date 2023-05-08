@@ -2,7 +2,7 @@ using KDebugger.Plugins.UnityTweens2.Core;
 using UnityEngine;
 
 namespace KDebugger.Plugins.UnityTweens2 {
-  public static class AnchorMaxTween {
+  internal static class AnchorMaxTween {
     public static Tween<Vector2> TweenAnchorMax (this Component self, Vector2 to, float duration) =>
       Tween<Vector2>.Add<Driver> (self).Finalize (to, duration);
 

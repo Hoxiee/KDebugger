@@ -2,7 +2,7 @@ using KDebugger.Plugins.UnityTweens2.Core;
 using UnityEngine;
 
 namespace KDebugger.Plugins.UnityTweens2 {
-  public static class TextMeshColorTween {
+  internal static class TextMeshColorTween {
     public static Tween<Color> TweenTextMeshColor (this Component self, Color to, float duration) =>
       Tween<Color>.Add<Driver> (self).Finalize (to, duration);
 

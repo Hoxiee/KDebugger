@@ -5,7 +5,7 @@ namespace KDebugger.Plugins.UnityTweens2.Core {
   /// animation. The ease type can be changed using SetTween or one of the
   /// SetTween... methods.
   /// </summary>
-  public enum EaseType {
+  internal enum EaseType {
 
     /// <summary>
     /// The tween will ease using a linear motion.

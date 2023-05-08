@@ -2,7 +2,7 @@ using KDebugger.Plugins.UnityTweens2.Core;
 using UnityEngine;
 
 namespace KDebugger.Plugins.UnityTweens2 {
-  public static class CameraOrthographicSizeTween {
+  internal static class CameraOrthographicSizeTween {
     public static Tween<float> TweenCameraOrthographicSize (this Component self, float to, float duration) =>
       Tween<float>.Add<Driver> (self).Finalize (to, duration);
 

@@ -2,7 +2,7 @@ using KDebugger.Plugins.UnityTweens2.Core;
 using UnityEngine;
 
 namespace KDebugger.Plugins.UnityTweens2 {
-  public static class AnchoredPositionTween {
+  internal static class AnchoredPositionTween {
     public static Tween<Vector2> TweenAnchoredPosition (this Component self, Vector2 to, float duration) =>
       Tween<Vector2>.Add<Driver> (self).Finalize (to, duration);
 

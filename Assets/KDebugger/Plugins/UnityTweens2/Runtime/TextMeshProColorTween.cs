@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 
 namespace KDebugger.Plugins.UnityTweens2 {
-  public static class TextMeshProColorTween {
+  internal static class TextMeshProColorTween {
     public static Tween<Color> TweenTextMeshProColor (this Component self, Color to, float duration) =>
       Tween<Color>.Add<Driver> (self).Finalize (to, duration);
 

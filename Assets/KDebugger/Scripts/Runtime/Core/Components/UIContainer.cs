@@ -1,0 +1,77 @@
+﻿using KDebugger.Plugins.UnityTweens2;
+using KDebugger.Services.Settings;
+using KDebugger.Workflow;
+using UnityEngine;
+
+namespace KDebugger.Core.Components
+{
+    [RequireComponent(typeof(CanvasGroup))]
+    public class UIContainer : DebugBehaviourUI
+    {
+        public bool IsVisible => gameObject.activeSelf;
+        public bool IsInvisible => !gameObject.activeSelf;
+        
+        public CanvasGroup CanvasGroup { get; private set; }
+        
+        private KSettings _settings;
+        
+        protected override void Awaked()
+        {
+            TryInit();
+        }
+        
+        public void Visible()
+        {
+            ChangeVisibility(true);
+        }
+        
+        public void Invisible()
+        {
+            ChangeVisibility(false);
+        }
+        
+        public void ToggleVisibility()
+        {
+            ChangeVisibility(!gameObject.activeSelf);
+        }
+        
+        public void ChangeVisibility(bool visible)
+        {
+            TryInit();
+            
+            if (_settings.UI.EnableAnimations)
+            {
+                CanvasGroup.alpha = visible ? 1f : 0f;
+                
+                if (visible)
+                {
+                    gameObject.SetActive(true);
+                    
+                    CanvasGroup
+                        .TweenCanvasGroupAlpha(1f, _settings.UI.AnimationDuration)
+                        .SetUseUnscaledTime(true);
+                }
+                else
+                {
+                    CanvasGroup
+                        .TweenCanvasGroupAlpha(0f, _settings.UI.AnimationDuration)
+                        .SetOnComplete(() => gameObject.SetActive(false))
+                        .SetUseUnscaledTime(true);
+                }
+            }
+            else
+            {
+                gameObject.SetActive(visible);
+            }
+        }
+        
+        private void TryInit()
+        {
+            if (_settings && CanvasGroup) return;
+            
+            _settings = KDebug.Services.Resolve<KSettings>();
+            
+            CanvasGroup = GetComponent<CanvasGroup>();
+        }
+    }
+}

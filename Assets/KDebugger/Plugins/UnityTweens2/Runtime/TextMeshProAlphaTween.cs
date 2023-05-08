@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 
 namespace KDebugger.Plugins.UnityTweens2 {
-  public static class TextMeshProAlphaTween {
+  internal static class TextMeshProAlphaTween {
     public static Tween<float> TweenTextMeshProAlpha (this Component self, float to, float duration) =>
       Tween<float>.Add<Driver> (self).Finalize (to, duration);
 

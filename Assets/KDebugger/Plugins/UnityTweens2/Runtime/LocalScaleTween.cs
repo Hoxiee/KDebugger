@@ -2,7 +2,7 @@ using KDebugger.Plugins.UnityTweens2.Core;
 using UnityEngine;
 
 namespace KDebugger.Plugins.UnityTweens2 {
-  public static class LocalScaleTween {
+  internal static class LocalScaleTween {
     public static Tween<Vector3> TweenLocalScale (this Component self, Vector3 to, float duration) =>
       Tween<Vector3>.Add<Driver> (self).Finalize (to, duration);
 

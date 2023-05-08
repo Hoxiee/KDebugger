@@ -41,7 +41,7 @@ namespace KDebugger.Plugins.VirtualList
    }
 
    // optional interface for specifying prefabs
-   public interface IPrefabSource
+   internal interface IPrefabSource
    {
       // Return prefab to use or null
       // If null is used, it will use the default

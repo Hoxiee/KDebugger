@@ -1,0 +1,170 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03718b1c1f6f45e8be94ca6c04696b4f, type: 3}
+  m_Name: Default Light Theme
+  m_EditorClassIdentifier: 
+  _attachedDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _name: Default Light Theme
+  _entries:
+  - _id: Elements / Close Button
+    _binderDefinition:
+      id: 0
+  - _id: Panel / Background
+    _binderDefinition:
+      id: 1
+  - _id: Panel / Separator
+    _binderDefinition:
+      id: 2
+  - _id: Panel / Open Button / Background
+    _binderDefinition:
+      id: 3
+  - _id: Panel / Open Button / Outline
+    _binderDefinition:
+      id: 4
+  - _id: Panel / Open Button / Icon
+    _binderDefinition:
+      id: 5
+  - _id: Panel / Tab / Button / Selectable
+    _binderDefinition:
+      id: 6
+  - _id: Panel / Tab / Button / Label
+    _binderDefinition:
+      id: 7
+  - _id: Panel / Side / Background
+    _binderDefinition:
+      id: 8
+  - _id: Panel / Side / Control Bar / Background
+    _binderDefinition:
+      id: 9
+  - _id: Panel / Side / Control Bar / Button
+    _binderDefinition:
+      id: 10
+  - _id: Panel / Info Panel / Background
+    _binderDefinition:
+      id: 11
+  - _id: Panel / Info Panel / Tab
+    _binderDefinition:
+      id: 12
+  - _id: Panel / Info Panel / Info
+    _binderDefinition:
+      id: 13
+  - _id: Panel / Info Panel / Label / Version
+    _binderDefinition:
+      id: 14
+  - _id: Panel / Info Panel / Label / Title
+    _binderDefinition:
+      id: 15
+  - _id: Panel / Info Panel / Label / Landscape Text
+    _binderDefinition:
+      id: 16
+  - _id: Panel / Info Panel / Label / Portrait Text
+    _binderDefinition:
+      id: 17
+  references:
+    version: 1
+    00000000:
+      type: {class: SelectableBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _normal: {r: 1, g: 1, b: 1, a: 1}
+        _highlighted: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+        _pressed: {r: 0.9137255, g: 0.42745098, b: 0.42745098, a: 1}
+        _selected: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+        _disabled: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    00000001:
+      type: {class: Image_ColorWithSpriteBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _sprite: {fileID: 0}
+        _color: {r: 1, g: 0, b: 0, a: 1}
+    00000002:
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.45190394, g: 0.6603774, b: 0.21597242, a: 1}
+    00000003:
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.71285754, g: 0.764151, b: 0.12014943, a: 1}
+    00000004:
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 1, g: 0, b: 0.9991455, a: 1}
+    00000005:
+      type: {class: Image_ColorWithSpriteBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _sprite: {fileID: 21300000, guid: f9161c6c9e06dc445ada3ee16d991f90, type: 3}
+        _color: {r: 0.038832903, g: 1, b: 0, a: 1}
+    00000006:
+      type: {class: SelectableBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _normal: {r: 1, g: 1, b: 1, a: 1}
+        _highlighted: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+        _pressed: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+        _selected: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+        _disabled: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    00000007:
+      type: {class: TMP_SummaryBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _fontStyles: 0
+        _font: {fileID: 0}
+        _color: {r: 1, g: 1, b: 1, a: 1}
+    00000008:
+      type: {class: Image_ColorWithSpriteBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _sprite: {fileID: 0}
+        _color: {r: 1, g: 1, b: 1, a: 1}
+    00000009:
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 1, g: 1, b: 1, a: 1}
+    0000000A:
+      type: {class: SelectableBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _normal: {r: 1, g: 1, b: 1, a: 1}
+        _highlighted: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+        _pressed: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+        _selected: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+        _disabled: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    0000000B:
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 1, g: 1, b: 1, a: 1}
+    0000000C:
+      type: {class: TMP_SummaryBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _fontStyles: 0
+        _font: {fileID: 0}
+        _color: {r: 1, g: 1, b: 1, a: 1}
+    0000000D:
+      type: {class: TMP_SummaryBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _fontStyles: 0
+        _font: {fileID: 0}
+        _color: {r: 1, g: 1, b: 1, a: 1}
+    0000000E:
+      type: {class: TMP_SummaryBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _fontStyles: 0
+        _font: {fileID: 0}
+        _color: {r: 1, g: 1, b: 1, a: 1}
+    0000000F:
+      type: {class: TMP_SummaryBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _fontStyles: 0
+        _font: {fileID: 0}
+        _color: {r: 1, g: 1, b: 1, a: 1}
+    00000010:
+      type: {class: TMP_TextBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _value: 
+    00000011:
+      type: {class: TMP_TextBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _value: 
