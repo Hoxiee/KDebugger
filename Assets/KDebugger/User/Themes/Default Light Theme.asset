@@ -57,18 +57,21 @@ MonoBehaviour:
   - _id: Panel / Info Panel / Info
     _binderDefinition:
       id: 13
-  - _id: Panel / Info Panel / Label / Version
+  - _id: Panel / Info Panel / Label / Element Label
     _binderDefinition:
       id: 14
-  - _id: Panel / Info Panel / Label / Title
+  - _id: Panel / Info Panel / Label / Version
     _binderDefinition:
       id: 15
-  - _id: Panel / Info Panel / Label / Landscape Text
+  - _id: Panel / Info Panel / Label / Title
     _binderDefinition:
       id: 16
-  - _id: Panel / Info Panel / Label / Portrait Text
+  - _id: Panel / Info Panel / Label / Landscape Text
     _binderDefinition:
       id: 17
+  - _id: Panel / Info Panel / Label / Portrait Text
+    _binderDefinition:
+      id: 18
   references:
     version: 1
     00000000:
@@ -149,11 +152,9 @@ MonoBehaviour:
         _font: {fileID: 0}
         _color: {r: 1, g: 1, b: 1, a: 1}
     0000000E:
-      type: {class: TMP_SummaryBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
-        _fontStyles: 0
-        _font: {fileID: 0}
-        _color: {r: 1, g: 1, b: 1, a: 1}
+        _color: {r: 0.069949985, g: 1, b: 0, a: 1}
     0000000F:
       type: {class: TMP_SummaryBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
@@ -161,10 +162,16 @@ MonoBehaviour:
         _font: {fileID: 0}
         _color: {r: 1, g: 1, b: 1, a: 1}
     00000010:
+      type: {class: TMP_SummaryBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _fontStyles: 0
+        _font: {fileID: 0}
+        _color: {r: 1, g: 1, b: 1, a: 1}
+    00000011:
       type: {class: TMP_TextBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
         _value: 
-    00000011:
+    00000012:
       type: {class: TMP_TextBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
         _value: 

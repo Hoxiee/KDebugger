@@ -58,6 +58,9 @@ MonoBehaviour:
     - _id: Panel / Info Panel / Info
       _type: KDebugger.Services.Styling.Binding.TMP_SummaryBinder, KDebugger, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Info Panel / Label / Element Label
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
     - _id: Panel / Info Panel / Label / Version
       _type: KDebugger.Services.Styling.Binding.TMP_SummaryBinder, KDebugger, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null

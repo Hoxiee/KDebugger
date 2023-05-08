@@ -57,18 +57,21 @@ MonoBehaviour:
   - _id: Panel / Info Panel / Info
     _binderDefinition:
       id: 13
-  - _id: Panel / Info Panel / Label / Version
+  - _id: Panel / Info Panel / Label / Element Label
     _binderDefinition:
       id: 14
-  - _id: Panel / Info Panel / Label / Title
+  - _id: Panel / Info Panel / Label / Version
     _binderDefinition:
       id: 15
-  - _id: Panel / Info Panel / Label / Landscape Text
+  - _id: Panel / Info Panel / Label / Title
     _binderDefinition:
       id: 16
-  - _id: Panel / Info Panel / Label / Portrait Text
+  - _id: Panel / Info Panel / Label / Landscape Text
     _binderDefinition:
       id: 17
+  - _id: Panel / Info Panel / Label / Portrait Text
+    _binderDefinition:
+      id: 18
   references:
     version: 1
     00000000:
@@ -149,22 +152,26 @@ MonoBehaviour:
         _font: {fileID: 11400000, guid: b0d49e2cdc8249b4590e876de817907a, type: 2}
         _color: {r: 0.9529412, g: 0.9529412, b: 0.9529412, a: 1}
     0000000E:
-      type: {class: TMP_SummaryBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
-        _fontStyles: 1
-        _font: {fileID: 11400000, guid: fdba912b62e79424f943330472ff1302, type: 2}
-        _color: {r: 0.49411765, g: 0.49411765, b: 0.49411765, a: 1}
+        _color: {r: 0.6039216, g: 0.6039216, b: 0.6039216, a: 1}
     0000000F:
       type: {class: TMP_SummaryBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
         _fontStyles: 1
         _font: {fileID: 11400000, guid: fdba912b62e79424f943330472ff1302, type: 2}
-        _color: {r: 1, g: 1, b: 1, a: 1}
+        _color: {r: 0.49411765, g: 0.49411765, b: 0.49411765, a: 1}
     00000010:
+      type: {class: TMP_SummaryBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _fontStyles: 1
+        _font: {fileID: 11400000, guid: fdba912b62e79424f943330472ff1302, type: 2}
+        _color: {r: 1, g: 1, b: 1, a: 1}
+    00000011:
       type: {class: TMP_TextBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
         _value: <color=#f73203>K</color>DEBUGGER
-    00000011:
+    00000012:
       type: {class: TMP_TextBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
         _value: <color=#f73203>K</color>DBG
