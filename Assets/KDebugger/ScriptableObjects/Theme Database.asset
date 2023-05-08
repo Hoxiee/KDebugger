@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b0051cc2d8a448183db4826494ef168, type: 3}
+  m_Name: Theme Database
+  m_EditorClassIdentifier: 
+  _name: KDebugger
+  _currentTheme: {fileID: 11400000, guid: 8dcdb76718a1c6540a74a9bf24534048, type: 2}
+  _definition:
+    _entries:
+    - _id: Elements / Close Button
+      _type: KDebugger.Services.Styling.Binding.SelectableBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Background
+      _type: KDebugger.Services.Styling.Binding.Image_ColorWithSpriteBinder, KDebugger,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Separator
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Open Button / Background
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Open Button / Outline
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Open Button / Icon
+      _type: KDebugger.Services.Styling.Binding.Image_ColorWithSpriteBinder, KDebugger,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Tab / Button / Selectable
+      _type: KDebugger.Services.Styling.Binding.SelectableBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Tab / Button / Label
+      _type: KDebugger.Services.Styling.Binding.TMP_SummaryBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Side / Background
+      _type: KDebugger.Services.Styling.Binding.Image_ColorWithSpriteBinder, KDebugger,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Side / Control Bar / Background
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Side / Control Bar / Button
+      _type: KDebugger.Services.Styling.Binding.SelectableBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Info Panel / Background
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Info Panel / Tab
+      _type: KDebugger.Services.Styling.Binding.TMP_SummaryBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Info Panel / Info
+      _type: KDebugger.Services.Styling.Binding.TMP_SummaryBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Info Panel / Label / Version
+      _type: KDebugger.Services.Styling.Binding.TMP_SummaryBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Info Panel / Label / Title
+      _type: KDebugger.Services.Styling.Binding.TMP_SummaryBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Info Panel / Label / Landscape Text
+      _type: KDebugger.Services.Styling.Binding.TMP_TextBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - _id: Panel / Info Panel / Label / Portrait Text
+      _type: KDebugger.Services.Styling.Binding.TMP_TextBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+  _themes:
+  - {fileID: 11400000, guid: 8dcdb76718a1c6540a74a9bf24534048, type: 2}
+  - {fileID: 11400000, guid: 1e0ccbd917b24ac46b3fc289a753bf0e, type: 2}

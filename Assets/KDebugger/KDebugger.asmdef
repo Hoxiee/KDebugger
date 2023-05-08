@@ -1,0 +1,18 @@
+{
+    "name": "KDebugger",
+    "rootNamespace": "",
+    "references": [
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "KDEBUGGER"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

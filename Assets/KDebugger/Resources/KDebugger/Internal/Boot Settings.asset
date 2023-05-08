@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bab1cee2047448d68bfcce555159f2fc, type: 3}
+  m_Name: Boot Settings
+  m_EditorClassIdentifier: 
+  _autoInitialize: 1
+  _settings: {fileID: 11400000, guid: 1ebe18e0b4c66c74a8b9f77c0b9093dc, type: 2}
+  _override: 0
+  _overrides:
+    _editorSettings: {fileID: 0}
+    _windowsSettings: {fileID: 0}
+    _osxSettings: {fileID: 0}
+    _linuxSettings: {fileID: 0}
+    _webglSettings: {fileID: 0}
+    _androidSettings: {fileID: 0}
+    _iosSettings: {fileID: 0}
+  _eventBus:
+    id: 0
+  _logger:
+    id: 1
+  _debugPanelPrefab: {fileID: 4221402767783682820, guid: 14f208e04cd89dc42ac06adf1f0252dd, type: 3}
+  _commands: {fileID: 11400000, guid: 3272a2975bcc2834b8155911b9734ac5, type: 2}
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  references:
+    version: 1
+    00000000:
+      type: {class: BasicEventBus, ns: KDebugger.Services.EventBus, asm: KDebugger}
+    00000001:
+      type: {class: BasicLogger, ns: KDebugger.Services.Logger, asm: KDebugger}
+      data:
+        <Prefix>k__BackingField: KDEBUGGER
+        <PrefixColor>k__BackingField: {r: 0, g: 1, b: 0, a: 1}
+        _logColor: {r: 1, g: 1, b: 1, a: 1}
+        _warningColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+        _errorColor: {r: 1, g: 0, b: 0, a: 1}
