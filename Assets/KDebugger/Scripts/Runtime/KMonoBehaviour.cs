@@ -2,7 +2,7 @@
 
 namespace KDebugger
 {
-    public class KMonoBehaviour : MonoBehaviour
+    public abstract class KMonoBehaviour : MonoBehaviour
     {
         private RectTransform _rectTransform;
         protected RectTransform RectTransform => _rectTransform

@@ -10,7 +10,7 @@ namespace KDebugger.Editor
         public const string COMPILER_DEFINE = "KDebugger";
 
         public static bool Enabled =>
-#if KDebugger
+#if KDEBUGGER
             true;
 #else
             false;
@@ -23,7 +23,7 @@ namespace KDebugger.Editor
 
         public static string RootPath => Path.GetDirectoryName(RootAssembly);
 
-#if !KDebugger
+#if !KDEBUGGER
         private const string InitializedPrefsKey = "ShizoGames.KDebugger.Initialized";
 
         [InitializeOnLoadMethod]
@@ -39,7 +39,7 @@ namespace KDebugger.Editor
         }
 #endif
 
-#if KDebugger
+#if KDEBUGGER
         [MenuItem("KDebugger/Disable", priority = 999)]
         public static void DisableKDebugger()
         {
@@ -60,7 +60,7 @@ namespace KDebugger.Editor
                 throw new InvalidOperationException($"KDebugger can't {(enable ? "enable" : "disable")} while in play mode or compiling");
             }
 
-#if KDebugger
+#if KDEBUGGER
             AssetDatabase.SaveAssets();
             
             GC.Collect();

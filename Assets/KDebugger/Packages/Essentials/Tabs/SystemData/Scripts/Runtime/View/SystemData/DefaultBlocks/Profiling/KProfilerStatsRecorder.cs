@@ -26,25 +26,25 @@ namespace KDebugger.Packages.Essentials.Tabs.SystemData.View.SystemData.DefaultB
 
         private void OnDestroy()
         {
-            foreach (var (_, value) in _stats)
+            foreach (var statKvp in _stats)
             {
-                value.Dispose();
+                statKvp.Value.Dispose();
             }
         }
 
         private void OnEnable()
         {
-            foreach (var (_, value) in _stats)
+            foreach (var statKvp in _stats)
             {
-                value.Start();
+                statKvp.Value.Start();
             }
         }
 
         private void OnDisable()
         {
-            foreach (var (_, value) in _stats)
+            foreach (var statKvp in _stats)
             {
-                value.Stop();
+                statKvp.Value.Stop();
             }
         }
         

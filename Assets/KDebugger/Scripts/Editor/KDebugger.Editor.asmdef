@@ -1,7 +1,8 @@
 {
     "name": "KDebugger.Editor",
     "references": [
-        "GUID:3d25ee0d05c791a48a07b166790789b9"
+        "GUID:3d25ee0d05c791a48a07b166790789b9",
+        "GUID:6aaa4aeeee8fc104eb473050a4755249"
     ],
     "includePlatforms": [
         "Editor"

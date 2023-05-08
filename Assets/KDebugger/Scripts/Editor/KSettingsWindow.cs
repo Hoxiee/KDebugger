@@ -12,21 +12,21 @@ namespace KDebugger.Editor
 
         private void OnGUI()
         {
-#if KDebugger
+#if KDEBUGGER
             Render_EnabledGUI();
 #else
             Render_DisabledGUI();
 #endif
         }
 
-#if KDebugger
+#if KDEBUGGER
         private void Render_EnabledGUI()
         {
             
         }
 #endif
 
-#if !KDebugger
+#if !KDEBUGGER
         private void Render_DisabledGUI()
         {
             

@@ -13,7 +13,7 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [
-        "KDebugger"
+        "KDEBUGGER"
     ],
     "versionDefines": [],
     "noEngineReferences": false
