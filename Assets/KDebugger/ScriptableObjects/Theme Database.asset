@@ -17,8 +17,8 @@ MonoBehaviour:
   _definition:
     _entries:
     - _id: Elements / Close Button
-      _type: KDebugger.Services.Styling.Binding.SelectableBinder, KDebugger, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null
+      _type: KDebugger.Services.Styling.Binding.Selectable_ColorTintBinder, KDebugger,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     - _id: Panel / Background
       _type: KDebugger.Services.Styling.Binding.Image_ColorWithSpriteBinder, KDebugger,
         Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
@@ -35,8 +35,8 @@ MonoBehaviour:
       _type: KDebugger.Services.Styling.Binding.Image_ColorWithSpriteBinder, KDebugger,
         Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     - _id: Panel / Tab / Button / Selectable
-      _type: KDebugger.Services.Styling.Binding.SelectableBinder, KDebugger, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null
+      _type: KDebugger.Services.Styling.Binding.Selectable_ColorTintBinder, KDebugger,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     - _id: Panel / Tab / Button / Label
       _type: KDebugger.Services.Styling.Binding.TMP_SummaryBinder, KDebugger, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
@@ -47,8 +47,8 @@ MonoBehaviour:
       _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
     - _id: Panel / Side / Control Bar / Button
-      _type: KDebugger.Services.Styling.Binding.SelectableBinder, KDebugger, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null
+      _type: KDebugger.Services.Styling.Binding.Selectable_ColorTintBinder, KDebugger,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     - _id: Panel / Info Panel / Background
       _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
@@ -72,4 +72,3 @@ MonoBehaviour:
         Culture=neutral, PublicKeyToken=null
   _themes:
   - {fileID: 11400000, guid: 8dcdb76718a1c6540a74a9bf24534048, type: 2}
-  - {fileID: 11400000, guid: 1e0ccbd917b24ac46b3fc289a753bf0e, type: 2}

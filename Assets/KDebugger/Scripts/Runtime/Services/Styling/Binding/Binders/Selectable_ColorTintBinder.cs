@@ -9,7 +9,7 @@ namespace KDebugger.Services.Styling.Binding
     [DeclareHorizontalGroup("Group/Keys")]
     [DeclareHorizontalGroup("Group/Values")]
     [Serializable]
-    public sealed class SelectableBinder : BinderBaseWith<Selectable>
+    public sealed class Selectable_ColorTintBinder : BinderBaseWith<Selectable>
     {
         [GroupNext("Group/Keys")]
         [HideLabel] [DisplayAsString] [PropertyOrder(0)]
@@ -54,6 +54,8 @@ namespace KDebugger.Services.Styling.Binding
         protected override void OnBind(Selectable component)
         {
             if (!component) return;
+            
+            component.transition = Selectable.Transition.ColorTint;
             
             var oldColors = component.colors;
             

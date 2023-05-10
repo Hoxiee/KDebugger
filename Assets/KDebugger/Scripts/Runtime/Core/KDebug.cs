@@ -3,7 +3,7 @@ using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.DebugCamera;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Settings;
-using KDebugger.Services.TabSystem;
+using KDebugger.Services.Tabs;
 using KDebugger.Setup;
 using KDebugger.Utilities;
 using KDebugger.Workflow;
@@ -17,8 +17,9 @@ namespace KDebugger.Core
     public static class KDebug
     {
         public static bool Initialized { get; private set; }
+        
         public static DebugServices Services { get; private set; } = new DebugServices();
-        public static TabContainer Tabs { get; private set; }
+        public static TabContainer Tabs { get; private set; } = new TabContainer();
         
         private static KBootSettings _bootSettings;
         private static DebugPanel _debugPanel;
