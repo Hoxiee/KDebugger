@@ -23,10 +23,6 @@ namespace KDebugger.Services.Tabs
         
         public DebugTab ActiveTab { get; private set; }
         
-        public TabButton TabButtonPrefab => _tabButtonPrefab;
-        public RectTransform TabContainer => _tabContainer;
-        public RectTransform TabButtonsContainer => _tabButtonsContainer;
-        
         public bool HasTab<T>() where T : DebugTab
         {
             return (bool) GetTab<T>();
@@ -43,46 +39,40 @@ namespace KDebugger.Services.Tabs
         {
             return (T) _tabs.FirstOrDefault(t => t is T);
         }
+
+        public void AddTab(DebugTab tab, RectTransform container = null, bool instantiate = true)
+        {
+            if (instantiate)
+            {
+                tab = Instantiate(tab, container ? container : _tabContainer, false);
+            }
+            else
+            {
+                tab.transform.SetParent(container ? container : _tabContainer, false);
+            }
+            
+            tab.Setup(this);
+            
+            if (tab.CreateButton)
+            {
+                var tabButton = Instantiate(_tabButtonPrefab, _tabButtonsContainer, false);
+                
+                tabButton.Setup(this, tab);
+            }
+
+            _tabs.Add(tab);
+            
+            SortTabs();
+        }
         
-        public void AddTab(DebugTab tab, bool isPrefab = true)
-        {
-            if (isPrefab)
-            {
-                tab = Instantiate(tab, _tabContainer, false);
-            }
-            else
-            {
-                tab.transform.SetParent(_tabContainer, false);
-            }
-            
-            tab.Setup(this);
-
-            _tabs.Add(tab);
-            
-            SortTabs();
-        }
-
-        public void AddTab(DebugTab tab, RectTransform container, bool isPrefab = true)
-        {
-            if (isPrefab)
-            {
-                tab = Instantiate(tab, container, false);
-            }
-            else
-            {
-                tab.transform.SetParent(container, false);
-            }
-            
-            tab.Setup(this);
-            
-            _tabs.Add(tab);
-            
-            SortTabs();
-        }
-
         public void RemoveTab(DebugTab tab)
         {
             if (!_tabs.Contains(tab)) return;
+            
+            if (tab.CreateButton && tab.AttachedButton)
+            {
+                Destroy(tab.AttachedButton.gameObject);
+            }
             
             tab.Dispose();
             

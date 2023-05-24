@@ -17,8 +17,9 @@ namespace KDebugger.Services.Tabs
         [SerializeField] protected string _title = string.Empty;
         [SerializeField] protected int _sortIndex;
         
-        public Sprite ButtonIcon => _buttonIcon;
         public TabButton AttachedButton { get; private set; }
+        
+        public Sprite ButtonIcon => _buttonIcon;
         public bool CreateButton => _createButton;
         
         public int SortIndex
