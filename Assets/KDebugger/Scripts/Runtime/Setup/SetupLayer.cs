@@ -1,4 +1,4 @@
-﻿using KDebugger.Plugins.ShizoGames.Extensions;
+﻿using KDebugger.Plugins.ShizoGames.ShizoExtensions;
 using KDebugger.Services.Settings;
 using KDebugger.Setup.Base;
 using UnityEngine;

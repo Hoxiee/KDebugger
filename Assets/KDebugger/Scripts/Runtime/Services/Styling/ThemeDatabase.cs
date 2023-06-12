@@ -2,11 +2,15 @@
 using System.Collections.Generic;
 using System.Linq;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Plugins.ShizoGames.Utilities;
+using KDebugger.Plugins.ShizoGames.ShizoUtility;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Styling.Binding;
 using KDebugger.Workflow;
 using UnityEngine;
+
+#if UNITY_EDITOR
+using KDebugger.Plugins.ShizoGames.ShizoUtility.Editor;
+#endif
 
 namespace KDebugger.Services.Styling
 {

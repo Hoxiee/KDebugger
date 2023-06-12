@@ -1,4 +1,4 @@
-﻿using KDebugger.Plugins.ShizoGames.Utilities;
+﻿using KDebugger.Plugins.ShizoGames.ShizoUtility;
 
 namespace KDebugger.Services.Statistics
 {

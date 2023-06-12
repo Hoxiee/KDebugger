@@ -1,9 +1,12 @@
 ﻿using KDebugger.Core;
-using KDebugger.Plugins.ShizoGames.Utilities;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Settings;
 using KDebugger.Workflow;
 using UnityEngine;
+
+#if UNITY_EDITOR
+using KDebugger.Plugins.ShizoGames.ShizoUtility.Editor;
+#endif
 
 namespace KDebugger.Services.Styling.Binding
 {

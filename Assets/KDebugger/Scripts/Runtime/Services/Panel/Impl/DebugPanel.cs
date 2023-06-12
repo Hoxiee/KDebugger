@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using KDebugger.Core.Components;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Plugins.ShizoGames.Utilities;
+using KDebugger.Plugins.ShizoGames.ShizoUtility;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Settings;
 using KDebugger.Services.Tabs;
