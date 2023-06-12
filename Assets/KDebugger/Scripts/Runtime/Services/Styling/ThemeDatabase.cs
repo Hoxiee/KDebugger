@@ -262,7 +262,11 @@ namespace KDebugger.Services.Styling
                                 ? type.Name.Substring(0, type.Name.Length - 6)
                                 : type.Name;
                             
-                            displayName = ThemeUtility.FormatString(displayName);
+                            displayName = StringUtility.DivideIntoWordsByCapitalLetters(displayName, new []
+                            {
+                                new KeyValuePair<string, string>("_ ", "/"),
+                                new KeyValuePair<string, string>("_", "/"),
+                            });
                             
                             list.Add(displayName, type.AssemblyQualifiedName);
                         }

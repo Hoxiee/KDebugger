@@ -7,6 +7,7 @@ using KDebugger.Services.Tabs;
 using KDebugger.Workflow;
 using UnityEngine;
 using UnityEngine.UI;
+using ScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode;
 
 #if ENABLE_INPUT_SYSTEM
 using KDebugger.Plugins.ShizoGames.Extensions;
@@ -25,7 +26,7 @@ namespace KDebugger.Services.Settings
         
         [Space]
         [ListDrawerSettings(AlwaysExpanded = true)]
-        [SerializeField] private DebugTab[] _tabs = Array.Empty<DebugTab>();
+        [SerializeField] private DebugTabDefinition[] _tabs = Array.Empty<DebugTabDefinition>();
         
         [Group("Tabs"), Tab("UI")]
         [InlineProperty, HideLabel]
@@ -38,15 +39,15 @@ namespace KDebugger.Services.Settings
         [Group("Tabs"), Tab("Other")]
         [InlineProperty, HideLabel]
         [SerializeField] private OtherSettings _other = new OtherSettings();
-        
+
         public bool EnableExamples => _enableExamples;
         
-        public DebugTab[] Tabs => _tabs;
+        public DebugTabDefinition[] Tabs => _tabs;
         
         public UISettings UI => _ui;
         public ShortcutSettings Shortcuts => _shortcuts;
         public OtherSettings Other => _other;
-        
+
         [DeclareFoldoutGroup("Setup")]
         [DeclareFoldoutGroup("Info Panel")]
         [DeclareFoldoutGroup("Opening Button")]
@@ -190,36 +191,36 @@ namespace KDebugger.Services.Settings
                 [Serializable]
                 public sealed class CanvasScalerSetup
                 {
-                    [SerializeField] private CanvasScaler.ScaleMode _scaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                    [SerializeField] private ScaleMode _scaleMode = ScaleMode.ScaleWithScreenSize;
                     
                     // ConstantPixelSize
-                    [ShowIf(nameof(_scaleMode), UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize)]
+                    [ShowIf(nameof(_scaleMode), ScaleMode.ScaleWithScreenSize)]
                     [Space]
                     [SerializeField] private float _scaleFactor = 1;
                     
                     // ScaleWithScreenSize
-                    [ShowIf(nameof(_scaleMode), UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize)]
+                    [ShowIf(nameof(_scaleMode), ScaleMode.ScaleWithScreenSize)]
                     [Space]
                     [SerializeField] private Vector2 _referenceResolution = new Vector2(1920, 1080);
                     
-                    [ShowIf(nameof(_scaleMode), UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize)]
+                    [ShowIf(nameof(_scaleMode), ScaleMode.ScaleWithScreenSize)]
                     [SerializeField] private CanvasScaler.ScreenMatchMode _screenMatchMode = UnityEngine.UI.CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
                     
-                    [ShowIf(nameof(_scaleMode), UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize)]
+                    [ShowIf(nameof(_scaleMode), ScaleMode.ScaleWithScreenSize)]
                     [SerializeField, Range(0, 1)] private float _matchWidthOrHeight = 0.75f;
                     
                     // ConstantPhysicalSize
-                    [ShowIf(nameof(_scaleMode), UnityEngine.UI.CanvasScaler.ScaleMode.ConstantPhysicalSize)]
+                    [ShowIf(nameof(_scaleMode), ScaleMode.ConstantPhysicalSize)]
                     [Space]
                     [SerializeField] private float _defaultScreenDPI = 96;
                     
-                    [ShowIf(nameof(_scaleMode), UnityEngine.UI.CanvasScaler.ScaleMode.ConstantPhysicalSize)]
+                    [ShowIf(nameof(_scaleMode), ScaleMode.ConstantPhysicalSize)]
                     [SerializeField] private float _fallbackScreenDPI = 96;
                     
                     [Space]
                     [SerializeField] private float _referencePixelsPerUnit = 100;
                     
-                    public CanvasScaler.ScaleMode ScaleMode => _scaleMode;
+                    public ScaleMode ScaleMode => _scaleMode;
                     public float ReferencePixelsPerUnit => _referencePixelsPerUnit;
                     
                     public Vector2 ReferenceResolution => _referenceResolution;
@@ -420,11 +421,17 @@ namespace KDebugger.Services.Settings
             }
         }
 
+        [DeclareFoldoutGroup("Group")]
         [Serializable]
         public sealed class OtherSettings
         {
+            [Multiline]
+            [SerializeField] private string _projectDescription = string.Empty;
+            
+            [GroupNext("Group")]
             [SerializeField] private float _fpsCounterPollingTime = 0.5f;
-
+            
+            public string ProjectDescription => _projectDescription;
             public float FpsCounterPollingTime => _fpsCounterPollingTime;
         }
     }

@@ -8,7 +8,7 @@ using UnityEngine;
 namespace KDebugger.Services.Styling.Binding
 {
     [DeclareToggleGroup("Toggle", Title = "Override Theme Database")]
-    public sealed class ThemeBinder : DebugBehaviour
+    public class ThemeBinder : DebugBehaviour
     {
         [Group("Toggle")]
         [OnValueChanged(nameof(OverrideThemeDatabaseChanged))]
@@ -22,8 +22,8 @@ namespace KDebugger.Services.Styling.Binding
         [ValidateInput(nameof(ValidateEntry))]
         [SerializeField] private string _key;
         
-        [SerializeField, HideInInspector] private Theme.Entry _entry;
-        
+        [SerializeField, HideInInspector] protected Theme.Entry Entry;
+
 #if UNITY_EDITOR
         private TriDropdownList<ThemeDatabase> ThemeDatabaseList
         {
@@ -93,12 +93,12 @@ namespace KDebugger.Services.Styling.Binding
         
         protected override void Destroyed()
         {
-            _entry?.Binder?.Dispose();
+            Entry?.Binder?.Dispose();
             
             _themeDatabase.ThemeChanged -= ChangeTheme;
         }
         
-        private void ChangeTheme(Theme theme)
+        protected virtual void ChangeTheme(Theme theme)
         {
             if (!_themeDatabase.CurrentTheme.TryGetEntry(_key, out var entry))
             {
@@ -107,13 +107,19 @@ namespace KDebugger.Services.Styling.Binding
                 return;
             }
             
-            _entry?.Binder?.Unbind(this);
-            _entry?.Binder?.Dispose();
+            Entry?.Binder?.Unbind(this);
+            Entry?.Binder?.Dispose();
 
-            _entry = entry;
+            Entry = entry;
 
-            _entry.Binder.Init();
-            _entry.Binder.Bind(this);
+            Entry.Binder.Init();
+            Entry.Binder.Bind(this);
+            
+            OnBind();
+        }
+        
+        protected virtual void OnBind()
+        {
         }
         
 #if UNITY_EDITOR
@@ -126,6 +132,8 @@ namespace KDebugger.Services.Styling.Binding
             
             entry.Binder.Init();
             entry.Binder.Bind(this);
+            
+            OnBind();
         }
         
         private void OverrideThemeDatabaseChanged()

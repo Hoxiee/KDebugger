@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using KDebugger.Core;
+using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.ShizoGames.Utilities;
 using KDebugger.Services.Settings;
 using KDebugger.Services.Styling;
@@ -18,6 +18,7 @@ namespace KDebugger.Services.Panel.Internal
     [RequireComponent(typeof(TextMeshProUGUI))]
     public sealed class InfoPanel : DebugBehaviour
     {
+        [ThemeEntrySelector("KDebugger")]
         [SerializeField] private string _labelThemeKey;
         
         [Resolve] private KSettings _settings;
@@ -25,15 +26,16 @@ namespace KDebugger.Services.Panel.Internal
         
         private readonly List<Func<string>> _stringGetters = new List<Func<string>>();
         private TextMeshProUGUI _infoBarText;
+        private string _labelColor;
         
-        private string _labelColor = "9A9A9A";
+        private const string FALLBACK_LABEL_COLOR = "9A9A9A";
         
         protected override void Awaked()
         {
             _infoBarText = GetComponent<TextMeshProUGUI>();
-            
+
             _infoBarText.SetText(string.Empty);
-            
+
             if (!_settings.UI.InfoPanel.Enabled)
             {
                 _infoBarText.gameObject.SetActive(false);
@@ -43,6 +45,7 @@ namespace KDebugger.Services.Panel.Internal
             
             _themeDatabase.ThemeChanged += OnThemeChanged;
             
+            OnThemeChanged(_themeDatabase.CurrentTheme);
             AddDefaultElements();
         }
         
@@ -137,51 +140,29 @@ namespace KDebugger.Services.Panel.Internal
 
         private static string GetBatteryString()
         {
-            var batteryLevel = (byte) (100 * SystemInfo.batteryLevel);
-
-            string battery;
+            var batteryLevel = (byte)(100 * SystemInfo.batteryLevel);
+            var batterySprite = "1";
+            
             if (SystemInfo.batteryStatus == BatteryStatus.Charging)
             {
-                battery = "<sprite=5>";
+                batterySprite = "5";
             }
-            else
-            {
-                if (batteryLevel < 10)
-                {
-                    battery = "<sprite=0>";
-                }
-                else if (batteryLevel < 25)
-                {
-                    battery = "<sprite=1>";
-                }
-                else if (batteryLevel < 50)
-                {
-                    battery = "<sprite=2>";
-                }
-                else if (batteryLevel < 75)
-                {
-                    battery = "<sprite=3>";
-                }
-                else if (batteryLevel <= 100)
-                {
-                    battery = "<sprite=4>";
-                }
-                else
-                {
-                    battery = "<sprite=1>";
-                }
-            }
-
-            return $"{battery}{batteryLevel.ToString()}%";
+            else if (batteryLevel < 10)    batterySprite = "0";
+            else if (batteryLevel < 25)    batterySprite = "1";
+            else if (batteryLevel < 50)    batterySprite = "2";
+            else if (batteryLevel < 75)    batterySprite = "3";
+            else if (batteryLevel <= 100)  batterySprite = "4";
+            
+            return $"<sprite={batterySprite}>{batteryLevel.ToString()}%";
         }
-        
+
         #endregion
         
         private void OnThemeChanged(Theme theme)
         {
             _labelColor = theme.TryGetBinder<Graphic_ColorBinder>(_labelThemeKey, out var binder)
                 ? ColorUtility.ToHtmlStringRGB(binder.Color) 
-                : "9A9A9A";
+                : FALLBACK_LABEL_COLOR;
         }
     }
 }

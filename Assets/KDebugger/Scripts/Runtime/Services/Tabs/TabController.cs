@@ -8,7 +8,7 @@ using UnityEngine;
 namespace KDebugger.Services.Tabs
 {
     [DisallowMultipleComponent]
-    public sealed class TabController : DebugBehaviour
+    public class TabController : DebugBehaviour
     {
         [SerializeField] private RectTransform _tabButtonsContainer;
         [SerializeField] private RectTransform _tabContainer;
@@ -23,77 +23,150 @@ namespace KDebugger.Services.Tabs
         
         public DebugTab ActiveTab { get; private set; }
         
-        public bool HasTab<T>() where T : DebugTab
+        public RectTransform TabButtonsContainer => _tabButtonsContainer;
+        public RectTransform TabContainer => _tabContainer;
+        public TabButton TabButtonPrefab => _tabButtonPrefab;
+        
+        public bool Has<T>() where T : DebugTab
         {
-            return (bool) GetTab<T>();
+            return _tabs.Any(t => t is T);
         }
         
-        public bool TryGetTab<T>(out T tab) where T : DebugTab
+        public bool Has(Type tab)
         {
-            tab = GetTab<T>();
+            return _tabs.Any(t => t.GetType() == tab);
+        }
+        
+        public bool Has(DebugTab tab)
+        {
+            return _tabs.Any(t => t == tab);
+        }
+        
+        public bool TryGet<T>(out T tab) where T : DebugTab
+        {
+            tab = Get<T>();
 
             return (bool) tab;
         }
-        
-        public T GetTab<T>() where T : DebugTab
+
+        public bool TryGet(Type tab, out DebugTab debugTab)
+        {
+            debugTab = Get(tab);
+
+            return Get(tab);
+        }
+
+        public T Get<T>() where T : DebugTab
         {
             return (T) _tabs.FirstOrDefault(t => t is T);
         }
-
-        public void AddTab(DebugTab tab, RectTransform container = null, bool instantiate = true)
+        
+        public DebugTab Get(Type tab)
         {
+            return _tabs.FirstOrDefault(t => t.GetType() == tab);
+        }
+
+        public void Add(DebugTab[] tabs, RectTransform container = null, bool instantiate = true)
+        {
+            foreach (var tab in tabs)
+            {
+                Add(tab, container: container, instantiate: instantiate);
+            }
+        }
+        
+        public void Add(DebugTab tab, TabButton tabButton = null, RectTransform container = null, 
+            bool instantiate = true)
+        {
+            if (!tab) return;
+            if (_tabs.Contains(tab)) return;
+            
             if (instantiate)
             {
-                tab = Instantiate(tab, container ? container : _tabContainer, false);
+                tab = Instantiate(tab, container ? container : TabContainer, false);
             }
             else
             {
-                tab.transform.SetParent(container ? container : _tabContainer, false);
+                tab.transform.SetParent(container ? container : TabContainer, false);
             }
             
-            tab.Setup(this);
-            
-            if (tab.CreateButton)
-            {
-                var tabButton = Instantiate(_tabButtonPrefab, _tabButtonsContainer, false);
-                
-                tabButton.Setup(this, tab);
-            }
+            tab.Setup(this, tabButton);
 
             _tabs.Add(tab);
             
-            SortTabs();
+            SortCreatedButtons();
         }
         
-        public void RemoveTab(DebugTab tab)
+        public void Add(DebugTabDefinition[] tabDefinitions, RectTransform container = null, bool instantiate = true)
         {
-            if (!_tabs.Contains(tab)) return;
-            
-            if (tab.CreateButton && tab.AttachedButton)
+            foreach (var tabDefinition in tabDefinitions)
             {
-                Destroy(tab.AttachedButton.gameObject);
+                Add(tabDefinition, container: container, instantiate: instantiate);
+            }
+        }
+        
+        public void Add(DebugTabDefinition tabDefinition, TabButton tabButton = null, RectTransform container = null, 
+            bool instantiate = true)
+        {
+            var tab = tabDefinition.Tab;
+
+            if (!tab) return;
+            if (_tabs.Contains(tab)) return;
+            
+            if (instantiate)
+            {
+                tab = Instantiate(tab, container ? container : TabContainer, false);
+            }
+            else
+            {
+                tab.transform.SetParent(container ? container : TabContainer, false);
             }
             
+            tab.Setup(this, tabButton, tabDefinition.TabSettings);
+            
+            _tabs.Add(tab);
+            
+            SortCreatedButtons();
+        }
+        
+        public void Remove(DebugTab tab)
+        {
+            if (!_tabs.Contains(tab)) return;
+
             tab.Dispose();
             
             Destroy(tab);
             
             _tabs.Remove(tab);
             
-            SortTabs();
+            SortCreatedButtons();
         }
-
-        public void ShowTab<T>() where T : DebugTab
+        
+        public void ReloadActiveTab()
         {
-            var tab = _tabs.FirstOrDefault(t => t is T);
+            ActiveTab.OnTabReload();
+        }
+        
+        public void Show<T>() where T : DebugTab
+        {
+            var result = _tabs.FirstOrDefault(t => t is T);
 
-            if (tab)
+            if (result)
             {
-                ShowTab(tab);
+                Show(result);
             }
         }
         
-        public void ShowTab(DebugTab tab)
+        public void Show(Type tab)
+        {
+            var result = _tabs.FirstOrDefault(t => t.GetType() == tab);
+
+            if (result)
+            {
+                Show(result);
+            }
+        }
+        
+        public void Show(DebugTab tab)
         {
             if (!_tabs.Contains(tab))
             {
@@ -106,21 +179,25 @@ namespace KDebugger.Services.Tabs
 
                 if (tabObj.gameObject.activeSelf)
                 {
+                    tabObj.AttachedButton.SetInteractable(true);
+                    
                     tabObj.OnTabEnter();
                     
                     _tabTitleText.SetText(tabObj.Title.ToUpper());
-                    
+
                     ActiveTab = tabObj;
                     ActiveTabChanged?.Invoke(tabObj);
                 }
                 else
                 {
+                    tabObj.AttachedButton.SetInteractable(true);
+                    
                     tabObj.OnTabExit();
                 }
             }
         }
         
-        private void SortTabs()
+        internal void SortCreatedButtons()
         {
             _tabs.Sort((tab1, tab2) => tab1.SortIndex.CompareTo(tab2.SortIndex));
 
@@ -128,7 +205,7 @@ namespace KDebugger.Services.Tabs
             {
                 var tab = _tabs[i];
                 
-                if (tab && tab.CreateButton)
+                if (tab.CreateButton && tab.AttachedButton)
                 {
                     tab.AttachedButton.transform.SetSiblingIndex(i);
                 }

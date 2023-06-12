@@ -1,0 +1,21 @@
+{
+    "name": "KDebugger.Plugins.Editor",
+    "rootNamespace": "",
+    "references": [
+        "KDebugger.Plugins",
+        "Unity.InternalAPIEditorBridge.012"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "KDEBUGGER"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

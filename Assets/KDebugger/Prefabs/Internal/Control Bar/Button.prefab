@@ -85,6 +85,7 @@ GameObject:
   m_Component:
   - component: {fileID: 947452239461622749}
   - component: {fileID: 7450307541776051028}
+  - component: {fileID: 1853337227006567749}
   - component: {fileID: 2493275703862665915}
   - component: {fileID: 5261953748686646605}
   - component: {fileID: 7952796290416427724}
@@ -136,6 +137,21 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &1853337227006567749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7125874968080771424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc57bbf6fdd44eaeb728c2a1bda5a4f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _titleText: {fileID: 0}
+  _iconImage: {fileID: 7482533318431838065}
+  _button: {fileID: 2493275703862665915}
 --- !u!114 &2493275703862665915
 MonoBehaviour:
   m_ObjectHideFlags: 0

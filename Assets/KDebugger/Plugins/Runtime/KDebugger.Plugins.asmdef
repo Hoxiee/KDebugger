@@ -1,0 +1,29 @@
+{
+    "name": "KDebugger.Plugins",
+    "rootNamespace": "",
+    "references": [
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "KDEBUGGER || KDEBUGGER_PLUGINS_ENABLED"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.textmeshpro",
+            "expression": "0.0.0",
+            "define": "HAS_UNITY_TMP"
+        },
+        {
+            "name": "com.unity.ugui",
+            "expression": "0.0.0",
+            "define": "HAS_UNITY_UGUI"
+        }
+    ],
+    "noEngineReferences": false
+}

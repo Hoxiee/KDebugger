@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Reflection;
+using UnityEngine;
 
 namespace KDebugger.Core.ServiceLocator
 {
@@ -15,7 +16,7 @@ namespace KDebugger.Core.ServiceLocator
         {
             const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance |
                                        BindingFlags.CreateInstance | BindingFlags.Static | BindingFlags.GetField;
-            
+
             var fields = obj.GetType()
                 .GetFields(flags)
                 .Where(field => Attribute.IsDefined(field, typeof(ResolveAttribute)));
@@ -28,7 +29,40 @@ namespace KDebugger.Core.ServiceLocator
                 
                 var service = KDebug.Services.Resolve(field.FieldType);
                 
-                if (service == default) return;
+                if (service == default)
+                {
+                    if (obj is Component component)
+                    {
+                        Component result;
+                        
+                        switch (attribute.GetFromIfFailed)
+                        {
+                            case GetFrom.Self:
+                                result = component.GetComponent(field.FieldType);
+                                break;
+                            case GetFrom.Parent:
+                                result = component.GetComponentInParent(field.FieldType);
+                                break;
+                            case GetFrom.Children:
+                                result = component.GetComponentInChildren(field.FieldType);
+                                break;
+                            default: return;
+                        }
+                        
+                        if (result)
+                        {
+                            service = (IDebugService) result;
+                        }
+                        else
+                        {
+                            return;
+                        }
+                    }
+                    else
+                    {
+                        return;
+                    }
+                }
                 
                 field.SetValue(obj, service);
             }

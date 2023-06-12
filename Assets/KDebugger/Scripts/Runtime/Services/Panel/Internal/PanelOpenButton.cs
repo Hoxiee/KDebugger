@@ -1,5 +1,5 @@
-﻿using KDebugger.Core;
-using KDebugger.Core.Components;
+﻿using KDebugger.Core.Components;
+using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.ShizoGames.Extensions;
 using KDebugger.Plugins.ShizoGames.ImprovedUI.Components.Drag;
 using KDebugger.Services.EventBus;
@@ -102,9 +102,9 @@ namespace KDebugger.Services.Panel.Internal
             if (!_debugPanel) return;
             if (!_settings.UI.OpeningButton.Enabled) return;
             
-            _button.onClick.AddListener(() => _debugPanel.Visible());
+            _button.onClick.AddListener(() => _debugPanel.Show());
 
-            _debugPanel.PanelVisibleChanged += OnPanelVisibilityChanged;
+            _debugPanel.PanelVisibilityChanged += OnPanelVisibilityChanged;
         }
         
         protected override void Destroyed()
@@ -112,7 +112,7 @@ namespace KDebugger.Services.Panel.Internal
             if (!_debugPanel) return;
             if (!_settings.UI.OpeningButton.Enabled) return;
             
-            _debugPanel.PanelVisibleChanged -= OnPanelVisibilityChanged;
+            _debugPanel.PanelVisibilityChanged -= OnPanelVisibilityChanged;
         }
         
         private void OnPanelVisibilityChanged(bool visible)

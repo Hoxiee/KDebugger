@@ -181,7 +181,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Open Button / Outline
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -483,8 +483,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _shutdownButton: {fileID: 1655185723375145948}
-  _aboutButton: {fileID: 191608966728711920}
-  _settingsButton: {fileID: 5000002764752271745}
+  _tabs:
+  - _tab: {fileID: 8998232527655526020, guid: a5f3a71a5b0b079479526822139de7fe, type: 3}
+    _button: {fileID: 4145913370576926990}
+  - _tab: {fileID: 4761299423331353840, guid: 1f5e80967ec718a43b7c32a717bb1959, type: 3}
+    _button: {fileID: 9097853354580967039}
 --- !u!114 &1666087379140389921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -599,7 +602,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Side / Control Bar / Background
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -758,7 +761,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Info Panel / Label / Title
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -781,7 +784,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Info Panel / Label / Landscape Text
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -902,7 +905,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Info Panel / Background
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -1022,7 +1025,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Background
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -1201,7 +1204,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Info Panel / Tab
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -1349,7 +1352,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Side / Background
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -1410,6 +1413,7 @@ MonoBehaviour:
   _inGameContainer: {fileID: 8071791088600274990}
   _closeButton: {fileID: 4258722611348363093}
   _animation: {fileID: 1637260417424571696}
+  _tabController: {fileID: 1177709653334102274}
 --- !u!114 &6699066116158003143
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1819,7 +1823,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Separator
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -1919,7 +1923,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Open Button / Background
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -2074,7 +2078,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Info Panel / Background
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -2310,7 +2314,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Info Panel / Label / Title
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -2333,7 +2337,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Info Panel / Label / Portrait Text
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -2422,7 +2426,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3903345450085054637
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2555,7 +2559,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Separator
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -2962,7 +2966,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Info Panel / Info
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -3178,7 +3182,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Open Button / Icon
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -3198,6 +3202,7 @@ GameObject:
   - component: {fileID: 1795035528768499233}
   - component: {fileID: 2569288103375210164}
   - component: {fileID: 1151076885611401644}
+  - component: {fileID: 1784832926315850398}
   m_Layer: 0
   m_Name: Version
   m_TagString: Untagged
@@ -3252,7 +3257,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: version
+  m_text: v0.1.0-alpha
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fdba912b62e79424f943330472ff1302, type: 2}
   m_sharedMaterial: {fileID: 6813564731365528660, guid: fdba912b62e79424f943330472ff1302, type: 2}
@@ -3336,7 +3341,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Info Panel / Label / Version
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -3344,6 +3349,19 @@ MonoBehaviour:
     version: 1
     00000000:
       type: {class: , ns: , asm: }
+--- !u!114 &1784832926315850398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7325408961443847034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a886fa55f2bf8e845817affb95ed1426, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _prefix: v
 --- !u!1 &7406232073544038252
 GameObject:
   m_ObjectHideFlags: 0
@@ -3395,7 +3413,7 @@ MonoBehaviour:
   _tabButtonsContainer: {fileID: 4758545422494520271}
   _tabContainer: {fileID: 4105407851823133134}
   _tabTitleText: {fileID: 8212500402978067326}
-  _tabButtonPrefab: {fileID: 0}
+  _tabButtonPrefab: {fileID: 256454568334721428, guid: 4ec09b284336ecd4b93622a67140400e, type: 3}
 --- !u!1 &7660826773719598857
 GameObject:
   m_ObjectHideFlags: 0
@@ -3619,14 +3637,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7377817432989672819}
-  - component: {fileID: 38908733197708747}
   m_Layer: 0
   m_Name: Landscape
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &7377817432989672819
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3648,19 +3665,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &38908733197708747
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8220769365885769422}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a886fa55f2bf8e845817affb95ed1426, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _versionText: {fileID: 2569288103375210164}
 --- !u!1 &8388893139880718685
 GameObject:
   m_ObjectHideFlags: 0
@@ -4037,7 +4041,7 @@ MonoBehaviour:
   _overrideThemeDatabase: 0
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _key: Panel / Separator
-  _entry:
+  Entry:
     _id: 
     _binderDefinition:
       id: 0
@@ -4146,15 +4150,15 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: aff97586f6088504294816a8b317f10a, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
---- !u!114 &191608966728711920 stripped
+--- !u!114 &4145913370576926990 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2493275703862665915, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
+  m_CorrespondingSourceObject: {fileID: 1853337227006567749, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
   m_PrefabInstance: {fileID: 2319739040397286475}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: dc57bbf6fdd44eaeb728c2a1bda5a4f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!224 &3249163063290396566 stripped
@@ -4265,7 +4269,8 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 0cc42b7f89b898e42baa38ce328274e6, type: 3}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1853337227006567749, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
 --- !u!224 &4127414252447748794 stripped
 RectTransform:
@@ -4535,15 +4540,15 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: f72dae942428359498edf949ea6eded1, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
---- !u!114 &5000002764752271745 stripped
+--- !u!114 &9097853354580967039 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2493275703862665915, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
+  m_CorrespondingSourceObject: {fileID: 1853337227006567749, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
   m_PrefabInstance: {fileID: 7492425239639300922}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: dc57bbf6fdd44eaeb728c2a1bda5a4f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!224 &7700161153776564455 stripped

@@ -1,0 +1,17 @@
+﻿using System;
+using System.Diagnostics;
+
+namespace KDebugger.Services.Styling
+{
+    [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
+    [Conditional("UNITY_EDITOR")]
+    public sealed class ThemeEntrySelectorAttribute : Attribute
+    {
+        public string ThemeDatabaseName { get; }
+        
+        public ThemeEntrySelectorAttribute(string themeDatabaseName)
+        {
+            ThemeDatabaseName = themeDatabaseName;
+        }
+    }
+}

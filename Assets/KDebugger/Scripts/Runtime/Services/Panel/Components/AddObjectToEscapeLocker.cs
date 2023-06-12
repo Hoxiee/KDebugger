@@ -1,4 +1,4 @@
-﻿using KDebugger.Core;
+﻿using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Logger;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -11,16 +11,13 @@ namespace KDebugger.Services.Panel.Components
         [SerializeField] private WorkMode _mode = WorkMode.OnEnableOrDisable;
         
         [Resolve] private IDebugLogger _logger;
-        [Resolve] private DebugPanel _debugPanel;
+        [Resolve] private IDebugPanel _debugPanel;
         
         protected override void Awaked()
         {
             if (_mode != WorkMode.OnAwakeOrOnDestroy) return;
-
-            if (!_debugPanel)
-            {
-                _debugPanel = GetComponentInParent<DebugPanel>();
-            }
+            
+            _debugPanel ??= GetComponentInParent<IDebugPanel>();
             
             _debugPanel.AddEscapeLocker(this);
         }
@@ -36,10 +33,7 @@ namespace KDebugger.Services.Panel.Components
         {
             if (_mode != WorkMode.OnEnableOrDisable) return;
             
-            if (!_debugPanel)
-            {
-                _debugPanel = GetComponentInParent<DebugPanel>();
-            }
+            _debugPanel ??= GetComponentInParent<DebugPanel>();
             
             _debugPanel.AddEscapeLocker(this);
         }

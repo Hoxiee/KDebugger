@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using KDebugger.Core;
+using JetBrains.Annotations;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.EventBus;
@@ -73,8 +73,8 @@ namespace KDebugger.Services.Commands
             /// </summary>
             public string Alias => _alias;
             
-            [Resolve(true)] private IDebugLogger _logger;
-            [Resolve(true)] private IEventBus _eventBus;
+            [Resolve(true)] [UsedImplicitly] private IDebugLogger _logger;
+            [Resolve(true)] [UsedImplicitly] private IEventBus _eventBus;
             
             /// <summary>
             /// Executes the command by calling the specified event on the event bus.
@@ -90,6 +90,7 @@ namespace KDebugger.Services.Commands
                     return;
                 }
                 
+                _event.Execute();
                 _eventBus.Fire(_event.GetType());
             }
         }

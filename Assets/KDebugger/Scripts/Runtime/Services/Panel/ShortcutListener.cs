@@ -1,7 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using KDebugger.Core;
+using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Commands;
+using KDebugger.Services.Logger;
 using KDebugger.Services.Settings;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -12,25 +13,34 @@ using UnityEngine.InputSystem;
 
 namespace KDebugger.Services.Panel
 {
-    [RequireComponent(typeof(DebugPanel))]
     public sealed class ShortcutListener : DebugBehaviour
     {
+        [Resolve] private IDebugLogger _logger;
         [Resolve] private KSettings _settings;
         [Resolve] private CommandHolder _commands;
         
-        private DebugPanel _debugPanel;
+        private IDebugPanel _debugPanel;
         
         private KSettings.ShortcutSettings.KeyboardShortcut[] _shortcuts;
         
         protected override void Awaked()
         {
-            _debugPanel = GetComponent<DebugPanel>();
+            _debugPanel = GetComponent<IDebugPanel>();
+            
+            if (_debugPanel == null)
+            {
+                _logger.LogError("IDebugPanel required");
+                
+                return;
+            }
             
             _shortcuts = _settings.Shortcuts.AllShortcuts;
         }
         
         public override void OnTick()
         {
+            if (_debugPanel == null) return;
+            
             UpdateSuitableInputSystem();
         }
         
@@ -78,7 +88,7 @@ namespace KDebugger.Services.Panel
 #if ENABLE_LEGACY_INPUT_MANAGER
         private void UpdateLegacyInput()
         {
-            if (_settings.Shortcuts.ClosePanelOnEscape && !_debugPanel.EscapeIsLocked && _debugPanel.IsVisible && 
+            if (_settings.Shortcuts.ClosePanelOnEscape && !_debugPanel.IsEscapeLocked && _debugPanel.IsVisible && 
                 Input.GetKeyDown(KeyCode.Escape))
             {
                 _debugPanel.ChangeVisibility(false);
@@ -101,7 +111,7 @@ namespace KDebugger.Services.Panel
                 if ((shortcut.Alt && !alt) || (!shortcut.Alt && alt)) continue;
                 if ((shortcut.Ctrl && !ctrl) || (!shortcut.Ctrl && ctrl)) continue;
                 if ((shortcut.Shift && !shift) || (!shortcut.Shift && shift)) continue;
-                
+
                 if (!key.Invoke(shortcut)) continue;
                 
                 _commands.Execute(shortcut.Action);

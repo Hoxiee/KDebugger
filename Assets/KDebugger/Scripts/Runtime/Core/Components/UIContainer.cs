@@ -20,12 +20,12 @@ namespace KDebugger.Core.Components
             TryInit();
         }
         
-        public void Visible()
+        public void Show()
         {
             ChangeVisibility(true);
         }
         
-        public void Invisible()
+        public void Hide()
         {
             ChangeVisibility(false);
         }

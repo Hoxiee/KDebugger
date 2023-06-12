@@ -13,7 +13,10 @@ MonoBehaviour:
   m_Name: Default Settings
   m_EditorClassIdentifier: 
   _enableExamples: 1
-  _tabs: []
+  _tabs:
+  - _tab: {fileID: 4288062166311992902, guid: cb524020439aa3345943d2fa2070e001, type: 3}
+    _tabSettings:
+      id: 0
   _ui:
     _autoShowCursor: 1
     _autoGenEventSystem: 1
@@ -25,13 +28,13 @@ MonoBehaviour:
     _animationDuration: 0.15
     _setup:
       _liveUpdateInEditor: 1
-      _layer: 5
+      _layer: 0
       _scrollSensitivity: 15
       _graphic:
         _sortingOrder: 20000
       _canvas:
         _renderMode: 0
-        _debugCamera: {fileID: 3288612871462493508, guid: 3f244ebe90185b748b8fb4203942c51f, type: 3}
+        _debugCamera: {fileID: 0}
       _canvasScaler:
         _scaleMode: 1
         _scaleFactor: 1
@@ -65,8 +68,20 @@ MonoBehaviour:
     - _modifiers: 0
       _key: 96
       _action: debug_panel.toggle
-    - _modifiers: 0
-      _key: 9
+    - _modifiers: 1
+      _key: 49
       _action: debug_panel.open_tab.system
   _other:
+    _projectDescription: 
     _fpsCounterPollingTime: 0.5
+  references:
+    version: 1
+    00000000:
+      type: {class: SystemTab/TabSettings, ns: KDebugger.Addons.Essentials.Tabs.SystemData, asm: KDebugger}
+      data:
+        _defaultSortOrder: 1000
+        _infoBlocks: -1
+        _pinnedStrict: 1
+        _pinnedChangeAlpha: 0
+        _pinnedUnlockedAlpha: 0
+        _pinnedLockedAlpha: 0

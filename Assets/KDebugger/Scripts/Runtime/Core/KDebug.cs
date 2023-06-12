@@ -3,7 +3,8 @@ using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.DebugCamera;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Settings;
-using KDebugger.Services.Tabs;
+using KDebugger.Services.Statistics;
+using KDebugger.Services.Styling;
 using KDebugger.Setup;
 using KDebugger.Utilities;
 using KDebugger.Workflow;
@@ -18,11 +19,9 @@ namespace KDebugger.Core
     {
         public static bool Initialized { get; private set; }
         
-        public static DebugServices Services { get; private set; } = new DebugServices();
-        public static TabContainer Tabs { get; private set; } = new TabContainer();
+        public static DebugServices Services { get; private set; }
         
         private static KBootSettings _bootSettings;
-        private static DebugPanel _debugPanel;
         
         private static Transform _container;
         
@@ -66,9 +65,13 @@ namespace KDebugger.Core
             
             _container = container.transform;
             
+            Services = new DebugServices();
+            
             Initialized = true;
             
             PostInit();
+            
+            GC.Collect();
         }
         
         private static void PostInit()
@@ -89,8 +92,12 @@ namespace KDebugger.Core
 
             _container = null;
             _bootSettings = null;
+
+            Services = null;
             
             Initialized = false;
+            
+            GC.Collect();
         }
 
         public static bool CheckAndLogIfNotInitialized()
@@ -101,20 +108,6 @@ namespace KDebugger.Core
             }
             
             return !Initialized;
-        }
-        
-        public static DebugTab Tab<T>() where T : DebugTab
-        {
-            return Tab(typeof(T));
-        }
-        
-        public static DebugTab Tab(Type type)
-        {
-            if (!type.IsSubclassOf(typeof(DebugTab))) return null;
-
-            // var tab = _debugPanel.TabController;
-            
-            return null;
         }
 
         private static void SetupLayer()
@@ -169,6 +162,7 @@ namespace KDebugger.Core
             Register_Commands();
             Register_ThemeDatabase();
             Register_DebugCamera();
+            Register_DebugStatistic();
             
             Register_DebugPanel();
         }
@@ -197,6 +191,10 @@ namespace KDebugger.Core
         private static void Register_ThemeDatabase()
         {
             Services.RegisterInstance(_bootSettings.ThemeDatabase);
+
+            var themeDatabase = Services.Resolve<ThemeDatabase>();
+
+            themeDatabase.TrySetTheme(_bootSettings.CurrentSettings.UI.Theme);
         }
         
         private static void Register_DebugCamera()
@@ -217,16 +215,18 @@ namespace KDebugger.Core
             }
         }
         
+        private static void Register_DebugStatistic()
+        {
+            var instance = new DebugStatistics();
+            
+            StatisticUpdater.Init(instance);
+            
+            Services.RegisterInstance(instance);
+        }
+
         private static void Register_DebugPanel()
         {
-            Services.RegisterPrefab(_bootSettings.DebugPanelPrefab, _container, "Debug Panel");
-
-            _debugPanel = Services.Resolve<DebugPanel>();
-        }
-        
-        public sealed class TabContainer
-        {
-            
+            Services.RegisterPrefab<IDebugPanel, DebugPanel>(_bootSettings.DebugPanelPrefab, _container, "Debug Panel");
         }
     }
 }

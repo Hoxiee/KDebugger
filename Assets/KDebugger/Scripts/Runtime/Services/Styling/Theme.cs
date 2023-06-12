@@ -46,8 +46,7 @@ namespace KDebugger.Services.Styling
             }
             
             var cachedEntries = _entries.ToArray();
-            
-            var entries = new List<Entry>();
+            var newEntries = new List<Entry>();
             
             _entries.Clear();
             
@@ -55,21 +54,21 @@ namespace KDebugger.Services.Styling
             {
                 var result = cachedEntries
                     .FirstOrDefault(t => t.BinderType == definitionEntry.Type && t.ID == definitionEntry.ID);
-                
+
                 if (result != null)
                 {
-                    entries.Add(result);
+                    newEntries.Add(result);
                     
                     continue;
                 }
                 
                 if (definitionEntry.Type != null)
                 {
-                    entries.Add(new Entry(definitionEntry));
+                    newEntries.Add(new Entry(definitionEntry));
                 }
             }
             
-            foreach (var entry in entries)
+            foreach (var entry in newEntries)
             {
                 _entries.Add(entry);
             }

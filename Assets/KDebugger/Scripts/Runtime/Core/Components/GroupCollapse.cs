@@ -1,3 +1,4 @@
+using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.UnityTweens2;
 using KDebugger.Services.Settings;
 using UnityEngine;

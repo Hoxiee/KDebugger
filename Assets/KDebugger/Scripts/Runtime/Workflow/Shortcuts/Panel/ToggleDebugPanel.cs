@@ -2,7 +2,10 @@
 
 namespace KDebugger.Workflow.Shortcuts.Panel
 {
-    public sealed class ToggleDebugPanel : IDebugShortcutEvent
+    public struct ToggleDebugPanel : IDebugShortcutEvent
     {
+        public void Execute()
+        {
+        }
     }
 }

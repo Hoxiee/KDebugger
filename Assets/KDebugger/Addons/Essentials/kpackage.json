@@ -1,0 +1,14 @@
+﻿{
+    "package": "kdebugger.essentials",
+    "displayName": "Essentials",
+    "description": "Essential content for KDebugger, containing basic debugging tools. \n\nTabs: \n- System - Platform information, runtime stats, etc. \n- Console - Unity console, with stacktrace viewer. \n- Commands - A powerful command execution system using a visual representation. \n- PlayerPrefs - View and edit the PlayerPrefs keys at runtime.",
+    "dependencies": [
+        
+    ],
+    "define": "K_ADDON_ESSENTIALS",
+    "author": {
+        "name": "HoSHIZA",
+        "email": "hoshiza78@gmail.com",
+        "url": "https://hoshiza.itch.io"
+    }
+}
