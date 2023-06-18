@@ -680,7 +680,7 @@ GameObject:
   - component: {fileID: 3856282120669628721}
   - component: {fileID: 2707637266925563210}
   m_Layer: 5
-  m_Name: Text
+  m_Name: ProjectDescription
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -928,6 +928,10 @@ MonoBehaviour:
   _buttonToAttach: {fileID: 0}
   _title: ABOUT
   _sortIndex: 0
+  _projectNameText: {fileID: 4652752892265726920}
+  _projectVersionText: {fileID: 1439974242022271098}
+  _projectCompanyText: {fileID: 1748163353301936962}
+  _projectDescriptionText: {fileID: 7943252201080350608}
 --- !u!1 &5300669919990412047
 GameObject:
   m_ObjectHideFlags: 0
@@ -1079,7 +1083,7 @@ GameObject:
   - component: {fileID: 8978425574942000799}
   - component: {fileID: 3723754295982750717}
   m_Layer: 5
-  m_Name: Text
+  m_Name: About
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
