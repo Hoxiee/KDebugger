@@ -1,6 +1,6 @@
 ﻿namespace KDebugger.Utilities
 {
-    public static class BitmaskUtility
+    public static class KBitmaskUtility
     {
         //--------------- ulong --------------------//
 
