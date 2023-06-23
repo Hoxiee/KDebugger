@@ -76,11 +76,7 @@ MonoBehaviour:
     _binderDefinition:
       id: 14
   - <GUID>k__BackingField: 512ce8b6cc7449a44b5d7f87683c1d45
-    _id: T
-    _binderDefinition:
-      id: 15
-  - <GUID>k__BackingField: 512ce8b6cc7449a44b5d7f87683c1d45
-    _id: T
+    _id: Panel / KDebugger / Version
     _binderDefinition:
       id: 15
   references:
