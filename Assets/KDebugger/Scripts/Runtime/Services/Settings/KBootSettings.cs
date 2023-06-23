@@ -46,12 +46,12 @@ namespace KDebugger.Services.Settings
         [Title("Prefabs")]
         [Required]
         [SerializeField] private DebugPanel _debugPanelPrefab;
-        
+
         [Title("Scriptable Objects")]
-        [Required] [InlineEditor]
+        [InlineEditor, Required]
         [SerializeField] private CommandHolder _commands;
         
-        [Required] [InlineEditor]
+        [InlineEditor, Required]
         [SerializeField] private ThemeDatabase _themeDatabase;
         
         private KSettings _currentSettings;

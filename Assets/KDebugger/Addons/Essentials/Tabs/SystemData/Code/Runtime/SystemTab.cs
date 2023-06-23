@@ -1,23 +1,41 @@
 ﻿using System;
+using KDebugger.Addons.Essentials.Tabs.SystemData.Views.Main;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Tabs;
 using UnityEngine;
 
 namespace KDebugger.Addons.Essentials.Tabs.SystemData
 {
-    [DeclareFoldoutGroup("Settings")]
+    [DeclareFoldoutGroup("Views", Expanded = true)]
     public sealed class SystemTab : DebugTab, IDebugTabSettings
     {
+        [GroupNext("Views")]
+        [SerializeField] private SystemTabMainView _mainView;
+        
         public DebugTabSettings Settings { get; set; } = new TabSettings();
         
         protected override void OnSetup(TabController controller)
         {
-            
+            _mainView.Setup();
         }
         
         protected override void OnDispose()
         {
-            
+            _mainView.Dispose();
+        }
+        
+        internal override void OnTabEnter()
+        {
+            _mainView.Refresh();
+        }
+        
+        internal override void OnTabExit()
+        {
+        }
+        
+        internal override void OnTabReload()
+        {
+            _mainView.Refresh();
         }
         
         [Serializable]

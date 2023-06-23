@@ -1,9 +1,10 @@
-﻿using KDebugger.Plugins.TriInspector;
+﻿#if UNITY_EDITOR
+using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Settings;
 
 namespace KDebugger.Utilities
 {
-    internal static class KValidationUtility
+    internal static class KTriValidationUtility
     {
         public static bool ValidateBootSettings(out TriValidationResult result, out KBootSettings bootSettings)
         {
@@ -72,3 +73,4 @@ namespace KDebugger.Utilities
         }
     }
 }
+#endif

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using JetBrains.Annotations;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Styling.Binding;
 using KDebugger.Workflow;
@@ -17,13 +18,13 @@ namespace KDebugger.Services.Styling
     {
         // TODO: Make once init in inspector to select attached database.
         [PropertySpace(0, 16)]
-        [OnValueChanged(nameof(Refresh))]
+        [OnValueChanged("Editor_Refresh")]
         [SerializeField] private ThemeDatabase _attachedDatabase;
         
-        [ValidateInput(nameof(ValidateName))]
+        [ValidateInput("Editor_Validation_Name")]
         [SerializeField] private string _name;
         
-        [OnValueChanged(nameof(RefreshAllThemeBinders))]
+        [OnValueChanged("Editor_RefreshAllBinders")]
         [ListDrawerSettings(Draggable = false, AlwaysExpanded = true, HideAddButton = true, HideRemoveButton = true)]
         [SerializeField] private List<Entry> _entries = new List<Entry>();
         
@@ -35,55 +36,12 @@ namespace KDebugger.Services.Styling
         {
             _entries.Clear();
             
-            Refresh();
-        }
-        
-        [ContextMenu("Refresh")]
-        internal void Refresh()
-        {
-            if (!_attachedDatabase || _attachedDatabase.Definition == null)
-            {
-                _entries.Clear();
-                
-                return;
-            }
-            
-            var cachedEntries = _entries.ToArray();
-            var newEntries = new List<Entry>();
-            
-            _entries.Clear();
-            
-            foreach (var definitionEntry in _attachedDatabase.Definition.Entries)
-            {
-                var result = cachedEntries
-                    .FirstOrDefault(t => t.BinderType == definitionEntry.Type && t.ID == definitionEntry.ID);
-
-                if (result != null)
-                {
-                    newEntries.Add(result);
-                    
-                    continue;
-                }
-                
-                if (definitionEntry.Type != null)
-                {
-                    newEntries.Add(new Entry(definitionEntry));
-                }
-            }
-            
-            foreach (var entry in newEntries)
-            {
-                _entries.Add(entry);
-            }
-        }
-        
-        private void RefreshAllThemeBinders()
-        {
-            _attachedDatabase.RefreshAllThemeBinders();
+            Editor_Refresh();
         }
 #endif
         
-        public bool TryGetEntry(string key, out Entry entry)
+        [PublicAPI]
+        public bool TryGetEntryByKey(string key, out Entry entry)
         {
             var result = _entries.FirstOrDefault(t => t.ID == key);
             
@@ -99,6 +57,24 @@ namespace KDebugger.Services.Styling
             return true;
         }
         
+        [PublicAPI]
+        public bool TryGetEntryByGUID(string guid, out Entry entry)
+        {
+            var result = _entries.FirstOrDefault(t => t.GUID == guid);
+            
+            if (result == null)
+            {
+                entry = null;
+                
+                return false;
+            }
+            
+            entry = result;
+            
+            return true;
+        }
+        
+        [PublicAPI]
         public bool TryGetBinder<T>(string key, out T binder) where T : BinderBase
         {
             var result = _entries.FirstOrDefault(t => t.ID == key);
@@ -116,7 +92,55 @@ namespace KDebugger.Services.Styling
         }
         
 #if UNITY_EDITOR
-        private TriValidationResult ValidateName()
+        [UsedImplicitly]
+        [ContextMenu("Refresh")]
+        internal void Editor_Refresh()
+        {
+            if (!_attachedDatabase || _attachedDatabase.Definition == null)
+            {
+                _entries.Clear();
+                
+                return;
+            }
+            
+            var cachedEntries = _entries.ToArray();
+            var newEntries = new List<Entry>();
+            
+            _entries.Clear();
+            
+            foreach (var definitionEntry in _attachedDatabase.Definition.Entries)
+            {
+                var result = cachedEntries
+                    .FirstOrDefault(t => t.BinderType == definitionEntry.Type && t.GUID == definitionEntry.GUID);
+
+                if (result != null)
+                {
+                    result.UpdateID(definitionEntry.ID);
+                    newEntries.Add(result);
+                    
+                    continue;
+                }
+                
+                if (definitionEntry.Type != null)
+                {
+                    newEntries.Add(new Entry(definitionEntry));
+                }
+            }
+            
+            foreach (var entry in newEntries)
+            {
+                _entries.Add(entry);
+            }
+        }
+        
+        [UsedImplicitly]
+        private void Editor_RefreshAllBinders()
+        {
+            _attachedDatabase.Editor_RefreshAllBinders();
+        }
+        
+        [UsedImplicitly]
+        private TriValidationResult Editor_Validation_Name()
         {
             if (string.IsNullOrEmpty(_name))
             {
@@ -140,6 +164,8 @@ namespace KDebugger.Services.Styling
         [Serializable]
         public sealed class Entry
         {
+            [field: SerializeField, HideInInspector] public string GUID { get; private set; }
+            
             [DisplayAsString, HideLabel]
             [SerializeField, HideInInspector] private string _id;
             
@@ -155,9 +181,21 @@ namespace KDebugger.Services.Styling
             
             internal Entry(ThemeDatabase.ThemeDefinition.Entry entry)
             {
+                GUID = entry.GUID;
+                
                 _id = entry.ID;
                 _binderDefinition = Activator.CreateInstance(entry.Type) as BinderBase;
             }
+            
+#if UNITY_EDITOR
+            /// <summary>
+            /// Only works in unity editor.
+            /// </summary>
+            internal void UpdateID(string newID)
+            {
+                _id = newID;
+            }
+#endif
         }
     }
 }

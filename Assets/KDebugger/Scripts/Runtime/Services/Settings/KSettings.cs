@@ -425,7 +425,7 @@ namespace KDebugger.Services.Settings
         [Serializable]
         public sealed class OtherSettings
         {
-            [Multiline]
+            [Multiline(8)]
             [SerializeField] private string _projectDescription = string.Empty;
             
             [GroupNext("Group")]

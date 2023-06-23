@@ -179,9 +179,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Open Button / Outline
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: 626048fc9b1284347a88284159977b10
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -600,9 +601,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Side / Control Bar / Background
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: d41fdc8d793da5f40b7a1917d03a4a8b
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -621,8 +623,8 @@ GameObject:
   - component: {fileID: 4138640317366874344}
   - component: {fileID: 5251495099861746186}
   - component: {fileID: 8962293288951110999}
+  - component: {fileID: 2952118473487445279}
   - component: {fileID: 958419683806108389}
-  - component: {fileID: 6457440029447538098}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -746,6 +748,30 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2952118473487445279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2595097115680564442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overrideThemeDatabase: 0
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: c5a726ce0054fcc40a98f55f9c2d90b4
+  Entry:
+    <GUID>k__BackingField: 
+    _id: 
+    _binderDefinition:
+      id: 0
+  references:
+    version: 1
+    00000000:
+      type: {class: , ns: , asm: }
 --- !u!114 &958419683806108389
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -759,32 +785,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Info Panel / Label / Title
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: 19dc93d284232174ca6a3856ab0325e1
   Entry:
-    _id: 
-    _binderDefinition:
-      id: 0
-  references:
-    version: 1
-    00000000:
-      type: {class: , ns: , asm: }
---- !u!114 &6457440029447538098
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2595097115680564442}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Info Panel / Label / Landscape Text
-  Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -903,9 +907,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Info Panel / Background
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: f78b8de19eaefdd488a64d3bbf64d2aa
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -993,7 +998,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.11764706, g: 0.105882354, b: 0.11764706, a: 1}
+  m_Color: {r: 0.11764706, g: 0.105882354, b: 0.11764706, a: 0.98039216}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1023,9 +1028,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Background
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: 6106b0e4fdaad95449e73ab8a71b85c5
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -1122,15 +1128,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: '#tab header'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: fdba912b62e79424f943330472ff1302, type: 2}
-  m_sharedMaterial: {fileID: 6813564731365528660, guid: fdba912b62e79424f943330472ff1302, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0d49e2cdc8249b4590e876de817907a, type: 2}
+  m_sharedMaterial: {fileID: 934808336596622054, guid: b0d49e2cdc8249b4590e876de817907a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4293717228
-  m_fontColor: {r: 0.9254902, g: 0.9254902, b: 0.9254902, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1157,7 +1163,7 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 4
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -1202,9 +1208,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Info Panel / Tab
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: a065083db0e57bf488c74fef0bae7fa3
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -1350,9 +1357,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Side / Background
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: 847313366ed7b3a4cbbf276253f9e5cf
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -1458,7 +1466,7 @@ GameObject:
   - component: {fileID: 3505450952301717262}
   - component: {fileID: 371250308257158328}
   m_Layer: 0
-  m_Name: InGame Canvas
+  m_Name: '[IN GAME]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1587,7 +1595,7 @@ GameObject:
   - component: {fileID: 4221402769076765254}
   - component: {fileID: 948266630771172663}
   m_Layer: 0
-  m_Name: Panel Canvas
+  m_Name: '[PANEL]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1821,9 +1829,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Separator
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: 626048fc9b1284347a88284159977b10
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -1891,7 +1900,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.10980392, g: 0.09803922, b: 0.12156863, a: 1}
+  m_Color: {r: 0.11764706, g: 0.105882354, b: 0.11764706, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1921,9 +1930,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Open Button / Background
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: 6106b0e4fdaad95449e73ab8a71b85c5
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -2076,9 +2086,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Info Panel / Background
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: f78b8de19eaefdd488a64d3bbf64d2aa
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -2174,8 +2185,8 @@ GameObject:
   - component: {fileID: 4228617599340767164}
   - component: {fileID: 7732993457389812833}
   - component: {fileID: 5495765460213725602}
-  - component: {fileID: 5410627894007490181}
   - component: {fileID: 5741131438831214659}
+  - component: {fileID: 5410627894007490181}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -2299,29 +2310,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &5410627894007490181
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4960860474343592485}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Info Panel / Label / Title
-  Entry:
-    _id: 
-    _binderDefinition:
-      id: 0
-  references:
-    version: 1
-    00000000:
-      type: {class: , ns: , asm: }
 --- !u!114 &5741131438831214659
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2335,9 +2323,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Info Panel / Label / Portrait Text
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: c5a726ce0054fcc40a98f55f9c2d90b4
   Entry:
+    <GUID>k__BackingField: 
+    _id: 
+    _binderDefinition:
+      id: 0
+  references:
+    version: 1
+    00000000:
+      type: {class: , ns: , asm: }
+--- !u!114 &5410627894007490181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4960860474343592485}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overrideThemeDatabase: 0
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: e1abb1b1167b3524787e7f2193291ca9
+  Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -2557,9 +2570,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Separator
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: 626048fc9b1284347a88284159977b10
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -2891,8 +2905,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294177779
-  m_fontColor: {r: 0.9529412, g: 0.9529412, b: 0.9529412, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2964,9 +2978,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Info Panel / Info
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: 83e8e0427466d614f8bba1e8e4c98d06
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -3180,9 +3195,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Open Button / Icon
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: 85ac537534a94494a82bb567d19dc8cd
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -3339,9 +3355,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Info Panel / Label / Version
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: 512ce8b6cc7449a44b5d7f87683c1d45
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -4039,9 +4056,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Separator
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: 626048fc9b1284347a88284159977b10
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0

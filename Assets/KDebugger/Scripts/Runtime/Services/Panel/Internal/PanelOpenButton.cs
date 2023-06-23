@@ -22,13 +22,13 @@ namespace KDebugger.Services.Panel.Internal
         [Resolve] private IEventBus _eventBus;
         [Resolve] private IDebugLogger _logger;
         
-        private DebugPanel _debugPanel;
+        private IDebugPanel _debugPanel;
         
         protected override void Awaked()
         {
-            _debugPanel = GetComponentInParent<DebugPanel>();
+            _debugPanel = GetComponentInParent<IDebugPanel>();
             
-            if (!_debugPanel)
+            if (_debugPanel == null)
             {
                 _logger.LogError("Open Button should be a child of DebugPanel");
                 
@@ -99,7 +99,7 @@ namespace KDebugger.Services.Panel.Internal
         
         protected override void Started()
         {
-            if (!_debugPanel) return;
+            if (_debugPanel == null) return;
             if (!_settings.UI.OpeningButton.Enabled) return;
             
             _button.onClick.AddListener(() => _debugPanel.Show());
@@ -109,7 +109,7 @@ namespace KDebugger.Services.Panel.Internal
         
         protected override void Destroyed()
         {
-            if (!_debugPanel) return;
+            if (_debugPanel == null) return;
             if (!_settings.UI.OpeningButton.Enabled) return;
             
             _debugPanel.PanelVisibilityChanged -= OnPanelVisibilityChanged;

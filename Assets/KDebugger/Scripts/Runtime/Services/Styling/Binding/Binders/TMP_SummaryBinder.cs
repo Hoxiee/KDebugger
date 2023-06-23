@@ -12,7 +12,7 @@ namespace KDebugger.Services.Styling.Binding
     {
         [HideLabel]
         [EnumToggleButtons]
-        [SerializeField] private FontStyleOverrides _fontStyles;
+        [SerializeField] private TMP_FontStyleBinder.FontStyleOverrides _fontStyles;
         
         [GroupNext("Hor")]
         [HideLabel]
@@ -35,13 +35,13 @@ namespace KDebugger.Services.Styling.Binding
             if (!component) return;
             
             var fontStyles = (uint) component.fontStyle;
-            fontStyles = KBitmaskUtility.ToggleBit(fontStyles, 0, (_fontStyles & FontStyleOverrides.B) != 0);
-            fontStyles = KBitmaskUtility.ToggleBit(fontStyles, 1, (_fontStyles & FontStyleOverrides.I) != 0);
-            fontStyles = KBitmaskUtility.ToggleBit(fontStyles, 2, (_fontStyles & FontStyleOverrides.U) != 0);
-            fontStyles = KBitmaskUtility.ToggleBit(fontStyles, 6, (_fontStyles & FontStyleOverrides.S) != 0);
-            fontStyles = KBitmaskUtility.ToggleBit(fontStyles, 3, (_fontStyles & FontStyleOverrides.ab) != 0);
-            fontStyles = KBitmaskUtility.ToggleBit(fontStyles, 4, (_fontStyles & FontStyleOverrides.AB) != 0);
-            fontStyles = KBitmaskUtility.ToggleBit(fontStyles, 5, (_fontStyles & FontStyleOverrides.SC) != 0);
+            fontStyles = KBitmaskUtility.ToggleBit(fontStyles, 0, (_fontStyles & TMP_FontStyleBinder.FontStyleOverrides.B) != 0);
+            fontStyles = KBitmaskUtility.ToggleBit(fontStyles, 1, (_fontStyles & TMP_FontStyleBinder.FontStyleOverrides.I) != 0);
+            fontStyles = KBitmaskUtility.ToggleBit(fontStyles, 2, (_fontStyles & TMP_FontStyleBinder.FontStyleOverrides.U) != 0);
+            fontStyles = KBitmaskUtility.ToggleBit(fontStyles, 6, (_fontStyles & TMP_FontStyleBinder.FontStyleOverrides.S) != 0);
+            fontStyles = KBitmaskUtility.ToggleBit(fontStyles, 3, (_fontStyles & TMP_FontStyleBinder.FontStyleOverrides.ab) != 0);
+            fontStyles = KBitmaskUtility.ToggleBit(fontStyles, 4, (_fontStyles & TMP_FontStyleBinder.FontStyleOverrides.AB) != 0);
+            fontStyles = KBitmaskUtility.ToggleBit(fontStyles, 5, (_fontStyles & TMP_FontStyleBinder.FontStyleOverrides.SC) != 0);
             
             component.fontStyle = (FontStyles) fontStyles;
             component.font = _font;
@@ -50,18 +50,6 @@ namespace KDebugger.Services.Styling.Binding
         
         protected override void OnUnbind(TextMeshProUGUI component)
         {
-        }
-        
-        [Flags]
-        private enum FontStyleOverrides
-        {
-            B = 1 << 0,
-            I = 1 << 1,
-            U = 1 << 2,
-            S = 1 << 6,
-            ab = 1 << 3,
-            AB = 1 << 4,
-            SC = 1 << 5,
         }
     }
 }

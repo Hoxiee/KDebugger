@@ -10,6 +10,7 @@ using UnityEngine;
 
 #if UNITY_EDITOR
 using KDebugger.Plugins.ShizoGames.ShizoUtility.Editor;
+using JetBrains.Annotations;
 #endif
 
 namespace KDebugger.Services.Styling
@@ -18,21 +19,21 @@ namespace KDebugger.Services.Styling
     [CreateAssetMenu(menuName = MenuPaths.ROOT + "Styling/Theme Database", fileName = "New ThemeDatabase", order = 111)]
     public sealed class ThemeDatabase : DebugScriptableObject, IDebugService
     {
-        [ValidateInput(nameof(ValidateName))]
+        [ValidateInput("Editor_Validation_Name")]
         [SerializeField] private string _name;
         
-        [Required]
-        [Dropdown(nameof(ThemeList))]
-        [OnValueChanged(nameof(RefreshAll))]
-        [ValidateInput(nameof(ValidateCurrentTheme))]
+        [Dropdown("EditorProp_Dropdown_ThemeList")]
+        [ValidateInput("Editor_Validation_CurrentTheme")]
+        [OnValueChanged("Editor_RefreshAll")]
         [SerializeField] private Theme _currentTheme;
         
         [InlineProperty, HideLabel]
-        [OnValueChanged(nameof(RefreshAll))]
+        [OnValueChanged("Editor_RefreshAll")]
         [SerializeField] private ThemeDefinition _definition = new ThemeDefinition();
         
         [LabelText("Attached themes")]
-        [ValidateInput(nameof(ValidateThemes))]
+        [ValidateInput("Editor_Validation_Themes")]
+        [ListDrawerSettings(Draggable = false, HideAddButton = true, HideRemoveButton = true)]
         [SerializeField, ReadOnly, ShowInEditMode] private List<Theme> _themes = new List<Theme>();
         
         public event Action<Theme> ThemeChanged;
@@ -42,24 +43,8 @@ namespace KDebugger.Services.Styling
         
         public ThemeDefinition Definition => _definition;
         public IReadOnlyList<Theme> Themes => _themes;
-        
-#if UNITY_EDITOR
-        private TriDropdownList<Theme> ThemeList
-        {
-            get
-            {
-                var list = new TriDropdownList<Theme>();
-                
-                foreach (var theme in _themes)
-                {
-                    list.Add(theme.Name, theme);
-                }
-                
-                return list;
-            }
-        }
-#endif
 
+        [PublicAPI]
         public bool TrySetTheme(string theme)
         {
             var result = _themes.FirstOrDefault(t => t.Name == theme);
@@ -76,6 +61,7 @@ namespace KDebugger.Services.Styling
             return false;
         }
         
+        [PublicAPI]
         public bool TrySetTheme(Theme theme)
         {
             if (ThemeBelongsThisDatabase(theme))
@@ -92,6 +78,7 @@ namespace KDebugger.Services.Styling
             return false;
         }
         
+        [PublicAPI]
         public bool TryGetTheme(string themeName, out Theme theme)
         {
             var result = _themes.FirstOrDefault(t => t.Name == themeName);
@@ -108,44 +95,66 @@ namespace KDebugger.Services.Styling
             return false;
         }
         
+        [PublicAPI]
         public bool ThemeBelongsThisDatabase(Theme theme)
         {
             return _themes.Contains(theme);
         }
         
+        [PublicAPI]
         public bool ThemeBelongsThisDatabase(string theme)
         {
             return _themes.Any(t => t.Name == theme);
         }
         
+        #region EDITOR - TRI INSPECTOR
+        
 #if UNITY_EDITOR
-        internal void RefreshAll()
+        [UsedImplicitly]
+        private TriDropdownList<Theme> EditorProp_Dropdown_ThemeList
         {
-            RefreshAllThemes();
-            RefreshAllThemeBinders();
+            get
+            {
+                var list = new TriDropdownList<Theme>();
+                
+                foreach (var theme in _themes)
+                {
+                    list.Add(theme.Name, theme);
+                }
+                
+                return list;
+            }
         }
         
-        internal void RefreshAllThemes()
+        [UsedImplicitly]
+        internal void Editor_RefreshAll()
+        {
+            Editor_RefreshAllThemes();
+            Editor_RefreshAllBinders();
+        }
+        
+        [UsedImplicitly]
+        internal void Editor_RefreshAllThemes()
         {
             foreach (var theme in _themes)
             {
-                theme.Refresh();
+                theme.Editor_Refresh();
             }
         }
-
-        internal void RefreshAllThemeBinders()
+        
+        [UsedImplicitly]
+        internal void Editor_RefreshAllBinders()
         {
             var allThemeBinders = Resources.FindObjectsOfTypeAll<ThemeBinder>();
 
             foreach (var themeBinder in allThemeBinders)
             {
-                themeBinder.Refresh();
+                themeBinder.Editor_Refresh();
             }
         }
-#endif
         
-#if UNITY_EDITOR
-        private TriValidationResult ValidateName()
+        [UsedImplicitly]
+        private TriValidationResult Editor_Validation_Name()
         {
             if (string.IsNullOrEmpty(_name))
             {
@@ -163,7 +172,8 @@ namespace KDebugger.Services.Styling
             return TriValidationResult.Valid;
         }
         
-        private TriValidationResult ValidateCurrentTheme()
+        [UsedImplicitly]
+        private TriValidationResult Editor_Validation_CurrentTheme()
         {
             if (!_currentTheme || _currentTheme.AttachedDatabase != this)
             {
@@ -173,7 +183,8 @@ namespace KDebugger.Services.Styling
             return TriValidationResult.Valid;
         }
         
-        private TriValidationResult ValidateThemes()
+        [UsedImplicitly]
+        private TriValidationResult Editor_Validation_Themes()
         {
             foreach (var theme in _themes.ToArray())
             {
@@ -204,30 +215,50 @@ namespace KDebugger.Services.Styling
         }
 #endif
         
+        #endregion
+        
         [Serializable]
         public sealed class ThemeDefinition
         {
             [ListDrawerSettings(AlwaysExpanded = true)]
-            [ValidateInput(nameof(ValidateEntriesList))]
+            [ValidateInput("Editor_Validation_Entries")]
             [SerializeField] private List<Entry> _entries = new List<Entry>();
             
             public IReadOnlyList<Entry> Entries => _entries;
-            
+
+            #region EDITOR - TRI INSPECTOR
+
 #if UNITY_EDITOR
-            private TriValidationResult ValidateEntriesList()
+            private TriValidationResult Editor_Validation_Entries()
             {
-                var entryDefinition = _entries.Where(t => string.IsNullOrEmpty(t.ID)).ToArray();
+                var emptyEntries = _entries.Where(t => string.IsNullOrEmpty(t.ID)).ToArray();
                 
-                if (entryDefinition.Any())
+                if (emptyEntries.Any())
                 {
-                    return TriValidationResult.Warning($"List contains {entryDefinition.Length.ToString()} empty entries");
+                    return TriValidationResult.Warning($"List contains {emptyEntries.Length.ToString()} entries with empty ID");
+                }
+
+                var guidDuplicates = _entries
+                    .GroupBy(x => new { x.GUID })
+                    .Where(g => g.Count() > 1)
+                    .SelectMany(t => t)
+                    .ToArray();
+
+                if (guidDuplicates.Any())
+                {
+                    var entriesToReplace = guidDuplicates.Skip(1).Reverse();
+                    
+                    foreach (var entry in entriesToReplace)
+                    {
+                        entry.Editor_GenerateGUID();
+                    }
                 }
                 
-                var hasDuplicates = _entries
+                var hasIdDuplicates = _entries
                     .GroupBy(x => new { x.ID })
                     .Any(g => g.Count() > 1);
                 
-                if (hasDuplicates)
+                if (hasIdDuplicates)
                 {
                     return TriValidationResult.Error("List contains conflicting entries");
                 }
@@ -235,24 +266,32 @@ namespace KDebugger.Services.Styling
                 return TriValidationResult.Valid;
             }
 #endif
+
+            #endregion
             
             [DeclareHorizontalGroup("Group", Sizes = new float[] { 0, 150 })]
             [Serializable]
             public sealed class Entry
             {
+                [field: SerializeField, HideInInspector] public string GUID { get; private set; }
+                
                 [GroupNext("Group")]
                 [HideLabel]
+                [ValidateInput("Editor_Validation_TryGenerateGUID")]
                 [SerializeField] private string _id;
                 
                 [HideLabel]
-                [Dropdown(nameof(BinderTypeValues))]
+                [Dropdown("EditorProp_Dropdown_BinderTypes")]
                 [SerializeField] private string _type;
                 
                 public string ID => _id;
                 public Type Type => Type.GetType(_type);
                 
+                #region EDITOR - TRI INSPECTOR
+                
 #if UNITY_EDITOR
-                private TriDropdownList<string> BinderTypeValues
+                [UsedImplicitly]
+                private TriDropdownList<string> EditorProp_Dropdown_BinderTypes
                 {
                     get
                     {
@@ -266,10 +305,12 @@ namespace KDebugger.Services.Styling
                                 ? type.Name.Substring(0, type.Name.Length - 6)
                                 : type.Name;
                             
-                            displayName = StringUtility.DivideIntoWordsByCapitalLetters(displayName, new []
+                            displayName = StringUtility.DivideIntoWordsByCapitalLetters(displayName, new[]
                             {
                                 new KeyValuePair<string, string>("_ ", "/"),
                                 new KeyValuePair<string, string>("_", "/"),
+                                new KeyValuePair<string, string>(" And", ","),
+                                new KeyValuePair<string, string>("With", "+"),
                             });
                             
                             list.Add(displayName, type.AssemblyQualifiedName);
@@ -278,7 +319,26 @@ namespace KDebugger.Services.Styling
                         return list;
                     }
                 }
+                
+                [UsedImplicitly]
+                private TriValidationResult Editor_Validation_TryGenerateGUID()
+                {
+                    if (string.IsNullOrEmpty(GUID))
+                    {
+                        Editor_GenerateGUID();
+                    }
+                    
+                    return TriValidationResult.Valid;
+                }
+
+                [UsedImplicitly]
+                internal void Editor_GenerateGUID()
+                {
+                    GUID = UnityEditor.GUID.Generate().ToString();
+                }
 #endif
+                
+                #endregion
             }
         }
     }

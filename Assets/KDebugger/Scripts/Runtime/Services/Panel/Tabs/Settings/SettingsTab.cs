@@ -13,5 +13,20 @@ namespace KDebugger.Services.Panel.Tabs.Settings
         {
             
         }
+
+        internal override void OnTabEnter()
+        {
+            
+        }
+
+        internal override void OnTabExit()
+        {
+            
+        }
+
+        internal override void OnTabReload()
+        {
+            
+        }
     }
 }

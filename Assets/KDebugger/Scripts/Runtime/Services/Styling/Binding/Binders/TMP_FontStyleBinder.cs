@@ -42,7 +42,7 @@ namespace KDebugger.Services.Styling.Binding
         }
         
         [Flags]
-        private enum FontStyleOverrides
+        public enum FontStyleOverrides
         {
             B = 1 << 0,
             I = 1 << 1,

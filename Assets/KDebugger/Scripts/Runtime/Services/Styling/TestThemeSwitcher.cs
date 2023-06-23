@@ -6,6 +6,8 @@ namespace KDebugger.Services.Styling
 {
     public class TestThemeSwitcher : DebugBehaviour
     {
+        [SerializeField, ColorUsage(true)] private Color _clr1;
+        [SerializeField, ColorUsage(false)] private Color _clr2;
         [SerializeField] private Theme _theme1;
         [SerializeField] private Theme _theme2;
         

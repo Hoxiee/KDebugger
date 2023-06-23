@@ -84,19 +84,12 @@ namespace KDebugger.Services.Tabs
         protected abstract void OnSetup(TabController controller);
         protected abstract void OnDispose();
         
-        internal virtual void OnTabEnter()
-        {
-        }
-        
-        internal virtual void OnTabExit()
-        {
-        }
-        
-        internal virtual void OnTabReload()
-        {
-        }
+        internal abstract void OnTabEnter();
+        internal abstract void OnTabExit();
+        internal abstract void OnTabReload();
     }
     
+    [DeclareFoldoutGroup("Settings")]
     [Serializable]
     public sealed class DebugTabDefinition
     {
@@ -104,8 +97,9 @@ namespace KDebugger.Services.Tabs
         [OnValueChanged("OnTabChanged")]
         [SerializeField] private DebugTab _tab;
         
+        [Group("Settings")]
         [ShowIf("TabIsNotNull")]
-        [HideLabel, LabelText("Settings")]
+        [HideLabel, InlineProperty]
         [SerializeReference, HideReferencePicker] private DebugTabSettings _tabSettings;
         
         public DebugTab Tab => _tab;

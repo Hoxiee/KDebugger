@@ -1,4 +1,5 @@
-﻿using KDebugger.Core;
+﻿using JetBrains.Annotations;
+using KDebugger.Core;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Settings;
 using KDebugger.Workflow;
@@ -14,57 +15,19 @@ namespace KDebugger.Services.Styling.Binding
     public class ThemeBinder : DebugBehaviour
     {
         [Group("Toggle")]
-        [OnValueChanged(nameof(OverrideThemeDatabaseChanged))]
+        [OnValueChanged("Editor_ValueChanged_OverrideThemeDatabase")]
         [SerializeField] private bool _overrideThemeDatabase;
         
         [Group("Toggle")]
-        [Dropdown(nameof(ThemeDatabaseList))]
+        [Dropdown("EditorProp_ThemeDatabaseList")]
         [SerializeField] private ThemeDatabase _themeDatabase;
         
-        [Dropdown(nameof(ThemeKeyList))]
-        [ValidateInput(nameof(ValidateEntry))]
-        [SerializeField] private string _key;
+        [LabelText("Key"), LabelWidth(35)]
+        [Dropdown("EditorProp_ThemeEntryList")]
+        [ValidateInput("Editor_Validation_GUID")]
+        [SerializeField] private string _guid;
         
         [SerializeField, HideInInspector] protected Theme.Entry Entry;
-
-#if UNITY_EDITOR
-        private TriDropdownList<ThemeDatabase> ThemeDatabaseList
-        {
-            get
-            {
-                var list = new TriDropdownList<ThemeDatabase>();
-                
-                foreach (var database in AssetDatabaseUtility.LoadAllAssetsWithType<ThemeDatabase>(typeof(ThemeDatabase)))
-                {
-                    list.Add(database.Name, database);
-                }
-                
-                return list;
-            }
-        }
-        
-        private TriDropdownList<string> ThemeKeyList
-        {
-            get
-            {
-                var list = new TriDropdownList<string>
-                {
-                    { "[None]", string.Empty }
-                };
-                
-                if (!_themeDatabase) return list;
-                
-                foreach (var entry in _themeDatabase.Definition.Entries)
-                {
-                    if (entry?.Type == null) continue;
-                    
-                    list.Add(entry.ID, entry.ID);
-                }
-                
-                return list;
-            }
-        }
-#endif
         
         protected override void Awaked()
         {
@@ -103,15 +66,18 @@ namespace KDebugger.Services.Styling.Binding
         
         protected virtual void ChangeTheme(Theme theme)
         {
-            if (!_themeDatabase.CurrentTheme.TryGetEntry(_key, out var entry))
+            if (!_themeDatabase.CurrentTheme.TryGetEntryByGUID(_guid, out var entry))
             {
-                Debug.LogError($"[Styling][Theme Binder] Theme entry \"{_key}\" was not found in \"{_themeDatabase.CurrentTheme.Name}\" theme");
+                Debug.LogError($"[Styling][Theme Binder] Theme entry \"{_guid}\" was not found in \"{_themeDatabase.CurrentTheme.Name}\" theme", this);
                 
                 return;
             }
-            
-            Entry?.Binder?.Unbind(this);
-            Entry?.Binder?.Dispose();
+
+            if (Entry is { Binder: { } })
+            {
+                Entry.Binder.Unbind(this);
+                Entry.Binder.Dispose();
+            }
 
             Entry = entry;
 
@@ -125,47 +91,95 @@ namespace KDebugger.Services.Styling.Binding
         {
         }
         
+        #region EDITOR - TRI INSPECTOR
+        
 #if UNITY_EDITOR
+        [UsedImplicitly]
+        private TriDropdownList<ThemeDatabase> EditorProp_ThemeDatabaseList
+        {
+            get
+            {
+                var list = new TriDropdownList<ThemeDatabase>();
+                
+                foreach (var database in AssetDatabaseUtility.LoadAllAssetsWithType<ThemeDatabase>(typeof(ThemeDatabase)))
+                {
+                    list.Add(database.Name, database);
+                }
+                
+                return list;
+            }
+        }
+        
+        [UsedImplicitly]
+        private TriDropdownList<string> EditorProp_ThemeEntryList
+        {
+            get
+            {
+                var list = new TriDropdownList<string>
+                {
+                    { "[None]", string.Empty }
+                };
+                
+                if (!_themeDatabase) return list;
+                
+                foreach (var entry in _themeDatabase.Definition.Entries)
+                {
+                    if (entry?.Type == null) continue;
+                    
+                    list.Add(entry.ID, entry.GUID);
+                }
+                
+                return list;
+            }
+        }
+        
         [ContextMenu("Refresh")]
-        internal void Refresh()
+        internal void Editor_Refresh()
         {
             _themeDatabase = GetThemeDatabase();
-            
-            if (!_themeDatabase || !_themeDatabase.CurrentTheme || !_themeDatabase.CurrentTheme.TryGetEntry(_key, out var entry)) return;
+
+            if (!_themeDatabase || !_themeDatabase.CurrentTheme || !_themeDatabase.CurrentTheme.TryGetEntryByGUID(_guid, out var entry))
+            {
+                return;
+            }
             
             entry.Binder.Init();
             entry.Binder.Bind(this);
             
             OnBind();
+            
+            return;
+
+            ThemeDatabase GetThemeDatabase()
+            {
+                var themeDatabase = _themeDatabase;
+            
+                if (_overrideThemeDatabase)
+                {
+                    if (!themeDatabase) return null;
+                }
+                else
+                {
+                    if (!KBootSettings.TryGetInstance(out var bootSettings)) return themeDatabase;
+                    if (!bootSettings.ThemeDatabase) return themeDatabase;
+                
+                    themeDatabase = bootSettings.ThemeDatabase;
+                }
+
+                return themeDatabase;
+            }
         }
-        
-        private void OverrideThemeDatabaseChanged()
+
+        [UsedImplicitly]
+        private void Editor_ValueChanged_OverrideThemeDatabase()
         {
             _themeDatabase = _overrideThemeDatabase ? _themeDatabase : null;
         }
-        
-        private ThemeDatabase GetThemeDatabase()
-        {
-            var themeDatabase = _themeDatabase;
-            
-            if (_overrideThemeDatabase)
-            {
-                if (!themeDatabase) return null;
-            }
-            else
-            {
-                if (!KBootSettings.TryGetInstance(out var bootSettings)) return themeDatabase;
-                if (!bootSettings.ThemeDatabase) return themeDatabase;
-                
-                themeDatabase = bootSettings.ThemeDatabase;
-            }
 
-            return themeDatabase;
-        }
-        
-        private TriValidationResult ValidateEntry()
+        [UsedImplicitly]
+        private TriValidationResult Editor_Validation_GUID()
         {
-            Refresh();
+            Editor_Refresh();
             
             var themeDatabase = _overrideThemeDatabase ? _themeDatabase : null;
             
@@ -194,7 +208,7 @@ namespace KDebugger.Services.Styling.Binding
                 return TriValidationResult.Error("Current Theme not selected");
             }
             
-            if (!themeDatabase.CurrentTheme.TryGetEntry(_key, out var entry))
+            if (!themeDatabase.CurrentTheme.TryGetEntryByGUID(_guid, out var entry))
             {
                 return TriValidationResult.Error("Theme entry was not found");
             }
@@ -202,5 +216,7 @@ namespace KDebugger.Services.Styling.Binding
             return entry.Binder.Validate(this);
         }
 #endif
+        
+        #endregion
     }
 }

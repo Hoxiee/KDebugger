@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 7538307610403064940}
   - component: {fileID: 2323551093937219439}
   - component: {fileID: 4652752892265726920}
-  - component: {fileID: 8937756767348173021}
   - component: {fileID: 8334899155597630122}
+  - component: {fileID: 8937756767348173021}
   m_Layer: 5
   m_Name: ProjectName
   m_TagString: Untagged
@@ -67,17 +67,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: KDebugger_Reworked
+  m_text: KDebugger
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: fdba912b62e79424f943330472ff1302, type: 2}
-  m_sharedMaterial: {fileID: 6813564731365528660, guid: fdba912b62e79424f943330472ff1302, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b0d49e2cdc8249b4590e876de817907a, type: 2}
+  m_sharedMaterial: {fileID: 934808336596622054, guid: b0d49e2cdc8249b4590e876de817907a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4293848814
-  m_fontColor: {r: 0.93333334, g: 0.93333334, b: 0.93333334, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -136,6 +136,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8334899155597630122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 345408664883228190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7599d9d8bb3544b7af5702ac03d7b173, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &8937756767348173021
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -149,9 +161,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Elements / Text / Content
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: a065083db0e57bf488c74fef0bae7fa3
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -159,18 +172,6 @@ MonoBehaviour:
     version: 1
     00000000:
       type: {class: , ns: , asm: }
---- !u!114 &8334899155597630122
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 345408664883228190}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7599d9d8bb3544b7af5702ac03d7b173, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &717885356192860310
 GameObject:
   m_ObjectHideFlags: 0
@@ -247,8 +248,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4293848814
-  m_fontColor: {r: 0.93333334, g: 0.93333334, b: 0.93333334, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -320,9 +321,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Elements / Text / Content
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: a065083db0e57bf488c74fef0bae7fa3
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -590,9 +592,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Info Panel / Label / Version
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: 512ce8b6cc7449a44b5d7f87683c1d45
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -676,9 +679,8 @@ GameObject:
   - component: {fileID: 226735307180759807}
   - component: {fileID: 7943252201080350608}
   - component: {fileID: 6162330249836441414}
-  - component: {fileID: 918440800014587821}
-  - component: {fileID: 3856282120669628721}
   - component: {fileID: 2707637266925563210}
+  - component: {fileID: 918440800014587821}
   m_Layer: 5
   m_Name: ProjectDescription
   m_TagString: Untagged
@@ -816,6 +818,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _horizontalFit: 0
   _verticalFit: 4
+--- !u!114 &2707637266925563210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3570435249945699440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec0485227b1543ff96c0b6e13ddeb8e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &918440800014587821
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -829,9 +843,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Elements / Text / Content
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: 89db5629da6acaf42855748529ad018d
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -839,41 +854,6 @@ MonoBehaviour:
     version: 1
     00000000:
       type: {class: , ns: , asm: }
---- !u!114 &3856282120669628721
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3570435249945699440}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Elements / Text / Content Font
-  Entry:
-    _id: 
-    _binderDefinition:
-      id: 0
-  references:
-    version: 1
-    00000000:
-      type: {class: , ns: , asm: }
---- !u!114 &2707637266925563210
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3570435249945699440}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec0485227b1543ff96c0b6e13ddeb8e2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &3592014353022814440
 GameObject:
   m_ObjectHideFlags: 0
@@ -928,10 +908,6 @@ MonoBehaviour:
   _buttonToAttach: {fileID: 0}
   _title: ABOUT
   _sortIndex: 0
-  _projectNameText: {fileID: 4652752892265726920}
-  _projectVersionText: {fileID: 1439974242022271098}
-  _projectCompanyText: {fileID: 1748163353301936962}
-  _projectDescriptionText: {fileID: 7943252201080350608}
 --- !u!1 &5300669919990412047
 GameObject:
   m_ObjectHideFlags: 0
@@ -944,8 +920,8 @@ GameObject:
   - component: {fileID: 7791106395123955936}
   - component: {fileID: 6756299820060287982}
   - component: {fileID: 4105297763038396689}
-  - component: {fileID: 2566255574464143708}
   - component: {fileID: 208778608224562840}
+  - component: {fileID: 8041184565801605388}
   m_Layer: 0
   m_Name: Description
   m_TagString: Untagged
@@ -1031,30 +1007,6 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: 1
   m_LayoutPriority: 1
---- !u!114 &2566255574464143708
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5300669919990412047}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 92594a1ddd414b81b6dfb8d37848c344, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Elements / Background / Default
-  Entry:
-    _id: 
-    _binderDefinition:
-      id: 0
-  _alpha: 0.33
-  references:
-    version: 1
-    00000000:
-      type: {class: , ns: , asm: }
 --- !u!114 &208778608224562840
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1068,6 +1020,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_ShowMaskGraphic: 1
+--- !u!114 &8041184565801605388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5300669919990412047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overrideThemeDatabase: 0
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: 5e8b9b1b476100848b902c2eee8500b4
+  Entry:
+    <GUID>k__BackingField: 
+    _id: 
+    _binderDefinition:
+      id: 0
+  references:
+    version: 1
+    00000000:
+      type: {class: , ns: , asm: }
 --- !u!1 &5928217470431965669
 GameObject:
   m_ObjectHideFlags: 0
@@ -1079,9 +1055,9 @@ GameObject:
   - component: {fileID: 2208219743780702610}
   - component: {fileID: 8217154160966820141}
   - component: {fileID: 1519842637189708712}
-  - component: {fileID: 4764909349344118015}
   - component: {fileID: 8978425574942000799}
   - component: {fileID: 3723754295982750717}
+  - component: {fileID: 226733973394386609}
   m_Layer: 5
   m_Name: About
   m_TagString: Untagged
@@ -1147,8 +1123,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 3220106990
-  m_fontColor: {r: 0.93333334, g: 0.93333334, b: 0.93333334, a: 0.75}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1207,30 +1183,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &4764909349344118015
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5928217470431965669}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 92594a1ddd414b81b6dfb8d37848c344, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Elements / Text / Content
-  Entry:
-    _id: 
-    _binderDefinition:
-      id: 0
-  _alpha: 0.75
-  references:
-    version: 1
-    00000000:
-      type: {class: , ns: , asm: }
 --- !u!114 &8978425574942000799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1264,6 +1216,30 @@ MonoBehaviour:
   _height: 1
   _widthIncrement: 0
   _heightIncrement: 0
+--- !u!114 &226733973394386609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5928217470431965669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overrideThemeDatabase: 0
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: a065083db0e57bf488c74fef0bae7fa3
+  Entry:
+    <GUID>k__BackingField: 
+    _id: 
+    _binderDefinition:
+      id: 0
+  references:
+    version: 1
+    00000000:
+      type: {class: , ns: , asm: }
 --- !u!1 &5972300096159402314
 GameObject:
   m_ObjectHideFlags: 0
@@ -1275,9 +1251,8 @@ GameObject:
   - component: {fileID: 671589913989835172}
   - component: {fileID: 3341366544328667443}
   - component: {fileID: 3889159995603028283}
-  - component: {fileID: 5179603319030866060}
   - component: {fileID: 6451480453466297144}
-  - component: {fileID: 3618509140154289411}
+  - component: {fileID: 5179603319030866060}
   m_Layer: 5
   m_Name: KDebugger
   m_TagString: Untagged
@@ -1401,29 +1376,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &5179603319030866060
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5972300096159402314}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Info Panel / Label / Title
-  Entry:
-    _id: 
-    _binderDefinition:
-      id: 0
-  references:
-    version: 1
-    00000000:
-      type: {class: , ns: , asm: }
 --- !u!114 &6451480453466297144
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1437,9 +1389,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Panel / Info Panel / Label / Landscape Text
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: c5a726ce0054fcc40a98f55f9c2d90b4
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -1447,19 +1400,30 @@ MonoBehaviour:
     version: 1
     00000000:
       type: {class: , ns: , asm: }
---- !u!114 &3618509140154289411
+--- !u!114 &5179603319030866060
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5972300096159402314}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a886fa55f2bf8e845817affb95ed1426, type: 3}
+  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _prefix: '<color=#f73203>K</color><color=white>DEBUGGER</color> '
+  _overrideThemeDatabase: 0
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: 19dc93d284232174ca6a3856ab0325e1
+  Entry:
+    <GUID>k__BackingField: 
+    _id: 
+    _binderDefinition:
+      id: 0
+  references:
+    version: 1
+    00000000:
+      type: {class: , ns: , asm: }
 --- !u!1 &6184089655838878888
 GameObject:
   m_ObjectHideFlags: 0
@@ -1601,8 +1565,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4293848814
-  m_fontColor: {r: 0.93333334, g: 0.93333334, b: 0.93333334, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1674,9 +1638,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Elements / Text / Content
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: a065083db0e57bf488c74fef0bae7fa3
   Entry:
+    <GUID>k__BackingField: 
     _id: 
     _binderDefinition:
       id: 0
@@ -1708,8 +1673,8 @@ GameObject:
   - component: {fileID: 679290088177043207}
   - component: {fileID: 9077639374105034563}
   - component: {fileID: 2876593417194419136}
-  - component: {fileID: 6766363119165365507}
   - component: {fileID: 6196934188305174797}
+  - component: {fileID: 661781757553699673}
   m_Layer: 5
   m_Name: Footer
   m_TagString: Untagged
@@ -1777,30 +1742,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &6766363119165365507
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8712591938047578441}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 92594a1ddd414b81b6dfb8d37848c344, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Elements / Background / Default
-  Entry:
-    _id: 
-    _binderDefinition:
-      id: 0
-  _alpha: 0.9
-  references:
-    version: 1
-    00000000:
-      type: {class: , ns: , asm: }
 --- !u!114 &6196934188305174797
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1821,6 +1762,30 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &661781757553699673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8712591938047578441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overrideThemeDatabase: 0
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: 5e8b9b1b476100848b902c2eee8500b4
+  Entry:
+    <GUID>k__BackingField: 
+    _id: 
+    _binderDefinition:
+      id: 0
+  references:
+    version: 1
+    00000000:
+      type: {class: , ns: , asm: }
 --- !u!1 &8722274540716429013
 GameObject:
   m_ObjectHideFlags: 0
@@ -1832,8 +1797,8 @@ GameObject:
   - component: {fileID: 6563774795402689087}
   - component: {fileID: 8713004508190305348}
   - component: {fileID: 466427724420618158}
-  - component: {fileID: 6474936148301407717}
   - component: {fileID: 3009795829235629546}
+  - component: {fileID: 1968123502156060801}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -1883,7 +1848,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.078431375, g: 0.05490196, b: 0.101960786, a: 0.9}
+  m_Color: {r: 0.078431375, g: 0.05490196, b: 0.101960786, a: 0.7529412}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1900,30 +1865,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &6474936148301407717
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8722274540716429013}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 92594a1ddd414b81b6dfb8d37848c344, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _key: Elements / Background / Default
-  Entry:
-    _id: 
-    _binderDefinition:
-      id: 0
-  _alpha: 0.9
-  references:
-    version: 1
-    00000000:
-      type: {class: , ns: , asm: }
 --- !u!114 &3009795829235629546
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1944,3 +1885,27 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &1968123502156060801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8722274540716429013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overrideThemeDatabase: 0
+  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _guid: 5e8b9b1b476100848b902c2eee8500b4
+  Entry:
+    <GUID>k__BackingField: 
+    _id: 
+    _binderDefinition:
+      id: 0
+  references:
+    version: 1
+    00000000:
+      type: {class: , ns: , asm: }

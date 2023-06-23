@@ -33,7 +33,7 @@ namespace KDebugger.Services.Panel.Components
         {
             if (_mode != WorkMode.OnEnableOrDisable) return;
             
-            _debugPanel ??= GetComponentInParent<DebugPanel>();
+            _debugPanel ??= GetComponentInParent<IDebugPanel>();
             
             _debugPanel.AddEscapeLocker(this);
         }
