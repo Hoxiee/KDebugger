@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b0051cc2d8a448183db4826494ef168, type: 3}
+  m_Name: Old Theme Database
+  m_EditorClassIdentifier: 
+  _name: KDebugger Old
+  _currentTheme: {fileID: 11400000, guid: 8dcdb76718a1c6540a74a9bf24534048, type: 2}
+  _definition:
+    _entries:
+    - <GUID>k__BackingField: 06a59b5d17723e94f8c25ebe7ecbe712
+      _id: Elements / Background / Default
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 2bfeb3ec4eb39294ca3178f7546511e0
+      _id: Elements / Text / Title
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 70a9d6d268e3c2140a7cdd14b4e2e361
+      _id: Elements / Text / Title Font
+      _type: KDebugger.Services.Styling.Binding.TMP_FontBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 1ed27935d2750ec40b6963581559595a
+      _id: Elements / Text / Content
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 0d90b36a5f7dd574fb09823dc7b0c9fe
+      _id: Elements / Text / Content Font
+      _type: KDebugger.Services.Styling.Binding.TMP_FontBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 244bb8786fdb6a54fad64ae592a591af
+      _id: Elements / Text / Label
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: ccfe2a72bdffd7f409fb7bddf1171241
+      _id: Elements / Default Button
+      _type: KDebugger.Services.Styling.Binding.Selectable_ColorTintBinder, KDebugger,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: ae07fb002664e624b82245ff52458bfe
+      _id: Elements / Close Button
+      _type: KDebugger.Services.Styling.Binding.Selectable_ColorTintBinder, KDebugger,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 4ccddce71270a95499b5e3f7aef1eb70
+      _id: Panel / Background
+      _type: KDebugger.Services.Styling.Binding.Image_ColorWithSpriteBinder, KDebugger,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 124aa7b2693b3fb4297ec43210d29014
+      _id: Panel / Separator
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: aba0841f6df43784d9df20b879be183e
+      _id: Panel / Open Button / Background
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: ffb99b915095d3845a9395292774374e
+      _id: Panel / Open Button / Outline
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: f94f54138cb50c84f9b4b7e0e3c152c2
+      _id: Panel / Open Button / Icon
+      _type: KDebugger.Services.Styling.Binding.Image_ColorWithSpriteBinder, KDebugger,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 4a170088f6736e7448e84e75d36032c1
+      _id: Panel / Tab / Button / Selectable
+      _type: KDebugger.Services.Styling.Binding.Selectable_ColorTintBinder, KDebugger,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 27d1ccb59e5ceff469124a88a62f57d7
+      _id: Panel / Tab / Button / Label
+      _type: KDebugger.Services.Styling.Binding.TMP_SummaryBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 8e4efa3f165a2954092fcd321e27f7a6
+      _id: Panel / Side / Background
+      _type: KDebugger.Services.Styling.Binding.Image_ColorWithSpriteBinder, KDebugger,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: e4c519e6d0dc2524389c4853b8d5be2f
+      _id: Panel / Side / Control Bar / Background
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 4faa23201de94c54cad31b5a3e7491f7
+      _id: Panel / Side / Control Bar / Button
+      _type: KDebugger.Services.Styling.Binding.Selectable_ColorTintBinder, KDebugger,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 2ed74dfa048e61d438ae85c13af2b040
+      _id: Panel / Info Panel / Background
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 7123e25bbe9df1a43b68d538a014e84d
+      _id: Panel / Info Panel / Tab
+      _type: KDebugger.Services.Styling.Binding.TMP_SummaryBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 4799b68fafbf77c4085793bc570f22cb
+      _id: Panel / Info Panel / Info
+      _type: KDebugger.Services.Styling.Binding.TMP_SummaryBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: b650de4e8d3c3554bb11e1592b2702ef
+      _id: Panel / Info Panel / Label / Version
+      _type: KDebugger.Services.Styling.Binding.TMP_SummaryBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 6fe89bbe0f807f84692c8c846ad58476
+      _id: Panel / Info Panel / Label / Title
+      _type: KDebugger.Services.Styling.Binding.TMP_SummaryBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 46d624ff57e14e147a45c10e3450cd6a
+      _id: Panel / Info Panel / Label / Landscape Text
+      _type: KDebugger.Services.Styling.Binding.TMP_TextBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: f5f2c283c5231ae478d3d8db3bad02ea
+      _id: Panel / Info Panel / Label / Portrait Text
+      _type: KDebugger.Services.Styling.Binding.TMP_TextBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+  _themes:
+  - {fileID: 11400000, guid: 8dcdb76718a1c6540a74a9bf24534048, type: 2}
