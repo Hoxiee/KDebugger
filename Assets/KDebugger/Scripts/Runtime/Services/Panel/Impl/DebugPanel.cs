@@ -67,8 +67,8 @@ namespace KDebugger.Services.Panel
 
         protected override void Awaked()
         {
-            _panelContainer.gameObject.SetActive(false);
-
+            _tabController.Setup(_settings.Tabs);
+            
             if (_closeButton)
             {
                 _closeButton.onClick.AddListener(Hide);
@@ -77,11 +77,13 @@ namespace KDebugger.Services.Panel
             _eventBus.Subscribe<ShowDebugPanel>(Show);
             _eventBus.Subscribe<HideDebugPanel>(Hide);
             _eventBus.Subscribe<ToggleDebugPanel>(ToggleVisibility);
+            
+            _panelContainer.gameObject.SetActive(false);
         }
 
         protected override void Started()
         {
-            _tabController.Add(_settings.Tabs);
+            
         }
         
         protected override void Destroyed()

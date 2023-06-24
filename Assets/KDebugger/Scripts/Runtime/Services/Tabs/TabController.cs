@@ -27,6 +27,20 @@ namespace KDebugger.Services.Tabs
         public RectTransform TabContainer => _tabContainer;
         public TabButton TabButtonPrefab => _tabButtonPrefab;
         
+        public void Setup(DebugTabDefinition[] tabs)
+        {
+            if (tabs == null || !tabs.Any()) return;
+            
+            foreach (var tab in tabs)
+            {
+                if (tab == null) continue;
+
+                Add(tab);
+            }
+            
+            Show(tabs.First().Tab.GetType());
+        }
+        
         public bool Has<T>() where T : DebugTab
         {
             return _tabs.Any(t => t is T);
@@ -92,8 +106,6 @@ namespace KDebugger.Services.Tabs
             tab.Setup(this, tabButton);
 
             _tabs.Add(tab);
-            
-            SortCreatedButtons();
         }
         
         public void Add(DebugTabDefinition[] tabDefinitions, RectTransform container = null, bool instantiate = true)
@@ -124,8 +136,6 @@ namespace KDebugger.Services.Tabs
             tab.Setup(this, tabButton, tabDefinition.TabSettings);
             
             _tabs.Add(tab);
-            
-            SortCreatedButtons();
         }
         
         public void Remove(DebugTab tab)
@@ -137,8 +147,6 @@ namespace KDebugger.Services.Tabs
             Destroy(tab);
             
             _tabs.Remove(tab);
-            
-            SortCreatedButtons();
         }
         
         public void ReloadActiveTab()
@@ -193,21 +201,6 @@ namespace KDebugger.Services.Tabs
                     tabObj.AttachedButton.SetInteractable(true);
                     
                     tabObj.OnTabExit();
-                }
-            }
-        }
-        
-        internal void SortCreatedButtons()
-        {
-            _tabs.Sort((tab1, tab2) => tab1.SortIndex.CompareTo(tab2.SortIndex));
-
-            for (var i = 0; i < _tabs.Count; i++)
-            {
-                var tab = _tabs[i];
-                
-                if (tab.CreateButton && tab.AttachedButton)
-                {
-                    tab.AttachedButton.transform.SetSiblingIndex(i);
                 }
             }
         }

@@ -20,18 +20,11 @@ namespace KDebugger.Services.Tabs
         
         [Space]
         [SerializeField] protected string _title = string.Empty;
-        [SerializeField] protected int _sortIndex;
         
         public TabButton AttachedButton { get; private set; }
         
         public bool CreateButton => _createButton;
         public Sprite ButtonIcon => _buttonIcon;
-        
-        public int SortIndex
-        {
-            get => _sortIndex;
-            protected set => _sortIndex = value;
-        }
         
         public string Title
         {
@@ -98,7 +91,7 @@ namespace KDebugger.Services.Tabs
         [SerializeField] private DebugTab _tab;
         
         [Group("Settings")]
-        [ShowIf("TabIsNotNull")]
+        [ShowIf("TabHasSettings")]
         [HideLabel, InlineProperty]
         [SerializeReference, HideReferencePicker] private DebugTabSettings _tabSettings;
         
@@ -106,7 +99,7 @@ namespace KDebugger.Services.Tabs
         public DebugTabSettings TabSettings => _tabSettings;
         
 #if UNITY_EDITOR
-        private bool TabIsNotNull => _tab != null;
+        private bool TabHasSettings => _tab != null && _tab is IDebugTabSettings;
         
         private void OnTabChanged()
         {
