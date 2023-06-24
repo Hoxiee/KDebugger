@@ -179,7 +179,7 @@ namespace KDebugger.Services.Tabs
 
                 if (tabObj.gameObject.activeSelf)
                 {
-                    tabObj.AttachedButton.SetInteractable(true);
+                    tabObj.AttachedButton.SetInteractable(false);
                     
                     tabObj.OnTabEnter();
                     
