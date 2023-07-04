@@ -204,8 +204,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: a065083db0e57bf488c74fef0bae7fa3
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: 38dbcc16896edfb4b8640ce48844488d
   Entry:
     <GUID>k__BackingField: 
     _id: 
@@ -227,6 +227,7 @@ GameObject:
   - component: {fileID: 2291201450385577173}
   - component: {fileID: 2103324220147460494}
   - component: {fileID: 9068584961037468181}
+  - component: {fileID: 3015017794257212581}
   m_Layer: 0
   m_Name: Icon
   m_TagString: Untagged
@@ -311,6 +312,30 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3015017794257212581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3229827630866306074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overrideThemeDatabase: 0
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: 38dbcc16896edfb4b8640ce48844488d
+  Entry:
+    <GUID>k__BackingField: 
+    _id: 
+    _binderDefinition:
+      id: 0
+  references:
+    version: 1
+    00000000:
+      type: {class: , ns: , asm: }
 --- !u!1 &6745078313526460415
 GameObject:
   m_ObjectHideFlags: 0
@@ -427,6 +452,7 @@ GameObject:
   - component: {fileID: 4860473309938273622}
   - component: {fileID: 275898180846107345}
   - component: {fileID: 5637858950082815006}
+  - component: {fileID: 1306021520501751873}
   - component: {fileID: 9149069397762775938}
   m_Layer: 0
   m_Name: Tab Button
@@ -511,11 +537,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.5176471, g: 0.5019608, b: 0.44313726, a: 1}
-    m_HighlightedColor: {r: 0.468, g: 0.45381817, b: 0.40063635, a: 1}
-    m_PressedColor: {r: 0.433, g: 0.41987878, b: 0.37067422, a: 1}
-    m_SelectedColor: {r: 0.47, g: 0.4557576, b: 0.40234846, a: 1}
-    m_DisabledColor: {r: 0.8, g: 0.39607844, b: 0.29803923, a: 1}
+    m_NormalColor: {r: 0.10980392, g: 0.09803922, b: 0.12156863, a: 1}
+    m_HighlightedColor: {r: 0.14117648, g: 0.1254902, b: 0.16078432, a: 1}
+    m_PressedColor: {r: 0.18039216, g: 0.14901961, b: 0.21568628, a: 1}
+    m_SelectedColor: {r: 0.14117648, g: 0.1254902, b: 0.16078432, a: 1}
+    m_DisabledColor: {r: 0.20392157, g: 0.16470589, b: 0.24705882, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -600,6 +626,30 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1306021520501751873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9085397115590469877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overrideThemeDatabase: 0
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: ba590c34f8ae21a4f99ccfac847029c9
+  Entry:
+    <GUID>k__BackingField: 
+    _id: 
+    _binderDefinition:
+      id: 0
+  references:
+    version: 1
+    00000000:
+      type: {class: , ns: , asm: }
 --- !u!114 &9149069397762775938
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -613,8 +663,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: eec8a36c0161c2e4e8d454c103a8e1bb
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: fd3474dc6d05af0418b83280768c08e1
   Entry:
     <GUID>k__BackingField: 
     _id: 

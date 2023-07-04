@@ -21,7 +21,7 @@ MonoBehaviour:
     _autoShowCursor: 1
     _autoGenEventSystem: 1
     _generatedInputSystemType: 0
-    _theme: {fileID: 11400000, guid: ccf2f28575bd5b24ea63d0a0ae35681a, type: 2}
+    _theme: {fileID: 11400000, guid: 525c5a587f94dfe45ba56efbf1de8b18, type: 2}
     _showVersion: 1
     _enableAnimations: 1
     _openPanelAnimation: 1
@@ -77,7 +77,7 @@ MonoBehaviour:
   references:
     version: 1
     00000000:
-      type: {class: SystemTab/TabSettings, ns: KDebugger.Addons.Essentials.Tabs.SystemData, asm: KDebugger}
+      type: {class: SystemTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
       data:
         _defaultSortOrder: 1000
         _infoBlocks: -1

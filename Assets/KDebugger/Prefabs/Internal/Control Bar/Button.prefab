@@ -90,6 +90,7 @@ GameObject:
   - component: {fileID: 5261953748686646605}
   - component: {fileID: 7952796290416427724}
   - component: {fileID: 7763795147945453589}
+  - component: {fileID: 2944743100904341030}
   m_Layer: 0
   m_Name: Button
   m_TagString: Untagged
@@ -247,8 +248,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: eec8a36c0161c2e4e8d454c103a8e1bb
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: ba590c34f8ae21a4f99ccfac847029c9
+  Entry:
+    <GUID>k__BackingField: 
+    _id: 
+    _binderDefinition:
+      id: 0
+  references:
+    version: 1
+    00000000:
+      type: {class: , ns: , asm: }
+--- !u!114 &2944743100904341030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7125874968080771424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overrideThemeDatabase: 0
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: fd3474dc6d05af0418b83280768c08e1
   Entry:
     <GUID>k__BackingField: 
     _id: 

@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using KDebugger.Workflow;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace KDebugger.Core.Components
 {
-    public sealed class ColorPicker : MonoBehaviour
+    public sealed class ColorPicker : DebugBehaviour
     {
         [Header("General")]
         [SerializeField] private RectTransform _container;
@@ -68,7 +69,7 @@ namespace KDebugger.Core.Components
         public Slider MainColorSlider => _mainColorSlider;
         public TMP_InputField HEXAInput => _hexaInput;
         
-        private void Awake()
+        protected override void Awaked()
         {
             _canInteract = true;
             _canvasCamera = GetComponentInParent<Canvas>().worldCamera;

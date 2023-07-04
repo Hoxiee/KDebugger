@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Diagnostics.CodeAnalysis;
 using KDebugger.Plugins.TriInspector;
 using TMPro;
 using UnityEngine;

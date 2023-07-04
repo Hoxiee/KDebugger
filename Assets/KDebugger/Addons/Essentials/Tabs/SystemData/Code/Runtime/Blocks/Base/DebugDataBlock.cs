@@ -1,37 +1,95 @@
+using System;
+using KDebugger.Extensions;
+using KDebugger.Plugins.TriInspector;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
-namespace KDebugger.Addons.Essentials.Tabs.SystemData.Blocks.Base
+namespace KDebugger.Tabs.SystemData.Blocks.Base
 {
     public abstract class DebugDataBlock : DebugBlock
     {
     }
     
-    public abstract class DebugDataBlockPin : DebugDataBlock
-    {
-    }
-    
+    [DeclareFoldoutGroup("Config")]
+    [DeclareFoldoutGroup("Components")]
     public abstract class DebugDataBlockWithPin : DebugDataBlock, ISelectHandler, IPointerClickHandler, ISubmitHandler
     {
-        [SerializeField] public DebugDataBlockPin _pin;
+        public BlockStatus Status { get; private set; }
+        
+        [Group("Components")]
+        [SerializeField] private Selectable _selectable;
+        
+        [Group("Components")]
+        [SerializeField] private Toggle _toggle;
 
-        public void OnSelect(BaseEventData eventData)
+        private float _refreshTime;
+        
+        private void Update()
         {
-            OnSelected(eventData);
+            
         }
 
-        public void OnPointerClick(PointerEventData eventData)
+        public virtual void OnSelect(BaseEventData eventData)
         {
-            OnClicked(eventData);
+            
+        }
+        
+        public virtual void OnPointerClick(PointerEventData eventData)
+        {
+            if (eventData.IsMouseClick(0, 2) || eventData.IsTouch(1))
+            {
+               Toggle();
+            }
+        }
+        
+        public virtual void OnSubmit(BaseEventData eventData)
+        {
+            Toggle();
         }
 
-        public void OnSubmit(BaseEventData eventData)
+        public void SetStatus(BlockStatus status)
         {
-            OnSubmitted(eventData);
+            switch (status)
+            {
+                case BlockStatus.Default:
+                    SetStatusToDefault();
+                    break;
+                case BlockStatus.Pinned:
+                    SetStatusToPinned();
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(status), status, null);
+            }
+
+            Status = status;
         }
 
-        protected abstract void OnSelected(BaseEventData eventData);
-        protected abstract void OnClicked(PointerEventData eventData);
-        protected abstract void OnSubmitted(BaseEventData eventData);
+        private void SetStatusToDefault()
+        {
+            _selectable.enabled = true;
+            _toggle.enabled = true;
+        }
+        
+        private void SetStatusToPinned()
+        {
+            _selectable.enabled = false;
+            _toggle.enabled = false;
+        }
+        
+        private void Toggle()
+        {
+            _toggle.isOn = !_toggle.isOn;
+            
+            _selectable.Reselect();
+        }
+        
+        public abstract void Refresh();
+        
+        public enum BlockStatus
+        {
+            Default,
+            Pinned,
+        }
     }
 }

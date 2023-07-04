@@ -1,8 +1,8 @@
-﻿using KDebugger.Addons.Essentials.Tabs.SystemData.Blocks.Base;
+﻿using KDebugger.Tabs.SystemData.Blocks.Base;
 using TMPro;
 using UnityEngine;
 
-namespace KDebugger.Addons.Essentials.Tabs.SystemData.Blocks
+namespace KDebugger.Tabs.SystemData.Blocks
 {
     public sealed class LabelBlock : DebugBlock
     {

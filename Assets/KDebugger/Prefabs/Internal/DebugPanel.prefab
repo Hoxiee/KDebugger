@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7971692683754043623}
   - component: {fileID: 5027705042465423443}
   - component: {fileID: 4299191248427400150}
+  - component: {fileID: 3360913903494771622}
   m_Layer: 0
   m_Name: Viewport
   m_TagString: Untagged
@@ -90,6 +91,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_ShowMaskGraphic: 0
+--- !u!114 &3360913903494771622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 438862687556807538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overrideThemeDatabase: 0
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: 3232c9e988fef8748ab3ccff361136c3
+  Entry:
+    <GUID>k__BackingField: 
+    _id: 
+    _binderDefinition:
+      id: 0
+  references:
+    version: 1
+    00000000:
+      type: {class: , ns: , asm: }
 --- !u!1 &2183827226664014924
 GameObject:
   m_ObjectHideFlags: 0
@@ -179,8 +204,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: 626048fc9b1284347a88284159977b10
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: 7975acb0bcf6fd848962deb98010317a
   Entry:
     <GUID>k__BackingField: 
     _id: 
@@ -297,7 +322,7 @@ MonoBehaviour:
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.7490196}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -466,9 +491,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_IgnoreLayout: 0
   m_MinWidth: -1
-  m_MinHeight: 216
+  m_MinHeight: 56
   m_PreferredWidth: -1
-  m_PreferredHeight: 216
+  m_PreferredHeight: 56
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -504,7 +529,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _copyMode: 0
   _copyTarget: 2
-  _target: {fileID: 5178008620458485123}
+  _target: {fileID: 550807779169358048}
   _width: 0
   _height: 1
   _widthIncrement: 0
@@ -572,7 +597,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.09411765, g: 0.08235294, b: 0.101960786, a: 1}
+  m_Color: {r: 0.10980392, g: 0.09803922, b: 0.12156863, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -602,8 +627,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: d41fdc8d793da5f40b7a1917d03a4a8b
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: f919ec5437e47ac49915e3ac4c2b4650
   Entry:
     <GUID>k__BackingField: 
     _id: 
@@ -762,7 +787,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _guid: c5a726ce0054fcc40a98f55f9c2d90b4
   Entry:
     <GUID>k__BackingField: 
@@ -786,7 +811,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _guid: 19dc93d284232174ca6a3856ab0325e1
   Entry:
     <GUID>k__BackingField: 
@@ -851,9 +876,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_IgnoreLayout: 0
   m_MinWidth: -1
-  m_MinHeight: 60
+  m_MinHeight: 40
   m_PreferredWidth: -1
-  m_PreferredHeight: 60
+  m_PreferredHeight: 40
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -886,7 +911,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -908,8 +933,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: f78b8de19eaefdd488a64d3bbf64d2aa
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: f919ec5437e47ac49915e3ac4c2b4650
   Entry:
     <GUID>k__BackingField: 
     _id: 
@@ -999,7 +1024,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.11764706, g: 0.105882354, b: 0.11764706, a: 0.98039216}
+  m_Color: {r: 0.8509804, g: 0.8235294, b: 0.7254902, a: 0.98039216}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1007,7 +1032,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -1029,8 +1054,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: 6106b0e4fdaad95449e73ab8a71b85c5
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: 210abf2461ae18f4480cd0b03d48d41a
   Entry:
     <GUID>k__BackingField: 
     _id: 
@@ -1052,6 +1077,7 @@ GameObject:
   - component: {fileID: 8592248014471766972}
   - component: {fileID: 1443910404672961472}
   - component: {fileID: 8212500402978067326}
+  - component: {fileID: 3213142221875261461}
   - component: {fileID: 1136750991312321158}
   m_Layer: 0
   m_Name: Title
@@ -1129,8 +1155,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: '#tab header'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b0d49e2cdc8249b4590e876de817907a, type: 2}
-  m_sharedMaterial: {fileID: 934808336596622054, guid: b0d49e2cdc8249b4590e876de817907a, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: fdba912b62e79424f943330472ff1302, type: 2}
+  m_sharedMaterial: {fileID: 6813564731365528660, guid: fdba912b62e79424f943330472ff1302, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1196,6 +1222,30 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3213142221875261461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3533529667105864470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overrideThemeDatabase: 0
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: 38dbcc16896edfb4b8640ce48844488d
+  Entry:
+    <GUID>k__BackingField: 
+    _id: 
+    _binderDefinition:
+      id: 0
+  references:
+    version: 1
+    00000000:
+      type: {class: , ns: , asm: }
 --- !u!114 &1136750991312321158
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1209,8 +1259,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: a065083db0e57bf488c74fef0bae7fa3
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: ab7cb09b8b1a64443a335416577a6ea6
   Entry:
     <GUID>k__BackingField: 
     _id: 
@@ -1337,7 +1387,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -1359,8 +1409,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: 847313366ed7b3a4cbbf276253f9e5cf
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: aaaae3cced0b042458523ebe5c95a923
   Entry:
     <GUID>k__BackingField: 
     _id: 
@@ -1831,8 +1881,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: 626048fc9b1284347a88284159977b10
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: 7b0a8b93e25efbb439dd5db77ee7bb73
   Entry:
     <GUID>k__BackingField: 
     _id: 
@@ -1902,7 +1952,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.11764706, g: 0.105882354, b: 0.11764706, a: 1}
+  m_Color: {r: 0.078431375, g: 0.05490196, b: 0.101960786, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1932,8 +1982,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: 6106b0e4fdaad95449e73ab8a71b85c5
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: 3bcc51ff6b4d92c4f82c464396c29a00
   Entry:
     <GUID>k__BackingField: 
     _id: 
@@ -1999,9 +2049,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_IgnoreLayout: 0
   m_MinWidth: -1
-  m_MinHeight: 60
+  m_MinHeight: 40
   m_PreferredWidth: -1
-  m_PreferredHeight: 60
+  m_PreferredHeight: 40
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -2066,7 +2116,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -2088,8 +2138,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: f78b8de19eaefdd488a64d3bbf64d2aa
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: f919ec5437e47ac49915e3ac4c2b4650
   Entry:
     <GUID>k__BackingField: 
     _id: 
@@ -2116,7 +2166,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5178008620458485123
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2127,11 +2177,7 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children:
-  - {fileID: 4127414252447748794}
-  - {fileID: 4182958575204940421}
-  - {fileID: 3249163063290396566}
-  - {fileID: 7700161153776564455}
+  m_Children: []
   m_Father: {fileID: 804452156524778790}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2329,7 +2375,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _guid: c5a726ce0054fcc40a98f55f9c2d90b4
   Entry:
     <GUID>k__BackingField: 
@@ -2353,7 +2399,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _guid: e1abb1b1167b3524787e7f2193291ca9
   Entry:
     <GUID>k__BackingField: 
@@ -2380,7 +2426,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &550807779169358048
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2391,7 +2437,11 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
+  m_Children:
+  - {fileID: 4127414252447748794}
+  - {fileID: 4182958575204940421}
+  - {fileID: 3249163063290396566}
+  - {fileID: 7700161153776564455}
   m_Father: {fileID: 804452156524778790}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2441,7 +2491,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3903345450085054637
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2572,8 +2622,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: 626048fc9b1284347a88284159977b10
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: 7b0a8b93e25efbb439dd5db77ee7bb73
   Entry:
     <GUID>k__BackingField: 
     _id: 
@@ -2907,8 +2957,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: 626048fc9b1284347a88284159977b10
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: 7b0a8b93e25efbb439dd5db77ee7bb73
   Entry:
     <GUID>k__BackingField: 
     _id: 
@@ -2931,6 +2981,7 @@ GameObject:
   - component: {fileID: 4435869112499058474}
   - component: {fileID: 4316945854695076072}
   - component: {fileID: 1729962614520149520}
+  - component: {fileID: 1379570863615110125}
   - component: {fileID: 8589335212274321901}
   m_Layer: 0
   m_Name: Info Panel
@@ -2965,7 +3016,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6477501581867345369}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
   m_Name: 
@@ -3088,6 +3139,30 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1379570863615110125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6477501581867345369}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overrideThemeDatabase: 0
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: 38dbcc16896edfb4b8640ce48844488d
+  Entry:
+    <GUID>k__BackingField: 
+    _id: 
+    _binderDefinition:
+      id: 0
+  references:
+    version: 1
+    00000000:
+      type: {class: , ns: , asm: }
 --- !u!114 &8589335212274321901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3101,8 +3176,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: 83e8e0427466d614f8bba1e8e4c98d06
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: 139233d6253fb0d4e8aed5b3324e2540
   Entry:
     <GUID>k__BackingField: 
     _id: 
@@ -3168,9 +3243,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IgnoreLayout: 0
-  m_MinWidth: 100
+  m_MinWidth: 300
   m_MinHeight: -1
-  m_PreferredWidth: 100
+  m_PreferredWidth: 300
   m_PreferredHeight: -1
   m_FlexibleWidth: 0
   m_FlexibleHeight: -1
@@ -3318,8 +3393,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: 85ac537534a94494a82bb567d19dc8cd
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: d0912c6fa267e3b41ab0c59a9534c4a7
   Entry:
     <GUID>k__BackingField: 
     _id: 
@@ -3478,7 +3553,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _guid: 512ce8b6cc7449a44b5d7f87683c1d45
   Entry:
     <GUID>k__BackingField: 
@@ -3710,7 +3785,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7324027716293323781
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3783,7 +3858,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &7377817432989672819
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3915,8 +3990,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: 626048fc9b1284347a88284159977b10
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: 7b0a8b93e25efbb439dd5db77ee7bb73
   Entry:
     <GUID>k__BackingField: 
     _id: 
@@ -3942,7 +4017,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4182958575204940421
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3954,13 +4029,13 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 5178008620458485123}
+  m_Father: {fileID: 550807779169358048}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 122, y: -199.99998}
-  m_SizeDelta: {x: 120, y: 44}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1981411806639293476
 MonoBehaviour:
@@ -4300,8 +4375,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: 626048fc9b1284347a88284159977b10
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: 7b0a8b93e25efbb439dd5db77ee7bb73
   Entry:
     <GUID>k__BackingField: 
     _id: 
@@ -4316,7 +4391,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
-    m_TransformParent: {fileID: 5178008620458485123}
+    m_TransformParent: {fileID: 550807779169358048}
     m_Modifications:
     - target: {fileID: 947452239461622749, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
       propertyPath: m_Pivot.x
@@ -4412,6 +4487,11 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: aff97586f6088504294816a8b317f10a, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
+--- !u!224 &3249163063290396566 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 947452239461622749, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
+  m_PrefabInstance: {fileID: 2319739040397286475}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &4145913370576926990 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1853337227006567749, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
@@ -4423,17 +4503,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc57bbf6fdd44eaeb728c2a1bda5a4f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!224 &3249163063290396566 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 947452239461622749, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
-  m_PrefabInstance: {fileID: 2319739040397286475}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3774442753455976807
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
-    m_TransformParent: {fileID: 5178008620458485123}
+    m_TransformParent: {fileID: 550807779169358048}
     m_Modifications:
     - target: {fileID: 947452239461622749, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
       propertyPath: m_Pivot.x
@@ -4651,18 +4726,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6154098391739739361, guid: 8aba21c98b8345147ad113dc2f041cf7, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8aba21c98b8345147ad113dc2f041cf7, type: 3}
---- !u!224 &8137725381910238421 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 5365325943857613795, guid: 8aba21c98b8345147ad113dc2f041cf7, type: 3}
-  m_PrefabInstance: {fileID: 4222816906637385526}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &7992067367269948262 stripped
+--- !u!1 &8069828740434211799 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 6085475215423259728, guid: 8aba21c98b8345147ad113dc2f041cf7, type: 3}
+  m_CorrespondingSourceObject: {fileID: 6154098391739739361, guid: 8aba21c98b8345147ad113dc2f041cf7, type: 3}
   m_PrefabInstance: {fileID: 4222816906637385526}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &4258722611348363093 stripped
@@ -4676,9 +4746,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &8069828740434211799 stripped
+--- !u!224 &8137725381910238421 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5365325943857613795, guid: 8aba21c98b8345147ad113dc2f041cf7, type: 3}
+  m_PrefabInstance: {fileID: 4222816906637385526}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7992067367269948262 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 6154098391739739361, guid: 8aba21c98b8345147ad113dc2f041cf7, type: 3}
+  m_CorrespondingSourceObject: {fileID: 6085475215423259728, guid: 8aba21c98b8345147ad113dc2f041cf7, type: 3}
   m_PrefabInstance: {fileID: 4222816906637385526}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1047394172146021324
@@ -4694,10 +4769,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IgnoreLayout: 0
-  m_MinWidth: 60
-  m_MinHeight: 60
-  m_PreferredWidth: 60
-  m_PreferredHeight: 60
+  m_MinWidth: 40
+  m_MinHeight: 40
+  m_PreferredWidth: 40
+  m_PreferredHeight: 40
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -4706,7 +4781,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
-    m_TransformParent: {fileID: 5178008620458485123}
+    m_TransformParent: {fileID: 550807779169358048}
     m_Modifications:
     - target: {fileID: 947452239461622749, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
       propertyPath: m_Pivot.x
@@ -4802,6 +4877,11 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: f72dae942428359498edf949ea6eded1, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
+--- !u!224 &7700161153776564455 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 947452239461622749, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
+  m_PrefabInstance: {fileID: 7492425239639300922}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &9097853354580967039 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1853337227006567749, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
@@ -4813,11 +4893,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc57bbf6fdd44eaeb728c2a1bda5a4f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!224 &7700161153776564455 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 947452239461622749, guid: 4fa775fa3b835e14b969991a9ba3e750, type: 3}
-  m_PrefabInstance: {fileID: 7492425239639300922}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7530911637058659942
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4915,6 +4990,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1e99a1c21e7c2d14590bee0a313eba8e, type: 3}
+--- !u!224 &1171423795729612040 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8701684038665739118, guid: 1e99a1c21e7c2d14590bee0a313eba8e, type: 3}
+  m_PrefabInstance: {fileID: 7530911637058659942}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &8071791088600274990 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1767644167826210376, guid: 1e99a1c21e7c2d14590bee0a313eba8e, type: 3}
@@ -4926,8 +5006,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f1a149508964011a2320d618e00a1ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!224 &1171423795729612040 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 8701684038665739118, guid: 1e99a1c21e7c2d14590bee0a313eba8e, type: 3}
-  m_PrefabInstance: {fileID: 7530911637058659942}
-  m_PrefabAsset: {fileID: 0}

@@ -1,10 +1,10 @@
 ﻿using System.Collections.Generic;
-using KDebugger.Addons.Essentials.Tabs.SystemData.Blocks;
-using KDebugger.Addons.Essentials.Tabs.SystemData.Blocks.Base;
 using KDebugger.Services.Tabs;
+using KDebugger.Tabs.SystemData.Blocks;
+using KDebugger.Tabs.SystemData.Blocks.Base;
 using UnityEngine;
 
-namespace KDebugger.Addons.Essentials.Tabs.SystemData.Views.Main
+namespace KDebugger.Tabs.SystemData.Main
 {
     public sealed class SystemTabMainView : DebugTabView
     {

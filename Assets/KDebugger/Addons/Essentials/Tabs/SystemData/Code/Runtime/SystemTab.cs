@@ -1,14 +1,19 @@
 ﻿using System;
-using KDebugger.Addons.Essentials.Tabs.SystemData.Views.Main;
 using KDebugger.Plugins.TriInspector;
+using KDebugger.Services.Panel;
 using KDebugger.Services.Tabs;
+using KDebugger.Tabs;
+using KDebugger.Tabs.SystemData.Main;
 using UnityEngine;
 
-namespace KDebugger.Addons.Essentials.Tabs.SystemData
+// ReSharper disable once CheckNamespace
+namespace KDebugger.Tabs
 {
     [DeclareFoldoutGroup("Views", Expanded = true)]
     public sealed class SystemTab : DebugTab, IDebugTabSettings
     {
+        public TabAPI API { get; private set; }
+        
         [GroupNext("Views")]
         [SerializeField] private SystemTabMainView _mainView;
         
@@ -16,6 +21,8 @@ namespace KDebugger.Addons.Essentials.Tabs.SystemData
         
         protected override void OnSetup(TabController controller)
         {
+            API = new TabAPI(this);
+            
             _mainView.Setup();
         }
         
@@ -36,6 +43,18 @@ namespace KDebugger.Addons.Essentials.Tabs.SystemData
         internal override void OnTabReload()
         {
             _mainView.Refresh();
+        }
+        
+        public readonly struct TabAPI
+        {
+            private readonly SystemTab _tab;
+        
+            public TabAPI(SystemTab tab)
+            {
+                _tab = tab;
+            }
+            
+            // API methods here.
         }
         
         [Serializable]
@@ -80,4 +99,13 @@ namespace KDebugger.Addons.Essentials.Tabs.SystemData
             }
         }
     }
+}
+
+public sealed partial class DebugToolsContainer
+{
+    private SystemTab.TabAPI _system;
+    
+    public SystemTab.TabAPI System => _system.Equals(default)
+        ? _system = KDebug.Services.Resolve<IDebugPanel>().Tabs.Get<SystemTab>().API
+        : _system = new SystemTab.TabAPI();
 }

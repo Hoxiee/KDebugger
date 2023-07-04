@@ -1,5 +1,4 @@
 ﻿using JetBrains.Annotations;
-using KDebugger.Core;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Settings;
 using KDebugger.Workflow;
@@ -122,11 +121,24 @@ namespace KDebugger.Services.Styling.Binding
                 
                 if (!_themeDatabase) return list;
                 
-                foreach (var entry in _themeDatabase.Definition.Entries)
+                foreach (var definitionEntry in _themeDatabase.Definition.Entries)
                 {
-                    if (entry?.Type == null) continue;
-                    
-                    list.Add(entry.ID, entry.GUID);
+                    if (definitionEntry?.Type == null) continue;
+
+                    if (_themeDatabase.CurrentTheme.TryGetEntryByGUID(definitionEntry.GUID, out var entry))
+                    {
+                        if (entry.Binder.GetType().BaseType!.IsGenericType)
+                        {
+                            if (GetComponent(entry.Binder.GetType().BaseType!.GenericTypeArguments[0]))
+                            {
+                                list.Add(entry.ID, entry.GUID);
+                            }
+                        }
+                        else
+                        {
+                            list.Add(entry.ID, entry.GUID);
+                        }
+                    }
                 }
                 
                 return list;

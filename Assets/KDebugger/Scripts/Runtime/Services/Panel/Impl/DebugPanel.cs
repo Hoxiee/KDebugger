@@ -139,11 +139,14 @@ namespace KDebugger.Services.Panel
         
         public void ChangeVisibility(bool visible)
         {
+            const string panelIn = "Panel In";
+            const string panelOut = "Panel Out";
+            
             if (_settings.UI.OpenPanelAnimation && 
-                !_animation.GetClip("Panel In") && 
-                !_animation.GetClip("Panel Out"))
+                !_animation.GetClip(panelIn) && 
+                !_animation.GetClip(panelOut))
             {
-                _animation.Play(visible ? "Panel In" : "Panel Out", PlayMode.StopAll);
+                _animation.Play(visible ? panelIn : panelOut, PlayMode.StopAll);
             }
             else
             {

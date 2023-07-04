@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3648227969957733078}
   - component: {fileID: 3864204710308420008}
   m_Layer: 0
-  m_Name: Button_Close
+  m_Name: Close Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -125,8 +125,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: dbb21b8aec3830e4bba47ace3703f707, type: 2}
-  _guid: fc37698f6587f714f9b55d6f32c3d01d
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: 055e125170dd66448be76f07cd6f6943
   Entry:
     <GUID>k__BackingField: 
     _id: 

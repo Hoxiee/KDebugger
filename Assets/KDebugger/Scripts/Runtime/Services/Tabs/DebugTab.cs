@@ -7,8 +7,10 @@ namespace KDebugger.Services.Tabs
 {
     [DeclareFoldoutGroup("Tab Setup")]
     [DisallowMultipleComponent]
-    public abstract class DebugTab : DebugBehaviour, IDisposable
+    public abstract class DebugTab : DebugBehaviour
     {
+        public bool Initialized { get; private set; }
+        
         [GroupNext("Tab Setup")]
         [SerializeField] private bool _createButton = true;
         
@@ -20,7 +22,6 @@ namespace KDebugger.Services.Tabs
         
         [Space]
         [SerializeField] protected string _title = string.Empty;
-        
         public TabButton AttachedButton { get; private set; }
         
         public bool CreateButton => _createButton;
@@ -36,9 +37,11 @@ namespace KDebugger.Services.Tabs
         {
             gameObject.SetActive(false);
         }
-
-        public void Setup(TabController controller, TabButton tabButton = null, DebugTabSettings settings = null)
+        
+        internal void Setup(TabController controller, TabButton tabButton = null, DebugTabSettings settings = null)
         {
+            if (Initialized) return;
+            
             if (_createButton)
             {
                 AttachedButton = Instantiate(controller.TabButtonPrefab, controller.TabButtonsContainer, false);
@@ -56,10 +59,14 @@ namespace KDebugger.Services.Tabs
             }
             
             OnSetup(controller);
+
+            Initialized = true;
         }
         
-        public void Dispose()
+        internal void Dispose()
         {
+            if (!Initialized) return;
+            
             if (_createButton)
             {
                 Destroy(AttachedButton.gameObject);
@@ -72,6 +79,8 @@ namespace KDebugger.Services.Tabs
             AttachedButton = null;
 
             OnDispose();
+
+            Initialized = false;
         }
         
         protected abstract void OnSetup(TabController controller);

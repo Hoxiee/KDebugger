@@ -42,7 +42,7 @@ namespace KDebugger.Services.Settings
 
         public bool EnableExamples => _enableExamples;
         
-        public DebugTabDefinition[] Tabs => _tabs;
+        internal DebugTabDefinition[] Tabs => _tabs;
         
         public UISettings UI => _ui;
         public ShortcutSettings Shortcuts => _shortcuts;

@@ -31,7 +31,6 @@ namespace KDebugger.Services.Styling
         [OnValueChanged("Editor_RefreshAll")]
         [SerializeField] private ThemeDefinition _definition = new ThemeDefinition();
         
-        [LabelText("Attached themes")]
         [ValidateInput("Editor_Validation_Themes")]
         [ListDrawerSettings(Draggable = false, HideAddButton = true, HideRemoveButton = true)]
         [SerializeField, ReadOnly, ShowInEditMode] private List<Theme> _themes = new List<Theme>();
@@ -106,6 +105,19 @@ namespace KDebugger.Services.Styling
         {
             return _themes.Any(t => t.Name == theme);
         }
+
+        #region EDITOR - UNITY
+        
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            if (!UnityEditor.EditorApplication.isPlaying) return;
+            
+            UnityEditor.EditorUtility.SetDirty(this);
+        }
+#endif
+        
+        #endregion
         
         #region EDITOR - TRI INSPECTOR
         
@@ -250,7 +262,7 @@ namespace KDebugger.Services.Styling
                     
                     foreach (var entry in entriesToReplace)
                     {
-                        entry.Editor_GenerateGUID();
+                        entry.Editor_Reset();
                     }
                 }
                 
@@ -262,6 +274,11 @@ namespace KDebugger.Services.Styling
                 {
                     return TriValidationResult.Error("List contains conflicting entries");
                 }
+
+                if (_entries.Any(t => t.Type == null))
+                {
+                    return TriValidationResult.Error("List contains entry with incorrect type");
+                }
                 
                 return TriValidationResult.Valid;
             }
@@ -269,7 +286,7 @@ namespace KDebugger.Services.Styling
 
             #endregion
             
-            [DeclareHorizontalGroup("Group", Sizes = new float[] { 0, 150 })]
+            [DeclareHorizontalGroup("Group", Sizes = new float[] { 0, 200 })]
             [Serializable]
             public sealed class Entry
             {
@@ -278,14 +295,14 @@ namespace KDebugger.Services.Styling
                 [GroupNext("Group")]
                 [HideLabel]
                 [ValidateInput("Editor_Validation_TryGenerateGUID")]
-                [SerializeField] private string _id;
+                [SerializeField] private string _id = string.Empty;
                 
                 [HideLabel]
-                [Dropdown("EditorProp_Dropdown_BinderTypes")]
-                [SerializeField] private string _type;
+                [Dropdown("EditorProp_Dropdown_BinderTypes", ValidationMessageType = TriMessageType.None)]
+                [SerializeField] private string _type = string.Empty;
                 
                 public string ID => _id;
-                public Type Type => Type.GetType(_type);
+                public Type Type => string.IsNullOrEmpty(_type) ? null : Type.GetType(_type, throwOnError: false);
                 
                 #region EDITOR - TRI INSPECTOR
                 
@@ -309,8 +326,8 @@ namespace KDebugger.Services.Styling
                             {
                                 new KeyValuePair<string, string>("_ ", "/"),
                                 new KeyValuePair<string, string>("_", "/"),
-                                new KeyValuePair<string, string>(" And", ","),
-                                new KeyValuePair<string, string>("With", "+"),
+                                new KeyValuePair<string, string>(" And ", ", "),
+                                new KeyValuePair<string, string>(" With ", " + "),
                             });
                             
                             list.Add(displayName, type.AssemblyQualifiedName);
@@ -330,9 +347,18 @@ namespace KDebugger.Services.Styling
                     
                     return TriValidationResult.Valid;
                 }
+                
+                [UsedImplicitly]
+                internal void Editor_Reset()
+                {
+                    _id = string.Empty;
+                    _type = string.Empty;
+                    
+                    Editor_GenerateGUID();
+                }
 
                 [UsedImplicitly]
-                internal void Editor_GenerateGUID()
+                private void Editor_GenerateGUID()
                 {
                     GUID = UnityEditor.GUID.Generate().ToString();
                 }
