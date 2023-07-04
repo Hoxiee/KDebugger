@@ -1,6 +1,5 @@
 ﻿using System;
 using KDebugger.Workflow;
-using UnityEngine;
 
 namespace KDebugger.Core
 {
