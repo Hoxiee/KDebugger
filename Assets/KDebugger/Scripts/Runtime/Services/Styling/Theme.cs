@@ -8,7 +8,7 @@ using KDebugger.Workflow;
 using UnityEngine;
 
 #if UNITY_EDITOR
-using KDebugger.Plugins.ShizoGames.ShizoUtility.Editor;
+using KDebugger.Plugins.ShizoGames.ShizoUtility;
 #endif
 
 namespace KDebugger.Services.Styling
