@@ -1,6 +1,5 @@
 ﻿using System;
 using KDebugger.Plugins.TriInspector;
-using KDebugger.Services.Panel;
 using KDebugger.Services.Tabs;
 using KDebugger.Tabs;
 using KDebugger.Tabs.SystemData.Main;
@@ -13,15 +12,17 @@ namespace KDebugger.Tabs
     public sealed class SystemTab : DebugTab, IDebugTabSettings
     {
         public TabAPI API { get; private set; }
+        public DebugTabSettings Settings { get; set; } = new TabSettings();
         
         [GroupNext("Views")]
         [SerializeField] private SystemTabMainView _mainView;
+        [UnGroupNext]
         
-        public DebugTabSettings Settings { get; set; } = new TabSettings();
+        #region Tab Callbacks
         
         protected override void OnSetup(TabController controller)
         {
-            API = new TabAPI(this);
+            API = new TabAPI(this, (TabSettings) Settings);
             
             _mainView.Setup();
         }
@@ -45,13 +46,35 @@ namespace KDebugger.Tabs
             _mainView.Refresh();
         }
         
+        #endregion
+        
+        #region Internal API
+        
+        // API used inside the module by other elements of this module,
+        // it is recommended to mark all methods in this block with the access modifier internal.
+        
+        
+        
+        #endregion
+        
+        #region Public API
+        
+        // API can have any scope. It is desirable to specify private, so that it is possible to access the API
+        // only through a layer in the form of an internal TabAPI class.
+
+        
+        
+        #endregion
+        
         public readonly struct TabAPI
         {
-            private readonly SystemTab _tab;
-        
-            public TabAPI(SystemTab tab)
+            internal readonly SystemTab TabInstance;
+            internal readonly TabSettings TabSettings;
+            
+            public TabAPI(SystemTab tab, TabSettings settings)
             {
-                _tab = tab;
+                TabInstance = tab;
+                TabSettings = settings;
             }
             
             // API methods here.
@@ -103,9 +126,11 @@ namespace KDebugger.Tabs
 
 public sealed partial class DebugToolsContainer
 {
-    private SystemTab.TabAPI _system;
+    private SystemTab.TabAPI _systemData;
     
-    public SystemTab.TabAPI System => _system.Equals(default)
-        ? _system = KDebug.Services.Resolve<IDebugPanel>().Tabs.Get<SystemTab>().API
-        : _system = new SystemTab.TabAPI();
+    public SystemTab.TabAPI SystemData => !_systemData.TabInstance
+        ? _systemData = DebugPanel.Tabs.Has<SystemTab>()
+            ? DebugPanel.Tabs.Get<SystemTab>().API
+            : default
+        : _systemData;
 }

@@ -376,6 +376,51 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: 0
   m_LayoutPriority: 1
+--- !u!1 &329807602
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 329807604}
+  - component: {fileID: 329807603}
+  m_Layer: 0
+  m_Name: ThemeChanger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &329807603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 329807602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c001398fbc5417bb3ecdaa9083bfdf0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _theme1: {fileID: 11400000, guid: 8dcdb76718a1c6540a74a9bf24534048, type: 2}
+  _theme2: {fileID: 11400000, guid: 525c5a587f94dfe45ba56efbf1de8b18, type: 2}
+--- !u!4 &329807604
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 329807602}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &393183029
 GameObject:
   m_ObjectHideFlags: 0
@@ -1438,7 +1483,6 @@ GameObject:
   - component: {fileID: 1846172970}
   - component: {fileID: 1846172969}
   - component: {fileID: 1846172968}
-  - component: {fileID: 1846172971}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1511,22 +1555,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1846172971
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1846172967}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5c001398fbc5417bb3ecdaa9083bfdf0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _clr1: {r: 0, g: 0, b: 0, a: 0}
-  _clr2: {r: 0, g: 0, b: 0, a: 0}
-  _theme1: {fileID: 0}
-  _theme2: {fileID: 0}
 --- !u!1 &1846509562
 GameObject:
   m_ObjectHideFlags: 0
@@ -1877,6 +1905,7 @@ GameObject:
   - component: {fileID: 1969222737}
   - component: {fileID: 1969222736}
   - component: {fileID: 1969222735}
+  - component: {fileID: 1969222739}
   m_Layer: 5
   m_Name: Outline
   m_TagString: Untagged
@@ -1989,6 +2018,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1969222733}
   m_CullTransparentMesh: 1
+--- !u!114 &1969222739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1969222733}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overrideThemeDatabase: 0
+  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _guid: cc581e1745993454f81c74ed341780e0
+  Entry:
+    <GUID>k__BackingField: 
+    _id: 
+    _binderDefinition:
+      id: 0
+  references:
+    version: 1
+    00000000:
+      type: {class: , ns: , asm: }
 --- !u!1 &2076036138
 GameObject:
   m_ObjectHideFlags: 0

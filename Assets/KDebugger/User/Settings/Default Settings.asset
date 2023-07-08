@@ -17,11 +17,14 @@ MonoBehaviour:
   - _tab: {fileID: 4288062166311992902, guid: cb524020439aa3345943d2fa2070e001, type: 3}
     _tabSettings:
       id: 0
+  - _tab: {fileID: 7666586112949167399, guid: af899038eb4e3e44a85fb5d1edd4122a, type: 3}
+    _tabSettings:
+      id: 1
   _ui:
     _autoShowCursor: 1
     _autoGenEventSystem: 1
     _generatedInputSystemType: 0
-    _theme: {fileID: 11400000, guid: 525c5a587f94dfe45ba56efbf1de8b18, type: 2}
+    _theme: {fileID: 11400000, guid: 8dcdb76718a1c6540a74a9bf24534048, type: 2}
     _showVersion: 1
     _enableAnimations: 1
     _openPanelAnimation: 1
@@ -85,3 +88,15 @@ MonoBehaviour:
         _pinnedChangeAlpha: 0
         _pinnedUnlockedAlpha: 0
         _pinnedLockedAlpha: 0
+    00000001:
+      type: {class: ConsoleTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
+      data:
+        _syncWithUnityConsole: 0
+        _enableUnityConsoleInBuild: 0
+        _richTextEnabled: 1
+        _collapseEntriesByDefault: 1
+        _consoleEntries: 1000
+        _visibleMessageLength: 200
+        _infoIcon: {fileID: 21300000, guid: 1e38199f2f5770e459578489fa1eed81, type: 3}
+        _warnIcon: {fileID: 21300000, guid: f45011885fe6089449a43cdfd6684a38, type: 3}
+        _errorIcon: {fileID: 21300000, guid: f6918172694a22b4db3709a01de23141, type: 3}

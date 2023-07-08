@@ -13,9 +13,14 @@ namespace KDebugger.Core.ServiceLocator
     {
         private readonly Dictionary<Type, IDebugService> _services = new Dictionary<Type, IDebugService>();
 
-        public bool Has<TService>()
+        public bool Has<TService>() where TService : IDebugService
         {
-            return !KDebug.CheckAndLogIfNotInitialized() && _services.ContainsKey(typeof(TService));
+            return _services.ContainsKey(typeof(TService));
+        }
+        
+        public bool Has(Type type)
+        {
+            return _services.ContainsKey(type);
         }
         
         /// <summary>
@@ -73,7 +78,7 @@ namespace KDebugger.Core.ServiceLocator
         /// </summary>
         /// <typeparam name="TService">The service to resolve.</typeparam>
         /// <returns>The resolved instance of the service.</returns>
-        public TService Resolve<TService>() 
+        public TService Resolve<TService>(bool suspendError = false) 
             where TService : IDebugService
         {
             if (KDebug.CheckAndLogIfNotInitialized()) return default;
@@ -82,18 +87,22 @@ namespace KDebugger.Core.ServiceLocator
             {
                 return (TService)service;
             }
-            
-            Debug.LogError($"[KDEBUGGER][SERVICES] Service {typeof(TService).Name} is not registered");
+
+            if (!suspendError)
+            {
+                Debug.LogError($"[KDEBUGGER][SERVICES] Service {typeof(TService).Name} is not registered");
+            }
             
             return default;
         }
-        
+
         /// <summary>
         /// Resolves an instance of a service.
         /// </summary>
         /// <param name="service">The service type to resolve.</param>
+        /// <param name="suspendError">Suspend error.</param>
         /// <returns>The resolved instance of the service.</returns>
-        public IDebugService Resolve(Type service)
+        public IDebugService Resolve(Type service, bool suspendError = false)
         {
             if (KDebug.CheckAndLogIfNotInitialized()) return default;
 
@@ -102,7 +111,10 @@ namespace KDebugger.Core.ServiceLocator
                 return result;
             }
 
-            Debug.LogError($"[KDEBUGGER][SERVICES] Service {service.Name} is not registered");
+            if (!suspendError)
+            {
+                Debug.LogError($"[KDEBUGGER][SERVICES] Service {service.Name} is not registered");
+            }
             
             return default;
         }

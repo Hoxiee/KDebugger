@@ -148,6 +148,8 @@ namespace KDebugger.Services.Styling.Binding
         [ContextMenu("Refresh")]
         internal void Editor_Refresh()
         {
+            if (!enabled) return;
+            
             _themeDatabase = GetThemeDatabase();
 
             if (!_themeDatabase || !_themeDatabase.CurrentTheme || !_themeDatabase.CurrentTheme.TryGetEntryByGUID(_guid, out var entry))

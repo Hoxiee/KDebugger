@@ -7,4 +7,5 @@
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cplugins_005Cruntime_005Cshizogames_005Cshizoutility_005Ccode_005Cruntime/@EntryIndexedValue">True</s:Boolean>
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cplugins_005Cruntime_005Cshizogames_005Cuguiextended_005Ccode/@EntryIndexedValue">True</s:Boolean>
 	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cplugins_005Cruntime_005Cshizogames_005Cuguiextended_005Ccode_005Cruntime/@EntryIndexedValue">True</s:Boolean>
-	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cplugins_005Cruntime_005Cunitytweens2_005Cruntime/@EntryIndexedValue">True</s:Boolean></wpf:ResourceDictionary>
+	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cplugins_005Cruntime_005Cunitytweens2_005Cruntime/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/CodeInspection/NamespaceProvider/NamespaceFoldersToSkip/=assets_005Ckdebugger_005Cplugins_005Cruntime_005Cvirtuallist_005Cruntime/@EntryIndexedValue">True</s:Boolean></wpf:ResourceDictionary>

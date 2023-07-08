@@ -1,0 +1,210 @@
+﻿using System.Linq;
+using KDebugger.Plugins.VirtualList;
+using KDebugger.Services.Tabs;
+using KDebugger.Tabs.Console.Main.Log;
+using KDebugger.Utilities;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace KDebugger.Tabs.Console.Main
+{
+    internal sealed class ConsoleTabMainView : DebugTabView
+    {
+        [SerializeField] private VirtualVerticalList _virtualLayout;
+        [SerializeField] private ScrollRect _scrollRect;
+        
+        [Header("Toolbar")]
+        [SerializeField] private Button _clearButton;
+        [SerializeField] private Toggle _collapseToggle;
+        [SerializeField] private TMP_InputField _searchInput;
+
+        [Header("Filtration")]
+        [SerializeField] private Toggle _logInfoToggle;
+        [SerializeField] private TextMeshProUGUI _logInfoToggleText;
+        
+        [Space]
+        [SerializeField] private Toggle _logWarnToggle;
+        [SerializeField] private TextMeshProUGUI _logWarnToggleText;
+        
+        [Space]
+        [SerializeField] private Toggle _logErrorToggle;
+        [SerializeField] private TextMeshProUGUI _logErrorToggleText;
+        
+        private KCircularBuffer<LogEntry> _allLogEntries;
+        private KCircularBuffer<LogEntry> _visibleLogEntries;
+        
+        private LogEntry _prevEntry;
+        
+        internal int InfoCount { get; private set; } = 0;
+        internal int WarnCount { get; private set; } = 0;
+        internal int ErrorCount { get; private set; } = 0;
+        
+        public override void Setup()
+        {
+            _allLogEntries = new KCircularBuffer<LogEntry>(KDebug.Tools.Console.TabSettings.ConsoleEntries);
+            _visibleLogEntries = new KCircularBuffer<LogEntry>(KDebug.Tools.Console.TabSettings.ConsoleEntries);
+
+            _collapseToggle.isOn = KDebug.Tools.Console.TabSettings.CollapseEntriesByDefault;
+            
+            _clearButton.onClick.AddListener(Clear);
+            _collapseToggle.onValueChanged.AddListener(Refresh);
+            _searchInput.onValueChanged.AddListener(Refresh);
+
+            _logInfoToggle.onValueChanged.AddListener(Refresh);
+            _logWarnToggle.onValueChanged.AddListener(Refresh);
+            _logErrorToggle.onValueChanged.AddListener(Refresh);
+
+            Application.logMessageReceived += AddLog;
+        }
+
+        public override void Refresh()
+        {
+            ClearVisibleLogs();
+
+            foreach (var log in string.IsNullOrEmpty(_searchInput.text)
+                ? _allLogEntries
+                : _allLogEntries.Where(t => t.Message.ToLower().Contains(_searchInput.text.ToLower())))
+            {
+                log.Reset();
+
+                AddLogIfCategoryEnabled(log);
+            }
+
+            _virtualLayout.SetSource(new SimpleSource<LogEntry, LogItem>(_visibleLogEntries.ToArray()));
+        }
+
+        public override void Dispose()
+        {
+            Clear();
+            
+            Application.logMessageReceived -= AddLog;
+        }
+        
+        internal void AdjustScrollRect(float value = 0)
+        {
+            value = value <= 0 ? 0 : 1;
+            
+            _scrollRect.verticalNormalizedPosition = value;
+            
+            _virtualLayout.Invalidate();
+        }
+
+        private void Clear()
+        {
+            ClearVisibleLogs();
+            
+            _allLogEntries.Clear();
+            
+            AdjustScrollRect(1);
+            
+            Refresh();
+            RefreshLogCounters();
+            
+            if (KDebug.Tools.Console.TabSettings.SyncWithUnityConsole)
+            {
+                Debug.ClearDeveloperConsole();
+            }
+        }
+        
+        private void AddLog(string condition, string stacktrace, LogType type)
+        {
+            var log = new LogEntry(type, condition, stacktrace);
+
+            _allLogEntries.PushBack(log);
+
+            AddLogIfCategoryEnabled(log);
+
+            var source = new SimpleSource<LogEntry, LogItem>(_visibleLogEntries.ToArray());
+            _virtualLayout.SetSource(source);
+
+            RefreshLogCounters();
+            
+            if (_virtualLayout.EndIndex == source.Count)
+            {
+                AdjustScrollRect();
+            }
+        }
+
+        private void AddLogIfCategoryEnabled(LogEntry log)
+        {
+            switch (log.LogType)
+            {
+                case LogType.Log when _logInfoToggle.isOn:
+                case LogType.Warning when _logWarnToggle.isOn:
+                case LogType.Assert when _logErrorToggle.isOn:
+                case LogType.Exception when _logErrorToggle.isOn:
+                case LogType.Error when _logErrorToggle.isOn:
+                {
+                    AddNewOrAdjustCountLog(log);
+
+                    break;
+                }
+            }
+
+            AdjustLogCounter(log.LogType, 1);
+        }
+
+        private void AddNewOrAdjustCountLog(LogEntry log)
+        {
+            var prevLog = _visibleLogEntries.Size > 0 ? _visibleLogEntries.Back() : null;
+
+            if (_collapseToggle.isOn && prevLog != null &&
+                log.LogType == prevLog.LogType &&
+                log.Message == prevLog.Message &&
+                log.StackTrace == prevLog.StackTrace)
+            {
+                prevLog.Increase();
+
+                return;
+            }
+
+            _visibleLogEntries.PushBack(log);
+        }
+
+        private void AdjustLogCounter(LogType type, int amount)
+        {
+            switch (type)
+            {
+                case LogType.Assert:
+                case LogType.Exception:
+                case LogType.Error:
+                    ErrorCount += amount;
+                    break;
+                case LogType.Warning:
+                    WarnCount += amount;
+                    break;
+                case LogType.Log:
+                    InfoCount += amount;
+                    break;
+            }
+        }
+        
+        private void RefreshLogCounters()
+        {
+            _logInfoToggleText.SetText(InfoCount.ToString());
+            _logWarnToggleText.SetText(WarnCount.ToString());
+            _logErrorToggleText.SetText(ErrorCount.ToString());
+        }
+
+        private void ClearVisibleLogs()
+        {
+            InfoCount = 0;
+            WarnCount = 0;
+            ErrorCount = 0;
+
+            _visibleLogEntries.Clear(); 
+            _virtualLayout.Clear();
+        }
+
+        private void Refresh(bool arg)
+        {
+            Refresh();
+        }
+
+        private void Refresh(string arg)
+        {
+            Refresh();
+        }
+    }
+}

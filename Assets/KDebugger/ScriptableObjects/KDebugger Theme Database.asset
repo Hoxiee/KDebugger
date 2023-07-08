@@ -24,8 +24,12 @@ MonoBehaviour:
       _id: Colors / Primary 2
       _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
-    - <GUID>k__BackingField: eb73b486407141c44a1581476d40fc4a
+    - <GUID>k__BackingField: 454b5e199aace9645a04d38b45f1ffa4
       _id: Colors / Secondary
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: eb73b486407141c44a1581476d40fc4a
+      _id: Colors / Tertiary
       _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
     - <GUID>k__BackingField: 210abf2461ae18f4480cd0b03d48d41a
@@ -38,6 +42,10 @@ MonoBehaviour:
         Culture=neutral, PublicKeyToken=null
     - <GUID>k__BackingField: eaa4e0c5e3252d247b03027295216bd6
       _id: 'Colors / Foreground : Outline'
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorWithAlpha, KDebugger,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: d0c9d7edf42917545bb72ee6a5d15d6a
+      _id: 'Colors / UI Element : Outline'
       _type: KDebugger.Services.Styling.Binding.Graphic_ColorWithAlpha, KDebugger,
         Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     - <GUID>k__BackingField: ed655c737f28be648a0168b82c8dd95b
@@ -68,6 +76,10 @@ MonoBehaviour:
       _id: Shapes / UI Element
       _type: KDebugger.Services.Styling.Binding.Image_SpriteBinder, KDebugger, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: e8bea3bac1667ab4cac7b7fcd504513a
+      _id: 'Shapes / UI Element : Outline'
+      _type: KDebugger.Services.Styling.Binding.Image_SpriteBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
     - <GUID>k__BackingField: 3232c9e988fef8748ab3ccff361136c3
       _id: Shapes / Foreground
       _type: KDebugger.Services.Styling.Binding.Image_SpriteBinder, KDebugger, Version=0.0.0.0,
@@ -76,14 +88,6 @@ MonoBehaviour:
       _id: 'Shapes / Foreground : Outline'
       _type: KDebugger.Services.Styling.Binding.Image_SpriteBinder, KDebugger, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
-    - <GUID>k__BackingField: fd3474dc6d05af0418b83280768c08e1
-      _id: Buttons / Primary
-      _type: KDebugger.Services.Styling.Binding.Selectable_ColorTintBinder, KDebugger,
-        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-    - <GUID>k__BackingField: 055e125170dd66448be76f07cd6f6943
-      _id: Buttons / Close
-      _type: KDebugger.Services.Styling.Binding.Selectable_ColorTintBinder, KDebugger,
-        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     - <GUID>k__BackingField: ab7cb09b8b1a64443a335416577a6ea6
       _id: Fonts / Primary
       _type: KDebugger.Services.Styling.Binding.TMP_FontBinder, KDebugger, Version=0.0.0.0,
@@ -92,6 +96,18 @@ MonoBehaviour:
       _id: Fonts / Secondary
       _type: KDebugger.Services.Styling.Binding.TMP_FontBinder, KDebugger, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: fd3474dc6d05af0418b83280768c08e1
+      _id: Buttons / Primary
+      _type: KDebugger.Services.Styling.Binding.Selectable_ColorTintBinder, KDebugger,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 0c28827e6ad8f194fbfd324360fee5cc
+      _id: Buttons / Secondary
+      _type: KDebugger.Services.Styling.Binding.Selectable_ColorTintBinder, KDebugger,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 055e125170dd66448be76f07cd6f6943
+      _id: Buttons / Close
+      _type: KDebugger.Services.Styling.Binding.Selectable_ColorTintBinder, KDebugger,
+        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     - <GUID>k__BackingField: f919ec5437e47ac49915e3ac4c2b4650
       _id: Panel / Header
       _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,

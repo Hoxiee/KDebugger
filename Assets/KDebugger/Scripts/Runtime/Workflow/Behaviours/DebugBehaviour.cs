@@ -1,5 +1,4 @@
-﻿using KDebugger.Core;
-using KDebugger.Core.ServiceLocator;
+﻿using KDebugger.Core.ServiceLocator;
 using UnityEngine;
 
 namespace KDebugger.Workflow

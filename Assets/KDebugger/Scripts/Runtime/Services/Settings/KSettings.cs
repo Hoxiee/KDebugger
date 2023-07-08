@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using JetBrains.Annotations;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Styling;
@@ -60,6 +61,7 @@ namespace KDebugger.Services.Settings
 #if (ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER) || (!ENABLE_INPUT_SYSTEM && ENABLE_LEGACY_INPUT_MANAGER)
             [ReadOnly]
 #endif
+            [ShowIf(nameof(_autoGenEventSystem))]
             [SerializeField] private InputSystemType _generatedInputSystemType =
 #if ENABLE_INPUT_SYSTEM
                 InputSystemType.NewInputSystem;
@@ -67,8 +69,9 @@ namespace KDebugger.Services.Settings
                 InputSystemType.LegacyInputSystem;
 #endif
             
+            // TODO: Write a validator that will automatically set the default theme.
             [Title("Styling")]
-            [Dropdown(nameof(ThemeList))]
+            [Dropdown("EditorProp_ThemeList")]
             [SerializeField] private Theme _theme;
             
             [Space]
@@ -93,6 +96,7 @@ namespace KDebugger.Services.Settings
             public bool AutoShowCursor => _autoShowCursor;
             public bool AutoGenEventSystem => _autoGenEventSystem;
             
+            [UsedImplicitly]
             public InputSystemType GeneratedInputSystemType => _generatedInputSystemType;
             
             public bool ShowVersion => _showVersion;
@@ -105,8 +109,11 @@ namespace KDebugger.Services.Settings
             public InfoPanelSettings InfoPanel => _infoPanel;
             public OpeningButtonSettings OpeningButton => _openingButton;
             
+            #region EDITOR - TRI INSPECTOR
+            
 #if UNITY_EDITOR
-            private TriDropdownList<Theme> ThemeList
+            [UsedImplicitly]
+            private TriDropdownList<Theme> EditorProp_ThemeList
             {
                 get
                 {
@@ -123,6 +130,8 @@ namespace KDebugger.Services.Settings
                 }
             }
 #endif
+            
+            #endregion
             
             [Serializable]
             [DeclareTabGroup("Setup Tabs")]
@@ -175,7 +184,7 @@ namespace KDebugger.Services.Settings
                     
                     [PropertySpace(SpaceBefore = 8f)]
                     [ShowIf(nameof(_renderMode), RenderMode.ScreenSpaceCamera)]
-                    [InfoBox("Leave the field blank to use the default camera.", visibleIf: nameof(NotHaveDebugCamera))]
+                    [InfoBox("Leave the field blank to use the default camera.", visibleIf: "NoDebugCamera")]
                     [InlineEditor, AssetsOnly]
                     [SerializeField] private Camera _debugCamera;
                     
@@ -184,7 +193,8 @@ namespace KDebugger.Services.Settings
                     public Camera DebugCamera => _debugCamera;
                     
 #if UNITY_EDITOR
-                    private bool NotHaveDebugCamera => !_debugCamera && _renderMode == RenderMode.ScreenSpaceCamera;
+                    [UsedImplicitly]
+                    private bool NoDebugCamera => !_debugCamera && _renderMode == RenderMode.ScreenSpaceCamera;
 #endif
                 }
                 
@@ -318,8 +328,10 @@ namespace KDebugger.Services.Settings
             [SerializeField] private bool _enable = true;
             [SerializeField] private bool _closePanelOnEscape = true;
             
-            [ValidateInput(nameof(ValidateShortcutList))]
-            [PropertySpace] [TableList(AlwaysExpanded = true, AllowToggleVisibility = false)]
+            [PropertySpace]
+            [EnableIf(nameof(_enable))]
+            [ValidateInput("Editor_Validation_AllShortcuts")]
+            [TableList(AlwaysExpanded = true, AllowToggleVisibility = false)]
             [SerializeField] private KeyboardShortcut[] _allShortcuts;
             
             public bool Enable => _enable;
@@ -327,8 +339,11 @@ namespace KDebugger.Services.Settings
             
             public KeyboardShortcut[] AllShortcuts => _allShortcuts;
             
+            #region EDITOR - TRI INSPECTOR
+            
 #if UNITY_EDITOR
-            private TriValidationResult ValidateShortcutList()
+            [UsedImplicitly]
+            private TriValidationResult Editor_Validation_AllShortcuts()
             {
                 if (!KBootSettings.TryGetInstance(out var bootSettings))
                 {
@@ -357,6 +372,8 @@ namespace KDebugger.Services.Settings
             }
 #endif
             
+            #endregion
+            
             [Serializable]
             public class KeyboardShortcut
             {
@@ -367,7 +384,7 @@ namespace KDebugger.Services.Settings
                 [TableElementSettings(MinSize = 80, MaxSize = 80)]
                 [SerializeField] private KeyCode _key;
                 
-                [Dropdown(nameof(ActionList), ValidationMessageType = TriMessageType.None)]
+                [Dropdown("EditorProp_ActionList", ValidationMessageType = TriMessageType.None)]
                 [SerializeField] private string _action;
 
                 public string Action => _action;
@@ -384,9 +401,12 @@ namespace KDebugger.Services.Settings
                     ? _inputSystemKey 
                     : _inputSystemKey = _key.ToInputSystemKey();
 #endif
-
+                
+                #region EDITOR - TRI INSPECTOR
+                
 #if UNITY_EDITOR
-                private TriDropdownList<string> ActionList
+                [UsedImplicitly]
+                private TriDropdownList<string> EditorProp_ActionList
                 {
                     get
                     {
@@ -410,6 +430,8 @@ namespace KDebugger.Services.Settings
                     }
                 }
 #endif
+                
+                #endregion
                 
                 [Flags]
                 private enum Modifiers

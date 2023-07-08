@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using KDebugger.Core.Components;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.ShizoGames.ShizoUtility;
@@ -7,6 +8,7 @@ using KDebugger.Services.EventBus;
 using KDebugger.Services.Settings;
 using KDebugger.Services.Tabs;
 using KDebugger.Workflow;
+using KDebugger.Workflow.Events;
 using KDebugger.Workflow.Shortcuts.Panel;
 using UnityEngine;
 using UnityEngine.UI;
@@ -36,34 +38,12 @@ namespace KDebugger.Services.Panel
         private bool? _cursorVisible;
         private CursorLockMode? _cursorLockMode;
         private UIUtility.Blocker _blocker;
-        private readonly Stack<Object> _escapeLockStack = new Stack<Object>();
+        private readonly Stack<EscapeLockObject> _escapeLockStack = new Stack<EscapeLockObject>();
         
         public event Action<bool> PanelVisibilityChanged;
         
         public TabController Tabs => _tabController;
         public bool IsVisible => _panelContainer.IsVisible;
-        
-        public bool IsEscapeLocked
-        {
-            get
-            {
-                var isLocked = false;
-
-                for (var i = 0; i < _escapeLockStack.Count - 1; i++)
-                {
-                    if (_escapeLockStack.Peek())
-                    {
-                        isLocked = true;
-                        
-                        break;
-                    }
-                    
-                    _escapeLockStack.Pop();
-                }
-
-                return isLocked;
-            }
-        }
 
         protected override void Awaked()
         {
@@ -95,38 +75,49 @@ namespace KDebugger.Services.Panel
 
         protected override void Enabled()
         {
-            
+            _eventBus.Subscribe<InputBackEvent>(OnInputBack);
         }
 
         protected override void Disabled()
         {
-            
+            _eventBus.Unsubscribe<InputBackEvent>(OnInputBack);
+        }
+        
+        [MethodImpl(256)]
+        public void AddEscapeLocker(Object @object, Action onInputBackEvent)
+        {
+            AddEscapeLocker(@object, () => true, onInputBackEvent);
         }
 
-        public void Setup(DebugTabDefinition[] tabs)
+        public void AddEscapeLocker(Object @object, Func<bool> expression, Action onInputBackEvent)
         {
-            Tabs.Add(tabs);
-        }
-        
-        public void AddEscapeLocker(Object @object)
-        {
-            if (_escapeLockStack.Peek() == @object) return;
+            if (_escapeLockStack.Count > 0)
+            {
+                if (_escapeLockStack.Peek().Object == @object) return;
+            }
             
-            _escapeLockStack.Push(@object);
+            _escapeLockStack.Push(new EscapeLockObject(@object, expression, onInputBackEvent));
         }
-        
-        public void RemoveEscapeLocker(Object @object)
+
+        public bool TryRemoveEscapeLocker(Object @object)
         {
-            if (_escapeLockStack.Peek() != @object) return;
-            
-            _escapeLockStack.Pop();
+            if (_escapeLockStack.Count > 0 && _escapeLockStack.Peek().Object == @object)
+            {
+                _escapeLockStack.Pop();
+
+                return true;
+            }
+
+            return false;
         }
-        
+
+        [MethodImpl(256)]
         public void Show()
         {
             ChangeVisibility(true);
         }
         
+        [MethodImpl(256)]
         public void Hide()
         {
             ChangeVisibility(false);
@@ -189,6 +180,48 @@ namespace KDebugger.Services.Panel
                 }
                 
                 PanelVisibilityChanged?.Invoke(false);
+            }
+        }
+
+        private void OnInputBack()
+        {
+            while (_escapeLockStack.Count > 0
+                   && (!_escapeLockStack.Peek().Object
+                       || _escapeLockStack.Peek().Object is GameObject
+                       {
+                           activeSelf: false
+                       }))
+            {
+                _escapeLockStack.Pop().OnInputBackEvent?.Invoke();
+            }
+            
+            if (_escapeLockStack.Count == 0)
+            {
+                if (_settings.Shortcuts.ClosePanelOnEscape)
+                {
+                    Hide();
+                }
+
+                return;
+            }
+            
+            if (_escapeLockStack.Peek().Expression.Invoke())
+            {
+                _escapeLockStack.Pop().OnInputBackEvent?.Invoke();
+            }
+        }
+        
+        public readonly struct EscapeLockObject
+        {
+            public readonly Object Object;
+            public readonly Func<bool> Expression;
+            public readonly Action OnInputBackEvent;
+
+            public EscapeLockObject(Object @object, Func<bool> expression, Action onInputBackEvent)
+            {
+                Object = @object;
+                Expression = expression;
+                OnInputBackEvent = onInputBackEvent;
             }
         }
     }

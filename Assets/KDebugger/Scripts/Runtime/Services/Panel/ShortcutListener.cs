@@ -2,9 +2,11 @@
 using System.Collections.Generic;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Commands;
+using KDebugger.Services.EventBus;
 using KDebugger.Services.Logger;
 using KDebugger.Services.Settings;
 using KDebugger.Workflow;
+using KDebugger.Workflow.Events;
 using UnityEngine;
 
 #if ENABLE_INPUT_SYSTEM
@@ -22,6 +24,8 @@ namespace KDebugger.Services.Panel
         private IDebugPanel _debugPanel;
         
         private KSettings.ShortcutSettings.KeyboardShortcut[] _shortcuts;
+
+        [Resolve] private IEventBus _eventBus;
         
         protected override void Awaked()
         {
@@ -29,7 +33,7 @@ namespace KDebugger.Services.Panel
             
             if (_debugPanel == null)
             {
-                _logger.LogError("IDebugPanel required");
+                _logger.LogError(nameof(IDebugPanel) + " required");
                 
                 return;
             }
@@ -70,11 +74,12 @@ namespace KDebugger.Services.Panel
         {
             var keyboard = Keyboard.current;
             
-            if (_settings.Shortcuts.ClosePanelOnEscape && !_debugPanel.EscapeIsLocked && _debugPanel.IsVisible && 
-                keyboard.escapeKey.wasPressedThisFrame)
+            if (keyboard.escapeKey.wasPressedThisFrame)
             {
-                _debugPanel.ChangeVisibility(false);
+                _eventBus.Fire<InputBackEvent>();
             }
+            
+            if (!_settings.Shortcuts.Enable) return;
             
             var alt = keyboard.leftAltKey.isPressed || keyboard.rightAltKey.isPressed;
             var ctrl = keyboard.leftCtrlKey.isPressed || keyboard.rightCtrlKey.isPressed;
@@ -88,11 +93,12 @@ namespace KDebugger.Services.Panel
 #if ENABLE_LEGACY_INPUT_MANAGER
         private void UpdateLegacyInput()
         {
-            if (_settings.Shortcuts.ClosePanelOnEscape && !_debugPanel.IsEscapeLocked && _debugPanel.IsVisible && 
-                Input.GetKeyDown(KeyCode.Escape))
+            if (Input.GetKeyDown(KeyCode.Escape))
             {
-                _debugPanel.ChangeVisibility(false);
+                _eventBus.Fire<InputBackEvent>();
             }
+            
+            if (!_settings.Shortcuts.Enable) return;
             
             var alt = Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt);
             var ctrl = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);

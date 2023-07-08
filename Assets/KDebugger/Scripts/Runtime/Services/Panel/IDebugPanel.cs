@@ -10,12 +10,10 @@ namespace KDebugger.Services.Panel
         
         public TabController Tabs { get; }
         public bool IsVisible { get; }
-        public bool IsEscapeLocked { get; }
         
-        public void Setup(DebugTabDefinition[] tabs);
-        
-        public void AddEscapeLocker(UnityEngine.Object @object);
-        public void RemoveEscapeLocker(UnityEngine.Object @object);
+        public void AddEscapeLocker(UnityEngine.Object @object, Action onInputBackEvent);
+        public void AddEscapeLocker(UnityEngine.Object @object, Func<bool> expression, Action onInputBackEvent);
+        public bool TryRemoveEscapeLocker(UnityEngine.Object @object);
         
         public void Show();
         public void Hide();

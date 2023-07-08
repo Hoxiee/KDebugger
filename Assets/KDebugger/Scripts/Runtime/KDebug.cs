@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
 using KDebugger.Core;
 using KDebugger.Core.ServiceLocator;
@@ -68,11 +69,13 @@ public static class KDebug
         _container = container.transform;
 
         Services = new DebugServices();
-
+        
         Initialized = true;
 
         RegisterServices();
-
+        
+        Register_DebugPanel();
+        
         SetupLayer();
 
         EnsureEventSystem();
@@ -107,6 +110,7 @@ public static class KDebug
         return !Initialized;
     }
     
+    [MethodImpl(256)]
     private static void SetupLayer()
     {
         _container.gameObject.AddComponent<SetupLayer>().SetupForAllChildren = true;
@@ -145,6 +149,7 @@ public static class KDebug
     
     #region Service Registration
     
+    [MethodImpl(256)]
     private static void RegisterServices()
     {
         Register_Settings();
@@ -155,26 +160,37 @@ public static class KDebug
         Register_ThemeDatabase();
         Register_DebugCamera();
         Register_DebugStatistic();
-
-        Register_DebugPanel();
+    }
+    
+    private static void Register_DebugPanel()
+    {
+        Services.RegisterPrefab<IDebugPanel, DebugPanel>(_bootSettings.DebugPanelPrefab, _container, "Debug Panel");
+        
+        var debugPanel = Services.Resolve<IDebugPanel>();
+        
+        Tools = new DebugToolsContainer(debugPanel);
     }
 
+    [MethodImpl(256)]
     private static void Register_Settings()
     {
         Services.RegisterInstance(_bootSettings);
         Services.RegisterInstance(_bootSettings.CurrentSettings);
     }
     
+    [MethodImpl(256)]
     private static void Register_Logger()
     {
         Services.RegisterInstance(_bootSettings.LoggerImpl);
     }
     
+    [MethodImpl(256)]
     private static void Register_EventBus()
     {
         Services.RegisterInstance(_bootSettings.EventBusImpl);
     }
     
+    [MethodImpl(256)]
     private static void Register_Commands()
     {
         Services.RegisterInstance(_bootSettings.Commands);
@@ -215,11 +231,6 @@ public static class KDebug
 
         Services.RegisterInstance(instance);
     }
-    
-    private static void Register_DebugPanel()
-    {
-        Services.RegisterPrefab<IDebugPanel, DebugPanel>(_bootSettings.DebugPanelPrefab, _container, "Debug Panel");
-    }
 
     #endregion
 }
@@ -228,4 +239,10 @@ public static class KDebug
 [UsedImplicitly]
 public sealed partial class DebugToolsContainer
 {
+    private IDebugPanel DebugPanel { get; }
+
+    public DebugToolsContainer(IDebugPanel debugPanel)
+    {
+        DebugPanel = debugPanel;
+    }
 }

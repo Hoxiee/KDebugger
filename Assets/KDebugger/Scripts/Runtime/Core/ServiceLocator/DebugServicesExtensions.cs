@@ -27,7 +27,7 @@ namespace KDebugger.Core.ServiceLocator
                 
                 if (attribute.Cache && field.GetValue(obj) != null) continue;
                 
-                var service = KDebug.Services.Resolve(field.FieldType);
+                var service = KDebug.Services.Resolve(field.FieldType, true);
                 
                 if (service == default)
                 {

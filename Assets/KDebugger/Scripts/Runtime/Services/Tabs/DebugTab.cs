@@ -22,6 +22,9 @@ namespace KDebugger.Services.Tabs
         
         [Space]
         [SerializeField] protected string _title = string.Empty;
+
+        private TabController _controller;
+        
         public TabButton AttachedButton { get; private set; }
         
         public bool CreateButton => _createButton;
@@ -37,7 +40,16 @@ namespace KDebugger.Services.Tabs
         {
             gameObject.SetActive(false);
         }
-        
+
+        protected override void Started()
+        {
+            if (Initialized || _controller == null) return;
+            
+            OnSetup(_controller);
+            
+            Initialized = true;
+        }
+
         internal void Setup(TabController controller, TabButton tabButton = null, DebugTabSettings settings = null)
         {
             if (Initialized) return;
@@ -58,9 +70,7 @@ namespace KDebugger.Services.Tabs
                 tabSettings.Settings = settings;
             }
             
-            OnSetup(controller);
-
-            Initialized = true;
+            _controller = controller;
         }
         
         internal void Dispose()
