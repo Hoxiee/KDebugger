@@ -9,7 +9,6 @@ using KDebugger.Workflow;
 using UnityEngine;
 
 #if UNITY_EDITOR
-using KDebugger.Plugins.ShizoGames.ShizoUtility.Editor;
 using JetBrains.Annotations;
 #endif
 
