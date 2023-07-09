@@ -85,7 +85,7 @@ namespace KDebugger.Tabs
             [Space]
             [SerializeField] private bool _hideUnnecessaryPrefs = true;
             
-            [ShowIf(nameof(_hiddenPlayerPrefs))]
+            [ShowIf(nameof(_hideUnnecessaryPrefs))]
             [SerializeField] private string[] _hiddenPlayerPrefs = Array.Empty<string>();
 
             public bool CanEditPrefs => _canEditPrefs;

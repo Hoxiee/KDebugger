@@ -12,47 +12,38 @@ namespace KDebugger.Services.Panel.Components
         
         [Resolve] private IDebugLogger _logger;
         [Resolve] private IDebugPanel _debugPanel;
-
+        
         protected override void Awaked()
         {
             if (_mode != WorkMode.OnAwakeAndOnDestroy) return;
-                 
+            
             _debugPanel ??= GetComponentInParent<IDebugPanel>();
             
             _debugPanel.AddEscapeLocker(gameObject, () => gameObject.SetActive(false));
         }
-
-        // protected override void Awaked()
-        // {
-        //     if (_mode != WorkMode.OnAwakeAndOnDestroy) return;
-        //     
-        //     _debugPanel ??= GetComponentInParent<IDebugPanel>();
-        //     
-        //     _debugPanel.AddEscapeLocker(gameObject);
-        // }
-        //
-        // protected override void Destroyed()
-        // {
-        //     if (_mode != WorkMode.OnAwakeAndOnDestroy) return;
-        //     
-        //     _debugPanel.RemoveEscapeLocker(gameObject);
-        // }
-        //
-        // protected override void Enabled()
-        // {
-        //     if (_mode != WorkMode.OnEnableAndDisable) return;
-        //     
-        //     _debugPanel ??= GetComponentInParent<IDebugPanel>();
-        //     
-        //     _debugPanel.AddEscapeLocker(gameObject);
-        // }
-        //
-        // protected override void Disabled()
-        // {
-        //     if (_mode != WorkMode.OnEnableAndDisable) return;
-        //     
-        //     _debugPanel.RemoveEscapeLocker(gameObject);
-        // }
+        
+        protected override void Destroyed()
+        {
+            if (_mode != WorkMode.OnAwakeAndOnDestroy) return;
+            
+            _debugPanel.TryRemoveEscapeLocker(gameObject);
+        }
+        
+        protected override void Enabled()
+        {
+            if (_mode != WorkMode.OnEnableAndDisable) return;
+            
+            _debugPanel ??= GetComponentInParent<IDebugPanel>();
+            
+            _debugPanel.AddEscapeLocker(gameObject, () => gameObject.SetActive(false));
+        }
+        
+        protected override void Disabled()
+        {
+            if (_mode != WorkMode.OnEnableAndDisable) return;
+            
+            _debugPanel.TryRemoveEscapeLocker(gameObject);
+        }
         
         private enum WorkMode
         {
