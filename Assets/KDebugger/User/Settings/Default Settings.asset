@@ -35,7 +35,7 @@ MonoBehaviour:
     _setup:
       _liveUpdateInEditor: 1
       _layer: 0
-      _scrollSensitivity: 15
+      _scrollSensitivity: 30
       _graphic:
         _sortingOrder: 20000
       _canvas:
