@@ -27,13 +27,16 @@ namespace KDebugger.Tabs
         
         #region Tab Callbacks
         
-        protected override void OnSetup(TabController controller)
+        protected override void OnPreSetup(TabController controller)
         {
             API = new TabAPI(this, (TabSettings) Settings);
             
-            _mainView.Setup();
-            _stackTraceView.Setup();
-            
+            _mainView.Setup(this);
+            _stackTraceView.Setup(this);
+        }
+        
+        protected override void OnSetup()
+        {
             Debug.developerConsoleVisible = API.TabSettings.EnableUnityConsoleInBuild;
             
             CloseStackTraceViewer();
@@ -55,8 +58,17 @@ namespace KDebugger.Tabs
         
         internal override void OnTabReload()
         {
+            _mainView.Refresh();
         }
         
+        #endregion
+
+        #region Private API
+
+        // API for use within this class.
+        
+        
+
         #endregion
         
         #region Internal API
@@ -66,7 +78,7 @@ namespace KDebugger.Tabs
         
         internal void OpenStackTraceViewer(LogEntry entry)
         {
-            _debugPanel.AddEscapeLocker(gameObject, () => true, CloseStackTraceViewer);
+            _debugPanel.AddEscapeLocker(_stackTraceView.gameObject, () => true, CloseStackTraceViewer);
             
             _mainView.gameObject.SetActive(false);
             _stackTraceView.gameObject.SetActive(true);
@@ -105,8 +117,11 @@ namespace KDebugger.Tabs
             }
             
             // API methods here.
+            
+            
         }
         
+        [DeclareFoldoutGroup("Icons")]
         [Serializable]
         public sealed class TabSettings : DebugTabSettings 
         {
@@ -124,10 +139,11 @@ namespace KDebugger.Tabs
             [Header("StackTrace")]
             [SerializeField, Range(100, 500)] private int _visibleMessageLength = 200;
             
-            [Header("Icons")]
+            [GroupNext("Icons")]
             [SerializeField] private Sprite _infoIcon;
             [SerializeField] private Sprite _warnIcon;
             [SerializeField] private Sprite _errorIcon;
+            [UnGroupNext]
             
             public bool SyncWithUnityConsole => _syncWithUnityConsole;
             public bool EnableUnityConsoleInBuild => _enableUnityConsoleInBuild;
@@ -150,7 +166,7 @@ public sealed partial class DebugToolsContainer
 {
     private ConsoleTab.TabAPI _console;
     
-    public ConsoleTab.TabAPI Console => _console.Equals(default(ConsoleTab.TabAPI))
+    public ConsoleTab.TabAPI Console => !_console.TabInstance
         ? _console = DebugPanel.Tabs.Has<ConsoleTab>()
             ? DebugPanel.Tabs.Get<ConsoleTab>().API
             : default

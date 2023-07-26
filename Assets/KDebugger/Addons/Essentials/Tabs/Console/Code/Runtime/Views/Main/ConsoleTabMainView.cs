@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 namespace KDebugger.Tabs.Console.Main
 {
-    internal sealed class ConsoleTabMainView : DebugTabView
+    internal sealed class ConsoleTabMainView : DebugTabView<ConsoleTab>
     {
         [SerializeField] private VirtualVerticalList _virtualLayout;
         [SerializeField] private ScrollRect _scrollRect;
@@ -39,13 +39,13 @@ namespace KDebugger.Tabs.Console.Main
         internal int InfoCount { get; private set; } = 0;
         internal int WarnCount { get; private set; } = 0;
         internal int ErrorCount { get; private set; } = 0;
-        
-        public override void Setup()
-        {
-            _allLogEntries = new KCircularBuffer<LogEntry>(KDebug.Tools.Console.TabSettings.ConsoleEntries);
-            _visibleLogEntries = new KCircularBuffer<LogEntry>(KDebug.Tools.Console.TabSettings.ConsoleEntries);
 
-            _collapseToggle.isOn = KDebug.Tools.Console.TabSettings.CollapseEntriesByDefault;
+        protected override void OnSetup()
+        {
+            _allLogEntries = new KCircularBuffer<LogEntry>(Tab.API.TabSettings.ConsoleEntries);
+            _visibleLogEntries = new KCircularBuffer<LogEntry>(Tab.API.TabSettings.ConsoleEntries);
+
+            _collapseToggle.isOn = Tab.API.TabSettings.CollapseEntriesByDefault;
             
             _clearButton.onClick.AddListener(Clear);
             _collapseToggle.onValueChanged.AddListener(Refresh);
@@ -56,6 +56,13 @@ namespace KDebugger.Tabs.Console.Main
             _logErrorToggle.onValueChanged.AddListener(Refresh);
 
             Application.logMessageReceived += AddLog;
+        }
+
+        protected override void Dispose()
+        {
+            Clear();
+            
+            Application.logMessageReceived -= AddLog;
         }
 
         public override void Refresh()
@@ -74,13 +81,6 @@ namespace KDebugger.Tabs.Console.Main
             _virtualLayout.SetSource(new SimpleSource<LogEntry, LogItem>(_visibleLogEntries.ToArray()));
         }
 
-        public override void Dispose()
-        {
-            Clear();
-            
-            Application.logMessageReceived -= AddLog;
-        }
-        
         internal void AdjustScrollRect(float value = 0)
         {
             value = value <= 0 ? 0 : 1;
@@ -90,37 +90,20 @@ namespace KDebugger.Tabs.Console.Main
             _virtualLayout.Invalidate();
         }
 
-        private void Clear()
-        {
-            ClearVisibleLogs();
-            
-            _allLogEntries.Clear();
-            
-            AdjustScrollRect(1);
-            
-            Refresh();
-            RefreshLogCounters();
-            
-            if (KDebug.Tools.Console.TabSettings.SyncWithUnityConsole)
-            {
-                Debug.ClearDeveloperConsole();
-            }
-        }
-        
         private void AddLog(string condition, string stacktrace, LogType type)
         {
             var log = new LogEntry(type, condition, stacktrace);
-
+            
             _allLogEntries.PushBack(log);
-
+            
             AddLogIfCategoryEnabled(log);
-
+            
             var source = new SimpleSource<LogEntry, LogItem>(_visibleLogEntries.ToArray());
             _virtualLayout.SetSource(source);
-
+            
             RefreshLogCounters();
             
-            if (_virtualLayout.EndIndex == source.Count)
+            if (Mathf.Abs(_virtualLayout.EndIndex - source.Count) <= 1)
             {
                 AdjustScrollRect();
             }
@@ -179,12 +162,29 @@ namespace KDebugger.Tabs.Console.Main
                     break;
             }
         }
-        
+
         private void RefreshLogCounters()
         {
             _logInfoToggleText.SetText(InfoCount.ToString());
             _logWarnToggleText.SetText(WarnCount.ToString());
             _logErrorToggleText.SetText(ErrorCount.ToString());
+        }
+
+        private void Clear()
+        {
+            ClearVisibleLogs();
+            
+            _allLogEntries.Clear();
+            
+            AdjustScrollRect(1);
+            
+            Refresh();
+            RefreshLogCounters();
+            
+            if (Tab.API.TabSettings.SyncWithUnityConsole)
+            {
+                Debug.ClearDeveloperConsole();
+            }
         }
 
         private void ClearVisibleLogs()

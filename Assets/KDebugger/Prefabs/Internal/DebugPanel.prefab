@@ -3015,7 +3015,7 @@ MonoBehaviour:
   m_Elasticity: 0.1
   m_Inertia: 0
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 15
+  m_ScrollSensitivity: 30
   m_Viewport: {fileID: 3992726864008247521}
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 0}
@@ -3239,7 +3239,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c44d462892334de9a19be5b4562c5861, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _labelThemeKey: Panel / Info Panel / Label / Element Label
+  _labelColorKey: Colors / Text / Label
 --- !u!222 &4316945854695076072
 CanvasRenderer:
   m_ObjectHideFlags: 0

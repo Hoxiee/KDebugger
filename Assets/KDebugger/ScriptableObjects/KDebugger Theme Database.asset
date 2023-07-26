@@ -32,6 +32,10 @@ MonoBehaviour:
       _id: Colors / Tertiary
       _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 7dccfbed21a09aa42ade09127cc71390
+      _id: Colors / Danger
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
     - <GUID>k__BackingField: 210abf2461ae18f4480cd0b03d48d41a
       _id: Colors / Background
       _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
@@ -44,6 +48,10 @@ MonoBehaviour:
       _id: 'Colors / Foreground : Outline'
       _type: KDebugger.Services.Styling.Binding.Graphic_ColorWithAlpha, KDebugger,
         Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 52e2125af4e402b47a0da5133ea71261
+      _id: Colors / Dialog
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
     - <GUID>k__BackingField: d0c9d7edf42917545bb72ee6a5d15d6a
       _id: 'Colors / UI Element : Outline'
       _type: KDebugger.Services.Styling.Binding.Graphic_ColorWithAlpha, KDebugger,
@@ -62,6 +70,10 @@ MonoBehaviour:
         Culture=neutral, PublicKeyToken=null
     - <GUID>k__BackingField: 0b306d2f336412445bd8f5ba2a1d2024
       _id: Colors / Text / Tertiary
+      _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - <GUID>k__BackingField: 3a980bca2f583014999280dff5b5552d
+      _id: Colors / Text / Label
       _type: KDebugger.Services.Styling.Binding.Graphic_ColorBinder, KDebugger, Version=0.0.0.0,
         Culture=neutral, PublicKeyToken=null
     - <GUID>k__BackingField: 9d9bfe4f4b7a12d488309622a36f5271

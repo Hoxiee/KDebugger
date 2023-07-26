@@ -19,16 +19,14 @@ namespace KDebugger.Services.Panel.Internal
     public sealed class InfoPanel : DebugBehaviour
     {
         [ThemeEntrySelector("KDebugger")]
-        [SerializeField] private string _labelThemeKey;
+        [SerializeField] private string _labelColorKey = "Colors / Text / Label";
         
         [Resolve] private KSettings _settings;
         [Resolve] private ThemeDatabase _themeDatabase;
         
         private readonly List<Func<string>> _stringGetters = new List<Func<string>>();
         private TextMeshProUGUI _infoBarText;
-        private string _labelColor;
-        
-        private const string FALLBACK_LABEL_COLOR = "9A9A9A";
+        private string _labelColorHex = "BCBCBC";
         
         protected override void Awaked()
         {
@@ -43,10 +41,11 @@ namespace KDebugger.Services.Panel.Internal
                 return;
             }
             
-            _themeDatabase.ThemeChanged += OnThemeChanged;
+            AddDefaultElements();
             
             OnThemeChanged(_themeDatabase.CurrentTheme);
-            AddDefaultElements();
+            
+            _themeDatabase.ThemeChanged += OnThemeChanged;
         }
         
         protected override void Destroyed()
@@ -74,7 +73,7 @@ namespace KDebugger.Services.Panel.Internal
         {
             if (!_settings.UI.InfoPanel.Enabled) return;
             
-            _stringGetters.Add(() => $"<color=#{_labelColor}>{label.ToUpper()}:</color> {func.Invoke()}");
+            _stringGetters.Add(() => $"<color=#{_labelColorHex}>{label.ToUpper()}:</color> {func.Invoke()}");
         }
         
         public void AddElement(Func<string> func)
@@ -124,12 +123,14 @@ namespace KDebugger.Services.Panel.Internal
         {
             if (_settings.UI.InfoPanel.Elements.InGameTime)
             {
-                AddElement("IN GAME", () => $"{TimeSpan.FromSeconds(Time.realtimeSinceStartup).ToString("hh':'mm':'ss")}");
+                AddElement("IN GAME", () =>
+                    string.Format("{0}", TimeSpan.FromSeconds(Time.realtimeSinceStartup).ToString("hh':'mm':'ss")));
             }
             
             if (_settings.UI.InfoPanel.Elements.MemoryUsage)
             {
-                AddElement("MEMORY", () => $"{(Profiler.GetTotalAllocatedMemoryLong() / 1048576D).ToString("0.00")} MB");
+                AddElement("MEMORY", () =>
+                    string.Format("{0} MB", (Profiler.GetTotalAllocatedMemoryLong() / 1_048_576D).ToString("0.00")));
             }
         }
 
@@ -160,9 +161,9 @@ namespace KDebugger.Services.Panel.Internal
         
         private void OnThemeChanged(Theme theme)
         {
-            _labelColor = theme.TryGetBinder<Graphic_ColorBinder>(_labelThemeKey, out var binder)
-                ? ColorUtility.ToHtmlStringRGB(binder.Color) 
-                : FALLBACK_LABEL_COLOR;
+            _labelColorHex = _themeDatabase.CurrentTheme.TryGetBinder<Graphic_ColorBinder>(_labelColorKey, out var binder) 
+                ? ColorUtility.ToHtmlStringRGBA(binder.Color) 
+                : "BCBCBC";
         }
     }
 }

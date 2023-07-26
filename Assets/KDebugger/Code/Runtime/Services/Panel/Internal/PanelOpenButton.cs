@@ -1,7 +1,7 @@
 ﻿using KDebugger.Core.Components;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.ShizoGames.ShizoExtensions;
-using KDebugger.Plugins.ShizoGames.UGUIExtended.Components.Drag;
+using KDebugger.Plugins.ShizoGames.UGUIExtended.Components;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Logger;
 using KDebugger.Services.Settings;

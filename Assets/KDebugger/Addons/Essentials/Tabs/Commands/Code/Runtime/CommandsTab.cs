@@ -11,9 +11,13 @@ namespace KDebugger.Tabs
         
         #region Tab Callbacks
         
-        protected override void OnSetup(TabController controller)
+        protected override void OnPreSetup(TabController controller)
         {
             API = new TabAPI(this);
+        }
+        
+        protected override void OnSetup()
+        {
         }
         
         protected override void OnDispose()

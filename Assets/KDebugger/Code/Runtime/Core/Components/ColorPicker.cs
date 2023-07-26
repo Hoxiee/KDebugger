@@ -22,14 +22,17 @@ namespace KDebugger.Core.Components
         [SerializeField] private Slider _mainColorSlider;
         [SerializeField] private RawImage _brightnessColorImage;
         [SerializeField] private RectTransform _positionIndicator;
+        
         [Space]
         [SerializeField] private RectTransform _rComponent;
         [SerializeField] private RectTransform _gComponent;
         [SerializeField] private RectTransform _bComponent;
         [SerializeField] private RectTransform _aComponent;
+        
         [Space]
         [SerializeField] private TMP_InputField _hexaInput;
         [SerializeField] private Image _colorPreview;
+        
         [Space]
         [SerializeField] private Button _applyButton;
         [SerializeField] private Button _cancelButton;
@@ -454,6 +457,11 @@ namespace KDebugger.Core.Components
             }
             
             public HSVHelper(Color32 color)
+            {
+                SetColor(color);
+            }
+            
+            public void SetColor(Color32 color)
             {
                 Color.RGBToHSV(color, out H, out S, out V);
 

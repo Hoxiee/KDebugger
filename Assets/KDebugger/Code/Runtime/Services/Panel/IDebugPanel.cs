@@ -1,11 +1,14 @@
 ﻿using System;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Tabs;
+using UnityEngine;
 
 namespace KDebugger.Services.Panel
 {
     public interface IDebugPanel : IDebugService
     {
+        public Canvas Canvas { get; }
+        
         public event Action<bool> PanelVisibilityChanged;
         
         public TabController Tabs { get; }

@@ -20,16 +20,19 @@ namespace KDebugger.Tabs
         
         #region Tab Callbacks
         
-        protected override void OnSetup(TabController controller)
+        protected override void OnPreSetup(TabController controller)
         {
             API = new TabAPI(this, (TabSettings) Settings);
             
-            _mainView.Setup();
+            _mainView.Setup(this);
+        }
+        
+        protected override void OnSetup()
+        {
         }
         
         protected override void OnDispose()
         {
-            _mainView.Dispose();
         }
         
         internal override void OnTabEnter()
@@ -46,6 +49,14 @@ namespace KDebugger.Tabs
             _mainView.Refresh();
         }
         
+        #endregion
+        
+        #region Private API
+
+        // API for use within this class.
+        
+        
+
         #endregion
         
         #region Internal API

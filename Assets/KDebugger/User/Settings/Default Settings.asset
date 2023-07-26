@@ -106,7 +106,8 @@ MonoBehaviour:
     00000002:
       type: {class: PlayerPrefsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
       data:
-        _canEditPrefs: 1
+        _disableTabIfNotAvailable: 1
+        _readOnly: 0
         _hideUnnecessaryPrefs: 1
         _hiddenPlayerPrefs:
         - '[Uu]nity*'

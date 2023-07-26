@@ -6,6 +6,7 @@ using KDebugger.Services.EventBus;
 using KDebugger.Services.Logger;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Styling;
+using KDebugger.Services.VisualParameters;
 using KDebugger.Workflow;
 using UnityEngine;
  
@@ -52,6 +53,9 @@ namespace KDebugger.Services.Settings
         [SerializeField] private CommandHolder _commands;
         
         [InlineEditor, Required]
+        [SerializeField] private VisualParameterHolder _visualParameters;
+        
+        [InlineEditor, Required]
         [SerializeField] private ThemeDatabase _themeDatabase;
         
         private KSettings _currentSettings;
@@ -80,6 +84,11 @@ namespace KDebugger.Services.Settings
         /// Current command holder.
         /// </summary>
         internal CommandHolder Commands => _commands;
+
+        /// <summary>
+        /// Current visual parameter holder
+        /// </summary>
+        internal VisualParameterHolder VisualParameters => _visualParameters;
         
         /// <summary>
         /// Current theme entries.

@@ -10,23 +10,34 @@ namespace KDebugger.Tabs.SystemData.Blocks
     public sealed class DataBlockText : DebugDataBlockWithPin
     {
         [ThemeEntrySelector("KDebugger")]
-        [SerializeField] private string _labelColorKey = "Colors / Text / Tertiary";
+        [SerializeField] private string _labelColorKey = "Colors / Text / Label";
         
-        private string _labelColorHex = "#BCBCBC";
+        private string _labelColorHex = "BCBCBC";
 
         [Resolve] private ThemeDatabase _themeDatabase;
         
         protected override void Awaked()
         {
-            if (_themeDatabase.CurrentTheme.TryGetBinder(_labelColorKey, out Graphic_ColorBinder binder))
-            {
-                _labelColorHex = ColorUtility.ToHtmlStringRGBA(binder.Color);
-            }
+            OnThemeChanged(_themeDatabase.CurrentTheme);
+
+            _themeDatabase.ThemeChanged += OnThemeChanged;
+        }
+
+        protected override void Destroyed()
+        {
+            _themeDatabase.ThemeChanged -= OnThemeChanged;
         }
 
         public override void Refresh()
         {
             
+        }
+        
+        private void OnThemeChanged(Theme obj)
+        {
+            _labelColorHex = _themeDatabase.CurrentTheme.TryGetBinder<Graphic_ColorBinder>(_labelColorKey, out var binder) 
+                ? ColorUtility.ToHtmlStringRGBA(binder.Color) 
+                : "BCBCBC";
         }
     }
 }

@@ -8,8 +8,6 @@ namespace KDebugger.Workflow
         private bool _addedToLoop;
         private bool _kDebugInitialized;
 
-        internal virtual bool WorkIfDisabled => false;
-
         private void Awake()
         {
             _kDebugInitialized = KDebug.Initialized;
@@ -55,7 +53,6 @@ namespace KDebugger.Workflow
             Disabled();
             
             if (!_addedToLoop) return;
-            if (WorkIfDisabled) return;
             
             DebugBehaviourUpdater.RemoveFromLoop(this);
             

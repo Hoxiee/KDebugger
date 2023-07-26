@@ -41,6 +41,8 @@ namespace KDebugger.Services.Panel
         private readonly Stack<EscapeLockObject> _escapeLockStack = new Stack<EscapeLockObject>();
         
         public event Action<bool> PanelVisibilityChanged;
+
+        public Canvas Canvas => _panelCanvas;
         
         public TabController Tabs => _tabController;
         public bool IsVisible => _panelContainer.IsVisible;

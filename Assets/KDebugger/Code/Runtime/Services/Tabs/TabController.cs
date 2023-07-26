@@ -180,6 +180,8 @@ namespace KDebugger.Services.Tabs
             {
                 throw new ArgumentException("Tab is not a member of this Tab Controller", nameof(tab));
             }
+
+            var cachedActiveTab = ActiveTab;
             
             foreach (var tabObj in _tabs)
             {
@@ -188,8 +190,15 @@ namespace KDebugger.Services.Tabs
                 if (tabObj.gameObject.activeSelf)
                 {
                     tabObj.AttachedButton.SetInteractable(false);
-                    
-                    tabObj.OnTabEnter();
+
+                    if (tabObj.IsSetup)
+                    {
+                        tabObj.OnTabEnter();
+                    }
+                    else
+                    {
+                        tabObj.OnTabEnterDelayed();
+                    }
                     
                     _tabTitleText.SetText(tabObj.Title.ToUpper());
 
@@ -199,8 +208,11 @@ namespace KDebugger.Services.Tabs
                 else
                 {
                     tabObj.AttachedButton.SetInteractable(true);
-                    
-                    tabObj.OnTabExit();
+
+                    if (tabObj == cachedActiveTab)
+                    {
+                        tabObj.OnTabExit();
+                    }
                 }
             }
         }

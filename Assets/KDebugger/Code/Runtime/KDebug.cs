@@ -158,6 +158,7 @@ public static class KDebug
         Register_EventBus();
         Register_Commands();
         Register_ThemeDatabase();
+        Register_VisualParameters();
         Register_DebugCamera();
         Register_DebugStatistic();
     }
@@ -194,6 +195,12 @@ public static class KDebug
     private static void Register_Commands()
     {
         Services.RegisterInstance(_bootSettings.Commands);
+    }
+
+    [MethodImpl(256)]
+    private static void Register_VisualParameters()
+    {
+        Services.RegisterInstance(_bootSettings.VisualParameters);
     }
     
     private static void Register_ThemeDatabase()

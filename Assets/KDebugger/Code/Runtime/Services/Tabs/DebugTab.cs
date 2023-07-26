@@ -1,4 +1,5 @@
 ﻿using System;
+using JetBrains.Annotations;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -9,7 +10,8 @@ namespace KDebugger.Services.Tabs
     [DisallowMultipleComponent]
     public abstract class DebugTab : DebugBehaviour
     {
-        public bool Initialized { get; private set; }
+        public bool IsSetup { get; private set; }
+        public bool InvokeTabEnterOnStarted { get; private set; }
         
         [GroupNext("Tab Setup")]
         [SerializeField] private bool _createButton = true;
@@ -43,16 +45,23 @@ namespace KDebugger.Services.Tabs
 
         protected override void Started()
         {
-            if (Initialized || _controller == null) return;
+            if (IsSetup || _controller == null) return;
             
-            OnSetup(_controller);
+            OnSetup();
+
+            if (InvokeTabEnterOnStarted)
+            {
+                OnTabEnter();
+
+                InvokeTabEnterOnStarted = false;
+            }
             
-            Initialized = true;
+            IsSetup = true;
         }
 
         internal void Setup(TabController controller, TabButton tabButton = null, DebugTabSettings settings = null)
         {
-            if (Initialized) return;
+            if (IsSetup) return;
             
             if (_createButton)
             {
@@ -70,12 +79,14 @@ namespace KDebugger.Services.Tabs
                 tabSettings.Settings = settings;
             }
             
+            OnPreSetup(controller);
+            
             _controller = controller;
         }
         
         internal void Dispose()
         {
-            if (!Initialized) return;
+            if (!IsSetup) return;
             
             if (_createButton)
             {
@@ -90,10 +101,18 @@ namespace KDebugger.Services.Tabs
 
             OnDispose();
 
-            Initialized = false;
+            IsSetup = false;
         }
-        
-        protected abstract void OnSetup(TabController controller);
+
+        internal void OnTabEnterDelayed()
+        {
+            if (IsSetup) return;
+            
+            InvokeTabEnterOnStarted = true;
+        }
+
+        protected abstract void OnPreSetup(TabController controller);
+        protected abstract void OnSetup();
         protected abstract void OnDispose();
         
         internal abstract void OnTabEnter();
@@ -116,8 +135,11 @@ namespace KDebugger.Services.Tabs
         
         public DebugTab Tab => _tab;
         public DebugTabSettings TabSettings => _tabSettings;
+
+        #region EDITOR - TRI INSPECTOR
         
 #if UNITY_EDITOR
+        [UsedImplicitly]
         private bool TabHasSettings => _tab != null && _tab is IDebugTabSettings;
         
         private void OnTabChanged()
@@ -125,5 +147,7 @@ namespace KDebugger.Services.Tabs
             _tabSettings = _tab != null && _tab is IDebugTabSettings tabSettings ? tabSettings.Settings : null;
         }
 #endif
+        
+        #endregion
     }
 }

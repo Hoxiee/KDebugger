@@ -64,11 +64,6 @@ namespace KDebugger.Workflow
 
         public static bool CanUpdate(DebugBehaviour behaviour)
         {
-            if (behaviour.WorkIfDisabled)
-            {
-                return true;
-            }
-
             return behaviour.gameObject.activeSelf && behaviour.isActiveAndEnabled;
         }
     }

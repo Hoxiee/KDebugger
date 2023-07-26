@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace KDebugger.Tabs.SystemData.Main
 {
-    internal sealed class SystemTabMainView : DebugTabView
+    internal sealed class SystemTabMainView : DebugTabView<SystemTab>
     {
         [SerializeField] private LabelBlock _labelBlockPrefab;
         [SerializeField] private DataBlockText _textDataBlockPrefab;
@@ -40,15 +40,15 @@ namespace KDebugger.Tabs.SystemData.Main
             }
         }
 
-        public override void Setup()
+        protected override void OnSetup()
         {
         }
-        
+
+        protected override void Dispose()
+        {
+        }
+
         public override void Refresh()
-        {
-        }
-        
-        public override void Dispose()
         {
         }
     }

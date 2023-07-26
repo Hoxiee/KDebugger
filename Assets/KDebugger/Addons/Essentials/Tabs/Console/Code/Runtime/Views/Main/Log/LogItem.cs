@@ -1,5 +1,4 @@
-﻿using KDebugger.Plugins.ShizoGames.ShizoExtensions;
-using KDebugger.Plugins.VirtualList;
+﻿using KDebugger.Plugins.VirtualList;
 using KDebugger.Workflow;
 using TMPro;
 using UnityEngine;
@@ -13,7 +12,6 @@ namespace KDebugger.Tabs.Console.Main.Log
         [SerializeField] private Image _typeIcon;
         [SerializeField] private TextMeshProUGUI _messageText;
         [SerializeField] private TextMeshProUGUI _countText;
-        [SerializeField] private ContentSizeFitter _sizeFitter;
         
         private LogEntry _logEntry;
         
@@ -51,8 +49,6 @@ namespace KDebugger.Tabs.Console.Main.Log
                 _button.interactable = true;
                 _button.onClick.AddListener(OpenStackTraceViewer);
             }
-
-            _sizeFitter.Refresh();
         }
         
         private void Reset()
@@ -66,8 +62,6 @@ namespace KDebugger.Tabs.Console.Main.Log
 
             _button.interactable = false;
             _button.onClick.RemoveListener(OpenStackTraceViewer);
-
-            _sizeFitter.Refresh();
         }
 
         private void OpenStackTraceViewer()

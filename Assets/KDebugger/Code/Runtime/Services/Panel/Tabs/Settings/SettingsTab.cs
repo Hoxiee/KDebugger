@@ -4,7 +4,12 @@ namespace KDebugger.Services.Panel.Tabs.Settings
 {
     public sealed class SettingsTab : DebugTab
     {
-        protected override void OnSetup(TabController controller)
+        protected override void OnPreSetup(TabController controller)
+        {
+            
+        }
+
+        protected override void OnSetup()
         {
             
         }

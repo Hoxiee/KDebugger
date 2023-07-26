@@ -1,12 +1,34 @@
-﻿using System;
-using KDebugger.Workflow;
+﻿using KDebugger.Workflow;
 
 namespace KDebugger.Services.Tabs
 {
-    internal abstract class DebugTabView : DebugBehaviourUI, IDisposable
+    internal abstract class DebugTabView<T> : DebugBehaviourUI where T : DebugTab
     {
-        public abstract void Setup();
+        public bool IsSetup { get; private set; }
+        
+        protected T Tab { get; private set; }
+        
+        public void Setup(T tab)
+        {
+            if (IsSetup) return;
+            
+            Tab = tab;
+            
+            OnSetup();
+
+            IsSetup = true;
+        }
+
+        protected abstract void OnSetup();
+        protected abstract void Dispose();
+        
         public abstract void Refresh();
-        public abstract void Dispose();
+        
+        protected override void Destroyed()
+        {
+            if (!IsSetup) return;
+            
+            Dispose();
+        }
     }
 }

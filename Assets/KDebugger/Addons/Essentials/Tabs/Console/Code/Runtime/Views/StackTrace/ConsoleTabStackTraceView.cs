@@ -1,4 +1,8 @@
 ﻿using System.Text.RegularExpressions;
+using KDebugger.Core.ServiceLocator;
+using KDebugger.Services.Panel;
+using KDebugger.Services.Styling;
+using KDebugger.Services.Styling.Binding;
 using KDebugger.Services.Tabs;
 using KDebugger.Tabs.Console.Main.Log;
 using TMPro;
@@ -7,8 +11,12 @@ using UnityEngine.UI;
 
 namespace KDebugger.Tabs.Console.StackTrace
 {
-    internal sealed class ConsoleTabStackTraceView : DebugTabView
+    internal sealed class ConsoleTabStackTraceView : DebugTabView<ConsoleTab>
     {
+        [ThemeEntrySelector("KDebugger")]
+        [SerializeField] private string _stackTraceEntryKey = "Colors / Text / Clickable";
+        
+        [Space]
         [SerializeField] private TextMeshProUGUI _messageText;
         [SerializeField] private TextMeshProUGUI _stackTraceText;
 
@@ -18,13 +26,35 @@ namespace KDebugger.Tabs.Console.StackTrace
 
         [Space]
         [SerializeField] private ScrollRect _scrollRect;
+
+        [Resolve] private IDebugPanel _debugPanel;
+        [Resolve] private ThemeDatabase _themeDatabase;
         
         private LogEntry _logEntry;
+        private string _stackTraceEntryHex = "4C7EFF";
         
         private readonly Regex _stackTraceRegex = 
             new Regex(@"\(at ([/\\\w-[_]][:\w@#$~\/\\\-=\[\]{},. ]+:[0-9]+)\)", RegexOptions.Multiline);
         
-        public override void Setup()
+        protected override void Awaked()
+        {
+            if (_themeDatabase.CurrentTheme.TryGetBinder(_stackTraceEntryKey, out Graphic_ColorBinder binder))
+            {
+                _stackTraceEntryHex = ColorUtility.ToHtmlStringRGB(binder.Color);
+            }
+        }
+
+        protected override void Enabled()
+        {
+            _debugPanel.AddEscapeLocker(gameObject, () => Tab.CloseStackTraceViewer());
+        }
+
+        protected override void Disabled()
+        {
+            _debugPanel.TryRemoveEscapeLocker(gameObject);
+        }
+
+        protected override void OnSetup()
         {
             if (_copyButton)
             {
@@ -33,15 +63,15 @@ namespace KDebugger.Tabs.Console.StackTrace
             
             if (_closeButton)
             {
-                _closeButton.onClick.AddListener(() => KDebug.Tools.Console.TabInstance.CloseStackTraceViewer());
+                _closeButton.onClick.AddListener(() => Tab.CloseStackTraceViewer());
             }
         }
 
-        public override void Refresh()
+        protected override void Dispose()
         {
         }
 
-        public override void Dispose()
+        public override void Refresh()
         {
         }
 
@@ -49,13 +79,14 @@ namespace KDebugger.Tabs.Console.StackTrace
         {
             _logEntry = logEntry;
 
-            _messageText.SetText(logEntry.Message.Length > KDebug.Tools.Console.TabSettings.VisibleMessageLength 
-                ? $"{logEntry.Message.Substring(0, KDebug.Tools.Console.TabSettings.VisibleMessageLength)} ..."
+            _messageText.SetText(logEntry.Message.Length > Tab.API.TabSettings.VisibleMessageLength 
+                ? $"{logEntry.Message.Substring(0, Tab.API.TabSettings.VisibleMessageLength)} ..."
                 : logEntry.Message);
             
             if (_stackTraceRegex.IsMatch(logEntry.StackTrace))
             {
-                var stackTraceFormatted = _stackTraceRegex.Replace(logEntry.StackTrace, "(at <color=#4c7eff>$1</color>)");
+                var stackTraceFormatted = _stackTraceRegex
+                    .Replace(logEntry.StackTrace, $"(at <color=#{_stackTraceEntryHex}>$1</color>)");
                 
                 _stackTraceText.SetText(stackTraceFormatted);
             }
