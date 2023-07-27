@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Runtime.CompilerServices;
 using KDebugger.Core.Components;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.ShizoGames.PlayerPrefsAccessor;
@@ -41,8 +42,6 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
             ResetAll();
             
             SetParameterType(_typeParameter.Value);
-            
-            Hide();
 
             _popupWindow.WindowShown += SetSaveButtonStatus;
             _popupWindow.WindowHidden += ResetAll;
@@ -54,12 +53,13 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
 
             _keyParameter.ValueChanged += _ => SetSaveButtonStatus();
         }
-
+        
         public void Show()
         {
             _popupWindow.Show();
         }
         
+        [MethodImpl(256)]
         public void Hide()
         {
             _popupWindow.Hide();
@@ -113,6 +113,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
             Hide();
         }
         
+        [MethodImpl(256)]
         private void ResetAll()
         {
             _keyParameter.SetDefaultValueSilent();
@@ -120,6 +121,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
             ResetValueFields();
         }
 
+        [MethodImpl(256)]
         private void ResetValueFields()
         {
             _intParameter.SetDefaultValueSilent();
@@ -127,6 +129,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
             _stringParameter.SetDefaultValueSilent();
         }
 
+        [MethodImpl(256)]
         private void ResetAndDisableValueFields()
         {
             _intParameter.gameObject.SetActive(false);

@@ -47,7 +47,7 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
         [SerializeField] private bool _responsiveRect = true;
         
         [Group("Config")]
-        [SerializeField] private bool _showLabel = true;
+        [SerializeField] private bool _hideLabel;
         
         public bool IsSetup { get; private set; }
         
@@ -71,7 +71,8 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
         {
             base.Awaked();
 
-            _responsiveRectTransform = GetComponentInChildren<ParameterResponsiveRectTransformMarker>(true).GetComponent<ResponsiveRectTransform>();
+            _responsiveRectTransform = GetComponentInChildren<ParameterResponsiveRectTransformMarker>(true)
+                .GetComponent<ResponsiveRectTransform>();
             if (_responsiveRectTransform)
             {
                 _responsiveRectTransform.gameObject.SetActive(_responsiveRect);
@@ -97,11 +98,7 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
             
             EnableContent();
 
-            if (_showLabel)
-            {
-                ShowLabel();
-            }
-            else
+            if (_hideLabel)
             {
                 HideLabel();
             }
@@ -175,9 +172,15 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
             SetValueSilent(DefaultValue);
         }
 
-        public void ShowLabel()
+        public void MakeReadOnly()
         {
-            _responsiveRectTransform.gameObject.SetActive(true);
+            if (IsReadOnly) return;
+            
+            OnReadOnly();
+            
+            OnVisualize(Value);
+
+            _readOnly = true;
         }
 
         public void HideLabel()
@@ -225,8 +228,11 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
             OnVisualize(Value);
         }
         
+        
         protected abstract void OnSetup(Type specificType);
         protected abstract void OnVisualize(T value);
+        
+        protected virtual void OnReadOnly() {}
 
         private void DoneSetup(Type type, T defaultValue, Type specificType = null)
         {
@@ -236,6 +242,11 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
             SetValueSilent(DefaultValue);
             
             OnSetup(specificType ?? Type);
+
+            if (IsReadOnly)
+            {
+                OnReadOnly();
+            }
             
             IsSetup = true;
         }

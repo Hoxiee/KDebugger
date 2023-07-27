@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Runtime.CompilerServices;
 using KDebugger.Core.Components;
 using KDebugger.Plugins.ShizoGames.PlayerPrefsAccessor;
 using KDebugger.Services.VisualParameters.Parameters;
@@ -39,15 +40,27 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
             _floatParameter.Setup(typeof(float), "Value");
             _stringParameter.Setup("Value");
 
-            ResetAndDisableValueInput();
+            if (KDebug.Tools.PlayerPrefs.TabSettings.ReadOnly)
+            {
+                _intParameter.MakeReadOnly();
+                _floatParameter.MakeReadOnly();
+                _stringParameter.MakeReadOnly();
+                
+                _deleteButton.gameObject.SetActive(false);
+                _saveButton.gameObject.SetActive(false);
+            }
             
-            Hide();
+            ResetAndDisableValueInput();
 
             _popupWindow.WindowHidden += ResetAll;
-            
+
+            if (KDebug.Tools.PlayerPrefs.TabSettings.ReadOnly)
+            {
+                _deleteButton.onClick.AddListener(Delete);
+                _saveButton.onClick.AddListener(Save);
+            }
+
             _cancelButton.onClick.AddListener(Hide);
-            _deleteButton.onClick.AddListener(Delete);
-            _saveButton.onClick.AddListener(Save);
         }
 
         public void ShowEntry(PPrefsEntry entry)
@@ -78,6 +91,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
             _popupWindow.Show();
         }
         
+        [MethodImpl(256)]
         public void Hide()
         {
             _popupWindow.Hide();
@@ -116,6 +130,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
             Hide();
         }
 
+        [MethodImpl(256)]
         private void ResetAll()
         {
             _entry = default;
@@ -125,7 +140,8 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
             
             ResetAndDisableValueInput();
         }
-
+        
+        [MethodImpl(256)]
         private void ResetValueInput()
         {
             _intParameter.SetDefaultValueSilent();
@@ -133,6 +149,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
             _stringParameter.SetDefaultValueSilent();
         }
 
+        [MethodImpl(256)]
         private void ResetAndDisableValueInput()
         {
             _intParameter.gameObject.SetActive(false);

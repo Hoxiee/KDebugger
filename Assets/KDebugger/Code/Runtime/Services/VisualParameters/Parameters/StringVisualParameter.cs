@@ -10,7 +10,7 @@ namespace KDebugger.Services.VisualParameters.Parameters
         [SerializeField] private TMP_InputField _inputField;
 
         [Header("Read Only")]
-        [SerializeField] private TextMeshProUGUI _readOnlyText;
+        [SerializeField] private TMP_InputField _readOnlyField;
         
         public override bool CanBind(Type type)
         {
@@ -19,27 +19,27 @@ namespace KDebugger.Services.VisualParameters.Parameters
         
         protected override void OnSetup(Type specificType)
         {
-            if (IsReadOnly)
-            {
-                _inputField.gameObject.SetActive(false);
-                _readOnlyText.gameObject.SetActive(true);
-                
-                return;
-            }
-            
+            if (IsReadOnly) return;
+
             _inputField.onDeselect.AddListener(SetValue);
         }
-
+        
         protected override void OnVisualize(string value)
         {
             if (IsReadOnly)
             {
-                _readOnlyText.SetText(value);
+                _readOnlyField.SetTextWithoutNotify(value);
             }
             else
             {
                 _inputField.text = value;
             }
+        }
+
+        protected override void OnReadOnly()
+        {
+            _inputField.gameObject.SetActive(false);
+            _readOnlyField.gameObject.SetActive(true);
         }
     }
 }

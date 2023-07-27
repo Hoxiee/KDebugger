@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using KDebugger.Plugins.ShizoGames.PlayerPrefsAccessor;
 using KDebugger.Plugins.VirtualList;
@@ -30,20 +31,31 @@ namespace KDebugger.Tabs.PlayerPrefs.Main
         {
             _content.gameObject.SetActive(true);
             _emptyMessage.gameObject.SetActive(false);
-            
-            _deleteAllButton.onClick.AddListener(DeleteAll);
+
+            if (Tab.API.TabSettings.ReadOnly)
+            {
+                _deleteAllButton.gameObject.SetActive(false);
+                _addButton.gameObject.SetActive(false);
+            }
+            else
+            {
+                _deleteAllButton.onClick.AddListener(DeleteAll);
+                _addButton.onClick.AddListener(Tab.Show_AddPlayerPrefsPopup);
+            }
+
             _refreshButton.onClick.AddListener(Refresh);
-            _addButton.onClick.AddListener(Tab.Show_AddPlayerPrefsPopup);
-            
             _searchInput.onValueChanged.AddListener(Refresh);
         }
         
         protected override void Dispose()
         {
-            _deleteAllButton.onClick.RemoveListener(DeleteAll);
+            if (!Tab.API.TabSettings.ReadOnly)
+            {
+                _deleteAllButton.onClick.RemoveListener(DeleteAll);
+                _addButton.onClick.RemoveListener(Tab.Show_AddPlayerPrefsPopup);
+            }
+
             _refreshButton.onClick.RemoveListener(Refresh);
-            _addButton.onClick.RemoveListener(Tab.Show_AddPlayerPrefsPopup);
-            
             _searchInput.onValueChanged.RemoveListener(Refresh);
         }
 
@@ -99,6 +111,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Main
             _virtualLayout.Invalidate();
         }
         
+        [MethodImpl(256)]
         private void Refresh(string searchInput)
         {
             Refresh();
