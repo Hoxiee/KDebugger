@@ -5,14 +5,11 @@ namespace KDebugger.Workflow
 {
     public abstract class DebugBehaviour : MonoBehaviour
     {
-        private bool _addedToLoop;
-        private bool _kDebugInitialized;
+        private bool _hasInLoop;
 
         private void Awake()
         {
-            _kDebugInitialized = KDebug.Initialized;
-            
-            if (!_kDebugInitialized) return;
+            if (!KDebug.Initialized) return;
             
             this.EnsureServicesWithAttributes();
             
@@ -21,42 +18,42 @@ namespace KDebugger.Workflow
         
         private void Start()
         {
-            if (!_kDebugInitialized) return;
+            if (!KDebug.Initialized) return;
             
             Started();
         }
         
         private void OnDestroy()
         {
-            if (!_kDebugInitialized) return;
+            if (!KDebug.Initialized) return;
             
             Destroyed();
         }
         
         private void OnEnable()
         {
-            if (!_kDebugInitialized) return;
+            if (!KDebug.Initialized) return;
             
             Enabled();
             
-            if (_addedToLoop) return;
+            if (_hasInLoop) return;
             
             DebugBehaviourUpdater.AddToLoop(this);
             
-            _addedToLoop = true;
+            _hasInLoop = true;
         }
         
         private void OnDisable()
         {
-            if (!_kDebugInitialized) return;
+            if (!KDebug.Initialized) return;
             
             Disabled();
             
-            if (!_addedToLoop) return;
+            if (!_hasInLoop) return;
             
             DebugBehaviourUpdater.RemoveFromLoop(this);
             
-            _addedToLoop = false;
+            _hasInLoop = false;
         }
         
         protected virtual void Awaked() { }
@@ -65,8 +62,8 @@ namespace KDebugger.Workflow
         protected virtual void Disabled() { }
         protected virtual void Destroyed() { }
         
-        public virtual void OnTick() { }
-        public virtual void OnFixedTick() { }
-        public virtual void OnLateTick() { }
+        internal virtual void OnTick() { }
+        internal virtual void OnFixedTick() { }
+        internal virtual void OnLateTick() { }
     }
 }

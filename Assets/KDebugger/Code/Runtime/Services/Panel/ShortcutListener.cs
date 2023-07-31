@@ -41,7 +41,7 @@ namespace KDebugger.Services.Panel
             _shortcuts = _settings.Shortcuts.AllShortcuts;
         }
         
-        public override void OnTick()
+        internal override void OnTick()
         {
             if (_debugPanel == null) return;
             

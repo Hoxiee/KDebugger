@@ -1,13 +1,23 @@
-﻿using KDebugger.Services.Panel;
+﻿using KDebugger.Plugins.TriInspector;
+using KDebugger.Services.Panel;
 using KDebugger.Services.Tabs;
 using KDebugger.Tabs;
+using KDebugger.Tabs.Commands.Views.Main;
+using UnityEngine;
 
 // ReSharper disable once CheckNamespace
 namespace KDebugger.Tabs
 {
+    [DeclareFoldoutGroup("Views", Expanded = true)]
+    [DeclareFoldoutGroup("Popups", Expanded = true)]
+    [DeclareFoldoutGroup("Other", Expanded = true)]
     public sealed class CommandsTab : DebugTab
     {
         public TabAPI API { get; private set; }
+        
+        [GroupNext("Views")]
+        [SerializeField] private CommandsTabMainView _mainView;
+        [UnGroupNext]
         
         #region Tab Callbacks
         

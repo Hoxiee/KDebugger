@@ -8,7 +8,7 @@ namespace KDebugger.Plugins.TriInspector
     {
         private TriPropertyTreeForSerializedObject _inspector;
 
-        private void OnDisable()
+        protected virtual void OnDisable()
         {
             _inspector?.Dispose();
             _inspector = null;
