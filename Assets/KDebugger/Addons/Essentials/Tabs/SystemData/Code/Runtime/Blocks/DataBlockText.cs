@@ -50,7 +50,9 @@ namespace KDebugger.Tabs.SystemData.Blocks
             
             block.SetupBlock(BlockState.Pin, Title, TitleHidden, 0, RefreshTime);
 
-            block.Entries = Entries;
+            block.SetEntries(Entries);
+
+            Debug.Log(Entries, this);
         }
 
         public void SetEntries(IList<TextDataEntry> entries)

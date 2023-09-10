@@ -15,16 +15,19 @@ namespace KDebugger.Tabs.SystemData.Blocks.Base
     [RequireComponent(typeof(Graphic))]
     public abstract class DebugDataBlock : DebugBlock, IPointerDownHandler
     {
-        [GroupNext("Config")] [SerializeField] private bool _canBePin;
+        [GroupNext("Config")]
+        [SerializeField] private bool _canBePin;
 
-        [GroupNext("Components")] [SerializeField]
-        private TextMeshProUGUI _titleText;
+        [GroupNext("Components")]
+        [SerializeField] private TextMeshProUGUI _titleText;
 
         [SerializeField] private RectTransform _separator;
 
-        [Space] [SerializeField] private Toggle _pinToggle;
+        [Space]
+        [SerializeField] private Toggle _pinToggle;
 
-        [Header("Pin")] [SerializeField] private Toggle _changePinStatusToggle;
+        [Header("Pin")]
+        [SerializeField] private Toggle _changePinStatusToggle;
         [SerializeField] private Toggle _changeLockStatusToggle;
         [SerializeField] private AnchorSnap _anchorSnap;
         [SerializeField] private Image _background;
@@ -175,7 +178,6 @@ namespace KDebugger.Tabs.SystemData.Blocks.Base
                 }
 
                 ChangePinBlockStatus();
-                OnPinSetup(this);
             }
         }
 
@@ -201,6 +203,8 @@ namespace KDebugger.Tabs.SystemData.Blocks.Base
                 Pin = Instantiate(this, KDebug.Tools.SystemData.TabInstance.PinArea);
                 
                 Pin.SetupState(BlockState.Pin);
+                
+                Pin.OnPinSetup(this);
             }
 
             _pinToggle.SetIsOnWithoutNotify(active);
