@@ -24,13 +24,13 @@ namespace KDebugger.Services.Statistics.Stats.Base
             {
                 ElapsedTime -= PollingTime;
 
-                OnPollingUpdate();
+                OnPolling();
             
                 ValueUpdated?.Invoke();
             }
         }
         
         protected abstract void OnFrameUpdate();
-        protected abstract void OnPollingUpdate();
+        protected abstract void OnPolling();
     }
 }

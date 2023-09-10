@@ -38,25 +38,25 @@ namespace KDebugger.Services.Statistics
         
         protected override void Enabled()
         {
-            foreach (var stat in _profilerStats)
+            foreach (var pair in _profilerStats)
             {
-                stat.Value.Start();
+                pair.Value.Start();
             }
         }
         
         protected override void Disabled()
         {
-            foreach (var stat in _profilerStats)
+            foreach (var pair in _profilerStats)
             {
-                stat.Value.Stop();
+                pair.Value.Stop();
             }
         }
         
         protected override void Destroyed()
         {
-            foreach (var stat in _profilerStats)
+            foreach (var pair in _profilerStats)
             {
-                stat.Value.Dispose();
+                pair.Value.Dispose();
             }
         }
         

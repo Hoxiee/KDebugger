@@ -21,7 +21,7 @@ namespace KDebugger.Services.Statistics.Stats
             _frameCount++;
         }
         
-        protected override void OnPollingUpdate()
+        protected override void OnPolling()
         {
             var frameRate = Mathf.RoundToInt(_frameCount / ElapsedTime);
             
