@@ -45,19 +45,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3873501815447014991, guid: aa391f61d5e617e4da20e2ff2aafc865, type: 3}
       propertyPath: m_SelectionColor.b
-      value: 0.65882355
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3873501815447014991, guid: aa391f61d5e617e4da20e2ff2aafc865, type: 3}
       propertyPath: m_SelectionColor.g
-      value: 0.83150226
+      value: 0.65882355
       objectReference: {fileID: 0}
     - target: {fileID: 3873501815447014991, guid: aa391f61d5e617e4da20e2ff2aafc865, type: 3}
       propertyPath: m_SelectionColor.r
-      value: 1
+      value: 0.7513037
       objectReference: {fileID: 0}
     - target: {fileID: 4989575040987388985, guid: aa391f61d5e617e4da20e2ff2aafc865, type: 3}
       propertyPath: m_Name
       value: ReadOnlyValue
+      objectReference: {fileID: 0}
+    - target: {fileID: 4989575040987388985, guid: aa391f61d5e617e4da20e2ff2aafc865, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5490978127202111507, guid: aa391f61d5e617e4da20e2ff2aafc865, type: 3}
       propertyPath: m_fontColor.b
@@ -337,7 +341,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3244665677434338456, guid: 11e5da2e41fc6174980ef342a3e8675c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6240215146374870377, guid: 11e5da2e41fc6174980ef342a3e8675c, type: 3}
       propertyPath: m_Pivot.x

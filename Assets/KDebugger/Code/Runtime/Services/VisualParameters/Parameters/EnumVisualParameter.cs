@@ -58,6 +58,11 @@ namespace KDebugger.Services.VisualParameters.Parameters
             _dropdown.SetValueWithoutNotify(GetIndex(value));
         }
 
+        protected override void OnReadOnly()
+        {
+            _dropdown.interactable = false;
+        }
+
         private int GetIndex(Enum value)
         {
             return Array.IndexOf(_enumNames, value.ToString());

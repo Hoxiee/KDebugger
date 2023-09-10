@@ -1,7 +1,10 @@
 ﻿using System;
+using JetBrains.Annotations;
 using KDebugger.Plugins.TriInspector;
+using KDebugger.Services.Panel;
 using KDebugger.Services.Tabs;
 using KDebugger.Tabs;
+using KDebugger.Tabs.SystemData.Blocks.Base;
 using KDebugger.Tabs.SystemData.Main;
 using UnityEngine;
 
@@ -9,6 +12,7 @@ using UnityEngine;
 namespace KDebugger.Tabs
 {
     [DeclareFoldoutGroup("Views", Expanded = true)]
+    [DeclareFoldoutGroup("Other")]
     public sealed class SystemTab : DebugTab, IDebugTabSettings
     {
         public TabAPI API { get; private set; }
@@ -16,6 +20,10 @@ namespace KDebugger.Tabs
         
         [GroupNext("Views")]
         [SerializeField] private SystemTabMainView _mainView;
+        
+        [GroupNext("Other")]
+        [SerializeField]private RectTransform _pinAreaPrefab;
+        
         [UnGroupNext]
         
         #region Tab Callbacks
@@ -23,16 +31,18 @@ namespace KDebugger.Tabs
         protected override void OnPreSetup(TabController controller)
         {
             API = new TabAPI(this, (TabSettings) Settings);
-            
-            _mainView.Setup(this);
         }
         
         protected override void OnSetup()
         {
+            _mainView.Setup(this);
+            
+            PinArea = Instantiate(_pinAreaPrefab, KDebug.Services.Resolve<IDebugPanel>().InGameContainer.RectTransform);
         }
         
         protected override void OnDispose()
         {
+            Destroy(PinArea.gameObject);
         }
         
         internal override void OnTabEnter()
@@ -64,19 +74,17 @@ namespace KDebugger.Tabs
         // API used inside the module by other elements of this module,
         // it is recommended to mark all methods in this block with the access modifier internal.
         
+        internal RectTransform PinArea { get; private set; }
         
-        
-        #endregion
-        
-        #region Public API
-        
-        // API can have any scope. It is desirable to specify private, so that it is possible to access the API
-        // only through a layer in the form of an internal TabAPI class.
-
-        
+        internal T CreateDataBlock<T>(string title, bool hideTitle = false, int sortIndex = -1, float refreshTime = -1)
+            where T : DebugDataBlock
+        {
+            return _mainView.CreateDataBlock<T>(title, hideTitle, sortIndex, refreshTime);
+        }
         
         #endregion
         
+        [PublicAPI]
         public readonly struct TabAPI
         {
             internal readonly SystemTab TabInstance;
@@ -89,12 +97,48 @@ namespace KDebugger.Tabs
             }
             
             // API methods here.
+            
+            [PublicAPI]
+            public void AddLabel(string text, int sortIndex = -1)
+            {
+                TabInstance._mainView.AddLabel(text, sortIndex);
+            }
+
+            [PublicAPI]
+            public void RemoveBlock(string blockName)
+            {
+                TabInstance._mainView.RemoveBlock(blockName);
+            }
+
+            [PublicAPI]
+            public void ShowBlock(string blockName)
+            {
+                TabInstance._mainView.ShowBlock(blockName);
+            }
+
+            [PublicAPI]
+            public void HideBlock(string blockName)
+            {
+                TabInstance._mainView.HideBlock(blockName);
+            }
+
+            // [PublicAPI]
+            // public void RefreshBlockManual(string blockName)
+            // {
+            //     TabInstance._mainView.
+            // }
+            //
+            // [PublicAPI]
+            // public void RefreshAllBlocksManual()
+            // {
+            //     TabInstance._mainView.
+            // }
         }
         
         [Serializable]
         public sealed class TabSettings : DebugTabSettings
         {
-            [SerializeField] private int _defaultSortOrder = 1000;
+            [SerializeField] private int _defaultSortIndex = 1000;
             [SerializeField] private DefaultInfoBlocks _infoBlocks = (DefaultInfoBlocks) int.MaxValue;
             
             [Header("Pinned")]
@@ -113,7 +157,7 @@ namespace KDebugger.Tabs
             [ShowIf(nameof(_pinnedChangeAlpha))]
             [SerializeField, Range(0, 255)] private float _pinnedLockedAlpha;
             
-            public int DefaultSortOrder => _defaultSortOrder;
+            public int DefaultSortIndex => _defaultSortIndex;
             public DefaultInfoBlocks InfoBlocks => _infoBlocks;
             
             public bool PinnedStrict => _pinnedStrict;
@@ -131,6 +175,15 @@ namespace KDebugger.Tabs
                 SystemAndHardware = 1 << 3,
                 Features = 1 << 4,
             }
+            
+            public static class BasicGroups
+            {
+                public const string COUNTERS = "Counters";
+                public const string RUNTIME = "Runtime";
+                public const string PROFILING = "Profiling";
+                public const string SYSTEM_AND_HARDWARE = "System and Hardware";
+                public const string FEATURES = "Features";
+            }
         }
     }
 }
@@ -140,8 +193,8 @@ public sealed partial class DebugToolsContainer
     private SystemTab.TabAPI _systemData;
     
     public SystemTab.TabAPI SystemData => !_systemData.TabInstance
-        ? _systemData = DebugPanel.Tabs.Has<SystemTab>()
-            ? DebugPanel.Tabs.Get<SystemTab>().API
+        ? _systemData = Tabs.Has<SystemTab>()
+            ? Tabs.Get<SystemTab>().API
             : default
         : _systemData;
 }

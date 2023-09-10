@@ -2,6 +2,7 @@
 using KDebugger.Plugins.ShizoGames.UGUIExtended.Components;
 using KDebugger.Services.VisualParameters.Parameters.Base;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace KDebugger.Services.VisualParameters.Parameters
 {
@@ -22,6 +23,11 @@ namespace KDebugger.Services.VisualParameters.Parameters
         protected override void OnVisualize(bool value)
         {
             _switch.SetValue(value, true);
+        }
+
+        protected override void OnReadOnly()
+        {
+            _switch.GetComponent<Button>().interactable = false;
         }
     }
 }

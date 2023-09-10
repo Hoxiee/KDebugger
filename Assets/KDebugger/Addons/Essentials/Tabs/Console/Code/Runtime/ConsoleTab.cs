@@ -1,4 +1,5 @@
 ﻿using System;
+using JetBrains.Annotations;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Panel;
@@ -21,6 +22,7 @@ namespace KDebugger.Tabs
         [GroupNext("Views")]
         [SerializeField] private ConsoleTabMainView _mainView;
         [SerializeField] private ConsoleTabStackTraceView _stackTraceView;
+        
         [UnGroupNext]
         
         [Resolve(GetFrom.Parent)] private IDebugPanel _debugPanel;
@@ -96,15 +98,7 @@ namespace KDebugger.Tabs
         
         #endregion
         
-        #region Public API
-        
-        // API can have any scope. It is desirable to specify private, so that it is possible to access the API
-        // only through a layer in the form of an internal TabAPI class.
-
-        
-        
-        #endregion
-        
+        [PublicAPI]
         public readonly struct TabAPI
         {
             internal readonly ConsoleTab TabInstance;
@@ -167,8 +161,8 @@ public sealed partial class DebugToolsContainer
     private ConsoleTab.TabAPI _console;
     
     public ConsoleTab.TabAPI Console => !_console.TabInstance
-        ? _console = DebugPanel.Tabs.Has<ConsoleTab>()
-            ? DebugPanel.Tabs.Get<ConsoleTab>().API
+        ? _console = Tabs.Has<ConsoleTab>()
+            ? Tabs.Get<ConsoleTab>().API
             : default
         : _console;
 }

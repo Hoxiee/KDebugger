@@ -6,6 +6,7 @@ namespace KDebugger.Tabs.Commands.Views.Main
     {
         protected override void OnSetup()
         {
+            
         }
         
         protected override void Dispose()

@@ -39,10 +39,14 @@ namespace KDebugger.Services.Panel
         private CursorLockMode? _cursorLockMode;
         private UIUtility.Blocker _blocker;
         private readonly Stack<EscapeLockObject> _escapeLockStack = new Stack<EscapeLockObject>();
-        
+
         public event Action<bool> PanelVisibilityChanged;
 
         public Canvas Canvas => _panelCanvas;
+        public UIContainer Container => _panelContainer;
+        
+        public Canvas InGameCanvas => _inGameCanvas;
+        public UIContainer InGameContainer => _inGameContainer;
         
         public TabController Tabs => _tabController;
         public bool IsVisible => _panelContainer.IsVisible;

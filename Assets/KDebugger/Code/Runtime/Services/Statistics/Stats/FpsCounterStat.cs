@@ -1,5 +1,6 @@
 ﻿using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Settings;
+using KDebugger.Services.Statistics.Stats.Base;
 using UnityEngine;
 
 namespace KDebugger.Services.Statistics.Stats

@@ -8,6 +8,7 @@ using KDebugger.Services.Panel;
 using KDebugger.Services.Settings;
 using KDebugger.Services.Statistics;
 using KDebugger.Services.Styling;
+using KDebugger.Services.Tabs;
 using KDebugger.Setup;
 using KDebugger.Utilities;
 using KDebugger.Workflow;
@@ -206,9 +207,9 @@ public static class KDebug
     private static void Register_ThemeDatabase()
     {
         Services.RegisterInstance(_bootSettings.ThemeDatabase);
-
+        
         var themeDatabase = Services.Resolve<ThemeDatabase>();
-
+        
         themeDatabase.TrySetTheme(_bootSettings.CurrentSettings.UI.Theme);
     }
     
@@ -218,10 +219,10 @@ public static class KDebug
             _bootSettings.CurrentSettings.UI.Setup.Canvas.DebugCamera)
         {
             var camera = Object.Instantiate(_bootSettings.CurrentSettings.UI.Setup.Canvas.DebugCamera, _container);
-
+            
             camera.name = "Debug Camera";
             camera.cullingMask = 1 << _bootSettings.CurrentSettings.UI.Setup.Layer;
-
+            
             Services.RegisterInstance<IDebugCamera>(new DebugCamera(camera));
         }
         else
@@ -232,11 +233,9 @@ public static class KDebug
     
     private static void Register_DebugStatistic()
     {
-        var instance = new DebugStatistics();
-
-        StatisticUpdater.Init(instance);
-
-        Services.RegisterInstance(instance);
+        var instance = new GameObject("Debug Statistics").AddComponent<DebugStatistics>();
+        
+        Services.RegisterInstance<IDebugStatistics>(instance);
     }
 
     #endregion
@@ -246,10 +245,10 @@ public static class KDebug
 [UsedImplicitly]
 public sealed partial class DebugToolsContainer
 {
-    private IDebugPanel DebugPanel { get; }
+    private TabController Tabs { get; }
 
     public DebugToolsContainer(IDebugPanel debugPanel)
     {
-        DebugPanel = debugPanel;
+        Tabs = debugPanel.Tabs;
     }
 }

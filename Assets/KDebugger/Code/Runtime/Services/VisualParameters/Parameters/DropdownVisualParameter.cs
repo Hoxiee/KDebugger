@@ -41,6 +41,11 @@ namespace KDebugger.Services.VisualParameters.Parameters
             _dropdown.SetValueWithoutNotify(GetIndex(value));
         }
 
+        protected override void OnReadOnly()
+        {
+            _dropdown.interactable = false;
+        }
+
         public void SetSource(IEnumerable<string> values)
         {
             if (!HasEntries) return;

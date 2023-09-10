@@ -1,4 +1,5 @@
 ﻿using System;
+using KDebugger.Core.Components;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Tabs;
 using UnityEngine;
@@ -8,6 +9,10 @@ namespace KDebugger.Services.Panel
     public interface IDebugPanel : IDebugService
     {
         public Canvas Canvas { get; }
+        public UIContainer Container { get; }
+        
+        public Canvas InGameCanvas { get; }
+        public UIContainer InGameContainer { get; }
         
         public event Action<bool> PanelVisibilityChanged;
         

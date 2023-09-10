@@ -1,5 +1,6 @@
-﻿using KDebugger.Plugins.TriInspector;
-using KDebugger.Services.Panel;
+﻿using System;
+using JetBrains.Annotations;
+using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Tabs;
 using KDebugger.Tabs;
 using KDebugger.Tabs.Commands.Views.Main;
@@ -11,19 +12,21 @@ namespace KDebugger.Tabs
     [DeclareFoldoutGroup("Views", Expanded = true)]
     [DeclareFoldoutGroup("Popups", Expanded = true)]
     [DeclareFoldoutGroup("Other", Expanded = true)]
-    public sealed class CommandsTab : DebugTab
+    public sealed class CommandsTab : DebugTab, IDebugTabSettings
     {
         public TabAPI API { get; private set; }
+        public DebugTabSettings Settings { get; set; } = new TabSettings();
         
         [GroupNext("Views")]
         [SerializeField] private CommandsTabMainView _mainView;
+        
         [UnGroupNext]
         
         #region Tab Callbacks
         
         protected override void OnPreSetup(TabController controller)
         {
-            API = new TabAPI(this);
+            API = new TabAPI(this, (TabSettings) Settings);
         }
         
         protected override void OnSetup()
@@ -48,42 +51,54 @@ namespace KDebugger.Tabs
         
         #endregion
         
-        #region API
-        
-        private void AddCmd()
-        {
+        #region Private API
 
-        }
+        // API for use within this class.
         
-        private void RemoveCmd()
-        {
+        
 
-        }
+        #endregion
+        
+        #region Internal API
+        
+        // API used inside the module by other elements of this module,
+        // it is recommended to mark all methods in this block with the access modifier internal.
+        
+        
         
         #endregion
         
+        [PublicAPI]
         public readonly struct TabAPI
         {
-            private readonly CommandsTab _tab;
+            internal readonly CommandsTab TabInstance;
+            internal readonly TabSettings TabSettings;
             
-            public TabAPI(CommandsTab tab)
+            public TabAPI(CommandsTab tab, TabSettings settings)
             {
-                _tab = tab;
+                TabInstance = tab;
+                TabSettings = settings;
             }
             
+            // API methods here.
+            
+            [PublicAPI]
             public void AddCmd()
             {
-                if (!_tab) return;
-
-                _tab.AddCmd();
+                // TabInstance.AddCmd();
             }
             
+            [PublicAPI]
             public void RemoveCmd()
             {
-                if (!_tab) return;
-
-                _tab.RemoveCmd();
+                // TabInstance.RemoveCmd();
             }
+        }
+        
+        [Serializable]
+        public sealed class TabSettings : DebugTabSettings 
+        {
+            
         }
     }
 }
@@ -92,7 +107,9 @@ public sealed partial class DebugToolsContainer
 {
     private CommandsTab.TabAPI _commands;
     
-    public CommandsTab.TabAPI Commands => _commands.Equals(default)
-        ? _commands = KDebug.Services.Resolve<IDebugPanel>().Tabs.Get<CommandsTab>().API
-        : _commands = new CommandsTab.TabAPI();
+    public CommandsTab.TabAPI Commands => !_commands.TabInstance
+        ? _commands = Tabs.Has<CommandsTab>()
+            ? Tabs.Get<CommandsTab>().API
+            : default
+        : _commands;
 }

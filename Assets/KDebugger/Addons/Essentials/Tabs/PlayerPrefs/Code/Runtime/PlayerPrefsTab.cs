@@ -30,6 +30,8 @@ namespace KDebugger.Tabs
         
         [GroupNext("Other")]
         [SerializeField] private RectTransform _notAvailableMessage;
+        
+        [UnGroupNext]
 
         [Resolve] private IDebugPanel _debugPanel;
         
@@ -157,19 +159,8 @@ namespace KDebugger.Tabs
         }
         
         #endregion
-
-        #region Public API
-
-        // API can have any scope. It is desirable to specify private, so that it is possible to access the API
-        // only through a layer in the form of an internal TabAPI class.
         
-        private bool AvailableOnThisPlatform()
-        {
-            return PPrefsAccessor.IsSupportedOnCurrentPlatform;
-        }
-
-        #endregion
-    
+        [PublicAPI]
         public readonly struct TabAPI
         {
             internal readonly PlayerPrefsTab TabInstance;
@@ -184,7 +175,7 @@ namespace KDebugger.Tabs
             [PublicAPI]
             public bool IsAvailableOnThisPlatform()
             {
-                return TabInstance.AvailableOnThisPlatform();
+                return PPrefsAccessor.IsSupportedOnCurrentPlatform;
             }
         }
         
@@ -214,8 +205,8 @@ public sealed partial class DebugToolsContainer
     private PlayerPrefsTab.TabAPI _playerPrefs;
     
     public PlayerPrefsTab.TabAPI PlayerPrefs => !_playerPrefs.TabInstance
-        ? _playerPrefs = DebugPanel.Tabs.Has<PlayerPrefsTab>()
-            ? DebugPanel.Tabs.Get<PlayerPrefsTab>().API
+        ? _playerPrefs = Tabs.Has<PlayerPrefsTab>()
+            ? Tabs.Get<PlayerPrefsTab>().API
             : default
         : _playerPrefs;
 }

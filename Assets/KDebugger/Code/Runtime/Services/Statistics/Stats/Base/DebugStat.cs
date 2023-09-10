@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace KDebugger.Services.Statistics
+namespace KDebugger.Services.Statistics.Stats.Base
 {
     public abstract class DebugStat
     {
