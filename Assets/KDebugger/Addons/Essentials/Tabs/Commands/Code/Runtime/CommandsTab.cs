@@ -31,6 +31,7 @@ namespace KDebugger.Tabs
         
         protected override void OnSetup()
         {
+            _mainView.Setup(this);
         }
         
         protected override void OnDispose()

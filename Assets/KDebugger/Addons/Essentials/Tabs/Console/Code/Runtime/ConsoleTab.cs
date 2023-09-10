@@ -32,13 +32,13 @@ namespace KDebugger.Tabs
         protected override void OnPreSetup(TabController controller)
         {
             API = new TabAPI(this, (TabSettings) Settings);
-            
-            _mainView.Setup(this);
-            _stackTraceView.Setup(this);
         }
         
         protected override void OnSetup()
         {
+            _mainView.Setup(this);
+            _stackTraceView.Setup(this);
+            
             Debug.developerConsoleVisible = API.TabSettings.EnableUnityConsoleInBuild;
             
             CloseStackTraceViewer();
