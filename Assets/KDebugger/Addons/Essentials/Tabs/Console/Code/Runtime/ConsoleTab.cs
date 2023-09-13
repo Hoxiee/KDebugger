@@ -119,7 +119,6 @@ namespace KDebugger.Tabs
         [Serializable]
         public sealed class TabSettings : DebugTabSettings 
         {
-            [Header("Console")]
             [SerializeField] private bool _syncWithUnityConsole;
             [SerializeField] private bool _enableUnityConsoleInBuild;
             

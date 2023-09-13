@@ -6,9 +6,11 @@ using KDebugger.Services.Statistics.Stats.Base;
 using KDebugger.Services.Statistics.UnityProfiler;
 using KDebugger.Workflow;
 using Unity.Profiling;
+using UnityEngine;
 
 namespace KDebugger.Services.Statistics
 {
+    [DefaultExecutionOrder(-30999)]
     public sealed class DebugStatistics : DebugBehaviour, IDebugStatistics
     {
         private readonly Dictionary<string, ProfilerStat> _profilerStats = new Dictionary<string, ProfilerStat>();

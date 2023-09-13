@@ -83,16 +83,14 @@ namespace KDebugger.Tabs
             
             // API methods here.
             
-            [PublicAPI]
             public void AddCmd()
             {
-                // TabInstance.AddCmd();
+                // TabInstance._mainView.AddCmd();
             }
             
-            [PublicAPI]
             public void RemoveCmd()
             {
-                // TabInstance.RemoveCmd();
+                // TabInstance._mainView.RemoveCmd();
             }
         }
         

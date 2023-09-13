@@ -171,8 +171,7 @@ namespace KDebugger.Tabs
                 TabInstance = tab;
                 TabSettings = settings;
             }
-
-            [PublicAPI]
+            
             public bool IsAvailableOnThisPlatform()
             {
                 return PPrefsAccessor.IsSupportedOnCurrentPlatform;

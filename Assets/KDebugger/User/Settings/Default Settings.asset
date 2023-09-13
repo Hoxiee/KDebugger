@@ -85,12 +85,12 @@ MonoBehaviour:
     00000000:
       type: {class: SystemTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
       data:
-        _defaultSortOrder: 1000
+        _defaultSortIndex: 1000
         _infoBlocks: -1
         _pinnedStrict: 1
-        _pinnedChangeAlpha: 0
-        _pinnedUnlockedAlpha: 0
-        _pinnedLockedAlpha: 0
+        _pinnedChangeAlpha: 1
+        _pinnedUnlockedAlpha: 255
+        _pinnedLockedAlpha: 96
     00000001:
       type: {class: ConsoleTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
       data:

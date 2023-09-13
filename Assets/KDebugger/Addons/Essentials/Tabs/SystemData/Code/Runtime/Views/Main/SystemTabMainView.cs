@@ -2,9 +2,9 @@
 using System.Linq;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Tabs;
-using KDebugger.Tabs.SystemData.Blocks;
-using KDebugger.Tabs.SystemData.Blocks.Base;
-using KDebugger.Tabs.SystemData.Blocks.BuiltIn;
+using KDebugger.Tabs.SystemData.Block;
+using KDebugger.Tabs.SystemData.Block.BuiltIn;
+using KDebugger.Tabs.SystemData.Block.Contents.Base;
 using UnityEngine;
 
 namespace KDebugger.Tabs.SystemData.Main
@@ -14,11 +14,7 @@ namespace KDebugger.Tabs.SystemData.Main
     internal sealed class SystemTabMainView : DebugTabView<SystemTab>
     {
         [GroupNext("Prefabs")]
-        [SerializeField] private LabelBlock _labelBlockPrefab;
-        
-        // TODO: Add TriInspector auto-add entries for all of DataBlock types
-        [Space]
-        [SerializeField] private DebugDataBlock[] _blockPrefabs;
+        [SerializeField] private DataBlockContentBase[] _blockContentPrefabs;
         
         [GroupNext("Components")]
         [SerializeField] private RectTransform _blockContainer;
@@ -48,43 +44,58 @@ namespace KDebugger.Tabs.SystemData.Main
 
         protected override void OnSetup()
         {
-            if (Tab.API.TabSettings.InfoBlocks != SystemTab.TabSettings.DefaultInfoBlocks.None)
+            if (Tab.API.TabSettings.InfoBlocks != SystemTab.TabSettings.BuiltInInfoBlocks.None)
             {
                 InstallBuiltInBlocks();
             }
         }
-
+        
         protected override void Dispose()
         {
         }
-
+        
         public override void Refresh()
         {
+            foreach (var block in _dataBlocks)
+            {
+                block.Value.RefreshContent();
+            }
+        }
+
+        public void Refresh(string blockName)
+        {
+            if (_dataBlocks.TryGetValue(blockName, out var block))
+            {
+                block.RefreshContent();
+            }
         }
         
-        public T CreateDataBlock<T>(string title, bool hideTitle = false, int sortIndex = -1,float refreshTime = -1) 
-            where T : DebugDataBlock
+        public (DebugDataBlock, T) CreateDataBlock<T>(string title, bool hideTitle = false, 
+            int sortIndex = -1, float refreshTime = -1) 
+            where T : DataBlockContentBase
         {
-            var prefab = _blockPrefabs.FirstOrDefault(b => b.GetType() == typeof(T)) as T;
+            var contentPrefab = _blockContentPrefabs.FirstOrDefault(b => b.GetType() == typeof(T)) as T;
+
+            if (!contentPrefab) return (null, null);
+
+            var block = Instantiate(Tab.DataBlockPrefab, _blockContainer);
+
+            block.SetupBlock(title, hideTitle, sortIndex);
             
-            if (!prefab) return null;
-            
-            var block = Instantiate(prefab, _blockContainer);
-            
-            block.SetupBlock(DebugDataBlock.BlockState.Normal, title, hideTitle, sortIndex, refreshTime);
-            
+            var content = block.CreateContent(contentPrefab, refreshTime);
+
             _dataBlocks.Add(title.ToLower(), block);
-            
+
             SortBlocks();
-            
-            return block;
+
+            return (block, content);
         }
         
         public void AddLabel(string text, int sortIndex = -1)
         {
             if (_labelBlocks.ContainsKey(text.ToLower())) return;
             
-            var label = Instantiate(_labelBlockPrefab, _blockContainer);
+            var label = Instantiate(Tab.LabelBlockPrefab, _blockContainer);
             
             label.Setup(text, sortIndex);
             
@@ -92,7 +103,7 @@ namespace KDebugger.Tabs.SystemData.Main
 
             SortBlocks();
         }
-
+        
         public void RemoveBlock(string blockName)
         {
             blockName = blockName.ToLower();
@@ -116,7 +127,7 @@ namespace KDebugger.Tabs.SystemData.Main
             
             SortBlocks();
         }
-
+        
         public void ShowBlock(string blockName)
         {
             blockName = blockName.ToLower();
@@ -125,7 +136,7 @@ namespace KDebugger.Tabs.SystemData.Main
             
             block.gameObject.SetActive(true);
         }
-
+        
         public void HideBlock(string blockName)
         {
             blockName = blockName.ToLower();
@@ -134,12 +145,27 @@ namespace KDebugger.Tabs.SystemData.Main
             
             block.gameObject.SetActive(false);
         }
-
+        
         internal void InstallBuiltInBlocks()
         {
-            if ((Tab.API.TabSettings.InfoBlocks & SystemTab.TabSettings.DefaultInfoBlocks.Profiling) != 0)
+            if ((Tab.API.TabSettings.InfoBlocks & SystemTab.TabSettings.BuiltInInfoBlocks.Runtime) != 0)
             {
-                ProfilingDataBlocks.Install(Tab.API, 300);
+                RuntimeDataBlocks.Install(Tab.API, 100);
+            }
+            
+            if ((Tab.API.TabSettings.InfoBlocks & SystemTab.TabSettings.BuiltInInfoBlocks.Profiling) != 0)
+            {
+                ProfilingDataBlocks.Install(Tab.API, 200);
+            }
+            
+            if ((Tab.API.TabSettings.InfoBlocks & SystemTab.TabSettings.BuiltInInfoBlocks.SystemAndHardware) != 0)
+            {
+                SystemAndHardwareDataBlocks.Install(Tab.API, 300);
+            }
+            
+            if ((Tab.API.TabSettings.InfoBlocks & SystemTab.TabSettings.BuiltInInfoBlocks.Features) != 0)
+            {
+                FeaturesDataBlocks.Install(Tab.API, 400);
             }
         }
         

@@ -4,7 +4,8 @@ using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Tabs;
 using KDebugger.Tabs;
-using KDebugger.Tabs.SystemData.Blocks.Base;
+using KDebugger.Tabs.SystemData.Block;
+using KDebugger.Tabs.SystemData.Block.Contents.Base;
 using KDebugger.Tabs.SystemData.Main;
 using UnityEngine;
 
@@ -12,7 +13,7 @@ using UnityEngine;
 namespace KDebugger.Tabs
 {
     [DeclareFoldoutGroup("Views", Expanded = true)]
-    [DeclareFoldoutGroup("Other")]
+    [DeclareFoldoutGroup("Prefabs")]
     public sealed class SystemTab : DebugTab, IDebugTabSettings
     {
         public TabAPI API { get; private set; }
@@ -20,9 +21,14 @@ namespace KDebugger.Tabs
         
         [GroupNext("Views")]
         [SerializeField] private SystemTabMainView _mainView;
+
+        [GroupNext("Prefabs")]
+        [SerializeField] private LabelBlock _labelBlockPrefab;
+        [SerializeField] private DebugDataBlock _dataBlockPrefab;
+        [SerializeField] private DebugDataBlockOnScreen _dataBlockOnScreenPrefab;
         
-        [GroupNext("Other")]
-        [SerializeField]private RectTransform _pinAreaPrefab;
+        [Space]
+        [SerializeField] private RectTransform _pinAreaPrefab;
         
         [UnGroupNext]
         
@@ -75,13 +81,18 @@ namespace KDebugger.Tabs
         // it is recommended to mark all methods in this block with the access modifier internal.
         
         internal RectTransform PinArea { get; private set; }
-        
-        internal T CreateDataBlock<T>(string title, bool hideTitle = false, int sortIndex = -1, float refreshTime = -1)
-            where T : DebugDataBlock
+
+        internal LabelBlock LabelBlockPrefab => _labelBlockPrefab;
+        internal DebugDataBlock DataBlockPrefab => _dataBlockPrefab;
+        internal DebugDataBlockOnScreen DataBlockOnScreenPrefab => _dataBlockOnScreenPrefab;
+
+        internal (DebugDataBlock, T) CreateDataBlock<T>(string title, bool hideTitle = false,
+            int sortIndex = -1, float refreshTime = -1)
+            where T : DataBlockContentBase
         {
             return _mainView.CreateDataBlock<T>(title, hideTitle, sortIndex, refreshTime);
         }
-        
+
         #endregion
         
         [PublicAPI]
@@ -98,48 +109,42 @@ namespace KDebugger.Tabs
             
             // API methods here.
             
-            [PublicAPI]
             public void AddLabel(string text, int sortIndex = -1)
             {
                 TabInstance._mainView.AddLabel(text, sortIndex);
             }
-
-            [PublicAPI]
+            
             public void RemoveBlock(string blockName)
             {
                 TabInstance._mainView.RemoveBlock(blockName);
             }
-
-            [PublicAPI]
+            
             public void ShowBlock(string blockName)
             {
                 TabInstance._mainView.ShowBlock(blockName);
             }
-
-            [PublicAPI]
+            
             public void HideBlock(string blockName)
             {
                 TabInstance._mainView.HideBlock(blockName);
             }
-
-            // [PublicAPI]
-            // public void RefreshBlockManual(string blockName)
-            // {
-            //     TabInstance._mainView.
-            // }
-            //
-            // [PublicAPI]
-            // public void RefreshAllBlocksManual()
-            // {
-            //     TabInstance._mainView.
-            // }
+            
+            public void RefreshBlockManual(string blockName)
+            {
+                TabInstance._mainView.Refresh(blockName);
+            }
+            
+            public void RefreshAllBlocks()
+            {
+               TabInstance._mainView.Refresh();
+            }
         }
         
         [Serializable]
         public sealed class TabSettings : DebugTabSettings
         {
             [SerializeField] private int _defaultSortIndex = 1000;
-            [SerializeField] private DefaultInfoBlocks _infoBlocks = (DefaultInfoBlocks) int.MaxValue;
+            [SerializeField] private BuiltInInfoBlocks _infoBlocks = (BuiltInInfoBlocks) int.MaxValue;
             
             [Header("Pinned")]
             [LabelText("Strict")]
@@ -147,18 +152,18 @@ namespace KDebugger.Tabs
             
             [Space]
             [LabelText("Change Alpha")]
-            [SerializeField] private bool _pinnedChangeAlpha;
+            [SerializeField] private bool _pinnedChangeAlpha = true;
             
             [LabelText("Unlocked Alpha")]
             [ShowIf(nameof(_pinnedChangeAlpha))]
-            [SerializeField, Range(0, 255)] private float _pinnedUnlockedAlpha;
+            [SerializeField, Range(0, 255)] private float _pinnedUnlockedAlpha = 255;
             
             [LabelText("Locked Alpha")]
             [ShowIf(nameof(_pinnedChangeAlpha))]
-            [SerializeField, Range(0, 255)] private float _pinnedLockedAlpha;
+            [SerializeField, Range(0, 255)] private float _pinnedLockedAlpha = 100;
             
             public int DefaultSortIndex => _defaultSortIndex;
-            public DefaultInfoBlocks InfoBlocks => _infoBlocks;
+            public BuiltInInfoBlocks InfoBlocks => _infoBlocks;
             
             public bool PinnedStrict => _pinnedStrict;
             public bool PinnedChangeAlpha => _pinnedChangeAlpha;
@@ -166,23 +171,13 @@ namespace KDebugger.Tabs
             public float PinnedLockedAlpha => _pinnedLockedAlpha;
             
             [Flags]
-            public enum DefaultInfoBlocks
+            public enum BuiltInInfoBlocks
             {
                 None = 0,
-                Counters = 1,
-                Runtime = 1 << 1,
-                Profiling = 1 << 2,
-                SystemAndHardware = 1 << 3,
-                Features = 1 << 4,
-            }
-            
-            public static class BasicGroups
-            {
-                public const string COUNTERS = "Counters";
-                public const string RUNTIME = "Runtime";
-                public const string PROFILING = "Profiling";
-                public const string SYSTEM_AND_HARDWARE = "System and Hardware";
-                public const string FEATURES = "Features";
+                Runtime = 1,
+                Profiling = 1 << 1,
+                SystemAndHardware = 1 << 2,
+                Features = 1 << 3,
             }
         }
     }

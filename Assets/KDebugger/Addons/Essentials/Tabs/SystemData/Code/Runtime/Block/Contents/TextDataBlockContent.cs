@@ -2,33 +2,33 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using JetBrains.Annotations;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Styling;
 using KDebugger.Services.Styling.Binding;
-using KDebugger.Tabs.SystemData.Blocks.Base;
+using KDebugger.Tabs;
+using KDebugger.Tabs.SystemData.Block.Contents;
+using KDebugger.Tabs.SystemData.Block.Contents.Base;
 using TMPro;
 using UnityEngine;
 
-namespace KDebugger.Tabs.SystemData.Blocks
+namespace KDebugger.Tabs.SystemData.Block.Contents
 {
-    public sealed class DataBlockText : DebugDataBlock
+    public sealed class TextDataBlockContent : DataBlockContentBase
     {
-        [ThemeEntrySelector("KDebugger")]
         [SerializeField] private string _labelColorKey = "Colors / Text / Label";
 
         [Space]
         [SerializeField] private TextMeshProUGUI _text;
         
-        public IList<TextDataEntry> Entries { get; private set; } = new List<TextDataEntry>();
-        
         private string _labelColorHex = "BCBCBC";
+        
+        public IList<TextDataEntry> Entries { get; private set; } = new List<TextDataEntry>();
 
         [Resolve] private ThemeDatabase _themeDatabase;
         
         protected override void Awaked()
         {
-            base.Awaked();
-            
             OnThemeChanged(_themeDatabase.CurrentTheme);
 
             _themeDatabase.ThemeChanged += OnThemeChanged;
@@ -38,23 +38,22 @@ namespace KDebugger.Tabs.SystemData.Blocks
         {
             _themeDatabase.ThemeChanged -= OnThemeChanged;
         }
-
-        protected override void Refresh()
+        
+        public override void Refresh()
         {
             _text.SetText(GetValueString());
         }
-
-        protected override void OnPinSetup(DebugDataBlock newBlock)
+        
+        public override void OnAttachToScreen(DataBlockContentBase attachedBlockContent)
         {
-            var block = (DataBlockText) newBlock;
-            
-            block.SetupBlock(BlockState.Pin, Title, TitleHidden, 0, RefreshTime);
+            var content = (TextDataBlockContent) attachedBlockContent;
 
-            block.SetEntries(Entries);
+            SetEntries(content.Entries);
 
-            Debug.Log(Entries, this);
+            RefreshTime = content.RefreshTime;
         }
-
+        
+        [PublicAPI]
         public void SetEntries(IList<TextDataEntry> entries)
         {
             Entries = entries;
@@ -91,31 +90,33 @@ namespace KDebugger.Tabs.SystemData.Blocks
 
                 sb.Append(value is bool b ? b ? "<sprite=1>" : "<sprite=0>" : value);
             }
-
+            
             return sb.ToString();
         }
         
-        private void OnThemeChanged(Theme obj)
+        private void OnThemeChanged(Theme theme)
         {
             _labelColorHex = _themeDatabase.CurrentTheme.TryGetBinder<Graphic_ColorBinder>(_labelColorKey, out var binder) 
                 ? ColorUtility.ToHtmlStringRGBA(binder.Color) 
                 : "BCBCBC";
         }
     }
-    
-    public static partial class BlockExtensions
-    {
-        public static void AddTextBlock(this SystemTab.TabAPI tab, string title, IList<TextDataEntry> entries, 
-            bool hideTitle = false, int sortIndex = -1, float refreshTime = -1)
-        {
-            var block = tab.TabInstance.CreateDataBlock<DataBlockText>(title, hideTitle, sortIndex,
-                refreshTime);
+}
 
-            block.SetEntries(entries);
-        }
+// ReSharper disable once CheckNamespace
+public static partial class DataBlockExtensions
+{
+    public static void AddTextBlock(this SystemTab.TabAPI tab, string title, IList<TextDataEntry> entries, 
+        bool hideTitle = false, int sortIndex = -1, float refreshTime = -1)
+    {
+        var (_, content) = tab.TabInstance.CreateDataBlock<TextDataBlockContent>(title, hideTitle, sortIndex,
+            refreshTime);
+            
+        content.SetEntries(entries);
     }
 }
 
+[PublicAPI]
 // ReSharper disable once CheckNamespace
 public readonly struct TextDataEntry
 {

@@ -10,7 +10,7 @@ using System.Diagnostics;
 
 #endif
 
-namespace KDebugger.Tabs.SystemData.Blocks.BuiltIn
+namespace KDebugger.Tabs.SystemData.Block.BuiltIn
 {
     public static class ProfilingDataBlocks
     {

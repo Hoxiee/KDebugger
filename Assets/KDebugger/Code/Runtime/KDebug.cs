@@ -17,6 +17,7 @@ using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
 // ReSharper disable once CheckNamespace
+[PublicAPI]
 [DefaultExecutionOrder(-31999)]
 public static class KDebug
 {
@@ -242,7 +243,7 @@ public static class KDebug
 }
 
 // ReSharper disable once CheckNamespace
-[UsedImplicitly]
+[PublicAPI]
 public sealed partial class DebugToolsContainer
 {
     private TabController Tabs { get; }
