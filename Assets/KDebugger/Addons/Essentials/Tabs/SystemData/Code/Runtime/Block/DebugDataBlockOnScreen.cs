@@ -84,9 +84,9 @@ namespace KDebugger.Tabs.SystemData.Block
             if (!_attachedBlock.TitleHidden)
             {
                 ToggleIgnoreLayout(false);
-                ToggleLock(true);
+                ToggleLock(false);
                 
-                _background.color = _background.color.WithA(KDebug.Tools.SystemData.TabSettings.PinnedLockedAlpha / 255);
+                // _background.color = _background.color.WithA(KDebug.Tools.SystemData.TabSettings.PinnedLockedAlpha / 255);
                 
                 _pin.onClick.AddListener(ToggleIgnoreLayout);
                 _lock.onValueChanged.AddListener(ToggleLock);

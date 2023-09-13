@@ -9,7 +9,7 @@ namespace KDebugger.Tabs.SystemData.Block
     {
         [Header("Components")]
         [SerializeField] private Button _generalButton;
-        [SerializeField] private Toggle _onScreenStatus;
+        [SerializeField] private Image _onScreenStatus;
         
         [Space]
         [SerializeField] private TextMeshProUGUI _titleText;
@@ -29,7 +29,7 @@ namespace KDebugger.Tabs.SystemData.Block
         
         protected override void Awaked()
         {
-            _onScreenStatus.isOn = false;
+            _onScreenStatus.gameObject.SetActive(false);
         }
         
         protected override void Started()
@@ -98,8 +98,8 @@ namespace KDebugger.Tabs.SystemData.Block
             EnsureOnScreenBlock();
 
             var value = !OnScreenBlock.gameObject.activeSelf;
-            
-            _onScreenStatus.SetIsOnWithoutNotify(value);
+
+            _onScreenStatus.gameObject.SetActive(value);
             
             OnScreenBlock.gameObject.SetActive(value);
         }
@@ -109,8 +109,8 @@ namespace KDebugger.Tabs.SystemData.Block
             EnsureOnScreenBlock();
             
             OnScreenBlock.gameObject.SetActive(active);
-            
-            _onScreenStatus.SetIsOnWithoutNotify(active);
+
+            _onScreenStatus.gameObject.SetActive(active);
         }
         
         private void EnsureOnScreenBlock()
@@ -122,8 +122,9 @@ namespace KDebugger.Tabs.SystemData.Block
                 KDebug.Tools.SystemData.TabInstance.PinArea);
             
             OnScreenBlock.SetupBlock(this, _content);
-
+            
             OnScreenBlock.gameObject.name = name;
+            OnScreenBlock.gameObject.SetActive(false);
         }
     }
 }
