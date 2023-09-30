@@ -87,7 +87,7 @@ public static class KDebug
         
         if (_bootSettings.CurrentSettings.CollectGarbageAfterStartup)
         {
-            new GameObject("GC Startup Collector").AddComponent<GCStartupCollector>();
+            new GameObject("GC Startup Collector").AddComponent<GCStartupCollector>().transform.SetParent(_container);
         }
     }
     
