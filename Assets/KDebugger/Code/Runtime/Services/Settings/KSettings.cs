@@ -24,6 +24,7 @@ namespace KDebugger.Services.Settings
     {
         [GroupNext("Tabs"), Tab("Main")]
         [SerializeField] private bool _enableExamples;
+        [SerializeField] private bool _collectGarbageAfterStartup = true;
         
         [Space]
         [ListDrawerSettings(AlwaysExpanded = true)]
@@ -42,6 +43,7 @@ namespace KDebugger.Services.Settings
         [SerializeField] private OtherSettings _other = new OtherSettings();
 
         public bool EnableExamples => _enableExamples;
+        public bool CollectGarbageAfterStartup => _collectGarbageAfterStartup;
         
         internal DebugTabDefinition[] Tabs => _tabs;
         

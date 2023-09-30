@@ -62,28 +62,33 @@ public static class KDebug
                 return;
             }
         }
-
+        
         var container = new GameObject("[KDEBUGGER]");
         container.AddComponent<DebugBehaviourUpdater>();
-
+        
         Object.DontDestroyOnLoad(container);
-
+        
         _container = container.transform;
-
+        
         Services = new DebugServices();
         
         Initialized = true;
-
-        RegisterServices();
+        
+        Register_Settings();
+        
+        Register_Services();
         
         Register_DebugPanel();
         
         SetupLayer();
-
+        
         EnsureEventSystem();
         EnsureExamples();
-
-        GC.Collect();
+        
+        if (_bootSettings.CurrentSettings.CollectGarbageAfterStartup)
+        {
+            new GameObject("GC Startup Collector").AddComponent<GCStartupCollector>();
+        }
     }
     
     public static void Dispose()
@@ -152,10 +157,8 @@ public static class KDebug
     #region Service Registration
     
     [MethodImpl(256)]
-    private static void RegisterServices()
+    private static void Register_Services()
     {
-        Register_Settings();
-
         Register_Logger();
         Register_EventBus();
         Register_Commands();
@@ -240,6 +243,16 @@ public static class KDebug
     }
 
     #endregion
+    
+    private sealed class GCStartupCollector : MonoBehaviour
+    {
+        private void Start()
+        {
+            GC.Collect();
+            
+            Destroy(gameObject);
+        }
+    }
 }
 
 // ReSharper disable once CheckNamespace
