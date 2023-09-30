@@ -29,7 +29,7 @@ namespace KDebugger.Tabs.SystemData.Block.BuiltIn
                 TextDataEntry.Field("Location", SystemInfo.supportsLocationService),
                 TextDataEntry.Field("Gyroscope", SystemInfo.supportsGyroscope),
                 TextDataEntry.Field("Vibration", SystemInfo.supportsVibration),
-            }, sortIndex: _sortIndex++);
+            }, canAttachOnScreen: false, sortIndex: _sortIndex++);
         }
 
         private static void Setup_GraphicsFeatures()
@@ -59,7 +59,7 @@ namespace KDebugger.Tabs.SystemData.Block.BuiltIn
                 TextDataEntry.Field("Multisampled Textures", SystemInfo.supportsMultisampledTextures),
                 TextDataEntry.Field("Texture Wrap Mirror Once", SystemInfo.supportsTextureWrapMirrorOnce),
                 TextDataEntry.Field("Reversed Z Buffer", SystemInfo.usesReversedZBuffer)
-            }, sortIndex: _sortIndex++);
+            }, canAttachOnScreen: false, sortIndex: _sortIndex++);
         }
     }
 }

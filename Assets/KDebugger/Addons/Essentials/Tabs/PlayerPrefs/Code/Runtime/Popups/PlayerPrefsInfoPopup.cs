@@ -39,22 +39,22 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
             _intParameter.Setup(typeof(int), "Value");
             _floatParameter.Setup(typeof(float), "Value");
             _stringParameter.Setup("Value");
-
+            
+            _deleteButton.gameObject.SetActive(!KDebug.Tools.PlayerPrefs.TabSettings.ReadOnly);
+            _saveButton.gameObject.SetActive(!KDebug.Tools.PlayerPrefs.TabSettings.ReadOnly);
+            
             if (KDebug.Tools.PlayerPrefs.TabSettings.ReadOnly)
             {
                 _intParameter.MakeReadOnly();
                 _floatParameter.MakeReadOnly();
                 _stringParameter.MakeReadOnly();
-                
-                _deleteButton.gameObject.SetActive(false);
-                _saveButton.gameObject.SetActive(false);
             }
             
             ResetAndDisableValueInput();
 
             _popupWindow.WindowHidden += ResetAll;
 
-            if (KDebug.Tools.PlayerPrefs.TabSettings.ReadOnly)
+            if (!KDebug.Tools.PlayerPrefs.TabSettings.ReadOnly)
             {
                 _deleteButton.onClick.AddListener(Delete);
                 _saveButton.onClick.AddListener(Save);

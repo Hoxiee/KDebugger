@@ -107,10 +107,9 @@ namespace KDebugger.Tabs.SystemData.Block.Contents
 public static partial class DataBlockExtensions
 {
     public static void AddTextBlock(this SystemTab.TabAPI tab, string title, IList<TextDataEntry> entries, 
-        bool hideTitle = false, int sortIndex = -1, float refreshTime = -1)
+        bool hideTitle = false, bool canAttachOnScreen = true, int sortIndex = -1, float refreshTime = -1)
     {
-        var (_, content) = tab.TabInstance.CreateDataBlock<TextDataBlockContent>(title, hideTitle, sortIndex,
-            refreshTime);
+        var (_, content) = tab.TabInstance.CreateDataBlock<TextDataBlockContent>(title, hideTitle, canAttachOnScreen, sortIndex, refreshTime);
             
         content.SetEntries(entries);
     }

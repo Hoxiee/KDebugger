@@ -45,10 +45,10 @@ namespace KDebugger.Tabs.SystemData.Block
             }
         }
         
-        internal void SetupBlock(string title, bool hideTitle = false, int sortIndex = -1)
+        internal void SetupBlock(string title, bool hideTitle = false, bool canAttachOnScreen = true, int sortIndex = -1)
         {
             if (_isBlockSetup) return;
-
+            
             gameObject.name = $"[Block] {title}";
             
             TitleHidden = hideTitle;
@@ -57,9 +57,11 @@ namespace KDebugger.Tabs.SystemData.Block
             
             _titleText.gameObject.SetActive(!TitleHidden);
             _separator.gameObject.SetActive(!TitleHidden);
+
+            _generalButton.interactable = canAttachOnScreen;
             
             SortIndex = sortIndex;
-
+            
             _isBlockSetup = true;
         }
         

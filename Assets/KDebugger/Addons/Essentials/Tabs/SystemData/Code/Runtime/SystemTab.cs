@@ -87,10 +87,10 @@ namespace KDebugger.Tabs
         internal DebugDataBlockOnScreen DataBlockOnScreenPrefab => _dataBlockOnScreenPrefab;
 
         internal (DebugDataBlock, T) CreateDataBlock<T>(string title, bool hideTitle = false,
-            int sortIndex = -1, float refreshTime = -1)
+            bool canAttachOnScreen = true, int sortIndex = -1, float refreshTime = -1)
             where T : DataBlockContentBase
         {
-            return _mainView.CreateDataBlock<T>(title, hideTitle, sortIndex, refreshTime);
+            return _mainView.CreateDataBlock<T>(title, hideTitle, canAttachOnScreen, sortIndex, refreshTime);
         }
 
         #endregion

@@ -1,4 +1,7 @@
-﻿using KDebugger.Core;
+﻿using System;
+using System.Collections.Generic;
+using KDebugger.Core;
+using UnityEngine;
 
 // ReSharper disable once CheckNamespace
 namespace KDebugger.Tabs.Examples
@@ -7,15 +10,15 @@ namespace KDebugger.Tabs.Examples
     {
         public override void Setup()
         {
-            // KDebug.Tabs.GetSystem().AddLabel("Example Label");
-            //
-            // KDebug.Tabs.GetSystem().AddInfoBlock("Example Block", new List<TextDataEntry>
-            // {
-            //     KInfoEntry.Label("Label"),
-            //     KInfoEntry.Space(),
-            //     KInfoEntry.Field("Dynamic text", () => TimeSpan.FromSeconds(Time.unscaledTime).ToString("hh':'mm':'ss")),
-            //     KInfoEntry.Field("Static text", "Text")
-            // }, -1, 0.5f);
+            KDebug.Tools.SystemData.AddLabel("Example Label");
+            
+            KDebug.Tools.SystemData.AddTextBlock("Example Text Block", new List<TextDataEntry>
+            {
+                TextDataEntry.Label("Label"),
+                TextDataEntry.Space(),
+                TextDataEntry.Field("Dynamic text", () => TimeSpan.FromSeconds(Time.unscaledTime).ToString("hh':'mm':'ss")),
+                TextDataEntry.Field("Static text", "Text")
+            }, hideTitle: false, canAttachOnScreen: true, sortIndex: -1, refreshTime: 0.5f);
         }
 
         public override void Dispose()

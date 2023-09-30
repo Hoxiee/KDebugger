@@ -39,9 +39,9 @@ public static partial class DataBlockExtensions
 {
     public static void AddGraphBlock(this SystemTab.TabAPI tab, string title,
         Func<string> textValueGetter, Func<float> valueGetter, 
-        bool hideTitle = false, int sortIndex = -1, float step = 0.25f)
+        bool hideTitle = false, bool canAttachOnScreen = true, int sortIndex = -1, float step = 0.25f)
     {
-        var (_, content) = tab.TabInstance.CreateDataBlock<GraphDataBlockContent>(title, hideTitle, sortIndex, step);
+        var (_, content) = tab.TabInstance.CreateDataBlock<GraphDataBlockContent>(title, hideTitle, canAttachOnScreen, sortIndex, step);
             
         content.SetData(textValueGetter, valueGetter);
     }

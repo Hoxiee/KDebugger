@@ -70,7 +70,7 @@ namespace KDebugger.Tabs.SystemData.Main
             }
         }
         
-        public (DebugDataBlock, T) CreateDataBlock<T>(string title, bool hideTitle = false, 
+        public (DebugDataBlock, T) CreateDataBlock<T>(string title, bool hideTitle = false, bool canAttachOnScreen = true, 
             int sortIndex = -1, float refreshTime = -1) 
             where T : DataBlockContentBase
         {
@@ -80,7 +80,7 @@ namespace KDebugger.Tabs.SystemData.Main
 
             var block = Instantiate(Tab.DataBlockPrefab, _blockContainer);
 
-            block.SetupBlock(title, hideTitle, sortIndex);
+            block.SetupBlock(title, hideTitle, canAttachOnScreen, sortIndex);
             
             var content = block.CreateContent(contentPrefab, refreshTime);
 
