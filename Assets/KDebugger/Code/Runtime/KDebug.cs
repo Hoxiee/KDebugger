@@ -107,9 +107,9 @@ public static class KDebug
         GC.Collect();
     }
     
-    public static bool InitializationCheck(bool log = true)
+    public static bool InitializationCheck(bool logIfNot = true)
     {
-        if (!Initialized)
+        if (!Initialized && logIfNot)
         {
             Debug.LogError("[KDEBUGGER] KDebug is not initialized. You can manually initialize KDebug using the KDebug.Init()");
         }
