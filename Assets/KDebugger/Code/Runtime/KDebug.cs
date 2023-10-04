@@ -107,7 +107,7 @@ public static class KDebug
         GC.Collect();
     }
     
-    public static bool CheckAndLogIfNotInitialized()
+    public static bool InitializationCheck(bool log = true)
     {
         if (!Initialized)
         {
