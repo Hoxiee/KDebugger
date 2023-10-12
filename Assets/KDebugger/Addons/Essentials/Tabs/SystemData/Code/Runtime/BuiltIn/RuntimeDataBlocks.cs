@@ -2,9 +2,9 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace KDebugger.Tabs.SystemData.Block.BuiltIn
+namespace KDebugger.Tabs.SystemData.BuiltIn
 {
-    public static class RuntimeDataBlocks
+    internal static class RuntimeDataBlocks
     {
         private static SystemTab.TabAPI _tab;
         private static int _sortIndex;

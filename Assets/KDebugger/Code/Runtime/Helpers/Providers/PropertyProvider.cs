@@ -88,8 +88,8 @@ namespace KDebugger.Providers
                 () => getter.Invoke(), 
                 obj => setter.Invoke((T) obj));
         }
-
-        public static PropertyProvider From(object target, string memberName)
+        
+        public static PropertyProvider FromField(object target, string memberName)
         {
             const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
             

@@ -54,7 +54,7 @@ namespace KDebugger.Services.VisualParameters.Parameters
             
             _values = values.ToArray();
             
-            _dropdown.AddOptions(values as List<string>);
+            _dropdown.AddOptions(_values.ToList());
         }
 
         private int GetIndex(string value)

@@ -7,6 +7,50 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 755398344686658848}
     m_Modifications:
+    - target: {fileID: 171011856050041056, guid: 78b3be2ad16d25d48881a3805681352a, type: 3}
+      propertyPath: m_Inertia
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 171011856050041056, guid: 78b3be2ad16d25d48881a3805681352a, type: 3}
+      propertyPath: m_ScrollSensitivity
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 1755950778633892456, guid: 78b3be2ad16d25d48881a3805681352a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2496407353086810310, guid: 78b3be2ad16d25d48881a3805681352a, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2496407353086810310, guid: 78b3be2ad16d25d48881a3805681352a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2496407353086810310, guid: 78b3be2ad16d25d48881a3805681352a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3697580404699786256, guid: 78b3be2ad16d25d48881a3805681352a, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3697580404699786256, guid: 78b3be2ad16d25d48881a3805681352a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4432937598310243216, guid: 78b3be2ad16d25d48881a3805681352a, type: 3}
+      propertyPath: m_Size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4976622653017701129, guid: 78b3be2ad16d25d48881a3805681352a, type: 3}
+      propertyPath: _guid
+      value: f3eed574eb64a7743b3a6299c028daca
+      objectReference: {fileID: 0}
+    - target: {fileID: 5082797105514150211, guid: 78b3be2ad16d25d48881a3805681352a, type: 3}
+      propertyPath: _guid
+      value: eb73b486407141c44a1581476d40fc4a
+      objectReference: {fileID: 0}
     - target: {fileID: 8268133349225904440, guid: 78b3be2ad16d25d48881a3805681352a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -273,4 +317,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _readOnly: 0
   _responsiveRect: 1
+  _hideLabel: 0
   _dropdown: {fileID: 7174382660449400573}

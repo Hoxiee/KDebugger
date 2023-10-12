@@ -3,8 +3,8 @@ using System.Linq;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Tabs;
 using KDebugger.Tabs.SystemData.Block;
-using KDebugger.Tabs.SystemData.Block.BuiltIn;
 using KDebugger.Tabs.SystemData.Block.Contents.Base;
+using KDebugger.Tabs.SystemData.BuiltIn;
 using UnityEngine;
 
 namespace KDebugger.Tabs.SystemData.Main
@@ -145,8 +145,8 @@ namespace KDebugger.Tabs.SystemData.Main
             
             block.gameObject.SetActive(false);
         }
-        
-        internal void InstallBuiltInBlocks()
+
+        private void InstallBuiltInBlocks()
         {
             if ((Tab.API.TabSettings.InfoBlocks & SystemTab.TabSettings.BuiltInInfoBlocks.Runtime) != 0)
             {

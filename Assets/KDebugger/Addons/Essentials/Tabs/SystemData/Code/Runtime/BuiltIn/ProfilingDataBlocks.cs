@@ -1,18 +1,18 @@
 ﻿using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
 using KDebugger.Services.Statistics;
 using Unity.Profiling;
 using UnityEngine.Profiling;
-
 #if UNITY_STANDALONE_WIN
-using System.Diagnostics;
+
 #elif UNITY_STANDALONE_OSX
 
 #endif
 
-namespace KDebugger.Tabs.SystemData.Block.BuiltIn
+namespace KDebugger.Tabs.SystemData.BuiltIn
 {
-    public static class ProfilingDataBlocks
+    internal static class ProfilingDataBlocks
     {
         private static SystemTab.TabAPI _tab;
         private static int _sortIndex;

@@ -1,4 +1,5 @@
 ﻿using System;
+using JetBrains.Annotations;
 using KDebugger.Plugins.ShizoGames.ShizoExtensions;
 using KDebugger.Plugins.ShizoGames.UGUIExtended.Responsive;
 using KDebugger.Plugins.TriInspector;
@@ -17,8 +18,9 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
         
         protected bool HasLabel => Label;
         
+        [PublicAPI]
         public abstract bool CanBind(Type type);
-
+        
         protected override void Awaked()
         {
             var labelMarker = GetComponentInChildren<ParameterLabelMarker>();
@@ -28,6 +30,7 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
             }
         }
         
+        [PublicAPI]
         public void SetLabel(string text)
         {
             if (HasLabel && !string.IsNullOrEmpty(text))
@@ -49,28 +52,28 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
         [Group("Config")]
         [SerializeField] private bool _hideLabel;
         
-        public bool IsSetup { get; private set; }
+        [PublicAPI] public bool IsSetup { get; private set; }
+        [PublicAPI] public Type Type { get; protected set; }
+        [PublicAPI] public T DefaultValue { get; protected set; }
+        [PublicAPI] public T Value { get; protected set; }
         
-        public Type Type { get; protected set; }
-        public T DefaultValue { get; protected set; }
-        public T Value { get; protected set; }
-
         public event Action<T> ValueChanged;
         
         protected PropertyProvider Property { get; private set; }
-
+        protected bool IgnorePropertySetter { get; private set; }
+        
         private TextMeshProUGUI _fallbackMessage;
         
         private RectTransform _content;
         private RectTransform _fallbackContent;
         private ResponsiveRectTransform _responsiveRectTransform;
-
-        public bool IsReadOnly => _readOnly;
+        
+        [PublicAPI] public bool IsReadOnly => _readOnly;
         
         protected override void Awaked()
         {
             base.Awaked();
-
+            
             _responsiveRectTransform = GetComponentInChildren<ParameterResponsiveRectTransformMarker>(true)
                 .GetComponent<ResponsiveRectTransform>();
             if (_responsiveRectTransform)
@@ -103,7 +106,7 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
                 HideLabel();
             }
         }
-
+        
         protected override void Destroyed()
         {
             if (Property != null)
@@ -112,6 +115,7 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
             }
         }
         
+        [PublicAPI]
         public void Setup(string label = null)
         {
             if (IsSetup) return;
@@ -121,6 +125,7 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
             DoneSetup(typeof(T), default);
         }
         
+        [PublicAPI]
         public void Setup(T defaultValue, Type specificType = null, string label = null)
         {
             if (IsSetup) return;
@@ -130,6 +135,7 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
             DoneSetup(typeof(T), defaultValue, specificType);
         }
         
+        [PublicAPI]
         public void Setup(Type specificType, string label = null)
         {
             if (IsSetup) return;
@@ -139,39 +145,50 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
             DoneSetup(typeof(T), default, specificType);
         }
         
-        public void Setup(PropertyProvider property, string label = null)
+        [PublicAPI]
+        public void Setup(PropertyProvider property, bool ignorePropertySetter = true, string label = null)
         {
             if (IsSetup) return;
             
             SetLabel(label);
             
             Property = property;
+            IgnorePropertySetter = ignorePropertySetter;
             
-            DoneSetup(property.PropertyType, (T) property.GetValue());
+            // Property.ValueChanged += OnPropertyValueChanged;
+            
+            DoneSetup(property.PropertyType, (T)(property.PropertyType == typeof(T) 
+                ? property.GetValue()
+                : Convert.ChangeType(property.GetValue(), typeof(T))));
         }
         
+        [PublicAPI]
         public void SetValue(T newValue)
         {
             OnSetValue(newValue);
-
+            
             ValueChanged?.Invoke(newValue);
         }
         
+        [PublicAPI]
         public void SetValueSilent(T newValue)
         {
             OnSetValue(newValue);
         }
-
+        
+        [PublicAPI]
         public void SetDefaultValue()
         {
             SetValue(DefaultValue);
         }
 
+        [PublicAPI]
         public void SetDefaultValueSilent()
         {
             SetValueSilent(DefaultValue);
         }
 
+        [PublicAPI]
         public void MakeReadOnly()
         {
             if (IsReadOnly) return;
@@ -183,6 +200,7 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
             _readOnly = true;
         }
 
+        [PublicAPI]
         public void HideLabel()
         {
             _responsiveRectTransform.gameObject.SetActive(false);
@@ -220,20 +238,26 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
                 _fallbackMessage.SetText(message ?? string.Empty);
             }
         }
-
+        
         protected virtual void OnSetValue(T newValue)
         {
+            if (Property != null && !IgnorePropertySetter)
+            {
+                Property.SetValue(Property.PropertyType == typeof(T)
+                    ? newValue 
+                    : Convert.ChangeType(newValue, Property.PropertyType));
+            }
+            
             Value = newValue;
-
+            
             OnVisualize(Value);
         }
-        
         
         protected abstract void OnSetup(Type specificType);
         protected abstract void OnVisualize(T value);
         
         protected virtual void OnReadOnly() {}
-
+        
         private void DoneSetup(Type type, T defaultValue, Type specificType = null)
         {
             Type = type;

@@ -455,8 +455,21 @@ namespace KDebugger.Services.Settings
             [GroupNext("Group")]
             [SerializeField] private float _fpsCounterPollingTime = 0.5f;
             
+            [SerializeField] private SettingGroups _enabledSettingGroups = (SettingGroups)int.MaxValue;
+            
             public string ProjectDescription => _projectDescription;
             public float FpsCounterPollingTime => _fpsCounterPollingTime;
+            public SettingGroups EnabledSettingGroups => _enabledSettingGroups;
+            
+            [Flags]
+            public enum SettingGroups
+            {
+                None,
+                KDebugger = 1,
+                Application = 1 << 1,
+                Screen = 1 << 2,
+                Physics = 1 << 3,
+            }
         }
     }
 }

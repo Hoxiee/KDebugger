@@ -1,15 +1,12 @@
-﻿using System.Globalization;
+﻿using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using KDebugger.Plugins.ShizoGames.ShizoUtility;
 using UnityEngine;
 
-#if UNITY_STANDALONE
-using System.Collections.Generic;
-using System.IO;
-#endif
-
-namespace KDebugger.Tabs.SystemData.Block.BuiltIn
+namespace KDebugger.Tabs.SystemData.BuiltIn
 {
-    public static class SystemAndHardwareDataBlocks
+    internal static class SystemAndHardwareDataBlocks
     {
         private static SystemTab.TabAPI _tab;
         private static int _sortIndex;

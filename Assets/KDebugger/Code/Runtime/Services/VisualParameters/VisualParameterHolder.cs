@@ -1,4 +1,5 @@
 ﻿using System;
+using JetBrains.Annotations;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.VisualParameters.Parameters.Base;
@@ -13,15 +14,16 @@ namespace KDebugger.Services.VisualParameters
     [HideMonoScript]
     public sealed class VisualParameterHolder : DebugScriptableObject, IDebugService
     {
-        [SerializeField] private VisualParameterBase _fallbackParameter = null;
+        [SerializeField] private VisualParameterBase _fallbackParameter;
         [SerializeField] private VisualParameterBase[] _parameters = Array.Empty<VisualParameterBase>();
         
-        public VisualParameterBase FallbackParameter => _fallbackParameter;
-        public VisualParameterBase[] Parameters => _parameters;
+        [PublicAPI] public VisualParameterBase FallbackParameter => _fallbackParameter;
+        [PublicAPI] public VisualParameterBase[] Parameters => _parameters;
         
         public const float INTEGER_DRAG_DELTA = 1f / 2f;
         public const float DECIMAL_DRAG_DELTA = 1f / 51f;
         
+        [PublicAPI]
         public VisualParameterBase GetParameter(Type type)
         {
             foreach (var parameter in Parameters)
@@ -35,17 +37,49 @@ namespace KDebugger.Services.VisualParameters
             return FallbackParameter;
         }
         
-        public T GetParameter<T>() where T : VisualParameterBase
+        [PublicAPI]
+        public bool TryGetParameter<T>(out VisualParameterBase<T> param)
         {
             foreach (var parameter in Parameters)
             {
                 if (parameter.CanBind(typeof(T)))
                 {
-                    return parameter as T;
+                    if (parameter.GetType().BaseType == typeof(VisualParameterBase<T>))
+                    {
+                        param = parameter as VisualParameterBase<T>;
+                    }
+                    else
+                    {
+                        param = null;
+
+                        return false;
+                    }
+                    
+                    return true;
                 }
             }
             
-            return FallbackParameter as T;
+            param = null;
+            
+            return false;
+        }
+        
+        [PublicAPI]
+        public bool TryGetSpecificParameter<T>(out T param) where T : VisualParameterBase
+        {
+            foreach (var parameter in Parameters)
+            {
+                if (parameter.GetType() == typeof(T))
+                {
+                    param = parameter as T;
+                    
+                    return true;
+                }
+            }
+
+            param = null;
+
+            return false;
         }
     }
 }

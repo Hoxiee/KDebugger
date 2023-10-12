@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 171011856050041056}
   - component: {fileID: 1444887751609675318}
   - component: {fileID: 2352523009515418491}
+  - component: {fileID: 6007482898392945012}
   m_Layer: 0
   m_Name: Template
   m_TagString: Untagged
@@ -179,6 +180,24 @@ MonoBehaviour:
     version: 1
     00000000:
       type: {class: , ns: , asm: }
+--- !u!114 &6007482898392945012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1755950778633892456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec432cba8fcf4848985cf080f9c83754, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overrideStandalone: 1
+  _movementTypeStandalone: 2
+  _inertiaStandalone: 0
+  _overrideMobile: 1
+  _movementTypeMobile: 2
+  _inertiaMobile: 1
 --- !u!1 &3367264858515418146
 GameObject:
   m_ObjectHideFlags: 0
