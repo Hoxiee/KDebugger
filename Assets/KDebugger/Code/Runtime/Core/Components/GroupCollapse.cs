@@ -1,4 +1,5 @@
 using KDebugger.Core.ServiceLocator;
+using KDebugger.Plugins.TriInspector;
 using KDebugger.Plugins.UnityTweens2;
 using KDebugger.Services.Settings;
 using KDebugger.Workflow;
@@ -11,6 +12,9 @@ namespace KDebugger.Core.Components
     [AddComponentMenu(MenuPaths.UI + "Group Collapse")]
     public sealed class GroupCollapse : DebugBehaviour
     {
+        [SerializeField] private bool _useDefaultSettings = true;
+        
+        [ShowIf(nameof(_useDefaultSettings))]
         [SerializeField] private bool _collapseByDefault;
         
         [Space]
@@ -20,7 +24,7 @@ namespace KDebugger.Core.Components
         [Resolve] private KSettings _settings;
         
         private Button _button;
-
+        
         protected override void Awaked()
         {
             _button = GetComponent<Button>();
@@ -30,11 +34,13 @@ namespace KDebugger.Core.Components
 
         protected override void Started()
         {
+            if (!_useDefaultSettings) return;
+            
             ToggleCollapsing(_collapseByDefault);
         }
         
         public void Collapse() => ToggleCollapsing(true);
-        public void Expand() => ToggleCollapsing(true);
+        public void Expand() => ToggleCollapsing(false);
         public void ToggleCollapsing() => ToggleCollapsing(_content.gameObject.activeSelf);
         
         public void ToggleCollapsing(bool collapse)

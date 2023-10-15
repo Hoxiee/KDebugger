@@ -144,24 +144,26 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
             
             DoneSetup(typeof(T), default, specificType);
         }
-        
+
         [PublicAPI]
         public void Setup(PropertyProvider property, bool ignorePropertySetter = true, string label = null)
         {
             if (IsSetup) return;
-            
+
             SetLabel(label);
-            
+
             Property = property;
             IgnorePropertySetter = ignorePropertySetter;
-            
+
             // Property.ValueChanged += OnPropertyValueChanged;
-            
-            DoneSetup(property.PropertyType, (T)(property.PropertyType == typeof(T) 
+
+            var sameType = property.PropertyType == typeof(T);
+
+            DoneSetup(typeof(T), (T)(sameType
                 ? property.GetValue()
-                : Convert.ChangeType(property.GetValue(), typeof(T))));
+                : Convert.ChangeType(property.GetValue(), typeof(T))), sameType ? null : property.PropertyType);
         }
-        
+
         [PublicAPI]
         public void SetValue(T newValue)
         {
@@ -189,6 +191,14 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
         }
 
         [PublicAPI]
+        public void RefreshFromSetter()
+        {
+            if (Property == null) return;
+            
+            
+        }
+
+        [PublicAPI]
         public void MakeReadOnly()
         {
             if (IsReadOnly) return;
@@ -198,6 +208,18 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
             OnVisualize(Value);
 
             _readOnly = true;
+        }
+
+        [PublicAPI]
+        public void MakeEditable()
+        {
+            if (!IsReadOnly) return;
+            
+            OnEditable();
+            
+            OnVisualize(Value);
+            
+            _readOnly = false;
         }
 
         [PublicAPI]
@@ -257,19 +279,24 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
         protected abstract void OnVisualize(T value);
         
         protected virtual void OnReadOnly() {}
+        protected virtual void OnEditable() {}
         
         private void DoneSetup(Type type, T defaultValue, Type specificType = null)
         {
             Type = type;
             DefaultValue = defaultValue;
             
-            SetValueSilent(DefaultValue);
-            
             OnSetup(specificType ?? Type);
+            
+            SetValueSilent(DefaultValue);
 
             if (IsReadOnly)
             {
                 OnReadOnly();
+            }
+            else
+            {
+                OnEditable();
             }
             
             IsSetup = true;

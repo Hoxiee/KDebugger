@@ -467,8 +467,9 @@ namespace KDebugger.Services.Settings
                 None,
                 KDebugger = 1,
                 Application = 1 << 1,
-                Screen = 1 << 2,
-                Physics = 1 << 3,
+                Rendering = 1 << 2,
+                Screen = 1 << 3,
+                Physics = 1 << 4,
             }
         }
     }

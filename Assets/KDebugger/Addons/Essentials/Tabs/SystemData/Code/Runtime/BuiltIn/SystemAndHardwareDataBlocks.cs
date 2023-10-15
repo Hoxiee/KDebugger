@@ -76,7 +76,8 @@ namespace KDebugger.Tabs.SystemData.BuiltIn
             _tab.AddTextBlock("Display", new[]
             {
                 TextDataEntry.Field("Resolution", () => 
-                    $"{Screen.width}x{Screen.height}@{Screen.currentResolution.refreshRate}"),
+                    $"{Screen.width.ToString()}x{Screen.height.ToString()}@{Screen.currentResolution.refreshRate.ToString()}"),
+                TextDataEntry.Field("VSync Count", () => QualitySettings.vSyncCount.ToString()),
                 TextDataEntry.Field("DPI", () => Screen.dpi.ToString(CultureInfo.CurrentCulture)),
                 TextDataEntry.Field("Fullscreen Mode", () => Screen.fullScreenMode),
                 TextDataEntry.Field("Fullscreen", () => Screen.fullScreen),

@@ -5,7 +5,6 @@ using KDebugger.Core.ServiceLocator;
 using KDebugger.Providers;
 using KDebugger.Services.Settings;
 using KDebugger.Services.VisualParameters;
-using KDebugger.Services.VisualParameters.Parameters;
 using KDebugger.Services.VisualParameters.Parameters.Base;
 using KDebugger.Workflow;
 using TMPro;
@@ -19,22 +18,35 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI
         [SerializeField] private TextMeshProUGUI _titleText;
         [SerializeField] private GroupCollapse _groupCollapse;
         [SerializeField] private RectTransform _content;
+        
+        public GroupCollapse GroupCollapse => _groupCollapse;
 
         private readonly Dictionary<string, VisualParameterBase> _entries = new Dictionary<string, VisualParameterBase>();
+        private readonly List<Action> _refreshEntries = new List<Action>();
         
         public IReadOnlyDictionary<string, VisualParameterBase> Entries => _entries;
-
+        
         [Resolve] private KSettings _settings;
         [Resolve] private VisualParameterHolder _visualParameters;
         
         public void Setup(string title, bool collapse = false)
         {
+            name = string.Format("[Group] {0}", title);
+            
             _titleText.SetText(title);
-
+            
             _groupCollapse.ToggleCollapsing(collapse);
         }
+
+        public void RefreshEntriesFromSetter()
+        {
+            foreach (var entry in _refreshEntries)
+            {
+                entry.Invoke();
+            }
+        }
         
-        public (bool, VisualParameterBase<T>) AddVisualParameter<T>(string title, PropertyProvider property)
+        public (bool IsSuccess, VisualParameterBase<T> Parameter) AddVisualParameter<T>(string title, PropertyProvider property)
         {
             if (!_visualParameters.TryGetParameter<T>(out var paramPrefab))
             {
@@ -49,8 +61,11 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI
             var paramInstance = Instantiate(paramPrefab, _content);
             
             paramInstance.Setup(property, false, title);
+
+            paramInstance.name = string.Format("{0} [{1}]", title, typeof(T).Name);
             
             _entries.Add(title.ToLower(), paramInstance);
+            _refreshEntries.Add(() => paramInstance.RefreshFromSetter());
             
             return (true, paramInstance);
         }
@@ -59,14 +74,12 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI
             Action<TParam> initializer, PropertyProvider property)
             where TParam : VisualParameterBase<TParamValue>
         {
-            title = title.ToLower();
-            
             if (!_visualParameters.TryGetSpecificParameter<TParam>(out var paramPrefab))
             {
                 return (false, null);
             }
             
-            if (_entries.ContainsKey(title))
+            if (_entries.ContainsKey(title.ToLower()))
             {
                 return (false, null);
             }
@@ -77,7 +90,9 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI
             
             paramInstance.Setup(property, false, title);
             
-            _entries.Add(title, paramInstance);
+            paramInstance.name = string.Format("{0} [{1} ({2})]", title, typeof(TParam).Name, typeof(TParamValue).Name);
+            
+            _entries.Add(title.ToLower(), paramInstance);
             
             return (true, paramInstance);
         }

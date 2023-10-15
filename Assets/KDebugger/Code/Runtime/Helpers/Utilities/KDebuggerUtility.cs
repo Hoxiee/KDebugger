@@ -9,14 +9,6 @@ namespace KDebugger.Utilities
 {
     internal static class KDebuggerUtility
     {
-        public static bool IsMobilePlatform()
-        {
-            return Application.isMobilePlatform || 
-                   Application.platform == RuntimePlatform.WSAPlayerARM ||
-                   Application.platform == RuntimePlatform.WSAPlayerX64 ||
-                   Application.platform == RuntimePlatform.WSAPlayerX86;
-        }
-
         public static void EnsureEventSystem()
         {
             var settings = KDebug.Services.Resolve<KSettings>();

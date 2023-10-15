@@ -28,7 +28,7 @@ namespace KDebugger.Setup
         {
             component.scrollSensitivity = settings.UI.Setup.ScrollSensitivity;
             
-            if (KDebuggerUtility.IsMobilePlatform())
+            if (Application.isMobilePlatform)
             {
                 if (!_overrideMobile) return;
                 

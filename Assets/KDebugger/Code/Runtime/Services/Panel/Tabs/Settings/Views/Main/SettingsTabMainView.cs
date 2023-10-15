@@ -43,7 +43,10 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
         
         public override void Refresh()
         {
-            
+            foreach (var group in _groups.Values)
+            {
+                group.RefreshEntriesFromSetter();
+            }
         }
         
         public (bool IsSuccess, VisualParameterBase<T> Parameter) AddVisualParameter<T>(string groupName, string title, 
@@ -63,7 +66,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
             return group.AddSpecificVisualParameter<TParam, TParamValue>(title, initializer, property);
         }
         
-        private SettingsElementGroup GetOrCreateGroup(string groupName, bool collapse = false)
+        public SettingsElementGroup GetOrCreateGroup(string groupName, bool collapse = false)
         {
             var groupNameLower = groupName.ToLower();
             
@@ -85,17 +88,22 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
             {
                 KDebuggerSettings.Install(Tab.API);
             }
-
+            
             if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Application) != 0)
             {
                 UnitySettings.Install_Application(Tab.API);
             }
-
+            
+            if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Rendering) != 0)
+            {
+                UnitySettings.Install_Rendering(Tab.API);
+            }
+            
             if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Screen) != 0)
             {
                 UnitySettings.Install_Screen(Tab.API);
             }
-
+            
             if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Physics) != 0)
             {
                 UnitySettings.Install_Physics2D(Tab.API);

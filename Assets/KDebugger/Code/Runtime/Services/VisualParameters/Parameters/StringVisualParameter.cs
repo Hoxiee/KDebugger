@@ -19,8 +19,6 @@ namespace KDebugger.Services.VisualParameters.Parameters
         
         protected override void OnSetup(Type specificType)
         {
-            if (IsReadOnly) return;
-
             _inputField.onDeselect.AddListener(SetValue);
         }
         
@@ -34,6 +32,12 @@ namespace KDebugger.Services.VisualParameters.Parameters
             {
                 _inputField.text = value;
             }
+        }
+
+        protected override void OnEditable()
+        {
+            _inputField.gameObject.SetActive(true);
+            _readOnlyField.gameObject.SetActive(false);
         }
 
         protected override void OnReadOnly()

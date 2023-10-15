@@ -1,10 +1,14 @@
 ﻿using System;
+using System.Collections;
+using System.Collections.Generic;
 using JetBrains.Annotations;
+using KDebugger.Plugins.ShizoGames.ShizoUtility;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Providers;
 using KDebugger.Services.Panel.Tabs.Settings;
 using KDebugger.Services.Panel.Tabs.Settings.Views.Main;
 using KDebugger.Services.Tabs;
+using KDebugger.Services.VisualParameters.Parameters;
 using KDebugger.Services.VisualParameters.Parameters.Base;
 using UnityEngine;
 
@@ -61,56 +65,137 @@ namespace KDebugger.Services.Panel.Tabs.Settings
                 Application.targetFrameRate -= 1;
             }
         }
-
+        
         [PublicAPI]
         public readonly struct TabAPI
         {
             internal readonly SettingsTab TabInstance;
             
+            public readonly VisualParameters Parameters;
+            
             public TabAPI(SettingsTab tab)
             {
                 TabInstance = tab;
+                
+                Parameters = new VisualParameters(TabInstance._mainView);
             }
             
             // API methods here.
             
-            public (bool IsSuccess, VisualParameterBase<T> Parameter) AddVisualParameter<T>(string group, string title, 
-                PropertyProvider property)
+            public void ExpandGroup(string group)
             {
-                return TabInstance._mainView.AddVisualParameter<T>(group, title, property);
+                TabInstance._mainView.GetOrCreateGroup(group).GroupCollapse.Expand();
             }
             
-            public (bool IsSuccess, VisualParameterBase<T> Parameter) AddVisualParameter<T>(string group, string title, 
-                Func<T> getter, Action<T> setter)
+            public void CollapseGroup(string group)
             {
-                var property = PropertyProvider.FromLambda(getter, setter);
-                
-                return TabInstance._mainView.AddVisualParameter<T>(group, title, property);
+                TabInstance._mainView.GetOrCreateGroup(group).GroupCollapse.Collapse();
             }
             
-            public (bool IsSuccess, VisualParameterBase<T> Parameter) AddVisualParameter<T>(string group, string title, 
-                object target, string memberName)
+            [PublicAPI]
+            public readonly struct VisualParameters
             {
-                var property = PropertyProvider.FromField(target, memberName);
+                private readonly SettingsTabMainView _mainView;
+
+                internal VisualParameters(SettingsTabMainView mainView)
+                {
+                    _mainView = mainView;
+                }
                 
-                return TabInstance._mainView.AddVisualParameter<T>(group, title, property);
-            }
-            
-            public (bool IsSuccess, VisualParameterBase<TParam> Parameter) AddVisualParameter<T, TParam>(string group, string title, 
-                Func<T> getter, Action<T> setter)
-            {
-                var property = PropertyProvider.FromLambda(getter, setter);
+                public (bool IsSuccess, VisualParameterBase<T> Parameter) Add<T>(string group, string title,
+                    PropertyProvider property)
+                {
+                    return _mainView.AddVisualParameter<T>(group, title, property);
+                }
+
+                public (bool IsSuccess, VisualParameterBase<T> Parameter) Add<T>(string group, string title,
+                    Func<T> getter, Action<T> setter)
+                {
+                    var property = PropertyProvider.FromLambda(getter, setter);
+
+                    return _mainView.AddVisualParameter<T>(group, title, property);
+                }
+
+                public (bool IsSuccess, VisualParameterBase<TParam> Parameter) Add<TParam>(
+                    string group, string title,
+                    object target, string memberName)
+                {
+                    var property = PropertyProvider.FromField(target, memberName);
+
+                    return _mainView.AddVisualParameter<TParam>(group, title, property);
+                }
+
+                public (bool IsSuccess, VisualParameterBase<TParam> Parameter) Add<TParam, TParamValue>(
+                    string group, string title,
+                    Func<TParamValue> getter, Action<TParamValue> setter)
+                {
+                    var property = PropertyProvider.FromLambda(getter, setter);
+
+                    return _mainView.AddVisualParameter<TParam>(group, title, property);
+                }
+
+                public (bool IsSuccess, TSpecificParam Parameter) AddSpecific<TSpecificParam, TParam>(
+                    string group, string title,
+                    Func<TParam> getter, Action<TParam> setter, Action<TSpecificParam> initializer = null)
+                    where TSpecificParam : VisualParameterBase<TParam>
+                {
+                    var property = PropertyProvider.FromLambda(getter, setter);
+
+                    return _mainView.AddSpecificVisualParameter<TSpecificParam, TParam>(group, title, initializer, property);
+                }
+
+                public (bool IsSuccess, TSpecificParam Parameter) AddSpecific<TSpecificParam, TParam, TParamValue>(
+                    string group, string title,
+                    Func<TParamValue> getter, Action<TParamValue> setter, Action<TSpecificParam> initializer = null)
+                    where TSpecificParam : VisualParameterBase<TParam>
+                {
+                    var property = PropertyProvider.FromLambda(getter, setter);
+
+                    return _mainView.AddSpecificVisualParameter<TSpecificParam, TParam>(group, title, initializer, property);
+                }
                 
-                return TabInstance._mainView.AddVisualParameter<TParam>(group, title, property);
-            }
-            
-            public (bool IsSuccess, TParam Parameter) AddSpecificVisualParameter<TParam, TParamValue>(string group, string title, 
-                Func<TParamValue> getter, Action<TParamValue> setter, Action<TParam> initializer = null)
-                where TParam : VisualParameterBase<TParamValue>
-            {
-                var property = PropertyProvider.FromLambda(getter, setter);
+                public (bool IsSuccess, VisualParameterBase<double> Parameter) AddNumber<TNumber>(string group, string title,
+                    Func<TNumber> getter, Action<TNumber> setter, TNumber? min = null, TNumber? max = null)
+                    where TNumber : struct, IComparable, IComparable<TNumber>, IEquatable<TNumber>
+                {
+                    var property = PropertyProvider.FromLambda(getter, setter);
+                    
+                    return _mainView.AddSpecificVisualParameter<NumberVisualParameter, double>(group, title, parameter =>
+                    {
+                        parameter.SetRange(min as double?, max as double?);
+                    }, property);
+                }
                 
-                return TabInstance._mainView.AddSpecificVisualParameter<TParam, TParamValue>(group, title, initializer, property);
+                public (bool IsSuccess, VisualParameterBase<Enum> Parameter) AddEnum<TEnum>(string group, string title,
+                    Func<TEnum> getter, Action<TEnum> setter)
+                    where TEnum : Enum
+                {
+                    var property = PropertyProvider.FromLambda(getter, setter);
+
+                    return _mainView.AddVisualParameter<Enum>(group, title, property);
+                }
+                
+                public (bool IsSuccess, DropdownVisualParameter Parameter) AddDropdown(string group, string title,
+                    Func<string> getter, Action<string> setter, IEnumerable<string> values)
+                {
+                    var property = PropertyProvider.FromLambda(getter, setter);
+
+                    return _mainView.AddSpecificVisualParameter<DropdownVisualParameter, string>(group, title, parameter =>
+                    {
+                        parameter.SetSource(values);
+                    }, property);
+                }
+                
+                public (bool IsSuccess, DropdownVisualParameter Parameter) AddDropdown(string group, string title,
+                    Func<string> getter, Action<string> setter, Func<IEnumerable<string>> values)
+                {
+                    var property = PropertyProvider.FromLambda(getter, setter);
+
+                    return _mainView.AddSpecificVisualParameter<DropdownVisualParameter, string>(group, title, parameter =>
+                    {
+                        parameter.SetSource(values?.Invoke());
+                    }, property);
+                }
             }
         }
     }

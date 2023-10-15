@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Linq;
 using KDebugger.Services.VisualParameters.Parameters.Base;
 using TMPro;
 using UnityEngine;
@@ -14,7 +14,7 @@ namespace KDebugger.Services.VisualParameters.Parameters
         
         public override bool CanBind(Type type)
         {
-            return type.IsEnum;
+            return type.IsEnum || type == typeof(Enum);
         }
 
         protected override void OnSetup(Type specificType)
@@ -35,27 +35,22 @@ namespace KDebugger.Services.VisualParameters.Parameters
                 return;
             }
             
-            _dropdown.AddOptions(new List<string>(_enumNames));
-            
-            var enumValues = Enum.GetValues(Type);
-            
-            DefaultValue ??= enumValues.GetValue(0) as Enum;
-                
-            SetValueSilent(DefaultValue);
+            _dropdown.AddOptions(_enumNames.ToList());
 
-            _dropdown.onValueChanged.AddListener(index => SetValue((Enum) Enum.Parse(Type, _enumNames[index])));
-        }
-
-        protected override void OnSetValue(Enum newValue)
-        {
-            Value = newValue;
-
-            OnVisualize(Value);
+            _dropdown.onValueChanged.AddListener(index =>
+            {
+                SetValue((Enum)Enum.Parse(Type, _enumNames[index]));
+            });
         }
 
         protected override void OnVisualize(Enum value)
         {
             _dropdown.SetValueWithoutNotify(GetIndex(value));
+        }
+
+        protected override void OnEditable()
+        {
+            _dropdown.interactable = true;
         }
 
         protected override void OnReadOnly()
