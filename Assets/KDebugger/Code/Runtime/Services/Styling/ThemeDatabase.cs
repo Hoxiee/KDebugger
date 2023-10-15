@@ -7,10 +7,7 @@ using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Styling.Binding;
 using KDebugger.Workflow;
 using UnityEngine;
-
-#if UNITY_EDITOR
 using JetBrains.Annotations;
-#endif
 
 namespace KDebugger.Services.Styling
 {
