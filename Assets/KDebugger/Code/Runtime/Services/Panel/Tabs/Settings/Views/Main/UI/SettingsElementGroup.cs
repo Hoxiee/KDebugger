@@ -71,7 +71,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI
         }
 
         public (bool IsSuccess, TParam Parameter) AddSpecificVisualParameter<TParam, TParamValue>(string title, 
-            Action<TParam> initializer, PropertyProvider property)
+            Action<TParam> preInitializer, Action<TParam> postInitializer, PropertyProvider property)
             where TParam : VisualParameterBase<TParamValue>
         {
             if (!_visualParameters.TryGetSpecificParameter<TParam>(out var paramPrefab))
@@ -86,9 +86,11 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI
             
             var paramInstance = Instantiate(paramPrefab, _content);
             
-            initializer?.Invoke(paramInstance);
+            preInitializer?.Invoke(paramInstance);
             
             paramInstance.Setup(property, false, title);
+            
+            postInitializer?.Invoke(paramInstance);
             
             paramInstance.name = string.Format("{0} [{1} ({2})]", title, typeof(TParam).Name, typeof(TParamValue).Name);
             

@@ -21,6 +21,11 @@ namespace KDebugger.Services.Logger
         private string LogColorHex => ColorUtility.ToHtmlStringRGB(_logColor);
         private string WarningColorHex => ColorUtility.ToHtmlStringRGB(_warningColor);
         private string ErrorColorHex => ColorUtility.ToHtmlStringRGB(_errorColor);
+
+        public void Log(object arg)
+        {
+            LogInternal(LogType.Log, arg.ToString());
+        }
         
         public void Log(params object[] args)
         {
@@ -32,6 +37,11 @@ namespace KDebugger.Services.Logger
             LogInternal(LogType.Log, args, color);
         }
 
+        public void LogWarning(object arg)
+        {
+            LogInternal(LogType.Warning, arg.ToString());
+        }
+
         public void LogWarning(params object[] args)
         {
             LogInternal(LogType.Warning, args);
@@ -40,6 +50,11 @@ namespace KDebugger.Services.Logger
         public void LogWarning(Color color, params object[] args)
         {
             LogInternal(LogType.Warning, args, color);
+        }
+
+        public void LogError(object arg)
+        {
+            LogInternal(LogType.Error, arg.ToString());
         }
 
         public void LogError(params object[] args)
@@ -56,11 +71,6 @@ namespace KDebugger.Services.Logger
         {
             var sb = new StringBuilder();
             
-            if (color.HasValue)
-            {
-                sb.Append($"<color=#{ColorUtility.ToHtmlStringRGB(color.Value)}>");
-            }
-            
             sb.Append($"<color=#{PrefixColorHex}>[<b>{Prefix}</b>]</color>");
             
             foreach (var msg in args)
@@ -68,12 +78,18 @@ namespace KDebugger.Services.Logger
                 sb.Append($" {msg}");
             }
             
+            var message = sb.ToString();
+            
+            LogInternal(logType, message, color);
+        }
+
+        private void LogInternal(LogType logType, string message, Color? color = null)
+        {
             if (color.HasValue)
             {
-                sb.Append("</color>");
+                message = message.Insert(0, $"<color=#{ColorUtility.ToHtmlStringRGB(color.Value)}>");
+                message = message.Insert(message.Length - 1, "</color>");
             }
-            
-            var message = sb.ToString();
             
             switch (logType)
             {
@@ -84,6 +100,8 @@ namespace KDebugger.Services.Logger
                     Debug.LogWarning($"<color=#{WarningColorHex}>{message}</color>");
                     break;
                 case LogType.Error:
+                case LogType.Assert:
+                case LogType.Exception:
                     Debug.LogError($"<color=#{ErrorColorHex}>{message}</color>");
                     break;
                 default:

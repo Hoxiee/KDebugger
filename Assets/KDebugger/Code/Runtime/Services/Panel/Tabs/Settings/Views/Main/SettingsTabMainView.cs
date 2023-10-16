@@ -58,12 +58,12 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
         }
         
         public (bool IsSuccess, TParam Parameter) AddSpecificVisualParameter<TParam, TParamValue>(string groupName, string title, 
-            Action<TParam> initializer, PropertyProvider property) 
+            Action<TParam> preInitializer, Action<TParam> postInitializer, PropertyProvider property) 
             where TParam : VisualParameterBase<TParamValue>
         {
             var group = GetOrCreateGroup(groupName.ToLower());
             
-            return group.AddSpecificVisualParameter<TParam, TParamValue>(title, initializer, property);
+            return group.AddSpecificVisualParameter<TParam, TParamValue>(title, preInitializer, postInitializer, property);
         }
         
         public SettingsElementGroup GetOrCreateGroup(string groupName, bool collapse = false)

@@ -71,7 +71,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
                 {
                     Screen.fullScreenMode = value;
 
-                    if (Screen.fullScreenMode == FullScreenMode.Windowed)
+                    if (value == FullScreenMode.Windowed)
                     {
                         resolution.Parameter.MakeEditable();
                     }

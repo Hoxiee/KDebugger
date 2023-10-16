@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using JetBrains.Annotations;
-using KDebugger.Plugins.ShizoGames.ShizoUtility;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Providers;
 using KDebugger.Services.Panel.Tabs.Settings;
@@ -136,22 +134,24 @@ namespace KDebugger.Services.Panel.Tabs.Settings
 
                 public (bool IsSuccess, TSpecificParam Parameter) AddSpecific<TSpecificParam, TParam>(
                     string group, string title,
-                    Func<TParam> getter, Action<TParam> setter, Action<TSpecificParam> initializer = null)
+                    Func<TParam> getter, Action<TParam> setter, 
+                    Action<TSpecificParam> preInitializer = null, Action<TSpecificParam> postInitializer = null)
                     where TSpecificParam : VisualParameterBase<TParam>
                 {
                     var property = PropertyProvider.FromLambda(getter, setter);
 
-                    return _mainView.AddSpecificVisualParameter<TSpecificParam, TParam>(group, title, initializer, property);
+                    return _mainView.AddSpecificVisualParameter<TSpecificParam, TParam>(group, title, preInitializer, postInitializer, property);
                 }
 
                 public (bool IsSuccess, TSpecificParam Parameter) AddSpecific<TSpecificParam, TParam, TParamValue>(
                     string group, string title,
-                    Func<TParamValue> getter, Action<TParamValue> setter, Action<TSpecificParam> initializer = null)
+                    Func<TParamValue> getter, Action<TParamValue> setter, 
+                    Action<TSpecificParam> preInitializer = null, Action<TSpecificParam> postInitializer = null)
                     where TSpecificParam : VisualParameterBase<TParam>
                 {
                     var property = PropertyProvider.FromLambda(getter, setter);
 
-                    return _mainView.AddSpecificVisualParameter<TSpecificParam, TParam>(group, title, initializer, property);
+                    return _mainView.AddSpecificVisualParameter<TSpecificParam, TParam>(group, title, preInitializer, postInitializer, property);
                 }
                 
                 public (bool IsSuccess, VisualParameterBase<double> Parameter) AddNumber<TNumber>(string group, string title,
@@ -159,11 +159,25 @@ namespace KDebugger.Services.Panel.Tabs.Settings
                     where TNumber : struct, IComparable, IComparable<TNumber>, IEquatable<TNumber>
                 {
                     var property = PropertyProvider.FromLambda(getter, setter);
-                    
-                    return _mainView.AddSpecificVisualParameter<NumberVisualParameter, double>(group, title, parameter =>
-                    {
-                        parameter.SetRange(min as double?, max as double?);
-                    }, property);
+
+                    return _mainView.AddSpecificVisualParameter<NumberVisualParameter, double>(group, title, null,
+                        parameter =>
+                        {
+                            if (min.HasValue && max.HasValue)
+                            {
+                                parameter.SetRange(Convert.ToDouble(min.Value), Convert.ToDouble(max.Value));
+                            }
+
+                            if (min.HasValue)
+                            {
+                                parameter.SetRangeMin(Convert.ToDouble(min.Value));
+                            }
+
+                            if (max.HasValue)
+                            {
+                                parameter.SetRangeMax(Convert.ToDouble(max.Value));
+                            }
+                        }, property);
                 }
                 
                 public (bool IsSuccess, VisualParameterBase<Enum> Parameter) AddEnum<TEnum>(string group, string title,
@@ -183,7 +197,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings
                     return _mainView.AddSpecificVisualParameter<DropdownVisualParameter, string>(group, title, parameter =>
                     {
                         parameter.SetSource(values);
-                    }, property);
+                    }, null, property);
                 }
                 
                 public (bool IsSuccess, DropdownVisualParameter Parameter) AddDropdown(string group, string title,
@@ -194,7 +208,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings
                     return _mainView.AddSpecificVisualParameter<DropdownVisualParameter, string>(group, title, parameter =>
                     {
                         parameter.SetSource(values?.Invoke());
-                    }, property);
+                    }, null, property);
                 }
             }
         }
