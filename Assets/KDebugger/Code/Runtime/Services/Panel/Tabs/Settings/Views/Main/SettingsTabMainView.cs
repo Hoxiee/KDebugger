@@ -69,11 +69,11 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
             return group.AddSpecificVisualParameter<TParam, TParamValue>(title, preInitializer, postInitializer, property);
         }
         
-        public void AddTitle(string groupName, string text, TextAlignmentOptions? alignment = null, FontStyles? fontStyle = null)
+        public TitleVisualParameter AddTitle(string groupName, string text, TextAlignmentOptions? alignment = null, FontStyles? fontStyle = null)
         {
             var group = GetOrCreateGroup(groupName.ToLower());
             
-            group.AddTitleVisualParameter(text, alignment, fontStyle);
+            return group.AddTitleVisualParameter(text, alignment, fontStyle);
         }
         
         public SettingsElementGroup GetOrCreateGroup(string groupName, bool collapse = false)

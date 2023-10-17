@@ -102,7 +102,11 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI
 
         public TitleVisualParameter AddTitleVisualParameter(string text, TextAlignmentOptions? alignment = null, FontStyles? fontStyle = null)
         {
-            var paramInstance = Instantiate(_visualParameters.TitleParameter, _content);
+            var paramPrefab = _visualParameters.TitleParameter;
+
+            if (!paramPrefab) return null;
+            
+            var paramInstance = Instantiate(paramPrefab, _content);
             
             paramInstance.SetLabel(text);
             paramInstance.Configure(alignment, fontStyle);

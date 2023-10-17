@@ -156,9 +156,9 @@ namespace KDebugger.Services.Panel.Tabs.Settings
                     return _mainView.AddSpecificVisualParameter<TSpecificParam, TParam>(group, title, preInitializer, postInitializer, property);
                 }
 
-                public void AddTitle(string group, string text, TextAlignmentOptions? alignment = null, FontStyles? fontStyle = null)
+                public TitleVisualParameter AddTitle(string group, string text, TextAlignmentOptions? alignment = null, FontStyles? fontStyle = null)
                 {
-                    _mainView.AddTitle(group, text, alignment, fontStyle);
+                    return _mainView.AddTitle(group, text, alignment, fontStyle);
                 }
                 
                 public (bool IsSuccess, VisualParameterBase<double> Parameter) AddNumber<TNumber>(string group, string title,

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: KDebugger Visual Parameters
   m_EditorClassIdentifier: 
   _fallbackParameter: {fileID: 519788415696113866, guid: 8834e88e059574040912a1504586c308, type: 3}
+  _titleParameter: {fileID: 5415735336632059386, guid: 6695813f93a82144b8bea8dc328f5bab, type: 3}
   _parameters:
   - {fileID: 1716821262382125415, guid: 36c4dbf66b0dccc4488118d98baecd4f, type: 3}
   - {fileID: 4211299678664986598, guid: f1e16a6391ef4a841857c1a154f1cb53, type: 3}
