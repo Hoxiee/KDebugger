@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Profiling;
 
 namespace KDebugger.Workflow
 {
@@ -9,7 +10,7 @@ namespace KDebugger.Workflow
         private static DebugBehaviourUpdater _instance;
         
         private readonly List<DebugBehaviour> _behaviours = new List<DebugBehaviour>(64);
-
+        
         private void Awake()
         {
             if (_instance)
@@ -24,32 +25,44 @@ namespace KDebugger.Workflow
         
         private void Update()
         {
+            Profiler.BeginSample("KDebugger.Update");
+            
             for (var i = 0; i < _behaviours.Count; i++)
             {
                 if (!CanUpdate(_behaviours[i])) continue;
 
                 _behaviours[i].OnTick();
             }
+            
+            Profiler.EndSample();
         }
         
         private void FixedUpdate()
         {
+            Profiler.BeginSample("KDebugger.FixedUpdate");
+
             for (var i = 0; i < _behaviours.Count; i++)
             {
                 if (!CanUpdate(_behaviours[i])) continue;
 
                 _behaviours[i].OnFixedTick();
             }
+            
+            Profiler.EndSample();
         }
         
         private void LateUpdate()
         {
+            Profiler.BeginSample("KDebugger.LateUpdate");
+
             for (var i = 0; i < _behaviours.Count; i++)
             {
                 if (!CanUpdate(_behaviours[i])) continue;
 
                 _behaviours[i].OnLateTick();
             }
+            
+            Profiler.EndSample();
         }
         
         public static void AddToLoop(DebugBehaviour behaviour)
