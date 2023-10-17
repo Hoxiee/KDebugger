@@ -83,6 +83,17 @@ namespace KDebugger.Tabs.SystemData.Block
             
             content.RefreshTime = refreshTime;
             
+            if (refreshTime > -1)
+            {
+                gameObject.AddComponent<Canvas>();
+                
+                var raycaster = gameObject.AddComponent<GraphicRaycaster>();
+
+                raycaster.ignoreReversedGraphics = true;
+                raycaster.blockingObjects = GraphicRaycaster.BlockingObjects.None;
+                raycaster.blockingMask = int.MaxValue;
+            }
+            
             _content = content;
             
             _isContentSetup = true;
