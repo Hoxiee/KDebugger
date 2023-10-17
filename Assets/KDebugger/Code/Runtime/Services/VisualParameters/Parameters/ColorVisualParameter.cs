@@ -29,6 +29,11 @@ namespace KDebugger.Services.VisualParameters.Parameters
             
         }
 
+        protected override void OnEditable()
+        {
+            _openColorSelector.interactable = true;
+        }
+
         protected override void OnReadOnly()
         {
             _openColorSelector.interactable = false;
