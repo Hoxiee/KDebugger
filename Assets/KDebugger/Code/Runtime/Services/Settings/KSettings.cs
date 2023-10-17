@@ -445,16 +445,14 @@ namespace KDebugger.Services.Settings
             }
         }
 
-        [DeclareFoldoutGroup("Group")]
         [Serializable]
         public sealed class OtherSettings
         {
             [Multiline(8)]
             [SerializeField] private string _projectDescription = string.Empty;
             
-            [GroupNext("Group")]
+            [Space]
             [SerializeField] private float _fpsCounterPollingTime = 0.5f;
-            
             [SerializeField] private SettingGroups _enabledSettingGroups = (SettingGroups)int.MaxValue;
             
             public string ProjectDescription => _projectDescription;
