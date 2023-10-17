@@ -6,8 +6,11 @@ using KDebugger.Providers;
 using KDebugger.Services.Panel.Tabs.Settings.BuiltIn;
 using KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI;
 using KDebugger.Services.Settings;
+using KDebugger.Services.Styling;
 using KDebugger.Services.Tabs;
+using KDebugger.Services.VisualParameters.Parameters;
 using KDebugger.Services.VisualParameters.Parameters.Base;
+using TMPro;
 using UnityEngine;
 
 namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
@@ -66,6 +69,13 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
             return group.AddSpecificVisualParameter<TParam, TParamValue>(title, preInitializer, postInitializer, property);
         }
         
+        public void AddTitle(string groupName, string text, TextAlignmentOptions? alignment = null, FontStyles? fontStyle = null)
+        {
+            var group = GetOrCreateGroup(groupName.ToLower());
+            
+            group.AddTitleVisualParameter(text, alignment, fontStyle);
+        }
+        
         public SettingsElementGroup GetOrCreateGroup(string groupName, bool collapse = false)
         {
             var groupNameLower = groupName.ToLower();
@@ -86,7 +96,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
         {
             if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.KDebugger) != 0)
             {
-                KDebuggerSettings.Install(Tab.API);
+                KDebuggerSettings.Install(Tab.API, KDebug.Services.Resolve<ThemeDatabase>());
             }
             
             if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Application) != 0)
@@ -94,20 +104,24 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
                 UnitySettings.Install_Application(Tab.API);
             }
             
-            if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Rendering) != 0)
-            {
-                UnitySettings.Install_Rendering(Tab.API);
-            }
-            
             if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Screen) != 0)
             {
                 UnitySettings.Install_Screen(Tab.API);
             }
             
+            if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Audio) != 0)
+            {
+                UnitySettings.Install_Audio(Tab.API);
+            }
+            
+            if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Quality) != 0)
+            {
+                UnitySettings.Install_Quality(Tab.API);
+            }
+            
             if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Physics) != 0)
             {
-                UnitySettings.Install_Physics2D(Tab.API);
-                UnitySettings.Install_Physics3D(Tab.API);
+                UnitySettings.Install_Physics(Tab.API);
             }
         }
     }

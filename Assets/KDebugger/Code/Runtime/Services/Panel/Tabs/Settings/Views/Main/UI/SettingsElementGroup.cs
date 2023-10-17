@@ -5,6 +5,7 @@ using KDebugger.Core.ServiceLocator;
 using KDebugger.Providers;
 using KDebugger.Services.Settings;
 using KDebugger.Services.VisualParameters;
+using KDebugger.Services.VisualParameters.Parameters;
 using KDebugger.Services.VisualParameters.Parameters.Base;
 using KDebugger.Workflow;
 using TMPro;
@@ -97,6 +98,16 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI
             _entries.Add(title.ToLower(), paramInstance);
             
             return (true, paramInstance);
+        }
+
+        public TitleVisualParameter AddTitleVisualParameter(string text, TextAlignmentOptions? alignment = null, FontStyles? fontStyle = null)
+        {
+            var paramInstance = Instantiate(_visualParameters.TitleParameter, _content);
+            
+            paramInstance.SetLabel(text);
+            paramInstance.Configure(alignment, fontStyle);
+            
+            return paramInstance;
         }
     }
 }

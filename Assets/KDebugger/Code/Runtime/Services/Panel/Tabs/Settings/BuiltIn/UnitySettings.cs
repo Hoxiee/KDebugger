@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Runtime.Serialization;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
@@ -7,10 +8,10 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
     internal static class UnitySettings
     {
         public const string APPLICATION_GROUP = "Application";
-        public const string RENDERING_GROUP = "Rendering";
         public const string SCREEN_GROUP = "Screen";
-        public const string PHYSICS_2D_GROUP = "Physics 2D";
-        public const string PHYSICS_3D_GROUP = "Physics 3D";
+        public const string AUDIO_GROUP = "Audio";
+        public const string QUALITY_GROUP = "Quality";
+        public const string PHYSICS_GROUP = "Physics";
         
         public static void Install_Application(SettingsTab.TabAPI tabAPI)
         {
@@ -18,19 +19,19 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
                 () => Time.timeScale,
                 value => Time.timeScale = value,
                 0, 100_000);
-        }
-        
-        public static void Install_Rendering(SettingsTab.TabAPI tabAPI)
-        {
-            tabAPI.Parameters.AddNumber(RENDERING_GROUP, "Target Frame Rate", 
+            
+            // TODO: Change logic on mobile platforms
+#if UNITY_STANDALONE
+            tabAPI.Parameters.AddNumber(APPLICATION_GROUP, "Target Frame Rate", 
                 () => Application.targetFrameRate,
                 value => Application.targetFrameRate = value,
                 -1, 100_000);
             
-#if UNITY_STANDALONE
-            tabAPI.Parameters.Add(RENDERING_GROUP, "VSync", 
+            tabAPI.Parameters.Add(APPLICATION_GROUP, "VSync", 
                 () => QualitySettings.vSyncCount > 0,
                 value => QualitySettings.vSyncCount = value ? 1 : 0);
+#else
+            
 #endif
         }
         
@@ -38,30 +39,32 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
         {
 #if UNITY_STANDALONE
             var resolution = tabAPI.Parameters.AddDropdown(SCREEN_GROUP, "Resolution",
-                () => $"{Screen.currentResolution.width.ToString()} x {Screen.currentResolution.height.ToString()}",
+                () => string.Format("{0} x {1} @ {2}", Screen.currentResolution.width.ToString(), 
+                    Screen.currentResolution.height.ToString(), Screen.currentResolution.refreshRate.ToString()),
                 value =>
                 {
-                    if (!Regex.IsMatch(value, @"[0-9]+ x [0-9]+")) return;
+                    if (!Regex.IsMatch(value, @"[0-9]+x[0-9]+@[0-9]+")) return;
                     
-                    var res = value.Split(new[] {" x "}, StringSplitOptions.None);
+                    var res = value.Split(new[] {"x", "@"}, StringSplitOptions.None);
                     
                     var width = int.Parse(res[0]);
                     var height = int.Parse(res[1]);
+                    var refreshRate = int.Parse(res[2]);
                     
-                    Screen.SetResolution(width, height, Screen.fullScreenMode);
+                    Screen.SetResolution(width, height, Screen.fullScreenMode, refreshRate);
                 },
                 () =>
                 {
                     var resolutions = new string[Screen.resolutions.Length];
-                    
+
                     for (var i = 0; i < resolutions.Length; i++)
                     {
                         var index = resolutions.Length - 1 - i;
-                        
-                        resolutions[i] = 
-                            $"{Screen.resolutions[index].width.ToString()} x {Screen.resolutions[index].height.ToString()}";
+
+                        resolutions[i] = string.Format("{0}x{1}@{2}", Screen.resolutions[index].width.ToString(),
+                            Screen.resolutions[index].height.ToString(), Screen.resolutions[index].refreshRate.ToString());
                     }
-                    
+
                     return resolutions;
                 });
             
@@ -80,25 +83,91 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
                         resolution.Parameter.MakeReadOnly();
                     }
                 });
+            
+            tabAPI.CollapseGroup(SCREEN_GROUP);
 #endif
         }
         
-        public static void Install_Physics2D(SettingsTab.TabAPI tabAPI)
+        public static void Install_Audio(SettingsTab.TabAPI tabAPI)
         {
-            tabAPI.Parameters.Add(PHYSICS_2D_GROUP, "Gravity",
-                () => Physics2D.gravity,
-                value => Physics2D.gravity = value);
+            tabAPI.Parameters.AddNumber(AUDIO_GROUP, "Global Volume",
+                () => AudioListener.volume,
+                value => AudioListener.volume = value,
+                0, 1);
 
-            tabAPI.CollapseGroup(PHYSICS_2D_GROUP);
+            tabAPI.Parameters.AddEnum(AUDIO_GROUP, "Default Speaker Mode",
+                () => AudioSettings.speakerMode,
+                value =>
+                {
+                    var config = AudioSettings.GetConfiguration();
+
+                    config.speakerMode = value;
+
+                    AudioSettings.Reset(config);
+                });
+            
+            tabAPI.CollapseGroup(AUDIO_GROUP);
         }
         
-        public static void Install_Physics3D(SettingsTab.TabAPI tabAPI)
+        public static void Install_Quality(SettingsTab.TabAPI tabAPI)
         {
-            tabAPI.Parameters.Add(PHYSICS_3D_GROUP, "Gravity",
+            var qualityTiers = QualitySettings.names;
+            
+            tabAPI.Parameters.AddDropdown(APPLICATION_GROUP, "Quality Level", 
+                () => qualityTiers[QualitySettings.GetQualityLevel()],
+                value => QualitySettings.SetQualityLevel(Array.IndexOf(qualityTiers, value)),
+                qualityTiers);
+            
+            tabAPI.Parameters.AddTitle(QUALITY_GROUP, "[ RENDERING ]");
+            
+            tabAPI.Parameters.AddEnum(QUALITY_GROUP, "Anti-Aliasing", 
+                () => (AntiAliasing)QualitySettings.antiAliasing,
+                value => QualitySettings.antiAliasing = (int)value);
+            
+            tabAPI.Parameters.AddEnum(QUALITY_GROUP, "Anisotropic Filtering",
+                () => QualitySettings.anisotropicFiltering,
+                value => QualitySettings.anisotropicFiltering = value);
+
+            tabAPI.Parameters.AddTitle(QUALITY_GROUP, "[ SHADOWS ]");
+            
+            tabAPI.Parameters.AddEnum(QUALITY_GROUP, "Type",
+                () => QualitySettings.shadows,
+                value => QualitySettings.shadows = value);
+            
+            tabAPI.Parameters.AddEnum(QUALITY_GROUP, "Resolution",
+                () => QualitySettings.shadowResolution,
+                value => QualitySettings.shadowResolution = value);
+            
+            tabAPI.Parameters.AddNumber(QUALITY_GROUP, "Distance", 
+                () => QualitySettings.shadowDistance,
+                value => QualitySettings.shadowDistance = value,
+                0);
+            
+            tabAPI.CollapseGroup(QUALITY_GROUP);
+        }
+        
+        public static void Install_Physics(SettingsTab.TabAPI tabAPI)
+        {
+            tabAPI.Parameters.Add(PHYSICS_GROUP, "Gravity 2D",
+                () => Physics2D.gravity,
+                value => Physics2D.gravity = value);
+            
+            tabAPI.Parameters.Add(PHYSICS_GROUP, "Gravity 3D",
                 () => Physics.gravity,
                 value => Physics.gravity = value);
 
-            tabAPI.CollapseGroup(PHYSICS_3D_GROUP);
+            tabAPI.CollapseGroup(PHYSICS_GROUP);
+        }
+        
+        private enum AntiAliasing
+        {
+            Disabled,
+            [EnumMember(Value = "MSAAx2")]
+            MSAA2 = 2,
+            [EnumMember(Value = "MSAAx4")]
+            MSAA4 = 4,
+            [EnumMember(Value = "MSAAx8")]
+            MSAA8 = 8,
         }
     }
 }

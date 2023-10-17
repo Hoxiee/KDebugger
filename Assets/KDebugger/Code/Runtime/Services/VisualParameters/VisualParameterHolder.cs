@@ -2,6 +2,7 @@
 using JetBrains.Annotations;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
+using KDebugger.Services.VisualParameters.Parameters;
 using KDebugger.Services.VisualParameters.Parameters.Base;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -15,9 +16,14 @@ namespace KDebugger.Services.VisualParameters
     public sealed class VisualParameterHolder : DebugScriptableObject, IDebugService
     {
         [SerializeField] private VisualParameterBase _fallbackParameter;
+        [SerializeField] private TitleVisualParameter _titleParameter;
+        
+        [Space]
         [SerializeField] private VisualParameterBase[] _parameters = Array.Empty<VisualParameterBase>();
         
         [PublicAPI] public VisualParameterBase FallbackParameter => _fallbackParameter;
+        [PublicAPI] public TitleVisualParameter TitleParameter => _titleParameter;
+        
         [PublicAPI] public VisualParameterBase[] Parameters => _parameters;
         
         public const float INTEGER_DRAG_DELTA = 1f / 2f;

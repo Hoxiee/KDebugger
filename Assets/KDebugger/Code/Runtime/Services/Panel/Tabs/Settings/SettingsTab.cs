@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Providers;
@@ -8,6 +9,7 @@ using KDebugger.Services.Panel.Tabs.Settings.Views.Main;
 using KDebugger.Services.Tabs;
 using KDebugger.Services.VisualParameters.Parameters;
 using KDebugger.Services.VisualParameters.Parameters.Base;
+using TMPro;
 using UnityEngine;
 
 namespace KDebugger.Services.Panel.Tabs.Settings
@@ -152,6 +154,11 @@ namespace KDebugger.Services.Panel.Tabs.Settings
                     var property = PropertyProvider.FromLambda(getter, setter);
 
                     return _mainView.AddSpecificVisualParameter<TSpecificParam, TParam>(group, title, preInitializer, postInitializer, property);
+                }
+
+                public void AddTitle(string group, string text, TextAlignmentOptions? alignment = null, FontStyles? fontStyle = null)
+                {
+                    _mainView.AddTitle(group, text, alignment, fontStyle);
                 }
                 
                 public (bool IsSuccess, VisualParameterBase<double> Parameter) AddNumber<TNumber>(string group, string title,
