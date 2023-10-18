@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Runtime.Serialization;
 using System.Text.RegularExpressions;
 using UnityEngine;
@@ -39,13 +40,13 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
         {
 #if UNITY_STANDALONE
             var resolution = tabAPI.Parameters.AddDropdown(SCREEN_GROUP, "Resolution",
-                () => string.Format("{0} x {1} @ {2}", Screen.currentResolution.width.ToString(), 
-                    Screen.currentResolution.height.ToString(), Screen.currentResolution.refreshRate.ToString()),
+                () => string.Format("{0} x {1}", Screen.currentResolution.width.ToString(), 
+                    Screen.currentResolution.height.ToString()),
                 value =>
                 {
-                    if (!Regex.IsMatch(value, @"[0-9]+x[0-9]+@[0-9]+")) return;
+                    if (!Regex.IsMatch(value, @"[0-9]+x[0-9]+")) return;
                     
-                    var res = value.Split(new[] {"x", "@"}, StringSplitOptions.None);
+                    var res = value.Split(new[] {"x"}, StringSplitOptions.None);
                     
                     var width = int.Parse(res[0]);
                     var height = int.Parse(res[1]);
@@ -60,9 +61,12 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
                     for (var i = 0; i < resolutions.Length; i++)
                     {
                         var index = resolutions.Length - 1 - i;
+                        var resolution = Screen.resolutions[index];
+                        var resolutionString = string.Format("{0}x{1}", resolution.width.ToString(), resolution.height.ToString());
 
-                        resolutions[i] = string.Format("{0}x{1}@{2}", Screen.resolutions[index].width.ToString(),
-                            Screen.resolutions[index].height.ToString(), Screen.resolutions[index].refreshRate.ToString());
+                        if (resolutions.Contains(resolutions[i])) continue;
+                        
+                        resolutions[i] = resolutionString;
                     }
 
                     return resolutions;
@@ -113,7 +117,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
         {
             var qualityTiers = QualitySettings.names;
             
-            tabAPI.Parameters.AddDropdown(APPLICATION_GROUP, "Quality Level", 
+            tabAPI.Parameters.AddDropdown(QUALITY_GROUP, "Quality Level", 
                 () => qualityTiers[QualitySettings.GetQualityLevel()],
                 value => QualitySettings.SetQualityLevel(Array.IndexOf(qualityTiers, value)),
                 qualityTiers);

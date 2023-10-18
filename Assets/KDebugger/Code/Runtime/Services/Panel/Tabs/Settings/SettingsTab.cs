@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using JetBrains.Annotations;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Providers;
@@ -112,7 +111,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings
                     Func<T> getter, Action<T> setter)
                 {
                     var property = PropertyProvider.FromLambda(getter, setter);
-
+                    
                     return _mainView.AddVisualParameter<T>(group, title, property);
                 }
 

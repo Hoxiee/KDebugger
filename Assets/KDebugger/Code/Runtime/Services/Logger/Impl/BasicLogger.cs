@@ -1,45 +1,33 @@
 ﻿using System;
 using System.Text;
-using KDebugger.Plugins.TriInspector;
+using KDebugger.Services.Settings;
 using UnityEngine;
 
 namespace KDebugger.Services.Logger
 {
-    [DeclareToggleGroup("Override Colors")]
     [Serializable]
     public sealed class BasicLogger : IDebugLogger
     {
         [field: SerializeField] public string Prefix { get; private set; } = "KDEBUGGER";
         [field: SerializeField] public Color PrefixColor { get; private set; } = Color.green;
-        
-        [Space]
-        [SerializeField] private Color _logColor = Color.white;
-        [SerializeField] private Color _warningColor = Color.yellow;
-        [SerializeField] private Color _errorColor = Color.red;
-        
+
+        private KSettings _settings;
+
         private string PrefixColorHex => ColorUtility.ToHtmlStringRGB(PrefixColor);
-        private string LogColorHex => ColorUtility.ToHtmlStringRGB(_logColor);
-        private string WarningColorHex => ColorUtility.ToHtmlStringRGB(_warningColor);
-        private string ErrorColorHex => ColorUtility.ToHtmlStringRGB(_errorColor);
 
         public void Log(object arg)
         {
-            LogInternal(LogType.Log, arg.ToString());
-        }
-        
-        public void Log(params object[] args)
-        {
-            LogInternal(LogType.Log, args);
+            LogInternal(LogType.Log, arg);
         }
 
-        public void Log(Color color, params object[] args)
+        public void Log(params object[] arg)
         {
-            LogInternal(LogType.Log, args, color);
+            LogInternal(LogType.Log, arg);
         }
 
         public void LogWarning(object arg)
         {
-            LogInternal(LogType.Warning, arg.ToString());
+            LogInternal(LogType.Warning, arg);
         }
 
         public void LogWarning(params object[] args)
@@ -47,14 +35,9 @@ namespace KDebugger.Services.Logger
             LogInternal(LogType.Warning, args);
         }
 
-        public void LogWarning(Color color, params object[] args)
-        {
-            LogInternal(LogType.Warning, args, color);
-        }
-
         public void LogError(object arg)
         {
-            LogInternal(LogType.Error, arg.ToString());
+            LogInternal(LogType.Error, arg);
         }
 
         public void LogError(params object[] args)
@@ -62,47 +45,44 @@ namespace KDebugger.Services.Logger
             LogInternal(LogType.Error, args);
         }
 
-        public void LogError(Color color, params object[] args)
-        {
-            LogInternal(LogType.Error, args, color);
-        }
-        
-        private void LogInternal(LogType logType, object[] args, Color? color = null)
+        private void LogInternal(LogType logType, params object[] args)
         {
             var sb = new StringBuilder();
-            
-            sb.Append($"<color=#{PrefixColorHex}>[<b>{Prefix}</b>]</color>");
-            
+
             foreach (var msg in args)
             {
-                sb.Append($" {msg}");
+                sb.Append(string.Format(" {0}", msg));
             }
-            
+
             var message = sb.ToString();
             
-            LogInternal(logType, message, color);
+            LogInternalViaType(logType, message);
         }
 
-        private void LogInternal(LogType logType, string message, Color? color = null)
+        private void LogInternalViaType(LogType logType, string message)
         {
-            if (color.HasValue)
-            {
-                message = message.Insert(0, $"<color=#{ColorUtility.ToHtmlStringRGB(color.Value)}>");
-                message = message.Insert(message.Length - 1, "</color>");
-            }
-            
+            _settings ??= KDebug.Services.Resolve<KSettings>();
+
+            var logText = $"<color=#{PrefixColorHex}>[{Prefix}]</color>{message}";
+
             switch (logType)
             {
                 case LogType.Log:
-                    Debug.Log($"<color=#{LogColorHex}>{message}</color>");
+                    if (_settings && (_settings.LogLevel & KSettings.LogTypeLevel.Log) == 0) break;
+
+                    Debug.Log(logText);
                     break;
                 case LogType.Warning:
-                    Debug.LogWarning($"<color=#{WarningColorHex}>{message}</color>");
+                    if (_settings && (_settings.LogLevel & KSettings.LogTypeLevel.Warning) == 0) break;
+
+                    Debug.LogWarning(logText);
                     break;
                 case LogType.Error:
                 case LogType.Assert:
                 case LogType.Exception:
-                    Debug.LogError($"<color=#{ErrorColorHex}>{message}</color>");
+                    if (_settings && (_settings.LogLevel & KSettings.LogTypeLevel.Error) == 0) break;
+
+                    Debug.LogError(logText);
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(logType), logType, null);

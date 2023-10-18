@@ -124,4 +124,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a25c6511526dca846ad8246782419f98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _responsiveRect: 0

@@ -23,6 +23,7 @@ namespace KDebugger.Services.Settings
     public sealed class KSettings : DebugScriptableObject, IDebugService
     {
         [GroupNext("Tabs"), Tab("Main")]
+        [SerializeField] private LogTypeLevel _logLevel = (LogTypeLevel)int.MaxValue;
         [SerializeField] private bool _enableExamples;
         [SerializeField] private bool _collectGarbageAfterStartup = true;
         
@@ -42,6 +43,7 @@ namespace KDebugger.Services.Settings
         [InlineProperty, HideLabel]
         [SerializeField] private OtherSettings _other = new OtherSettings();
 
+        public LogTypeLevel LogLevel => _logLevel;
         public bool EnableExamples => _enableExamples;
         public bool CollectGarbageAfterStartup => _collectGarbageAfterStartup;
         
@@ -470,6 +472,15 @@ namespace KDebugger.Services.Settings
                 Quality = 1 << 4,
                 Physics = 1 << 5,
             }
+        }
+        
+        [Flags]
+        public enum LogTypeLevel
+        {
+            None,
+            Log = 1,
+            Warning = 1 << 1,
+            Error = 1 << 2,
         }
     }
 }

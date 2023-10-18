@@ -8,15 +8,16 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
     {
         public const string KDEBUGGER_GROUP = "KDebugger";
         
-        private static KSettings _settings;
-        
-        public static void Install(SettingsTab.TabAPI tabAPI, ThemeDatabase themeDatabase)
+        public static void Install(SettingsTab.TabAPI tabAPI, KSettings settings, ThemeDatabase themeDatabase)
         {
+            tabAPI.Parameters.AddTitle(KDEBUGGER_GROUP, "[ VISUAL ]");
+            
             tabAPI.Parameters.AddDropdown(KDEBUGGER_GROUP, "Theme",
                 () => themeDatabase.CurrentTheme.Name,
                 value => themeDatabase.TrySetTheme(value),
                 themeDatabase.Themes.Select(t => t.name));
             
+            tabAPI.CollapseGroup(KDEBUGGER_GROUP);
         }
     }
 }

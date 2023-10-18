@@ -29,7 +29,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
         
         public IReadOnlyDictionary<string, SettingsElementGroup> Groups => _groups;
 
-        [Resolve] private KSettings _settings; 
+        [Resolve] private KSettings _settings;
         
         protected override void OnSetup()
         {
@@ -56,7 +56,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
             PropertyProvider property)
         {
             var group = GetOrCreateGroup(groupName.ToLower());
-            
+
             return group.AddVisualParameter<T>(title, property);
         }
         
@@ -65,7 +65,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
             where TParam : VisualParameterBase<TParamValue>
         {
             var group = GetOrCreateGroup(groupName.ToLower());
-            
+
             return group.AddSpecificVisualParameter<TParam, TParamValue>(title, preInitializer, postInitializer, property);
         }
         
@@ -96,7 +96,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
         {
             if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.KDebugger) != 0)
             {
-                KDebuggerSettings.Install(Tab.API, KDebug.Services.Resolve<ThemeDatabase>());
+                KDebuggerSettings.Install(Tab.API, _settings, KDebug.Services.Resolve<ThemeDatabase>());
             }
             
             if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Application) != 0)

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9ed73ae78ce4937877a4a82fdfcf917, type: 3}
   m_Name: Default Settings
   m_EditorClassIdentifier: 
+  _logLevel: -1
   _enableExamples: 1
   _collectGarbageAfterStartup: 1
   _tabs:
