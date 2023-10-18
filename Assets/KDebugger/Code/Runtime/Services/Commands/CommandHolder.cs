@@ -85,7 +85,7 @@ namespace KDebugger.Services.Commands
                 
                 if (_event == null)
                 {
-                    _logger.LogError("Shortcut event", $"\"{_name}\"", "is empty.");
+                    _logger.LogError($"Shortcut event \"{_name}\" is empty.");
                     
                     return;
                 }
