@@ -1,3 +1,18 @@
 {
-	"name": "Unity.InternalAPIEditorBridge.013"
+    "name": "Unity.InternalAPIEditorBridge.013",
+    "rootNamespace": "",
+    "references": [],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "KDEBUGGER || KDEBUGGER_PLUGINS_ENABLED"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
 }
