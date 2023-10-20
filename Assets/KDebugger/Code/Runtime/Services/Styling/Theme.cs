@@ -160,7 +160,7 @@ namespace KDebugger.Services.Styling
 #endif
         
         [DeclareHorizontalGroup("Group")]
-        [DeclareBoxGroup("Group/Binder", Title = "$" + nameof(ID), HeaderColor = "#FFAA00")]
+        [DeclareBoxGroup("Group/Binder", Title = "$" + nameof(ID))]
         [Serializable]
         public sealed class Entry
         {

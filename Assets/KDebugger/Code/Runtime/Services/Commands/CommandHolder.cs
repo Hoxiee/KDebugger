@@ -73,8 +73,11 @@ namespace KDebugger.Services.Commands
             /// </summary>
             public string Alias => _alias;
             
-            [Resolve(true)] [UsedImplicitly] private IDebugLogger _logger;
-            [Resolve(true)] [UsedImplicitly] private IEventBus _eventBus;
+            [UsedImplicitly]
+            [Resolve(true)] private IDebugLogger _logger;
+            
+            [UsedImplicitly]
+            [Resolve(true)] private IEventBus _eventBus;
             
             /// <summary>
             /// Executes the command by calling the specified event on the event bus.

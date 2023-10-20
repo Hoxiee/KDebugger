@@ -145,7 +145,7 @@ namespace KDebugger.Services.Settings
                 
                 [Title("Object")]
                 [GroupNext("Setup Tabs"), Tab("Main")]
-                [SerializeField, Layer] private int _layer;
+                [SerializeField] private int _layer;
                 
                 [Title("Scroll Rect")]
                 [SerializeField] private float _scrollSensitivity = 15;
@@ -335,7 +335,7 @@ namespace KDebugger.Services.Settings
             [PropertySpace]
             [EnableIf(nameof(_enable))]
             [ValidateInput("Editor_Validation_AllShortcuts")]
-            [TableList(AlwaysExpanded = true, AllowToggleVisibility = false)]
+            [TableList(AlwaysExpanded = true)]
             [SerializeField] private KeyboardShortcut[] _allShortcuts;
             
             public bool Enable => _enable;
@@ -382,10 +382,10 @@ namespace KDebugger.Services.Settings
             public class KeyboardShortcut
             {
                 [EnumToggleButtons]
-                [TableElementSettings(MinSize = 120, MaxSize = 120)]
+                // [TableElementSettings(MinSize = 120, MaxSize = 120)]
                 [SerializeField] private Modifiers _modifiers = 0;
                 
-                [TableElementSettings(MinSize = 80, MaxSize = 80)]
+                // [TableElementSettings(MinSize = 80, MaxSize = 80)]
                 [SerializeField] private KeyCode _key;
                 
                 [Dropdown("EditorProp_ActionList", ValidationMessageType = TriMessageType.None)]

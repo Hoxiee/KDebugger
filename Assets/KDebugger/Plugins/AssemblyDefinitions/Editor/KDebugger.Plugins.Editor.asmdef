@@ -3,7 +3,7 @@
     "rootNamespace": "",
     "references": [
         "KDebugger.Plugins",
-        "Unity.InternalAPIEditorBridge.012"
+        "Unity.InternalAPIEditorBridge.013"
     ],
     "includePlatforms": [
         "Editor"

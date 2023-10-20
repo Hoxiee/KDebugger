@@ -1,14 +1,15 @@
 using System.Linq;
-using KDebugger.Plugins.TriInspector;
+using KDebugger.Plugins.TriInspector.Editors;
 using KDebugger.Workflow;
 using UnityEditor;
-using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace KDebugger.Editor.Editors.Base
 {
     [CustomEditor(typeof(DebugBehaviour), true, isFallback = true)]
-    public sealed class DebugBehaviourEditor : TriEditor
+    public sealed class DebugBehaviourEditor : UnityEditor.Editor
     {
+        private TriEditorCore _core;
         private IEditorTick _target;
         private double _lastUpdateTime;
 
@@ -16,6 +17,8 @@ namespace KDebugger.Editor.Editors.Base
         
         private void OnEnable()
         {
+            _core = new TriEditorCore(this);
+            
             if (target.GetType().GetInterfaces().Contains(typeof(IEditorTick)))
             {
                 _target = (IEditorTick) target;
@@ -28,11 +31,18 @@ namespace KDebugger.Editor.Editors.Base
             EditorApplication.update += OnEditorUpdate;
         }
 
-        protected override void OnDisable()
+        private void OnDisable()
         {
+            _core.Dispose();
+            
             if (_target == null) return;
             
             EditorApplication.update -= OnEditorUpdate;
+        }
+        
+        public override VisualElement CreateInspectorGUI()
+        {
+            return _core.CreateVisualElement();
         }
 
         private void OnEditorUpdate()
