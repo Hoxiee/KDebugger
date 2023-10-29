@@ -101,6 +101,8 @@ namespace KDebugger.Tabs
             internal readonly SystemTab TabInstance;
             internal readonly TabSettings TabSettings;
             
+            public bool Available => (bool) TabInstance;
+            
             public TabAPI(SystemTab tab, TabSettings settings)
             {
                 TabInstance = tab;
@@ -183,13 +185,13 @@ namespace KDebugger.Tabs
     }
 }
 
-public sealed partial class DebugToolsContainer
+public sealed partial class DebugTabsContainer
 {
-    private SystemTab.TabAPI _systemData;
+    private SystemTab.TabAPI _system;
     
-    public SystemTab.TabAPI SystemData => !_systemData.TabInstance
-        ? _systemData = Tabs.Has<SystemTab>()
+    public SystemTab.TabAPI System => !_system.Available
+        ? _system = Tabs.Has<SystemTab>()
             ? Tabs.Get<SystemTab>().API
             : default
-        : _systemData;
+        : _system;
 }

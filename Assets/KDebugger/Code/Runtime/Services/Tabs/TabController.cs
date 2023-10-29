@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using KDebugger.Core.ServiceLocator;
 using KDebugger.Workflow;
 using TMPro;
 using UnityEngine;
@@ -8,7 +9,7 @@ using UnityEngine;
 namespace KDebugger.Services.Tabs
 {
     [DisallowMultipleComponent]
-    public class TabController : DebugBehaviour
+    public class TabController : DebugBehaviour, IDebugService
     {
         [SerializeField] private RectTransform _tabButtonsContainer;
         [SerializeField] private RectTransform _tabContainer;
@@ -63,11 +64,11 @@ namespace KDebugger.Services.Tabs
             return (bool) tab;
         }
 
-        public bool TryGet(Type tab, out DebugTab debugTab)
+        public bool TryGet(Type tabType, out DebugTab tab)
         {
-            debugTab = Get(tab);
+            tab = Get(tabType);
 
-            return Get(tab);
+            return (bool) tab;
         }
 
         public T Get<T>() where T : DebugTab
@@ -96,11 +97,11 @@ namespace KDebugger.Services.Tabs
             
             if (instantiate)
             {
-                tab = Instantiate(tab, container ? container : TabContainer, false);
+                tab = Instantiate(tab, container ? container : _tabContainer, false);
             }
             else
             {
-                tab.transform.SetParent(container ? container : TabContainer, false);
+                tab.transform.SetParent(container ? container : _tabContainer, false);
             }
             
             tab.Setup(this, tabButton);
@@ -126,11 +127,11 @@ namespace KDebugger.Services.Tabs
             
             if (instantiate)
             {
-                tab = Instantiate(tab, container ? container : TabContainer, false);
+                tab = Instantiate(tab, container ? container : _tabContainer, false);
             }
             else
             {
-                tab.transform.SetParent(container ? container : TabContainer, false);
+                tab.transform.SetParent(container ? container : _tabContainer, false);
             }
             
             tab.Setup(this, tabButton, tabDefinition.TabSettings);
@@ -144,7 +145,7 @@ namespace KDebugger.Services.Tabs
 
             tab.Dispose();
             
-            Destroy(tab);
+            Destroy(tab.gameObject);
             
             _tabs.Remove(tab);
         }

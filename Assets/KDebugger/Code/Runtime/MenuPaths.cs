@@ -4,6 +4,7 @@
     {
         public const string ROOT = "KDebugger/";
         public const string INTERNAL = ROOT + "_Internal/";
+        public const string INTERNAL_EDITOR = INTERNAL + "_Editor/";
         
         public const string UI = ROOT + "UI/";
         public const string SETUP = ROOT + "Setup/";

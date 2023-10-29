@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bab1cee2047448d68bfcce555159f2fc, type: 3}
   m_Name: Boot Settings
   m_EditorClassIdentifier: 
-  _autoInitialize: 1
+  _autoInit: 1
   _settings: {fileID: 11400000, guid: 1ebe18e0b4c66c74a8b9f77c0b9093dc, type: 2}
   _override: 0
   _overrides:
@@ -40,6 +40,3 @@ MonoBehaviour:
       data:
         <Prefix>k__BackingField: KDEBUGGER
         <PrefixColor>k__BackingField: {r: 0, g: 1, b: 0, a: 1}
-        _logColor: {r: 1, g: 1, b: 1, a: 1}
-        _warningColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-        _errorColor: {r: 1, g: 0, b: 0, a: 1}

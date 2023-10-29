@@ -40,10 +40,10 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
             _floatParameter.Setup(typeof(float), "Value");
             _stringParameter.Setup("Value");
             
-            _deleteButton.gameObject.SetActive(!KDebug.Tools.PlayerPrefs.TabSettings.ReadOnly);
-            _saveButton.gameObject.SetActive(!KDebug.Tools.PlayerPrefs.TabSettings.ReadOnly);
+            _deleteButton.gameObject.SetActive(!KDebug.Tabs.PlayerPrefs.TabSettings.ReadOnly);
+            _saveButton.gameObject.SetActive(!KDebug.Tabs.PlayerPrefs.TabSettings.ReadOnly);
             
-            if (KDebug.Tools.PlayerPrefs.TabSettings.ReadOnly)
+            if (KDebug.Tabs.PlayerPrefs.TabSettings.ReadOnly)
             {
                 _intParameter.MakeReadOnly();
                 _floatParameter.MakeReadOnly();
@@ -54,7 +54,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
 
             _popupWindow.WindowHidden += ResetAll;
 
-            if (!KDebug.Tools.PlayerPrefs.TabSettings.ReadOnly)
+            if (!KDebug.Tabs.PlayerPrefs.TabSettings.ReadOnly)
             {
                 _deleteButton.onClick.AddListener(Delete);
                 _saveButton.onClick.AddListener(Save);
@@ -99,7 +99,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
 
         private void Delete()
         {
-            KDebug.Tools.PlayerPrefs.TabInstance.DeleteKey(_entry.Key);
+            KDebug.Tabs.PlayerPrefs.TabInstance.DeleteKey(_entry.Key);
             
             Hide();
         }
@@ -123,7 +123,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
                     throw new ArgumentOutOfRangeException();
             }
             
-            KDebug.Tools.PlayerPrefs.TabInstance.SetValueToEntry(entry);
+            KDebug.Tabs.PlayerPrefs.TabInstance.SetValueToEntry(entry);
             
             EventSystem.current.SetSelectedGameObject(_saveButton.gameObject);
             

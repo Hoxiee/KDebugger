@@ -92,7 +92,7 @@ namespace KDebugger.Tabs
         
         
         #endregion
-
+        
         #region Internal API
 
         // API used inside the module by other elements of this module,
@@ -165,14 +165,16 @@ namespace KDebugger.Tabs
         {
             internal readonly PlayerPrefsTab TabInstance;
             internal readonly TabSettings TabSettings;
-                
+            
+            public bool Available => (bool) TabInstance;
+            
             public TabAPI(PlayerPrefsTab tab, TabSettings settings)
             {
                 TabInstance = tab;
                 TabSettings = settings;
             }
             
-            public bool IsAvailableOnThisPlatform()
+            public bool IsSupportedOnCurrentPlatform()
             {
                 return PPrefsAccessor.IsSupportedOnCurrentPlatform;
             }
@@ -199,11 +201,11 @@ namespace KDebugger.Tabs
     }
 }
 
-public sealed partial class DebugToolsContainer
+public sealed partial class DebugTabsContainer
 {
     private PlayerPrefsTab.TabAPI _playerPrefs;
     
-    public PlayerPrefsTab.TabAPI PlayerPrefs => !_playerPrefs.TabInstance
+    internal PlayerPrefsTab.TabAPI PlayerPrefs => !_playerPrefs.Available
         ? _playerPrefs = Tabs.Has<PlayerPrefsTab>()
             ? Tabs.Get<PlayerPrefsTab>().API
             : default

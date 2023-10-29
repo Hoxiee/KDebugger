@@ -76,7 +76,7 @@ namespace KDebugger.Tabs.SystemData.Block
             
             _generalButton.enabled = _attachedBlock.TitleHidden;
             
-            if (KDebug.Tools.SystemData.TabSettings.PinnedStrict)
+            if (KDebug.Tabs.System.TabSettings.PinnedStrict)
             {
                 _draggableRect.Restriction = DraggableRect.DraggableRestriction.Strict;
             }
@@ -131,11 +131,11 @@ namespace KDebugger.Tabs.SystemData.Block
                 ? GraphicRaycaster.BlockingObjects.All 
                 : GraphicRaycaster.BlockingObjects.None;
 
-            if (KDebug.Tools.SystemData.TabSettings.PinnedChangeAlpha)
+            if (KDebug.Tabs.System.TabSettings.PinnedChangeAlpha)
             {
                 _background.CrossFadeAlpha(isLock
-                        ? KDebug.Tools.SystemData.TabSettings.PinnedLockedAlpha / 255
-                        : KDebug.Tools.SystemData.TabSettings.PinnedUnlockedAlpha / 255,
+                        ? KDebug.Tabs.System.TabSettings.PinnedLockedAlpha / 255
+                        : KDebug.Tabs.System.TabSettings.PinnedUnlockedAlpha / 255,
                     0.25f, true);
             }
 

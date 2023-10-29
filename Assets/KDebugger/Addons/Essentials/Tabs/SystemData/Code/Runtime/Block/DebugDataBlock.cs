@@ -131,8 +131,8 @@ namespace KDebugger.Tabs.SystemData.Block
             if (OnScreenBlock) return;
             
             OnScreenBlock = Instantiate(
-                KDebug.Tools.SystemData.TabInstance.DataBlockOnScreenPrefab, 
-                KDebug.Tools.SystemData.TabInstance.PinArea);
+                KDebug.Tabs.System.TabInstance.DataBlockOnScreenPrefab, 
+                KDebug.Tabs.System.TabInstance.PinArea);
             
             OnScreenBlock.SetupBlock(this, _content);
             

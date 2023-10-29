@@ -75,6 +75,8 @@ namespace KDebugger.Tabs
             internal readonly CommandsTab TabInstance;
             internal readonly TabSettings TabSettings;
             
+            public bool Available => (bool) TabInstance;
+            
             public TabAPI(CommandsTab tab, TabSettings settings)
             {
                 TabInstance = tab;
@@ -102,11 +104,11 @@ namespace KDebugger.Tabs
     }
 }
 
-public sealed partial class DebugToolsContainer
+public sealed partial class DebugTabsContainer
 {
     private CommandsTab.TabAPI _commands;
     
-    public CommandsTab.TabAPI Commands => !_commands.TabInstance
+    public CommandsTab.TabAPI Commands => !_commands.Available
         ? _commands = Tabs.Has<CommandsTab>()
             ? Tabs.Get<CommandsTab>().API
             : default

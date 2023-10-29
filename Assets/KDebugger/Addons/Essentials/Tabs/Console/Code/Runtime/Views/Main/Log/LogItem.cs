@@ -17,7 +17,7 @@ namespace KDebugger.Tabs.Console.Main.Log
         
         protected override void Started()
         {
-            _messageText.richText = KDebug.Tools.Console.TabSettings.RichTextEnabled;
+            _messageText.richText = KDebug.Tabs.Console.TabSettings.RichTextEnabled;
         }
         
         public void Set(LogEntry value)
@@ -31,13 +31,13 @@ namespace KDebugger.Tabs.Console.Main.Log
                 case LogType.Error:
                 case LogType.Assert:
                 case LogType.Exception:
-                    _typeIcon.sprite = KDebug.Tools.Console.TabSettings.ErrorIcon;
+                    _typeIcon.sprite = KDebug.Tabs.Console.TabSettings.ErrorIcon;
                     break;
                 case LogType.Warning:
-                    _typeIcon.sprite = KDebug.Tools.Console.TabSettings.WarnIcon;
+                    _typeIcon.sprite = KDebug.Tabs.Console.TabSettings.WarnIcon;
                     break;
                 case LogType.Log:
-                    _typeIcon.sprite = KDebug.Tools.Console.TabSettings.InfoIcon;
+                    _typeIcon.sprite = KDebug.Tabs.Console.TabSettings.InfoIcon;
                     break;
             }
 
@@ -55,7 +55,7 @@ namespace KDebugger.Tabs.Console.Main.Log
         {
             _logEntry = null;
 
-            _typeIcon.sprite = KDebug.Tools.Console.TabSettings.InfoIcon;
+            _typeIcon.sprite = KDebug.Tabs.Console.TabSettings.InfoIcon;
 
             _messageText.SetText(string.Empty);
             _countText.SetText(string.Empty);
@@ -66,7 +66,7 @@ namespace KDebugger.Tabs.Console.Main.Log
 
         private void OpenStackTraceViewer()
         {
-            KDebug.Tools.Console.TabInstance.OpenStackTraceViewer(_logEntry);
+            KDebug.Tabs.Console.TabInstance.OpenStackTraceViewer(_logEntry);
         }
     }
 }

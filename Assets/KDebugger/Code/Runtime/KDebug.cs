@@ -9,7 +9,9 @@ using KDebugger.Services.Settings;
 using KDebugger.Services.Statistics;
 using KDebugger.Services.Styling;
 using KDebugger.Services.Tabs;
+using KDebugger.Services.Tools;
 using KDebugger.Setup;
+using KDebugger.Tabs.SystemData.Block.Contents.Base;
 using KDebugger.Utilities;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -24,6 +26,7 @@ public static class KDebug
     public static bool Initialized { get; private set; }
     
     public static DebugServices Services { get; private set; }
+    public static DebugTabsContainer Tabs { get; private set; }
     public static DebugToolsContainer Tools { get; private set; }
     
     private static KBootSettings _bootSettings;
@@ -33,7 +36,7 @@ public static class KDebug
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void AutoInit()
     {
-        if (_bootSettings.AutoInitialize)
+        if (_bootSettings.AutoInit)
         {
             Init();
         }
@@ -107,7 +110,12 @@ public static class KDebug
         GC.Collect();
     }
     
-    public static bool InitializationCheck(bool logIfNot = true)
+    /// <summary>
+    /// Check for KDebugger initialization, if not, it will return false
+    /// </summary>
+    /// <param name="logIfNot">Whether to output to text in the console if not initialized</param>
+    /// <returns></returns>
+    public static bool CheckIfInitialized(bool logIfNot = true)
     {
         if (!Initialized && logIfNot)
         {
@@ -174,7 +182,7 @@ public static class KDebug
         
         var debugPanel = Services.Resolve<IDebugPanel>();
         
-        Tools = new DebugToolsContainer(debugPanel);
+        Tabs = new DebugTabsContainer(debugPanel);
     }
 
     [MethodImpl(256)]
@@ -257,12 +265,28 @@ public static class KDebug
 
 // ReSharper disable once CheckNamespace
 [PublicAPI]
+public sealed partial class DebugTabsContainer
+{
+    private IDebugPanel DebugPanel { get; }
+    private TabController Tabs { get; }
+
+    public DebugTabsContainer(IDebugPanel debugPanel)
+    {
+        DebugPanel = debugPanel;
+        Tabs = debugPanel.Tabs;
+    }
+}
+
+// ReSharper disable once CheckNamespace
+[PublicAPI]
 public sealed partial class DebugToolsContainer
 {
-    private TabController Tabs { get; }
+    private IDebugPanel DebugPanel { get; }
+    private ToolController Tools { get; }
 
     public DebugToolsContainer(IDebugPanel debugPanel)
     {
-        Tabs = debugPanel.Tabs;
+        DebugPanel = debugPanel;
+        Tools = debugPanel.Tools;
     }
 }

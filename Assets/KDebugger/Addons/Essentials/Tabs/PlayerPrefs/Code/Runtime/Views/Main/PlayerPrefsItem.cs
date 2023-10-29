@@ -63,7 +63,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Main
 
         private void ShowMore()
         {
-            KDebug.Tools.PlayerPrefs.TabInstance.Show_InfoPopup(PPrefsEntry);
+            KDebug.Tabs.PlayerPrefs.TabInstance.Show_InfoPopup(PPrefsEntry);
         }
         
         private void OnThemeChanged(Theme theme)

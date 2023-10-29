@@ -2,6 +2,7 @@
 using KDebugger.Core.Components;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Tabs;
+using KDebugger.Services.Tools;
 using UnityEngine;
 
 namespace KDebugger.Services.Panel
@@ -17,6 +18,7 @@ namespace KDebugger.Services.Panel
         public event Action<bool> PanelVisibilityChanged;
         
         public TabController Tabs { get; }
+        public ToolController Tools { get; }
         public bool IsVisible { get; }
         
         public void AddEscapeLocker(UnityEngine.Object @object, Action onInputBackEvent);
@@ -27,6 +29,5 @@ namespace KDebugger.Services.Panel
         public void Hide();
         public void ToggleVisibility();
         public void ChangeVisibility(bool visible);
-        
     }
 }

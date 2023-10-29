@@ -73,5 +73,8 @@ namespace KDebugger.Core.Components
             
             CanvasGroup = GetComponent<CanvasGroup>();
         }
+        
+        public static implicit operator Transform(UIContainer container) => container.transform;
+        public static implicit operator RectTransform(UIContainer container) => container.transform as RectTransform;
     }
 }

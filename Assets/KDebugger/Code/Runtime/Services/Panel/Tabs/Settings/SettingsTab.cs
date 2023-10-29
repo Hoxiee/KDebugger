@@ -221,7 +221,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings
     }
 }
 
-public sealed partial class DebugToolsContainer
+public sealed partial class DebugTabsContainer
 {
     private SettingsTab.TabAPI _settings;
     

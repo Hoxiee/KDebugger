@@ -108,7 +108,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
             
             UnityEngine.PlayerPrefs.Save();
             
-            KDebug.Tools.PlayerPrefs.TabInstance.MainView_Refresh();
+            KDebug.Tabs.PlayerPrefs.TabInstance.MainView_Refresh();
             
             Hide();
         }

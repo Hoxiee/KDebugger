@@ -10,9 +10,9 @@ namespace KDebugger.Tabs.Examples
     {
         public override void Setup()
         {
-            KDebug.Tools.SystemData.AddLabel("Example Label");
+            KDebug.Tabs.System.AddLabel("Example Label");
             
-            KDebug.Tools.SystemData.AddTextBlock("Example Text Block", new List<TextDataEntry>
+            KDebug.Tabs.System.AddTextBlock("Example Text Block", new List<TextDataEntry>
             {
                 TextDataEntry.Label("Label"),
                 TextDataEntry.Space(),

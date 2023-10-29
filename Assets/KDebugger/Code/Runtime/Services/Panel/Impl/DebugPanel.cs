@@ -7,6 +7,7 @@ using KDebugger.Plugins.ShizoGames.ShizoUtility;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Settings;
 using KDebugger.Services.Tabs;
+using KDebugger.Services.Tools;
 using KDebugger.Workflow;
 using KDebugger.Workflow.Events;
 using KDebugger.Workflow.Shortcuts.Panel;
@@ -31,6 +32,7 @@ namespace KDebugger.Services.Panel
         [SerializeField] private Button _closeButton;
         [SerializeField] private Animation _animation;
         [SerializeField] private TabController _tabController;
+        [SerializeField] private ToolController _toolController;
         
         [Resolve] private IEventBus _eventBus;
         [Resolve] private KSettings _settings;
@@ -49,6 +51,7 @@ namespace KDebugger.Services.Panel
         public UIContainer InGameContainer => _inGameContainer;
         
         public TabController Tabs => _tabController;
+        public ToolController Tools => _toolController;
         public bool IsVisible => _panelContainer.IsVisible;
 
         protected override void Awaked()

@@ -9,7 +9,7 @@ using KDebugger.Services.Styling;
 using KDebugger.Services.VisualParameters;
 using KDebugger.Workflow;
 using UnityEngine;
- 
+
 namespace KDebugger.Services.Settings
 {
 #if KDEBUGGER_DEV
@@ -26,7 +26,7 @@ namespace KDebugger.Services.Settings
         internal const string RESOURCES_PATH = "KDebugger/Internal/Boot Settings";
         
         [GroupNext("Tabs"), Tab("Main")]
-        [SerializeField] private bool _autoInitialize = true;
+        [SerializeField] private bool _autoInit = true;
         
         [Title("Settings")]
         [Required]
@@ -63,7 +63,7 @@ namespace KDebugger.Services.Settings
         /// <summary>
         /// Determines whether KDebugger should be auto-initialized on start.
         /// </summary>
-        public bool AutoInitialize => _autoInitialize;
+        public bool AutoInit => _autoInit;
         
         /// <summary>
         /// Selected IEventBus implementation.
