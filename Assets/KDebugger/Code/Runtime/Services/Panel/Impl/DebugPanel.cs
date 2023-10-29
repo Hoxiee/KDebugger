@@ -10,7 +10,6 @@ using KDebugger.Services.Tabs;
 using KDebugger.Services.Tools;
 using KDebugger.Workflow;
 using KDebugger.Workflow.Events;
-using KDebugger.Workflow.Shortcuts.Panel;
 using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
@@ -63,23 +62,7 @@ namespace KDebugger.Services.Panel
                 _closeButton.onClick.AddListener(Hide);
             }
             
-            // _eventBus.Subscribe<ShowDebugPanel>(Show);
-            // _eventBus.Subscribe<HideDebugPanel>(Hide);
-            // _eventBus.Subscribe<ToggleDebugPanel>(ToggleVisibility);
-            
             _panelContainer.gameObject.SetActive(false);
-        }
-
-        protected override void Started()
-        {
-            
-        }
-        
-        protected override void Destroyed()
-        {
-            // _eventBus.Unsubscribe<ShowDebugPanel>(Show);
-            // _eventBus.Unsubscribe<HideDebugPanel>(Hide);
-            // _eventBus.Unsubscribe<ToggleDebugPanel>(ToggleVisibility);
         }
 
         protected override void Enabled()

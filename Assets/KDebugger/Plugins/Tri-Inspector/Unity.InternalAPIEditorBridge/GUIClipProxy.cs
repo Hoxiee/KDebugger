@@ -13,7 +13,7 @@ namespace KDebugger.Plugins.TriInspector.UnityInternalBridge
         {
             var imGuiModuleAssembly = typeof(GUI).Assembly;
             var guiClipType = imGuiModuleAssembly.GetType("UnityEngine.GUIClip", throwOnError: true);
-
+            
             _guiClipUnClipVector2 = (Func<Vector2, Vector2>) Delegate.CreateDelegate(typeof(Func<Vector2, Vector2>),
                 guiClipType.GetMethod("Unclip", new[] {typeof(Vector2)}));
         }

@@ -1,5 +1,6 @@
 using System;
 using System.Reflection;
+using UnityEditor;
 using UnityEditorInternal;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -36,6 +37,15 @@ namespace KDebugger.Plugins.TriInspector.UnityInternalBridge
                                typeof(ReorderableList).GetMethod("ClearCacheRecursive", flags);
 #endif
         }
+        
+        private static MethodInfo _doAddButtonMethod;
+        
+        [InitializeOnLoadMethod]
+        private static void Setup()
+        {
+            _doAddButtonMethod = typeof(ReorderableList.Defaults).GetMethod("DoAddButton", 
+                BindingFlags.NonPublic | BindingFlags.Static);
+        }
 
         public static void DoListHeader(ReorderableList list, Rect headerRect)
         {
@@ -63,7 +73,7 @@ namespace KDebugger.Plugins.TriInspector.UnityInternalBridge
 
         public static void DoAddButton(ReorderableList list, Object value)
         {
-            defaultBehaviours.DoAddButton(list, value);
+            _doAddButtonMethod.Invoke(defaultBehaviours, new object[] { list, value, });
         }
     }
 }
