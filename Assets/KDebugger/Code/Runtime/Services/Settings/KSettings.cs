@@ -382,10 +382,8 @@ namespace KDebugger.Services.Settings
             public class KeyboardShortcut
             {
                 [EnumToggleButtons]
-                // [TableElementSettings(MinSize = 120, MaxSize = 120)]
                 [SerializeField] private Modifiers _modifiers = 0;
                 
-                // [TableElementSettings(MinSize = 80, MaxSize = 80)]
                 [SerializeField] private KeyCode _key;
                 
                 [Dropdown("EditorProp_ActionList", ValidationMessageType = TriMessageType.None)]

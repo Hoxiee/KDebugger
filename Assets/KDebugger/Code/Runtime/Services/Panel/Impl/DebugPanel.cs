@@ -63,9 +63,9 @@ namespace KDebugger.Services.Panel
                 _closeButton.onClick.AddListener(Hide);
             }
             
-            _eventBus.Subscribe<ShowDebugPanel>(Show);
-            _eventBus.Subscribe<HideDebugPanel>(Hide);
-            _eventBus.Subscribe<ToggleDebugPanel>(ToggleVisibility);
+            // _eventBus.Subscribe<ShowDebugPanel>(Show);
+            // _eventBus.Subscribe<HideDebugPanel>(Hide);
+            // _eventBus.Subscribe<ToggleDebugPanel>(ToggleVisibility);
             
             _panelContainer.gameObject.SetActive(false);
         }
@@ -77,9 +77,9 @@ namespace KDebugger.Services.Panel
         
         protected override void Destroyed()
         {
-            _eventBus.Unsubscribe<ShowDebugPanel>(Show);
-            _eventBus.Unsubscribe<HideDebugPanel>(Hide);
-            _eventBus.Unsubscribe<ToggleDebugPanel>(ToggleVisibility);
+            // _eventBus.Unsubscribe<ShowDebugPanel>(Show);
+            // _eventBus.Unsubscribe<HideDebugPanel>(Hide);
+            // _eventBus.Unsubscribe<ToggleDebugPanel>(ToggleVisibility);
         }
 
         protected override void Enabled()

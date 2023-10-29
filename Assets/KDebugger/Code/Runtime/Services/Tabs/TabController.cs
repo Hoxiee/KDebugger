@@ -217,5 +217,12 @@ namespace KDebugger.Services.Tabs
                 }
             }
         }
+        
+        public void ShowByIndex(byte index)
+        {
+            if (index > _tabs.Count) return;
+            
+            Show(_tabs[index]);
+        }
     }
 }

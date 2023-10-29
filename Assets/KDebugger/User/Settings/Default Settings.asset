@@ -76,9 +76,39 @@ MonoBehaviour:
     - _modifiers: 0
       _key: 96
       _action: debug_panel.toggle
+    - _modifiers: 0
+      _key: 286
+      _action: debug_panel.reload_active_tab
     - _modifiers: 1
       _key: 49
-      _action: debug_panel.open_tab.system
+      _action: debug_panel.open_tab.0
+    - _modifiers: 1
+      _key: 50
+      _action: debug_panel.open_tab.1
+    - _modifiers: 1
+      _key: 51
+      _action: debug_panel.open_tab.2
+    - _modifiers: 1
+      _key: 52
+      _action: debug_panel.open_tab.3
+    - _modifiers: 1
+      _key: 53
+      _action: debug_panel.open_tab.4
+    - _modifiers: 1
+      _key: 54
+      _action: debug_panel.open_tab.5
+    - _modifiers: 1
+      _key: 55
+      _action: debug_panel.open_tab.6
+    - _modifiers: 1
+      _key: 56
+      _action: debug_panel.open_tab.7
+    - _modifiers: 1
+      _key: 57
+      _action: debug_panel.open_tab.8
+    - _modifiers: 1
+      _key: 48
+      _action: debug_panel.open_tab.9
   _other:
     _projectDescription: 
     _fpsCounterPollingTime: 0.5
