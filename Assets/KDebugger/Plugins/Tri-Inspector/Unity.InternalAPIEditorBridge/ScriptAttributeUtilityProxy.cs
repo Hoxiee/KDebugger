@@ -8,25 +8,20 @@ namespace KDebugger.Plugins.TriInspector.UnityInternalBridge
 {
     internal static class ScriptAttributeUtilityProxy
     {
-        private static MethodInfo _method;
+        private static MethodInfo _getHandler;
         
         [InitializeOnLoadMethod]
         private static void Setup()
         {
             var asm = typeof(UnityEditor.Editor).Assembly;
             var type = asm.GetType("UnityEditor.ScriptAttributeUtility", throwOnError: true);
-
-            // Debug.Log(type);
             
-            _method = type.GetMethod("GetHandler", 
-                BindingFlags.NonPublic | BindingFlags.Static);
+            _getHandler = type.GetMethod("GetHandler", BindingFlags.NonPublic | BindingFlags.Static);
         }
         
         public static PropertyHandlerProxy GetHandler(SerializedProperty property)
         {
-            var handler = _method.Invoke(null, new object[] { property, });
-
-            // var handler = ScriptAttributeUtility.GetHandler(property);
+            var handler = _getHandler.Invoke(null, new object[] { property, });
             
             return new PropertyHandlerProxy(handler);
         }
@@ -64,7 +59,7 @@ namespace KDebugger.Plugins.TriInspector.UnityInternalBridge
 #if UNITY_2022_2_OR_NEWER
             if (_propertyDrawer.GetValue(_handler) != null)
             {
-                typeof(PropertyDrawer).GetProperty("m_PreferredLabel").SetValue(label);
+                typeof(PropertyDrawer).GetField("m_PreferredLabel", BindingFlags.NonPublic).SetValue(label);
             }
 
             // if (_handler.propertyDrawer != null)
@@ -76,8 +71,7 @@ namespace KDebugger.Plugins.TriInspector.UnityInternalBridge
 
         public VisualElement CreatePropertyGUI(SerializedProperty property)
         {
-            return null;
-            var drawer = _propertyDrawer.GetValue(_handler);
+            var drawer = (PropertyDrawer) _propertyDrawer.GetValue(_handler);
 
             if (drawer == null) return null;
 

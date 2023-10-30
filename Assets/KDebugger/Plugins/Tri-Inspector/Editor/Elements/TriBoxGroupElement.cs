@@ -17,6 +17,7 @@ namespace KDebugger.Plugins.TriInspector.Elements
 
         private bool _expanded;
 
+        #pragma warning disable CS0108
         [Serializable]
         public struct Props
         {
@@ -25,6 +26,7 @@ namespace KDebugger.Plugins.TriInspector.Elements
             public bool expandedByDefault;
             public bool hideIfChildrenInvisible;
         }
+        #pragma warning restore CS0108
 
         public TriBoxGroupElement(Props props = default) : base(new TriHeaderGroupBaseElement.Props
         {
