@@ -65,8 +65,8 @@ MonoBehaviour:
     _alias: debug_panel.open_tab.8
     _event:
       id: 12
-  - _name: Tab / 9
-    _alias: debug_panel.open_tab.9
+  - _name: Tab / Settings
+    _alias: debug_panel.open_tab.settings
     _event:
       id: 13
   references:
@@ -116,6 +116,7 @@ MonoBehaviour:
       data:
         _index: 8
     0000000D:
-      type: {class: OpenTabByIndex, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      type: {class: OpenTab, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
       data:
-        _index: 9
+        _tab: KDebugger.Services.Panel.Tabs.Settings.SettingsTab, KDebugger, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
