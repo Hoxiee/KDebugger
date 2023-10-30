@@ -145,7 +145,7 @@ namespace KDebugger.Services.Settings
                 
                 [Title("Object")]
                 [GroupNext("Setup Tabs"), Tab("Main")]
-                [SerializeField] private int _layer;
+                [SerializeField] private LayerMask _layer;
                 
                 [Title("Scroll Rect")]
                 [SerializeField] private float _scrollSensitivity = 30;
