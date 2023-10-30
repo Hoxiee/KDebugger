@@ -1,5 +1,4 @@
-﻿using System;
-using System.Reflection;
+﻿using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -10,13 +9,26 @@ namespace KDebugger.Plugins.TriInspector.UnityInternalBridge
     {
         private static MethodInfo _getHandler;
         
+        public static PropertyInfo hasPropertyDrawer;
+        public static PropertyInfo propertyDrawer;
+        public static MethodInfo createPropertyGUI;
+        public static MethodInfo getHeight;
+        public static MethodInfo onGUI;
+        
         [InitializeOnLoadMethod]
         private static void Setup()
         {
-            var asm = typeof(UnityEditor.Editor).Assembly;
+            var asm = typeof(Editor).Assembly;
             var type = asm.GetType("UnityEditor.ScriptAttributeUtility", throwOnError: true);
             
             _getHandler = type.GetMethod("GetHandler", BindingFlags.NonPublic | BindingFlags.Static);
+            
+            var propertyHandlerType = asm.GetType("UnityEditor.PropertyHandler");
+
+            hasPropertyDrawer = propertyHandlerType.GetProperty("hasPropertyDrawer");
+            propertyDrawer = propertyHandlerType.GetProperty("propertyDrawer", BindingFlags.Instance | BindingFlags.NonPublic);
+            getHeight = propertyHandlerType.GetMethod("GetHeight");
+            onGUI = propertyHandlerType.GetMethod("OnGUI");
         }
         
         public static PropertyHandlerProxy GetHandler(SerializedProperty property)
@@ -31,61 +43,49 @@ namespace KDebugger.Plugins.TriInspector.UnityInternalBridge
     {
         private readonly object _handler;
         
-        private readonly PropertyInfo _hasPropertyDrawer;
-        private readonly PropertyInfo _propertyDrawer;
-        private readonly MethodInfo _createPropertyGUI;
-        private readonly MethodInfo _getHeight;
-        private readonly MethodInfo _onGUI;
-        
         internal PropertyHandlerProxy(object handler)
         {
             _handler = handler;
-            
-            var asm = typeof(UnityEditor.Editor).Assembly;
-            var type = asm.GetType("UnityEditor.PropertyHandler");
-
-            _hasPropertyDrawer = type.GetProperty("hasPropertyDrawer");
-            _propertyDrawer = type.GetProperty("propertyDrawer", BindingFlags.NonPublic);
-            _createPropertyGUI = typeof(PropertyDrawer).GetMethod("CreatePropertyGUI", BindingFlags.NonPublic);
-            _getHeight = type.GetMethod("GetHeight");
-            _onGUI = type.GetMethod("OnGUI");
         }
 
         // ReSharper disable once InconsistentNaming
-        public bool hasPropertyDrawer => (bool) _hasPropertyDrawer.GetValue(_handler);
+        public bool hasPropertyDrawer => (bool) ScriptAttributeUtilityProxy.hasPropertyDrawer.GetValue(_handler);
 
         public void SetPreferredLabel(string label)
         {
 #if UNITY_2022_2_OR_NEWER
-            if (_propertyDrawer.GetValue(_handler) != null)
+            var ins = ScriptAttributeUtilityProxy.propertyDrawer.GetValue(_handler);
+            
+            if (ins != null)
             {
-                typeof(PropertyDrawer).GetField("m_PreferredLabel", BindingFlags.NonPublic).SetValue(label);
+                typeof(PropertyDrawer)
+                    .GetField("m_PreferredLabel", BindingFlags.NonPublic | BindingFlags.Instance)?
+                    .SetValue(ins, label);
             }
-
-            // if (_handler.propertyDrawer != null)
-            // {
-            //     _handler.propertyDrawer.m_PreferredLabel = label;
-            // }
 #endif
         }
 
         public VisualElement CreatePropertyGUI(SerializedProperty property)
         {
-            var drawer = (PropertyDrawer) _propertyDrawer.GetValue(_handler);
+            var drawer = (PropertyDrawer) ScriptAttributeUtilityProxy.propertyDrawer.GetValue(_handler);
 
-            if (drawer == null) return null;
-
-            return (VisualElement) _createPropertyGUI.Invoke(drawer, new object[] { property, });
+            return drawer?.CreatePropertyGUI(property);
         }
 
         public float GetHeight(SerializedProperty property, GUIContent label, bool includeChildren)
         {
-            return (float) _getHeight.Invoke(_handler, new object[] { property, label, includeChildren, });
+            return (float) ScriptAttributeUtilityProxy.getHeight.Invoke(_handler, new object[]
+            {
+                property, label, includeChildren,
+            });
         }
 
         public bool OnGUI(Rect position, SerializedProperty property, GUIContent label, bool includeChildren)
         {
-            return (bool) _onGUI.Invoke(_handler, new object[] { position, property, label, includeChildren, });
+            return (bool) ScriptAttributeUtilityProxy.onGUI.Invoke(_handler, new object[]
+            {
+                position, property, label, includeChildren,
+            });
         }
     }
 }
