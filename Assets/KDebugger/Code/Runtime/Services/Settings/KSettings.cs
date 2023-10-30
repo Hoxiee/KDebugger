@@ -336,7 +336,21 @@ namespace KDebugger.Services.Settings
             [EnableIf(nameof(_enable))]
             [ValidateInput("Editor_Validation_AllShortcuts")]
             [TableList(AlwaysExpanded = true)]
-            [SerializeField] private KeyboardShortcut[] _allShortcuts;
+            [SerializeField] private KeyboardShortcut[] _allShortcuts = new KeyboardShortcut[]
+            {
+                new KeyboardShortcut(0, KeyCode.BackQuote, "debug_panel.toggle"),
+                new KeyboardShortcut(0, KeyCode.F5, "debug_panel.reload_active_tab"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha1, "debug_panel.open_tab.0"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha2, "debug_panel.open_tab.1"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha3, "debug_panel.open_tab.2"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha4, "debug_panel.open_tab.3"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha5, "debug_panel.open_tab.4"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha6, "debug_panel.open_tab.5"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha7, "debug_panel.open_tab.6"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha8, "debug_panel.open_tab.7"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha9, "debug_panel.open_tab.8"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha0, "debug_panel.open_tab.settings"),
+            };
             
             public bool Enable => _enable;
             public bool ClosePanelOnEscape => _closePanelOnEscape;
@@ -403,6 +417,13 @@ namespace KDebugger.Services.Settings
                     ? _inputSystemKey 
                     : _inputSystemKey = _key.ToInputSystemKey();
 #endif
+
+                internal KeyboardShortcut(Modifiers modifiers, KeyCode key, string action)
+                {
+                    _modifiers = modifiers;
+                    _key = key;
+                    _action = action;
+                }
                 
                 #region EDITOR - TRI INSPECTOR
                 
@@ -436,7 +457,7 @@ namespace KDebugger.Services.Settings
                 #endregion
                 
                 [Flags]
-                private enum Modifiers
+                internal enum Modifiers
                 {
                     Alt = 1,
                     Ctrl = 1 << 1,

@@ -23,6 +23,7 @@ namespace KDebugger.Services.Tabs
         private readonly List<DebugTab> _tabs = new List<DebugTab>();
         
         public DebugTab ActiveTab { get; private set; }
+        public byte ActiveTabIndex => (byte) _tabs.IndexOf(ActiveTab);
         
         public RectTransform TabButtonsContainer => _tabButtonsContainer;
         public RectTransform TabContainer => _tabContainer;

@@ -12,7 +12,7 @@ namespace KDebugger.Plugins.TriInspector.UnityInternalBridge
                 .GetValue(dropdown);
             
             dropdownInstance.GetType()
-                .GetProperty("showHeader")!
+                .GetProperty("showHeader", BindingFlags.NonPublic | BindingFlags.Instance)!
                 .SetValue(dropdownInstance, showHeader);
         }
     }

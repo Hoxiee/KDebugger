@@ -17,8 +17,17 @@ namespace KDebugger.Workflow.Shortcuts.Panel
         public void Execute()
         {
             _debugPanel ??= KDebug.Services.Resolve<IDebugPanel>();
+            
+            if (_debugPanel == null) return;
 
-            _debugPanel?.Tabs.ShowByIndex(_index);
+            if (_debugPanel.IsVisible && _debugPanel.Tabs.ActiveTabIndex == _index)
+            {
+                _debugPanel.Hide();
+            }
+            else
+            {
+                _debugPanel.Show(_index);
+            }
         }
     }
 }

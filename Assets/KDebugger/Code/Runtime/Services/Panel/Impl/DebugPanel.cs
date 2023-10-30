@@ -103,6 +103,27 @@ namespace KDebugger.Services.Panel
             return false;
         }
 
+        public void Show(Type tabType)
+        {
+            Show();
+            
+            Tabs.Show(tabType);
+        }
+
+        public void Show(byte tabIndex)
+        {
+            Show();
+            
+            Tabs.ShowByIndex(tabIndex);
+        }
+
+        public void Show<TTab>() where TTab : DebugTab
+        {
+            Show();
+            
+            Tabs.Show<TTab>();
+        }
+
         [MethodImpl(256)]
         public void Show()
         {
