@@ -36,7 +36,9 @@ MonoBehaviour:
     _animationDuration: 0.15
     _setup:
       _liveUpdateInEditor: 1
-      _layer: 0
+      _layer:
+        serializedVersion: 2
+        m_Bits: 0
       _scrollSensitivity: 30
       _graphic:
         _sortingOrder: 20000

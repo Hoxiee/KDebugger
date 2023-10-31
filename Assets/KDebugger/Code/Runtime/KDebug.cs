@@ -9,9 +9,7 @@ using KDebugger.Services.Settings;
 using KDebugger.Services.Statistics;
 using KDebugger.Services.Styling;
 using KDebugger.Services.Tabs;
-using KDebugger.Services.Tools;
 using KDebugger.Setup;
-using KDebugger.Tabs.SystemData.Block.Contents.Base;
 using KDebugger.Utilities;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -282,11 +280,9 @@ public sealed partial class DebugTabsContainer
 public sealed partial class DebugToolsContainer
 {
     private IDebugPanel DebugPanel { get; }
-    private ToolController Tools { get; }
 
     public DebugToolsContainer(IDebugPanel debugPanel)
     {
         DebugPanel = debugPanel;
-        Tools = debugPanel.Tools;
     }
 }

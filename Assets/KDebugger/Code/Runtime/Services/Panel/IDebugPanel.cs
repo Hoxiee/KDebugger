@@ -2,7 +2,6 @@
 using KDebugger.Core.Components;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Tabs;
-using KDebugger.Services.Tools;
 using UnityEngine;
 
 namespace KDebugger.Services.Panel
@@ -15,10 +14,11 @@ namespace KDebugger.Services.Panel
         public Canvas InGameCanvas { get; }
         public UIContainer InGameContainer { get; }
         
+        public UIContainer ToolContainer { get; }
+        
         public event Action<bool> PanelVisibilityChanged;
         
         public TabController Tabs { get; }
-        public ToolController Tools { get; }
         public bool IsVisible { get; }
         
         public void AddEscapeLocker(UnityEngine.Object @object, Action onInputBackEvent);

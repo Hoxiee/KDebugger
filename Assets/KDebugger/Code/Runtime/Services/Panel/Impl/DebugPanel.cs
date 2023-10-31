@@ -26,12 +26,12 @@ namespace KDebugger.Services.Panel
         [Header("Components - In Game")]
         [SerializeField] private Canvas _inGameCanvas;
         [SerializeField] private UIContainer _inGameContainer;
+        [SerializeField] private UIContainer _toolContainer;
         
         [Header("Components - Other")]
         [SerializeField] private Button _closeButton;
         [SerializeField] private Animation _animation;
         [SerializeField] private TabController _tabController;
-        [SerializeField] private ToolController _toolController;
         
         [Resolve] private IEventBus _eventBus;
         [Resolve] private KSettings _settings;
@@ -49,8 +49,9 @@ namespace KDebugger.Services.Panel
         public Canvas InGameCanvas => _inGameCanvas;
         public UIContainer InGameContainer => _inGameContainer;
         
+        public UIContainer ToolContainer => _toolContainer;
+        
         public TabController Tabs => _tabController;
-        public ToolController Tools => _toolController;
         public bool IsVisible => _panelContainer.IsVisible;
 
         protected override void Awaked()
