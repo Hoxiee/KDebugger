@@ -39,7 +39,7 @@ MonoBehaviour:
       _layer:
         serializedVersion: 2
         m_Bits: 0
-      _scrollSensitivity: 30
+      _scrollSensitivity: 50
       _graphic:
         _sortingOrder: 20000
       _canvas:

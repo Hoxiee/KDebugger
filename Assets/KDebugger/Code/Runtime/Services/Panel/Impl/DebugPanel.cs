@@ -7,7 +7,6 @@ using KDebugger.Plugins.ShizoGames.ShizoUtility;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Settings;
 using KDebugger.Services.Tabs;
-using KDebugger.Services.Tools;
 using KDebugger.Workflow;
 using KDebugger.Workflow.Events;
 using UnityEngine;

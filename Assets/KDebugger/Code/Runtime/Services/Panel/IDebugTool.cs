@@ -1,9 +1,8 @@
 ﻿using System;
 
-namespace KDebugger.Services.Tools
+namespace KDebugger.Services.Panel
 {
     public interface IDebugTool : IDisposable
     {
-        public void Setup();
     }
 }

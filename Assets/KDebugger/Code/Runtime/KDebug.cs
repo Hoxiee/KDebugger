@@ -1,4 +1,5 @@
 using System;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
 using KDebugger.Core;
@@ -85,13 +86,14 @@ public static class KDebug
         
         EnsureEventSystem();
         EnsureExamples();
+        EnsureMonoTools();
         
         if (_bootSettings.CurrentSettings.CollectGarbageAfterStartup)
         {
             new GameObject("GC Startup Collector").AddComponent<GCStartupCollector>().transform.SetParent(_container);
         }
     }
-    
+
     public static void Dispose()
     {
         if (!Initialized) return;
@@ -158,6 +160,31 @@ public static class KDebug
         }
     }
     
+    private static void EnsureMonoTools()
+    {
+        var examplesContainer = new GameObject("Tools");
+        examplesContainer.transform.SetParent(_container);
+        
+        foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
+        {
+            foreach (var type in assembly.GetTypes())
+            {
+                if (!type.IsAbstract && type.IsClass && !type.IsSubclassOf(typeof(Attribute)))
+                {
+                    if (Array.Exists(type.GetInterfaces(), t => t == typeof(IDebugTool)))
+                    {
+                        var attribute = (DebugToolResourceAttribute)type.GetCustomAttribute(typeof(DebugToolResourceAttribute));
+                        
+                        if (type.IsSubclassOf(typeof(DebugBehaviour)) && attribute != null)
+                        {
+                            Object.Instantiate(Resources.Load(attribute.Path), examplesContainer.transform);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
     #endregion
     
     #region Service Registration
@@ -181,6 +208,7 @@ public static class KDebug
         var debugPanel = Services.Resolve<IDebugPanel>();
         
         Tabs = new DebugTabsContainer(debugPanel);
+        Tools = new DebugToolsContainer(debugPanel);
     }
 
     [MethodImpl(256)]

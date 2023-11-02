@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Serialization;
 using System.Text.RegularExpressions;
@@ -44,32 +45,31 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
                     Screen.currentResolution.height.ToString()),
                 value =>
                 {
-                    if (!Regex.IsMatch(value, @"[0-9]+x[0-9]+")) return;
+                    if (!Regex.IsMatch(value, @"[0-9]+ x [0-9]+")) return;
                     
-                    var res = value.Split(new[] {"x"}, StringSplitOptions.None);
+                    var res = value.Split(new[] {" x "}, StringSplitOptions.None);
                     
                     var width = int.Parse(res[0]);
                     var height = int.Parse(res[1]);
-                    var refreshRate = int.Parse(res[2]);
+                    // var refreshRate = int.Parse(res[2]);
                     
-                    Screen.SetResolution(width, height, Screen.fullScreenMode, refreshRate);
+                    Screen.SetResolution(width, height, Screen.fullScreenMode);
                 },
                 () =>
                 {
-                    var resolutions = new string[Screen.resolutions.Length];
-
-                    for (var i = 0; i < resolutions.Length; i++)
+                    var resolutions = Screen.resolutions;
+                    var resolutionStrings = new List<string>();
+                    
+                    foreach (var res in resolutions.Reverse())
                     {
-                        var index = resolutions.Length - 1 - i;
-                        var resolution = Screen.resolutions[index];
-                        var resolutionString = string.Format("{0}x{1}", resolution.width.ToString(), resolution.height.ToString());
-
-                        if (resolutions.Contains(resolutions[i])) continue;
+                        var resolutionString = string.Format("{0} x {1}", res.width.ToString(), res.height.ToString());
                         
-                        resolutions[i] = resolutionString;
+                        if (resolutionStrings.Contains(resolutionString)) continue;
+                        
+                        resolutionStrings.Add(resolutionString);
                     }
 
-                    return resolutions;
+                    return resolutionStrings;
                 });
             
             tabAPI.Parameters.AddEnum(SCREEN_GROUP, "Fullscreen Mode",
