@@ -44,7 +44,7 @@ namespace KDebugger.Plugins.TriInspector.UnityInternalBridge
         private static void Setup()
         {
             _doAddButtonMethod = typeof(ReorderableList.Defaults).GetMethod("DoAddButton", 
-                BindingFlags.NonPublic | BindingFlags.Static);
+                BindingFlags.NonPublic | BindingFlags.Instance);
         }
 
         public static void DoListHeader(ReorderableList list, Rect headerRect)
