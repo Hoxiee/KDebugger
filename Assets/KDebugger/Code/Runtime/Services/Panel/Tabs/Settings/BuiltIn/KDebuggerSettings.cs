@@ -10,27 +10,30 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
     {
         public const string FEATURES_GROUP = "Features";
         public const string KDEBUGGER_GROUP = "KDebugger";
-
+        
         private static bool _showWireframes;
         
         public static void Install(SettingsTab.TabAPI tabAPI, KSettings settings, ThemeDatabase themeDatabase)
         {
+#if UNITY_STANDALONE
             tabAPI.Parameters.Add(FEATURES_GROUP, "Show Wireframes",
                 () => _showWireframes,
                 value =>
                 {
+                    var camera = Camera.main;
+                    
                     if (value)
                     {
-                        if (Camera.main != null)
+                        if (camera != null)
                         {
-                            Camera.main.gameObject.AddComponent<ShowWireframe>();
+                            camera.gameObject.AddComponent<ShowWireframe>();
                         }
                     }
                     else
                     {
-                        if (Camera.main != null)
+                        if (camera != null)
                         {
-                            if (Camera.main.gameObject.TryGetComponent<ShowWireframe>(out var component))
+                            if (camera.gameObject.TryGetComponent<ShowWireframe>(out var component))
                             {
                                 Object.Destroy(component);
                             }
@@ -39,6 +42,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
                     
                     _showWireframes = value;
                 });
+#endif
             
             tabAPI.Parameters.AddDropdown(KDEBUGGER_GROUP, "Theme",
                 () => themeDatabase.CurrentTheme.Name,
