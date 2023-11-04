@@ -4,12 +4,6 @@ using KDebugger.Services.EventBus;
 namespace KDebugger.Workflow.Shortcuts
 {
     [UsedImplicitly(ImplicitUseTargetFlags.WithMembers)]
-    internal static partial class FeatureShortcuts
-    {
-        
-    }
-    
-    [UsedImplicitly(ImplicitUseTargetFlags.WithMembers)]
     internal static partial class ActionShortcuts
     {
         public sealed class Quit : IDebugShortcutEvent
