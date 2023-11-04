@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Providers;
+using KDebugger.Services.EventBus;
 using KDebugger.Services.Panel.Tabs.Settings.BuiltIn;
 using KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI;
 using KDebugger.Services.Settings;
@@ -79,26 +80,37 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
         public SettingsElementGroup GetOrCreateGroup(string groupName, bool collapse = false)
         {
             var groupNameLower = groupName.ToLower();
-            
-            if (!_groups.ContainsKey(groupNameLower))
+
+            if (!_groups.TryGetValue(groupNameLower, out var group))
             {
-                var group = Instantiate(_groupPrefab, _groupContainer);
+                group = Instantiate(_groupPrefab, _groupContainer);
                 
                 group.Setup(groupName, collapse);
                 
                 _groups.Add(groupNameLower, group);
             }
-            
-            return _groups[groupNameLower];
+
+            return group;
+        }
+
+        public SettingsElementGroup GetGroup(string groupName)
+        {
+            return _groups.TryGetValue(groupName.ToLower(), out var group) ? group : null;
         }
 
         private void InstallBuiltInParameterGroups()
         {
-            if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.KDebugger) != 0)
+            #region Game Settings
+
+            if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Features) != 0)
             {
-                KDebuggerSettings.Install(Tab.API, _settings, KDebug.Services.Resolve<ThemeDatabase>());
+                GameSettings.Install_Features(Tab.API);
             }
+
+            #endregion
             
+            #region Unity Settings
+
             if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Application) != 0)
             {
                 UnitySettings.Install_Application(Tab.API);
@@ -123,6 +135,17 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
             {
                 UnitySettings.Install_Physics(Tab.API);
             }
+            
+            #endregion
+
+            #region KDebugger Settings
+            
+            if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.KDebugger) != 0)
+            {
+                KDebuggerSettings.Install(Tab.API, _settings, KDebug.Services.Resolve<ThemeDatabase>());
+            }
+            
+            #endregion
         }
     }
 }

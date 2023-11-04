@@ -173,7 +173,7 @@ namespace KDebugger.Tabs.SystemData.Main
         {
             var blocks = AllBlocks;
 
-            blocks.Sort((block1, block2) => block1.SortIndex.CompareTo(block2.SortIndex));
+            blocks.Sort((item1, item2) => item1.SortIndex.CompareTo(item2.SortIndex));
 
             for (var i = 0; i < blocks.Count; i++)
             {

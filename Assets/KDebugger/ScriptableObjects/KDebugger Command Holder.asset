@@ -69,54 +69,66 @@ MonoBehaviour:
     _alias: debug_panel.open_tab.settings
     _event:
       id: 13
+  - _name: Actions / Quit
+    _alias: action.quit
+    _event:
+      id: 14
+  - _name: Features / Show Wireframes
+    _alias: feature.show_wireframes
+    _event:
+      id: 15
   references:
     version: 1
     00000000:
-      type: {class: ToggleDebugPanel, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      type: {class: ToggleDebugPanel, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
     00000001:
-      type: {class: ShowDebugPanel, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      type: {class: ShowDebugPanel, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
     00000002:
-      type: {class: HideDebugPanel, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      type: {class: HideDebugPanel, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
     00000003:
-      type: {class: ReloadActiveTab, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      type: {class: ReloadActiveTab, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
     00000004:
-      type: {class: OpenTabByIndex, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 0
     00000005:
-      type: {class: OpenTabByIndex, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 1
     00000006:
-      type: {class: OpenTabByIndex, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 2
     00000007:
-      type: {class: OpenTabByIndex, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 3
     00000008:
-      type: {class: OpenTabByIndex, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 4
     00000009:
-      type: {class: OpenTabByIndex, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 5
     0000000A:
-      type: {class: OpenTabByIndex, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 6
     0000000B:
-      type: {class: OpenTabByIndex, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 7
     0000000C:
-      type: {class: OpenTabByIndex, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 8
     0000000D:
-      type: {class: OpenTab, ns: KDebugger.Workflow.Shortcuts.Panel, asm: KDebugger}
+      type: {class: OpenTab, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _tab: KDebugger.Services.Panel.Tabs.Settings.SettingsTab, KDebugger, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
+    0000000E:
+      type: {class: ActionShortcuts/Quit, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}
+    0000000F:
+      type: {class: FeatureShortcuts/ShowWireframes, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}

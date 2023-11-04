@@ -68,7 +68,7 @@ MonoBehaviour:
       _autoEnableOnMobile: 1
       _draggable: 1
       _strict: 1
-      _alignment: 0
+      _alignment: 2
       _indent: 16
       _alpha: 1
   _shortcuts:
@@ -111,6 +111,12 @@ MonoBehaviour:
     - _modifiers: 1
       _key: 48
       _action: debug_panel.open_tab.settings
+    - _modifiers: 6
+      _key: 113
+      _action: action.quit
+    - _modifiers: 6
+      _key: 119
+      _action: feature.show_wireframes
   _other:
     _projectDescription: 
     _fpsCounterPollingTime: 0.5

@@ -1,10 +1,9 @@
 ﻿using System;
 using JetBrains.Annotations;
 using KDebugger.Services.EventBus;
-using KDebugger.Services.Panel;
 using UnityEngine;
 
-namespace KDebugger.Workflow.Shortcuts.Panel
+namespace KDebugger.Services.Panel.Shortcuts
 {
     [Serializable]
     [UsedImplicitly]

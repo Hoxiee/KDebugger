@@ -1,8 +1,7 @@
 ﻿using JetBrains.Annotations;
 using KDebugger.Services.EventBus;
-using KDebugger.Services.Panel;
 
-namespace KDebugger.Workflow.Shortcuts.Panel
+namespace KDebugger.Services.Panel.Shortcuts
 {
     [UsedImplicitly]
     public struct ShowDebugPanel : IDebugShortcutEvent

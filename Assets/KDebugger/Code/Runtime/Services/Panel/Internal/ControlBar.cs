@@ -2,7 +2,6 @@
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Tabs;
 using KDebugger.Workflow;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -33,7 +32,7 @@ namespace KDebugger.Services.Panel.Internal
         private void Button_Shutdown()
         {
 #if UNITY_EDITOR
-            EditorApplication.ExitPlaymode();
+            UnityEditor.EditorApplication.ExitPlaymode();
 #else
             Application.Quit();
 #endif

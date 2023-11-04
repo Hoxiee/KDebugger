@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using KDebugger.Plugins.ToolBox.Pools;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -12,7 +13,7 @@ namespace KDebugger.Tools.OnScreen
         [Header("Prefabs")]
         [SerializeField] private DebugMessage _debugMessage;
         
-        public Dictionary<string, DebugMessage> Messages { get; } = new Dictionary<string, DebugMessage>(20);
+        public Dictionary<int, DebugMessage> Messages { get; } = new Dictionary<int, DebugMessage>(20);
         
         protected override void Awaked()
         {
@@ -23,11 +24,10 @@ namespace KDebugger.Tools.OnScreen
             });
         }
         
-        public void AddOrUpdateDebugMessage(string key, float timeToDisplay, string debugMessage, Color displayColor = default)
+        public void AddOrUpdateDebugMessage(int key, float timeToDisplay, string debugMessage, 
+            bool newerOnTop = false, Color displayColor = default)
         {
-            var keyIsNull = string.IsNullOrEmpty(key);
-            
-            if (!keyIsNull && Messages.TryGetValue(key, out var message))
+            if (key != 0 && Messages.TryGetValue(key, out var message))
             {
                 message.Set(key, timeToDisplay, debugMessage);
                 
@@ -37,10 +37,33 @@ namespace KDebugger.Tools.OnScreen
             message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
             
             message.Set(key, timeToDisplay, debugMessage, displayColor);
-            
-            if (!keyIsNull)
+
+            if (key == 0)
+            {
+                if (newerOnTop)
+                {
+                    message.transform.SetAsFirstSibling();
+                }
+                else
+                {
+                    message.transform.SetAsLastSibling();
+                }
+            }
+            else
             {
                 Messages.Add(key, message);
+
+                SortMessages();
+            }
+        }
+        
+        private void SortMessages()
+        {
+            var sortedMessages = Messages.OrderBy(kvp => kvp.Key).ToArray();
+            
+            for (var i = 0; i < sortedMessages.Length; i++)
+            {
+                sortedMessages[i].Value.transform.SetSiblingIndex(i);
             }
         }
     }

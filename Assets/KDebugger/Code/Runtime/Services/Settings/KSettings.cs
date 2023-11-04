@@ -287,7 +287,7 @@ namespace KDebugger.Services.Settings
                 [SerializeField] private bool _strict = true;
                 
                 [Title("Visual")]
-                [SerializeField] private ButtonPosition _alignment = ButtonPosition.TopLeft;
+                [SerializeField] private ButtonPosition _alignment = ButtonPosition.TopRight;
                 [SerializeField, Range(0, 100)] private float _indent = 16f;
                 [SerializeField, Range(0, 1)] private float _alpha = 1f;
                 
@@ -350,6 +350,8 @@ namespace KDebugger.Services.Settings
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha8, "debug_panel.open_tab.7"),
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha9, "debug_panel.open_tab.8"),
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha0, "debug_panel.open_tab.settings"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.Q, "action.quit"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.W, "feature.show_wireframes"),
             };
             
             public bool Enable => _enable;
@@ -484,12 +486,13 @@ namespace KDebugger.Services.Settings
             public enum SettingGroups
             {
                 None,
-                KDebugger = 1,
+                Features = 1 << 0,
                 Application = 1 << 1,
                 Screen = 1 << 2,
                 Audio = 1 << 3,
                 Quality = 1 << 4,
                 Physics = 1 << 5,
+                KDebugger = 1 << 6,
             }
         }
         

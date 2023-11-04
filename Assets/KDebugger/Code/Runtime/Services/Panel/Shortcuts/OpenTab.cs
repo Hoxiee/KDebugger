@@ -2,14 +2,12 @@
 using JetBrains.Annotations;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.EventBus;
-using KDebugger.Services.Panel;
 using KDebugger.Services.Panel.Tabs.About;
 using KDebugger.Services.Panel.Tabs.Settings;
 using KDebugger.Services.Settings;
-using KDebugger.Services.Tabs;
 using UnityEngine;
 
-namespace KDebugger.Workflow.Shortcuts.Panel
+namespace KDebugger.Services.Panel.Shortcuts
 {
     [Serializable]
     [UsedImplicitly]

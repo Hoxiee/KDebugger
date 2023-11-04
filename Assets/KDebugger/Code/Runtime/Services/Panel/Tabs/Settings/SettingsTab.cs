@@ -23,11 +23,13 @@ namespace KDebugger.Services.Panel.Tabs.Settings
         
         protected override void OnPreSetup(TabController controller)
         {
+            Debug.Log("OnPreSetup");
             API = new TabAPI(this);
         }
 
         protected override void OnSetup()
         {
+            Debug.Log("OnSetup");
             _mainView.Setup(this);
         }
         
@@ -89,6 +91,15 @@ namespace KDebugger.Services.Panel.Tabs.Settings
             public void CollapseGroup(string group)
             {
                 TabInstance._mainView.GetOrCreateGroup(group).GroupCollapse.Collapse();
+            }
+            
+            public VisualParameterBase<T> GetEntry<T>(string group, string parameter)
+            {
+                var g = TabInstance._mainView.GetGroup(group);
+                
+                return g.Entries.TryGetValue(parameter.ToLower(), out var p) 
+                    ? (VisualParameterBase<T>)p 
+                    : null;
             }
             
             [PublicAPI]

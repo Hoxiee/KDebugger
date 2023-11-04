@@ -1,7 +1,6 @@
 ﻿using KDebugger.Services.EventBus;
-using KDebugger.Services.Panel;
 
-namespace KDebugger.Workflow.Shortcuts.Panel
+namespace KDebugger.Services.Panel.Shortcuts
 {
     public struct ReloadActiveTab : IDebugShortcutEvent
     {

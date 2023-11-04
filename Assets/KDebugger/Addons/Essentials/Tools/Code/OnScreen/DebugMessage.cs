@@ -15,7 +15,7 @@ namespace KDebugger.Tools.OnScreen
         public float TimeToDisplay { get; private set; }
 
         private DebugMessageController _controller;
-        private string _key;
+        private int _key;
 
         internal override void OnTick()
         {
@@ -41,15 +41,15 @@ namespace KDebugger.Tools.OnScreen
             _controller = controller;
         }
         
-        public void Set(string key, float timeToDisplay, string debugMessage, Color displayColor = default)
+        public void Set(int key, float timeToDisplay, string debugMessage, Color displayColor = default)
         {
             TimeToDisplay = timeToDisplay;
 
             _key = key;
 
-            if (!string.IsNullOrEmpty(key))
+            if (key != 0)
             {
-                name = key;
+                name = key.ToString();
             }
             
             if (displayColor != Color.clear)
@@ -72,12 +72,12 @@ namespace KDebugger.Tools.OnScreen
             _canvasGroup.alpha = 1;
             _text.color = Color.white;
             _text.SetText(string.Empty);
-            
-            if (!string.IsNullOrEmpty(_key))
+
+            if (_key != 0)
             {
                 _controller.Messages.Remove(_key);
-                
-                _key = null;
+
+                _key = 0;
             }
         }
     }
