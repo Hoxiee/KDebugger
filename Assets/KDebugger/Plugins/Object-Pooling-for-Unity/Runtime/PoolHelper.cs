@@ -81,13 +81,13 @@ namespace KDebugger.Plugins.ToolBox.Pools
 			return prefab.Reuse(position, rotation, parent).GetComponent<T>();
 		}
 
-		public static void Release(this GameObject instance)
+		public static void Release(this GameObject instance, Transform parent = null)
 		{
 			var isPooled = Pool.GetPoolByInstance(instance, out var pool);
 
 			if (isPooled)
 			{
-				pool.Release(instance);
+				pool.Release(instance, parent);
 			}
 			else
 			{

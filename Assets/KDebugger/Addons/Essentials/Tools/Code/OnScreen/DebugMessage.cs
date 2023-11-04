@@ -26,10 +26,10 @@ namespace KDebugger.Tools.OnScreen
             if (TimeToDisplay <= 0)
             {
                 _canvasGroup
-                    .TweenCanvasGroupAlpha(0, 0.25f)
-                    .SetOnComplete(gameObject.Release)
+                    .TweenCanvasGroupAlpha(0, 0.175f)
+                    .SetOnComplete(() => gameObject.Release(_controller.transform))
                     .SetUseUnscaledTime(true);
-                
+
                 TimeToDisplay = 0;
             }
         }
@@ -62,7 +62,6 @@ namespace KDebugger.Tools.OnScreen
         
         public void OnReuse()
         {
-            
         }
         
         public void OnRelease()

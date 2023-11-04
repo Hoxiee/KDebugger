@@ -177,7 +177,7 @@ namespace KDebugger.Plugins.ToolBox.Pools
             return instance.gameObject;
         }
 
-        public void Release(GameObject instance)
+        public void Release(GameObject instance, Transform parent = null)
         {
             var poolable = instance.GetComponent<Poolable>();
             poolable.OnRelease();
@@ -185,7 +185,7 @@ namespace KDebugger.Plugins.ToolBox.Pools
             instance.SetActive(false);
 
             var instanceTransform = instance.transform;
-            instanceTransform.SetParent(null);
+            instanceTransform.SetParent(parent);
             instanceTransform.rotation = _rotation;
             instanceTransform.localScale = _scale;
 

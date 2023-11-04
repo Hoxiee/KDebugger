@@ -23,13 +23,11 @@ namespace KDebugger.Services.Panel.Tabs.Settings
         
         protected override void OnPreSetup(TabController controller)
         {
-            Debug.Log("OnPreSetup");
             API = new TabAPI(this);
         }
 
         protected override void OnSetup()
         {
-            Debug.Log("OnSetup");
             _mainView.Setup(this);
         }
         
