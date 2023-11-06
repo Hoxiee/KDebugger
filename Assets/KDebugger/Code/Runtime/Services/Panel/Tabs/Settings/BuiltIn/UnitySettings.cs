@@ -41,8 +41,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
         {
 #if UNITY_STANDALONE
             var resolution = tabAPI.Parameters.AddDropdown(SCREEN_GROUP, "Resolution",
-                () => string.Format("{0} x {1}", Screen.currentResolution.width.ToString(), 
-                    Screen.currentResolution.height.ToString()),
+                () => $"{Screen.currentResolution.width.ToString()} x {Screen.currentResolution.height.ToString()}",
                 value =>
                 {
                     if (!Regex.IsMatch(value, @"[0-9]+ x [0-9]+")) return;
@@ -62,7 +61,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
                     
                     foreach (var res in resolutions.Reverse())
                     {
-                        var resolutionString = string.Format("{0} x {1}", res.width.ToString(), res.height.ToString());
+                        var resolutionString = $"{res.width.ToString()} x {res.height.ToString()}";
                         
                         if (resolutionStrings.Contains(resolutionString)) continue;
                         

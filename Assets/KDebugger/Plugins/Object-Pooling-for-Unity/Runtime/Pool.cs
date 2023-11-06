@@ -18,7 +18,7 @@ namespace KDebugger.Plugins.ToolBox.Pools
         private static readonly Dictionary<GameObject, Pool> _prefabLookup = new Dictionary<GameObject, Pool>(64);
         private static readonly Dictionary<GameObject, Pool> _instanceLookup = new Dictionary<GameObject, Pool>(512);
 
-        private const int InitialSize = 128;
+        private const int INITIAL_SIZE = 128;
 
         public Pool(GameObject prefab)
         {
@@ -33,8 +33,8 @@ namespace KDebugger.Plugins.ToolBox.Pools
                 _prototypeIsNotSource = true;
             }
             
-            _instances = new Stack<Poolable>(InitialSize);
-            _allInstances = new List<GameObject>(InitialSize);
+            _instances = new Stack<Poolable>(INITIAL_SIZE);
+            _allInstances = new List<GameObject>(INITIAL_SIZE);
             _prefabLookup.Add(_source, this);
 
             var transform = prefab.transform;

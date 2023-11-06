@@ -216,13 +216,20 @@ namespace KDebugger.Services.Panel.Tabs.Settings
                 }
                 
                 public (bool IsSuccess, DropdownVisualParameter Parameter) AddDropdown(string group, string title,
-                    Func<string> getter, Action<string> setter, Func<IEnumerable<string>> values)
+                    Func<string> getter, Action<string> setter, Func<IEnumerable<string>> values, bool updateSourceEveryTime = false)
                 {
                     var property = PropertyProvider.FromLambda(getter, setter);
 
                     return _mainView.AddSpecificVisualParameter<DropdownVisualParameter, string>(group, title, parameter =>
                     {
-                        parameter.SetSource(values?.Invoke());
+                        if (updateSourceEveryTime)
+                        {
+                            parameter.SetSourceGetter(values);
+                        }
+                        else
+                        {
+                            parameter.SetSource(values?.Invoke());
+                        }
                     }, null, property);
                 }
             }
