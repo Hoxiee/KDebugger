@@ -34,6 +34,22 @@ namespace KDebugger.Workflow.Shortcuts
                     _cachedTimeScale = Time.timeScale;
                     
                     Time.timeScale = 0;
+                    
+                    KDebug.Tools.AddOnScreenDebugMessage(int.MinValue,
+                        "[Game] on pause",
+                        () =>
+                        {
+                            var isPause = Time.timeScale == 0;
+
+                            if (!isPause)
+                            {
+                                KDebug.Tools.AddOnScreenDebugMessage(int.MinValue, 1f, 
+                                    "[Game] unpaused", 
+                                    displayColor: new Color32(81, 255, 58, 255));
+                            }
+                            
+                            return isPause;
+                        }, new Color32(255, 82, 70, 255));
                 }
             }
         }

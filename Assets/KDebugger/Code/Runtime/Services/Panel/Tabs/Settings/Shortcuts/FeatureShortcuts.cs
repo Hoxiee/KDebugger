@@ -14,7 +14,7 @@ namespace KDebugger.Workflow.Shortcuts
             
             private VisualParameterBase<bool> _parameter;
             
-            private readonly int _parameterNameHash = $"{PARAMETER_GROUP}/{PARAMETER_NAME}".GetHashCode();
+            private static readonly int _parameterNameHash = $"{PARAMETER_GROUP}/{PARAMETER_NAME}".GetHashCode();
             
             public void Execute()
             {
@@ -28,7 +28,7 @@ namespace KDebugger.Workflow.Shortcuts
                 _parameter.SetValue(!value);
                 
                 KDebug.Tools.AddOnScreenDebugMessage(_parameterNameHash, 1f,
-                    $"[FEATURE] {PARAMETER_NAME} is <color={(value ? "red>disabled" : "green>enabled")}</color>");
+                    $"<color=#C0C0C0>[FEATURE]</color> {PARAMETER_NAME} is <color={(value ? "red>disabled" : "green>enabled")}</color>");
             }
         }
     }

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2339821997014321432}
   - component: {fileID: 1897663412706622035}
   - component: {fileID: 3817107430084809310}
+  - component: {fileID: 2363048851087609599}
   m_Layer: 5
   m_Name: OnScreenMessage
   m_TagString: Untagged
@@ -35,8 +36,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -24}
-  m_SizeDelta: {x: -48, y: -48}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!223 &2339821997014321432
 Canvas:
@@ -52,12 +53,12 @@ Canvas:
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
-  m_OverrideSorting: 0
+  m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 25
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 20010
   m_TargetDisplay: 0
 --- !u!114 &1897663412706622035
 MonoBehaviour:
@@ -72,12 +73,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Padding:
-    m_Left: 0
-    m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
+    m_Left: 16
+    m_Right: 16
+    m_Top: 16
+    m_Bottom: 16
   m_ChildAlignment: 1
-  m_Spacing: 8
+  m_Spacing: 4
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 1
@@ -97,4 +98,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36f92a52de7f40d4a15d80e625214d95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _startItemCount: 20
   _debugMessage: {fileID: 312890313480986482, guid: 8f80f9ad0935d1646959c819ef91917f, type: 3}
+--- !u!114 &2363048851087609599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2355243711183451551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2bcaec99b304ff79ce7b321f426f206, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _sortOrderIncrement: -10

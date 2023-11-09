@@ -1,10 +1,11 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System;
 using JetBrains.Annotations;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Panel;
 using KDebugger.Tools.OnScreen;
 using KDebugger.Workflow;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace KDebugger.Tools.OnScreen
 {
@@ -24,6 +25,9 @@ namespace KDebugger.Tools.OnScreen
             
             _isSetup = true;
         }
+
+        private int _counter1;
+        private int _counter2;
         
         internal override void OnTick()
         {
@@ -46,11 +50,11 @@ namespace KDebugger.Tools.OnScreen
             
             if (Input.GetKeyDown(KeyCode.X))
             {
-                KDebug.Tools.AddOnScreenDebugMessage(2f, "[NEWER ON TOP] XXX", true, Color.yellow);
+                KDebug.Tools.AddOnScreenDebugMessage(0f, $"[TOP] Counter: {(_counter1++).ToString()}", true, Color.cyan);
             }
             if (Input.GetKeyDown(KeyCode.C))
             {
-                KDebug.Tools.AddOnScreenDebugMessage(2f, "[] CCC", false, Color.yellow);
+                KDebug.Tools.AddOnScreenDebugMessage(0f, $"[BOTTOM] Counter: {(_counter2++).ToString()}", false, Color.yellow);
             }
         }
         
@@ -62,10 +66,23 @@ namespace KDebugger.Tools.OnScreen
         }
         
         [PublicAPI]
-        public void AddOnScreenDebugMessage(int key, float timeToDisplay, string debugMessage, 
-            bool newerOnTop = false, Color displayColor = default)
+        public void AddOnScreenDebugMessage(int key, float timeToDisplay, string debugMessage, bool newerOnTop = false, 
+            Color displayColor = default)
         {
             _screenMessageController.AddOrUpdateDebugMessage(key, timeToDisplay, debugMessage, newerOnTop, displayColor);
+        }
+
+        [PublicAPI]
+        public void AddOnScreenDebugMessage(int key, string debugMessage, Func<bool> expression, bool newerOnTop = false, 
+            Color displayColor = default)
+        {
+            _screenMessageController.AddOrUpdateDebugMessage(key, debugMessage, expression, newerOnTop, displayColor);
+        }
+
+        [PublicAPI]
+        public void RemoveOnScreenDebugMessage(int key)
+        {
+            _screenMessageController.RemoveDebugMessage(key);
         }
     }
 }
@@ -81,25 +98,9 @@ public sealed partial class DebugToolsContainer
     /// Adds a string with a debug message to the screen.
     /// </summary>
     /// <param name="key">A unique key to prevent the same message from being added multiple times.</param>
-    /// <param name="timeToDisplay">How long to display the message, in seconds.</param>
-    /// <param name="debugMessage">The message to display.</param>
-    /// <param name="newerOnTop">Should there be a message at the top?</param>
-    /// <param name="displayColor">The color to display the text in.</param>
-    [MethodImpl(256)]
-    public void AddOnScreenDebugMessage(int key, float timeToDisplay, string debugMessage, bool newerOnTop, Color displayColor)
-    {
-        OnScreenTools.AddOnScreenDebugMessage(key, timeToDisplay, debugMessage, displayColor: displayColor);
-    }
-    
-    /// <summary>
-    /// A method similar to the <b>AddOnScreenDebugMessage</b> function from <b>UnrealEngine</b>. <br/>
-    /// Adds a string with a debug message to the screen.
-    /// </summary>
-    /// <param name="key">A unique key to prevent the same message from being added multiple times.</param>
-    /// <param name="timeToDisplay">How long to display the message, in seconds.</param>
+    /// <param name="timeToDisplay">How long to display the message, in seconds. Cannot be less than 0.</param>
     /// <param name="debugMessage">The message to display.</param>
     /// <param name="displayColor">The color to display the text in.</param>
-    [MethodImpl(256)]
     public void AddOnScreenDebugMessage(int key, float timeToDisplay, string debugMessage, Color displayColor = default)
     {
         OnScreenTools.AddOnScreenDebugMessage(key, timeToDisplay, debugMessage, displayColor: displayColor);
@@ -112,13 +113,53 @@ public sealed partial class DebugToolsContainer
     /// <remarks>
     /// Will duplicate every call because there is no key.
     /// </remarks>
-    /// <param name="timeToDisplay">How long to display the message, in seconds.</param>
+    /// <param name="timeToDisplay">How long to display the message, in seconds. Cannot be less than 0.</param>
     /// <param name="debugMessage">The message to display.</param>
     /// <param name="newerOnTop">Should there be a message at the top?</param>
     /// <param name="displayColor">The color to display the text in.</param>
-    [MethodImpl(256)]
-    public void AddOnScreenDebugMessage(float timeToDisplay, string debugMessage, bool newerOnTop = false, Color displayColor = default)
+    public void AddOnScreenDebugMessage(float timeToDisplay, string debugMessage, bool newerOnTop = false, 
+        Color displayColor = default)
     {
         OnScreenTools.AddOnScreenDebugMessage(0, timeToDisplay, debugMessage, newerOnTop, displayColor);
+    }
+
+    /// <summary>
+    /// A method similar to the <b>AddOnScreenDebugMessage</b> function from <b>UnrealEngine</b>. <br/>
+    /// Adds a string with a debug message to the screen.
+    /// </summary>
+    /// <param name="key">A unique key to prevent the same message from being added multiple times.</param>
+    /// <param name="debugMessage">The message to display.</param>
+    /// <param name="expression">If the condition returns false, debug message will be deleted.</param>
+    /// <param name="displayColor">The color to display the text in.</param>
+    public void AddOnScreenDebugMessage(int key, string debugMessage, Func<bool> expression, 
+        Color displayColor = default)
+    {
+        OnScreenTools.AddOnScreenDebugMessage(key, debugMessage, expression, displayColor: displayColor);
+    }
+    
+    /// <summary>
+    /// A method similar to the <b>AddOnScreenDebugMessage</b> function from <b>UnrealEngine</b>. <br/>
+    /// Adds a string with a debug message to the screen. <br/>
+    /// </summary>
+    /// <remarks>
+    /// Will duplicate every call because there is no key.
+    /// </remarks>
+    /// <param name="debugMessage">The message to display.</param>
+    /// <param name="expression">If the condition returns false, debug message will be deleted.</param>
+    /// <param name="newerOnTop">Should there be a message at the top?</param>
+    /// <param name="displayColor">The color to display the text in.</param>
+    public void AddOnScreenDebugMessage(string debugMessage, Func<bool> expression, bool newerOnTop = false, 
+        Color displayColor = default)
+    {
+        OnScreenTools.AddOnScreenDebugMessage(0, debugMessage, expression, newerOnTop, displayColor);
+    }
+    
+    /// <summary>
+    /// Deletes the debug message, if any.
+    /// </summary>
+    /// <param name="key">The key of the unique message to be deleted.</param>
+    public void RemoveOnScreenDebugMessage(int key)
+    {
+        OnScreenTools.RemoveOnScreenDebugMessage(key);
     }
 }
