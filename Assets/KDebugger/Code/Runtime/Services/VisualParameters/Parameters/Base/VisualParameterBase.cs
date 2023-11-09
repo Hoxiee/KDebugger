@@ -195,7 +195,8 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
         {
             if (Property == null) return;
             
-            
+            // TODO: Not testing
+            OnSetValue((T)Property.GetValue());
         }
 
         [PublicAPI]

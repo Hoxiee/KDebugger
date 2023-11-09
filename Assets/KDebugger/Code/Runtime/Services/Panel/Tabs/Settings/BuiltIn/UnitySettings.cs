@@ -40,36 +40,43 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
         public static void Install_Screen(SettingsTab.TabAPI tabAPI)
         {
 #if UNITY_STANDALONE
-            var resolution = tabAPI.Parameters.AddDropdown(SCREEN_GROUP, "Resolution",
-                () => $"{Screen.currentResolution.width.ToString()} x {Screen.currentResolution.height.ToString()}",
+            var resolution = tabAPI.Parameters.Add(SCREEN_GROUP, "Resolution",
+                () => Screen.currentResolution,
                 value =>
                 {
-                    if (!Regex.IsMatch(value, @"[0-9]+ x [0-9]+")) return;
-                    
-                    var res = value.Split(new[] {" x "}, StringSplitOptions.None);
-                    
-                    var width = int.Parse(res[0]);
-                    var height = int.Parse(res[1]);
-                    // var refreshRate = int.Parse(res[2]);
-                    
-                    Screen.SetResolution(width, height, Screen.fullScreenMode);
-                },
-                () =>
-                {
-                    var resolutions = Screen.resolutions;
-                    var resolutionStrings = new List<string>();
-                    
-                    foreach (var res in resolutions.Reverse())
-                    {
-                        var resolutionString = $"{res.width.ToString()} x {res.height.ToString()}";
-                        
-                        if (resolutionStrings.Contains(resolutionString)) continue;
-                        
-                        resolutionStrings.Add(resolutionString);
-                    }
-
-                    return resolutionStrings;
+                    Screen.SetResolution(value.width, value.height, Screen.fullScreenMode, value.refreshRate);
                 });
+            
+            // var resolution = tabAPI.Parameters.AddDropdown(SCREEN_GROUP, "Resolution",
+            //     () => $"{Screen.currentResolution.width.ToString()} x {Screen.currentResolution.height.ToString()}",
+            //     value =>
+            //     {
+            //         if (!Regex.IsMatch(value, @"[0-9]+ x [0-9]+")) return;
+            //         
+            //         var res = value.Split(new[] {" x "}, StringSplitOptions.None);
+            //         
+            //         var width = int.Parse(res[0]);
+            //         var height = int.Parse(res[1]);
+            //         // var refreshRate = int.Parse(res[2]);
+            //         
+            //         Screen.SetResolution(width, height, Screen.fullScreenMode);
+            //     },
+            //     () =>
+            //     {
+            //         var resolutions = Screen.resolutions;
+            //         var resolutionStrings = new List<string>();
+            //         
+            //         foreach (var res in resolutions.Reverse())
+            //         {
+            //             var resolutionString = $"{res.width.ToString()} x {res.height.ToString()}";
+            //             
+            //             if (resolutionStrings.Contains(resolutionString)) continue;
+            //             
+            //             resolutionStrings.Add(resolutionString);
+            //         }
+            //
+            //         return resolutionStrings;
+            //     });
             
             tabAPI.Parameters.AddEnum(SCREEN_GROUP, "Fullscreen Mode",
                 () => Screen.fullScreenMode,

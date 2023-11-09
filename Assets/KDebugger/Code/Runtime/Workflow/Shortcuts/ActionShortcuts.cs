@@ -1,5 +1,6 @@
 ﻿using JetBrains.Annotations;
 using KDebugger.Services.EventBus;
+using UnityEngine;
 
 namespace KDebugger.Workflow.Shortcuts
 {
@@ -15,6 +16,25 @@ namespace KDebugger.Workflow.Shortcuts
 #else
                 Application.Quit();
 #endif
+            }
+        }
+        
+        public sealed class Pause : IDebugShortcutEvent
+        {
+            private float _cachedTimeScale;
+            
+            public void Execute()
+            {
+                if (Time.timeScale == 0)
+                {
+                    Time.timeScale = _cachedTimeScale;
+                }
+                else
+                {
+                    _cachedTimeScale = Time.timeScale;
+                    
+                    Time.timeScale = 0;
+                }
             }
         }
     }

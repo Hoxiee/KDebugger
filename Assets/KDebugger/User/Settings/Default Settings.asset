@@ -112,6 +112,9 @@ MonoBehaviour:
       _key: 48
       _action: debug_panel.open_tab.settings
     - _modifiers: 6
+      _key: 112
+      _action: actions.pause
+    - _modifiers: 6
       _key: 113
       _action: action.quit
     - _modifiers: 6

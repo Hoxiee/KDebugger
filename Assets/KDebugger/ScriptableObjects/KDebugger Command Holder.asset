@@ -69,14 +69,18 @@ MonoBehaviour:
     _alias: debug_panel.open_tab.settings
     _event:
       id: 13
+  - _name: Actions / Pause
+    _alias: actions.pause
+    _event:
+      id: 14
   - _name: Actions / Quit
     _alias: action.quit
     _event:
-      id: 14
+      id: 15
   - _name: Features / Show Wireframes
     _alias: feature.show_wireframes
     _event:
-      id: 15
+      id: 16
   references:
     version: 1
     00000000:
@@ -129,6 +133,8 @@ MonoBehaviour:
         _tab: KDebugger.Services.Panel.Tabs.Settings.SettingsTab, KDebugger, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
     0000000E:
-      type: {class: ActionShortcuts/Quit, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}
+      type: {class: ActionShortcuts/Pause, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}
     0000000F:
+      type: {class: ActionShortcuts/Quit, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}
+    00000010:
       type: {class: FeatureShortcuts/ShowWireframes, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}

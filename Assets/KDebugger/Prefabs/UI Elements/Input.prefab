@@ -133,7 +133,6 @@ GameObject:
   - component: {fileID: 7584745534071215590}
   - component: {fileID: 5490978127202111507}
   - component: {fileID: 1646856063042798696}
-  - component: {fileID: 6672632062772247579}
   - component: {fileID: 9034887140294937660}
   m_Layer: 0
   m_Name: Placeholder
@@ -191,8 +190,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Enter value...
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b0d49e2cdc8249b4590e876de817907a, type: 2}
-  m_sharedMaterial: {fileID: 934808336596622054, guid: b0d49e2cdc8249b4590e876de817907a, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 985373a4d53c67342abf64ecc2fca46f, type: 2}
+  m_sharedMaterial: {fileID: -7792995590365488578, guid: 985373a4d53c67342abf64ecc2fca46f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -278,30 +277,6 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
---- !u!114 &6672632062772247579
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2529049516182222435}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _guid: 139233d6253fb0d4e8aed5b3324e2540
-  Entry:
-    <GUID>k__BackingField: 
-    _id: 
-    _binderDefinition:
-      id: 0
-  references:
-    version: 1
-    00000000:
-      type: {class: , ns: , asm: }
 --- !u!114 &9034887140294937660
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -455,7 +430,7 @@ MonoBehaviour:
   m_CaretWidth: 1
   m_ReadOnly: 0
   m_RichText: 0
-  m_GlobalFontAsset: {fileID: 0}
+  m_GlobalFontAsset: {fileID: 11400000, guid: 985373a4d53c67342abf64ecc2fca46f, type: 2}
   m_OnFocusSelectAll: 0
   m_ResetOnDeActivation: 0
   m_RestoreOriginalTextOnEscape: 1
@@ -497,7 +472,6 @@ GameObject:
   - component: {fileID: 3508292681834916873}
   - component: {fileID: 8034798174210976753}
   - component: {fileID: 7969210587908326995}
-  - component: {fileID: 8623053892606371041}
   - component: {fileID: 452627591363652708}
   m_Layer: 0
   m_Name: Text
@@ -555,8 +529,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u200B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b0d49e2cdc8249b4590e876de817907a, type: 2}
-  m_sharedMaterial: {fileID: 934808336596622054, guid: b0d49e2cdc8249b4590e876de817907a, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 985373a4d53c67342abf64ecc2fca46f, type: 2}
+  m_sharedMaterial: {fileID: -7792995590365488578, guid: 985373a4d53c67342abf64ecc2fca46f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -622,30 +596,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &8623053892606371041
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5221827787680149861}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _guid: 139233d6253fb0d4e8aed5b3324e2540
-  Entry:
-    <GUID>k__BackingField: 
-    _id: 
-    _binderDefinition:
-      id: 0
-  references:
-    version: 1
-    00000000:
-      type: {class: , ns: , asm: }
 --- !u!114 &452627591363652708
 MonoBehaviour:
   m_ObjectHideFlags: 0
