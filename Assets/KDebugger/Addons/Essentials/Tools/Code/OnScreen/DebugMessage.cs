@@ -128,9 +128,14 @@ namespace KDebugger.Tools.OnScreen
             TimeToDisplay = 0;
             Expression = null;
         }
-        
+
         private void Release()
         {
+            // this.Tween(() => _canvasGroup.alpha, value => _canvasGroup.alpha = value, 0, 0.175f)
+            //     .SetOnComplete(() => gameObject.Release(_controller.transform))
+            //     .SetUseUnscaledTime(true)
+            //     .Start();
+
             _canvasGroup
                 .TweenCanvasGroupAlpha(0, 0.175f)
                 .SetOnComplete(() => gameObject.Release(_controller.transform))
