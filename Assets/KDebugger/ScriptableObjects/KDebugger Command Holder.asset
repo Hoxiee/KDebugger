@@ -77,10 +77,22 @@ MonoBehaviour:
     _alias: action.quit
     _event:
       id: 15
+  - _name: Actions / GC.Collect()
+    _alias: action.gc_collect
+    _event:
+      id: 16
+  - _name: Actions / Hide OnScreen Messages
+    _alias: action.hide_onscreen_messages
+    _event:
+      id: 17
+  - _name: Actions / Clear Messages Without Key
+    _alias: action.clear_messages_without_key
+    _event:
+      id: 18
   - _name: Features / Show Wireframes
     _alias: feature.show_wireframes
     _event:
-      id: 16
+      id: 19
   references:
     version: 1
     00000000:
@@ -137,4 +149,10 @@ MonoBehaviour:
     0000000F:
       type: {class: ActionShortcuts/Quit, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}
     00000010:
+      type: {class: ActionShortcuts/GCCollect, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}
+    00000011:
+      type: {class: ActionShortcuts/HideOnScreenMessages, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}
+    00000012:
+      type: {class: ActionShortcuts/ClearOnScreenMessagesWithoutKey, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}
+    00000013:
       type: {class: FeatureShortcuts/ShowWireframes, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}

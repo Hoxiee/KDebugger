@@ -1,4 +1,5 @@
-﻿using JetBrains.Annotations;
+﻿using System;
+using JetBrains.Annotations;
 using KDebugger.Services.EventBus;
 using UnityEngine;
 
@@ -35,22 +36,37 @@ namespace KDebugger.Workflow.Shortcuts
                     
                     Time.timeScale = 0;
                     
-                    KDebug.Tools.AddOnScreenDebugMessage(int.MinValue,
-                        "[Game] on pause",
+                    KDebug.Tools.AddOnScreenDebugMessage(int.MinValue + 1,
+                        "<color=#C0C0C0>[Game]</color> On pause",
                         () =>
                         {
                             var isPause = Time.timeScale == 0;
 
                             if (!isPause)
                             {
-                                KDebug.Tools.AddOnScreenDebugMessage(int.MinValue, 1f, 
-                                    "[Game] unpaused", 
+                                KDebug.Tools.AddOnScreenDebugMessage(int.MinValue + 1, 1f, 
+                                    "<color=#C0C0C0>[Game]</color> Unpaused", 
                                     displayColor: new Color32(81, 255, 58, 255));
                             }
                             
                             return isPause;
                         }, new Color32(255, 82, 70, 255));
                 }
+            }
+        }
+        
+        public sealed class GCCollect : IDebugShortcutEvent
+        {
+            public void Execute()
+            {
+                var before = GC.GetTotalMemory(false);
+                
+                GC.Collect();
+                
+                var after = GC.GetTotalMemory(true);
+                
+                KDebug.Tools.AddOnScreenDebugMessage(int.MinValue + 745, 3f, 
+                    $"<color=#C0C0C0>[Game]</color> GC collect {((before - after) / 1048576D).ToString($"0.00")} MB");
             }
         }
     }

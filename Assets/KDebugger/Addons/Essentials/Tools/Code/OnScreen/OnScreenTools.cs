@@ -25,7 +25,12 @@ namespace KDebugger.Tools.OnScreen
             
             _isSetup = true;
         }
-
+        
+        protected override void Destroyed()
+        {
+            Dispose();
+        }
+        
         private int _counter1;
         private int _counter2;
         
@@ -84,6 +89,18 @@ namespace KDebugger.Tools.OnScreen
         {
             _screenMessageController.RemoveDebugMessage(key);
         }
+        
+        [PublicAPI]
+        public void ToggleOnScreenDebugMessagesVisibility()
+        {
+            _screenMessageController.CanvasGroup.alpha = _screenMessageController.CanvasGroup.alpha == 0 ? 1 : 0;
+        }
+
+        [PublicAPI]
+        public void RemoveOnScreenDebugMessagesWithoutKey()
+        {
+            _screenMessageController.RemoveDebugMessagesWithoutKey();
+        }
     }
 }
 
@@ -91,7 +108,7 @@ public sealed partial class DebugToolsContainer
 {
     private OnScreenTools _onScreenTools;
     
-    private OnScreenTools OnScreenTools => _onScreenTools ??= Object.FindObjectOfType<OnScreenTools>();
+    internal OnScreenTools OnScreenTools => _onScreenTools ??= Object.FindObjectOfType<OnScreenTools>();
     
     /// <summary>
     /// A method similar to the <b>AddOnScreenDebugMessage</b> function from <b>UnrealEngine</b>. <br/>

@@ -340,6 +340,7 @@ namespace KDebugger.Services.Settings
             {
                 new KeyboardShortcut(0, KeyCode.BackQuote, "debug_panel.toggle"),
                 new KeyboardShortcut(0, KeyCode.F5, "debug_panel.reload_active_tab"),
+                
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha1, "debug_panel.open_tab.0"),
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha2, "debug_panel.open_tab.1"),
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha3, "debug_panel.open_tab.2"),
@@ -350,7 +351,13 @@ namespace KDebugger.Services.Settings
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha8, "debug_panel.open_tab.7"),
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha9, "debug_panel.open_tab.8"),
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha0, "debug_panel.open_tab.settings"),
+                
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.Q, "action.quit"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.P, "action.pause"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Alt, KeyCode.C, "action.gc_collect"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.M, "action.hide_onscreen_messages"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.C, "action.clear_messages_without_key"),
+                
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.W, "feature.show_wireframes"),
             };
             

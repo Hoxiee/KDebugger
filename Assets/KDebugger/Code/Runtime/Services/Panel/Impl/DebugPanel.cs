@@ -112,9 +112,11 @@ namespace KDebugger.Services.Panel
 
         public void Show(byte tabIndex)
         {
-            Show();
-            
-            Tabs.ShowByIndex(tabIndex);
+
+            if (Tabs.ShowByIndex(tabIndex))
+            {
+                Show();
+            }
         }
 
         public void Show<TTab>() where TTab : DebugTab

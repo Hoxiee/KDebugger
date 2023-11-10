@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using KDebugger.Services.Statistics;
@@ -55,6 +56,9 @@ namespace KDebugger.Tabs.SystemData.BuiltIn
             {
                 entries.Add(TextDataEntry.Field("Mono",() => $"{(mono / 1048576D).ToString($"0.00")} MB"));
             }
+            
+            entries.Add(TextDataEntry.Field("GC Total", 
+                () => $"{(GC.GetTotalMemory(true) / 1048576D).ToString($"0.00")} MB"));
             
             _tab.AddTextBlock("RAM usage", entries, sortIndex: _sortIndex++, refreshTime: 0.5f);
         }

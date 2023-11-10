@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _logLevel: -1
   _enableExamples: 1
-  _collectGarbageAfterStartup: 1
+  _collectGarbageAfterStartup: 0
   _tabs:
   - _tab: {fileID: 4288062166311992902, guid: cb524020439aa3345943d2fa2070e001, type: 3}
     _tabSettings:
@@ -112,11 +112,20 @@ MonoBehaviour:
       _key: 48
       _action: debug_panel.open_tab.settings
     - _modifiers: 6
-      _key: 112
-      _action: actions.pause
-    - _modifiers: 6
       _key: 113
       _action: action.quit
+    - _modifiers: 6
+      _key: 112
+      _action: actions.pause
+    - _modifiers: 3
+      _key: 99
+      _action: action.gc_collect
+    - _modifiers: 6
+      _key: 109
+      _action: action.hide_onscreen_messages
+    - _modifiers: 6
+      _key: 99
+      _action: action.clear_messages_without_key
     - _modifiers: 6
       _key: 119
       _action: feature.show_wireframes

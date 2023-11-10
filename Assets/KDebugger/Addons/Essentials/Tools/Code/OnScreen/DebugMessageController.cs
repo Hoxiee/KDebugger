@@ -11,10 +11,16 @@ namespace KDebugger.Tools.OnScreen
     {
         [SerializeField] private int _startItemCount = 20;
 
-        [Header("Prefabs")] [SerializeField] private DebugMessage _debugMessage;
+        [Space]
+        [SerializeField] private CanvasGroup _canvasGroup;
+
+        [Header("Prefabs")]
+        [SerializeField] private DebugMessage _debugMessage;
 
         public Dictionary<int, DebugMessage> Messages { get; } = new Dictionary<int, DebugMessage>(20);
 
+        public CanvasGroup CanvasGroup => _canvasGroup;
+        
         protected override void Awaked()
         {
             _debugMessage.gameObject.Populate(_startItemCount, transform, instance =>
@@ -34,6 +40,15 @@ namespace KDebugger.Tools.OnScreen
                 var message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
                 
                 message.Set(key, timeToDisplay, debugMessage, newerOnTop, displayColor);
+                
+                if (newerOnTop)
+                {
+                    message.transform.SetAsFirstSibling();
+                }
+                else
+                {
+                    message.transform.SetAsLastSibling();
+                }
             }
             else
             {
@@ -64,6 +79,15 @@ namespace KDebugger.Tools.OnScreen
                 var message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
                 
                 message.Set(key, expression, debugMessage, newerOnTop, displayColor);
+
+                if (newerOnTop)
+                {
+                    message.transform.SetAsFirstSibling();
+                }
+                else
+                {
+                    message.transform.SetAsLastSibling();
+                }
             }
             else
             {
@@ -90,6 +114,14 @@ namespace KDebugger.Tools.OnScreen
             
             message.gameObject.Release(transform);
         }
+
+        public void RemoveDebugMessagesWithoutKey()
+        {
+            foreach (var message in transform.GetComponentsInChildren<DebugMessage>().Where(t => t.Key == 0))
+            {
+                message.gameObject.Release(transform);
+            }
+        }
         
         private void SortMessages()
         {
@@ -102,7 +134,7 @@ namespace KDebugger.Tools.OnScreen
                 .ThenBy(t => t.NewerOnTop)
                 .ToArray();
             
-            for (var i = 0; i < sortedMessages.Length; i++)
+            for (var i = 0; i < messages.Length; i++)
             {
                 sortedMessages[i].transform.SetSiblingIndex(i);
             }
