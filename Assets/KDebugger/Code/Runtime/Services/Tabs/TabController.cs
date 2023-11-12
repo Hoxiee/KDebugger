@@ -178,6 +178,10 @@ namespace KDebugger.Services.Tabs
         
         public void Show(DebugTab tab)
         {
+            // KDebug.Tools.AddOnScreenDebugMessage();
+            
+            KDebug.Tools.AddOnScreenDebugMessage("Key".GetHashCode(), 20f, "Message", Color.red);
+            
             if (!_tabs.Contains(tab))
             {
                 throw new ArgumentException("Tab is not a member of this Tab Controller", nameof(tab));
