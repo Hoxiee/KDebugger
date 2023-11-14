@@ -89,6 +89,8 @@ MonoBehaviour:
     _alias: feature.show_wireframes
     _event:
       id: 18
+  _providers:
+  - {fileID: 11400000, guid: ab2029348a6ef8f489257984d0c12701, type: 2}
   references:
     version: 1
     00000000:

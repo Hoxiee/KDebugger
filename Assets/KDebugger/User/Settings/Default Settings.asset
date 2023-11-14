@@ -121,14 +121,14 @@ MonoBehaviour:
       _key: 99
       _action: action.gc_collect
     - _modifiers: 6
-      _key: 109
+      _key: 104
       _action: action.hide_debug_ui
     - _modifiers: 6
       _key: 119
       _action: feature.show_wireframes
     - _modifiers: 6
-      _key: 119
-      _action: feature.show_wireframes
+      _key: 99
+      _action: action.clear_messages_without_key
   _other:
     _projectDescription: 
     _fpsCounterPollingTime: 0.5
