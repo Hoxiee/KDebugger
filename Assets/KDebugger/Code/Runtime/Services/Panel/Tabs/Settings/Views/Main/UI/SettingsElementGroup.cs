@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using KDebugger.Core.Components;
+using KDebugger.Core.Providers;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Providers;
 using KDebugger.Services.Logger;
 using KDebugger.Services.Settings;
 using KDebugger.Services.VisualParameters;

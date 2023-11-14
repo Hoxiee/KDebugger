@@ -19,6 +19,39 @@ namespace KDebugger.Services.Commands
         [Tooltip("List of commands to invoke.")]
         [ListDrawerSettings(AlwaysExpanded = true)]
         [SerializeField] private List<Command> _commands = new List<Command>();
+        
+#if KDEBUGGER_DEV
+        [ReadOnly]
+        [ListDrawerSettings(AlwaysExpanded = true, HideAddButton = true, HideRemoveButton = true)]
+#else
+        [HideInInspector]
+#endif
+        [SerializeField] private List<CommandProvider> _providers = new List<CommandProvider>();
+        
+        private List<Command> Commands
+        {
+            get
+            {
+                var list = new List<Command>(_commands);
+
+                foreach (var provider in _providers)
+                {
+                    if (provider.Commands != null)
+                    {
+                        list.AddRange(provider.Commands);
+                    }
+                }
+                
+                return list;
+            }
+        }
+
+        internal void AddProvider(CommandProvider provider)
+        {
+            if (_providers.Contains(provider)) return;
+            
+            _providers.Add(provider);
+        }
 
         /// <summary>
         /// Executes a command by alias.
@@ -27,7 +60,7 @@ namespace KDebugger.Services.Commands
         /// <returns>Returns true if a command was executed, otherwise false.</returns>
         public bool Execute(string alias)
         {
-            foreach (var command in _commands)
+            foreach (var command in Commands)
             {
                 if (string.Equals(command.Alias, alias, StringComparison.OrdinalIgnoreCase))
                 {
@@ -42,7 +75,7 @@ namespace KDebugger.Services.Commands
         
         public Command[] GetCommands()
         {
-            return _commands.ToArray();
+            return Commands.ToArray();
         }
         
         /// <summary>
@@ -84,8 +117,6 @@ namespace KDebugger.Services.Commands
             /// </summary>
             public void Execute()
             {
-                this.EnsureServicesWithAttributes();
-                
                 if (_event == null)
                 {
                     _logger.LogError($"Shortcut event \"{_name}\" is empty.");
@@ -93,6 +124,7 @@ namespace KDebugger.Services.Commands
                     return;
                 }
                 
+                _event.EnsureServicesWithAttributes();
                 _event.Execute();
                 _eventBus.Fire(_event.GetType());
             }

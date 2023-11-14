@@ -355,8 +355,7 @@ namespace KDebugger.Services.Settings
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.Q, "action.quit"),
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.P, "action.pause"),
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Alt, KeyCode.C, "action.gc_collect"),
-                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.M, "action.hide_onscreen_messages"),
-                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.C, "action.clear_messages_without_key"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.M, "action.hide_debug_ui"),
                 
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.W, "feature.show_wireframes"),
             };

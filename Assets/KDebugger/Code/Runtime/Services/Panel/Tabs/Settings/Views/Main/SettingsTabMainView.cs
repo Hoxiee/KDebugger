@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using KDebugger.Core.Providers;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
-using KDebugger.Providers;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Panel.Tabs.Settings.BuiltIn;
 using KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI;

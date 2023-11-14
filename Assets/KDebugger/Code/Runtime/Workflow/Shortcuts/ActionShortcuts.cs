@@ -1,6 +1,8 @@
 ﻿using System;
 using JetBrains.Annotations;
+using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.EventBus;
+using KDebugger.Services.Panel;
 using UnityEngine;
 
 namespace KDebugger.Workflow.Shortcuts
@@ -67,6 +69,18 @@ namespace KDebugger.Workflow.Shortcuts
                 
                 KDebug.Tools.AddOnScreenDebugMessage(int.MinValue + 745, 3f, 
                     $"<color=#C0C0C0>[Game]</color> GC collect {((before - after) / 1048576D).ToString($"0.00")} MB");
+            }
+        }
+        
+        public sealed class HideDebugUI : IDebugShortcutEvent
+        {
+            [Resolve(true)] private IDebugPanel _debugPanel;
+            
+            public void Execute()
+            {
+                this.EnsureServicesWithAttributes();
+                
+                KDebug.Tools.OnScreenTools.ToggleOnScreenDebugMessagesVisibility();
             }
         }
     }

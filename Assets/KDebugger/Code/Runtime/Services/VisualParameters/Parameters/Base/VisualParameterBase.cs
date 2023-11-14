@@ -1,9 +1,9 @@
 ﻿using System;
 using JetBrains.Annotations;
+using KDebugger.Core.Providers;
 using KDebugger.Plugins.ShizoGames.ShizoExtensions;
 using KDebugger.Plugins.ShizoGames.UGUIExtended.Responsive;
 using KDebugger.Plugins.TriInspector;
-using KDebugger.Providers;
 using KDebugger.Services.VisualParameters.Markers;
 using KDebugger.Workflow;
 using TMPro;

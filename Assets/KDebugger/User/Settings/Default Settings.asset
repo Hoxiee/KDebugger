@@ -122,10 +122,10 @@ MonoBehaviour:
       _action: action.gc_collect
     - _modifiers: 6
       _key: 109
-      _action: action.hide_onscreen_messages
+      _action: action.hide_debug_ui
     - _modifiers: 6
-      _key: 99
-      _action: action.clear_messages_without_key
+      _key: 119
+      _action: feature.show_wireframes
     - _modifiers: 6
       _key: 119
       _action: feature.show_wireframes

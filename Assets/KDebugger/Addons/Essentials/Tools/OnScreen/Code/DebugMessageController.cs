@@ -31,7 +31,7 @@ namespace KDebugger.Tools.OnScreen
         }
 
         public void AddOrUpdateDebugMessage(int key, float timeToDisplay, string debugMessage,
-            bool newerOnTop = false, Color displayColor = default)
+            bool newerOnTop = false, Color displayColor = default, uint textSize = 0)
         {
             timeToDisplay = timeToDisplay >= 0 ? timeToDisplay : 0;
 
@@ -39,7 +39,7 @@ namespace KDebugger.Tools.OnScreen
             {
                 var message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
                 
-                message.Set(key, timeToDisplay, debugMessage, newerOnTop, displayColor);
+                message.Set(key, timeToDisplay, debugMessage, newerOnTop, displayColor, textSize);
                 
                 if (newerOnTop)
                 {
@@ -54,13 +54,13 @@ namespace KDebugger.Tools.OnScreen
             {
                 if (Messages.TryGetValue(key, out var message))
                 {
-                    message.Set(key, timeToDisplay, debugMessage, false, displayColor);
+                    message.Set(key, timeToDisplay, debugMessage, false, displayColor, textSize);
                 }
                 else
                 {
                     message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
                     
-                    message.Set(key, timeToDisplay, debugMessage, false, displayColor);
+                    message.Set(key, timeToDisplay, debugMessage, false, displayColor, textSize);
                     
                     Messages.Add(key, message);
                 }
@@ -70,7 +70,7 @@ namespace KDebugger.Tools.OnScreen
         }
 
         public void AddOrUpdateDebugMessage(int key, string debugMessage, Func<bool> expression, bool newerOnTop = false,
-            Color displayColor = default)
+            Color displayColor = default, uint textSize = 0)
         {
             if (expression == null) return;
             
@@ -78,7 +78,7 @@ namespace KDebugger.Tools.OnScreen
             {
                 var message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
                 
-                message.Set(key, expression, debugMessage, newerOnTop, displayColor);
+                message.Set(key, expression, debugMessage, newerOnTop, displayColor, textSize);
 
                 if (newerOnTop)
                 {
@@ -93,13 +93,13 @@ namespace KDebugger.Tools.OnScreen
             {
                 if (Messages.TryGetValue(key, out var message))
                 {
-                    message.Set(key, expression, debugMessage, false, displayColor);
+                    message.Set(key, expression, debugMessage, false, displayColor, textSize);
                 }
                 else
                 {
                     message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
                     
-                    message.Set(key, expression, debugMessage, false, displayColor);
+                    message.Set(key, expression, debugMessage, false, displayColor, textSize);
                     
                     Messages.Add(key, message);
                 }

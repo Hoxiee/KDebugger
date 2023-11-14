@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using KDebugger.Core.Providers;
 using KDebugger.Plugins.TriInspector;
-using KDebugger.Providers;
 using KDebugger.Services.Panel.Tabs.Settings;
 using KDebugger.Services.Panel.Tabs.Settings.Views.Main;
 using KDebugger.Services.Tabs;

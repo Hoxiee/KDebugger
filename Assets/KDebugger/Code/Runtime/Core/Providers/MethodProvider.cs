@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Reflection;
 
-namespace KDebugger.Providers
+namespace KDebugger.Core.Providers
 {
     public sealed class MethodProvider
     {

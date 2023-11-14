@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
 
-namespace KDebugger.Providers
+namespace KDebugger.Core.Providers
 {
     public delegate void PropertyValueChangedHandler(PropertyProvider property);
 

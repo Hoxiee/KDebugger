@@ -24,7 +24,7 @@ namespace KDebugger.Services.Panel
         public void AddEscapeLocker(UnityEngine.Object @object, Action onInputBackEvent);
         public void AddEscapeLocker(UnityEngine.Object @object, Func<bool> expression, Action onInputBackEvent);
         public bool TryRemoveEscapeLocker(UnityEngine.Object @object);
-
+        
         public void Show(Type tabType);
         public void Show(byte tabIndex);
         public void Show<TTab>() where TTab : DebugTab; 

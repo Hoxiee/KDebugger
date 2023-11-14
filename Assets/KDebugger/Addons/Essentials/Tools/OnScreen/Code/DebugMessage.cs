@@ -53,7 +53,8 @@ namespace KDebugger.Tools.OnScreen
             _controller = controller;
         }
         
-        public void Set(int key, float timeToDisplay, string debugMessage, bool newerOnTop = false, Color displayColor = default)
+        public void Set(int key, float timeToDisplay, string debugMessage, bool newerOnTop = false, Color displayColor = default, 
+            uint textSize = 0)
         {
             Expression = null;
             
@@ -76,10 +77,16 @@ namespace KDebugger.Tools.OnScreen
                 _text.color = displayColor.WithA(1);
             }
             
+            if (textSize > 0)
+            {
+                _text.fontSize = textSize;
+            }
+            
             _text.SetText(debugMessage);
         }
         
-        public void Set(int key, Func<bool> expression, string debugMessage, bool newerOnTop = false, Color displayColor = default)
+        public void Set(int key, Func<bool> expression, string debugMessage, bool newerOnTop = false, Color displayColor = default, 
+            uint textSize = 0)
         {
             TimeToDisplay = 0;
 
@@ -100,6 +107,11 @@ namespace KDebugger.Tools.OnScreen
             if (displayColor != Color.clear)
             {
                 _text.color = displayColor.WithA(1);
+            }
+            
+            if (textSize > 0)
+            {
+                _text.fontSize = textSize;
             }
             
             _text.SetText(debugMessage);
