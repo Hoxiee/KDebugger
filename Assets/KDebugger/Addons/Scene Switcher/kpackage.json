@@ -1,0 +1,14 @@
+﻿{
+    "package": "kdebugger.scene_switcher",
+    "displayName": "Scene Switcher",
+    "description": "An addon that allows you to switch scenes in runtime. Adds tab and drawer.",
+    "dependencies": [
+        "essentials"
+    ],
+    "define": "SCENE_SWITCHER",
+    "author": {
+        "name": "HoSHIZA",
+        "email": "hoshiza78@gmail.com",
+        "url": "https://github.com/HoSHIZA"
+    }
+}
