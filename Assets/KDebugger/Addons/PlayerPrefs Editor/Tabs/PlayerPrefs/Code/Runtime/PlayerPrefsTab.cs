@@ -183,14 +183,21 @@ namespace KDebugger.Tabs
         [Serializable]
         public sealed class TabSettings : DebugTabSettings
         {
-            [SerializeField] private bool _disableTabIfNotAvailable;
+            [SerializeField] private bool _disableTabIfNotAvailable = true;
             [SerializeField] private bool _readOnly;
             
             [Space]
             [SerializeField] private bool _hideUnnecessaryPrefs = true;
             
             [ShowIf(nameof(_hideUnnecessaryPrefs))]
-            [SerializeField] private string[] _hiddenPlayerPrefs = Array.Empty<string>();
+            [SerializeField] private string[] _hiddenPlayerPrefs = new string[]
+            {
+                "[Uu]nity*",
+                "Screenmanager*",
+                "Addressables*",
+                "ToolchainAutomaticallyInstallPackage",
+                "__UNITY_PLAYERPREFS_VERSION__",
+            };
 
             public bool DisableTabIfNotAvailable => _disableTabIfNotAvailable;
             public bool ReadOnly => _readOnly;

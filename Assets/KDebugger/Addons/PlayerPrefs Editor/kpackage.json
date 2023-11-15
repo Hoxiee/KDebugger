@@ -1,0 +1,14 @@
+﻿{
+    "package": "kdebugger.playerprefs_editor",
+    "displayName": "PlayerPrefs Editor",
+    "description": "Addon that adds a viewer/editor for PlayerPrefs values.",
+    "dependencies": [
+        "essentials"
+    ],
+    "define": "PLAYERPREFS_EDITOR",
+    "author": {
+        "name": "HoSHIZA",
+        "email": "hoshiza78@gmail.com",
+        "url": "https://github.com/HoSHIZA"
+    }
+}

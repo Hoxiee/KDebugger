@@ -1,0 +1,14 @@
+﻿{
+    "package": "kdebugger.runtime_inspector",
+    "displayName": "Runtime Inspector",
+    "description": "Addon that adds inspector and hierarchy to runtime. \n\n Uses a third party plugin with some modifications. Plugin: \nhttps://github.com/yasirkula/UnityRuntimeInspector",
+    "dependencies": [
+        "essentials"
+    ],
+    "define": "RUNTIME_INSPECTOR",
+    "author": {
+        "name": "HoSHIZA",
+        "email": "hoshiza78@gmail.com",
+        "url": "https://github.com/HoSHIZA"
+    }
+}

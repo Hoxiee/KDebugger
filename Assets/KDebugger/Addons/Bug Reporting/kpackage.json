@@ -1,0 +1,14 @@
+﻿{
+    "package": "kdebugger.bug-reporting",
+    "displayName": "But Reporting",
+    "description": "Customizable bug reporting system.",
+    "dependencies": [
+        "essentials"
+    ],
+    "define": "BUG_REPORTING",
+    "author": {
+        "name": "HoSHIZA",
+        "email": "hoshiza78@gmail.com",
+        "url": "https://github.com/HoSHIZA"
+    }
+}

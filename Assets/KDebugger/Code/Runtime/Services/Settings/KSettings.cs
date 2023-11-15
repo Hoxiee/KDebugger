@@ -188,7 +188,7 @@ namespace KDebugger.Services.Settings
                     
                     [PropertySpace(SpaceBefore = 8f)]
                     [ShowIf(nameof(_renderMode), RenderMode.ScreenSpaceCamera)]
-                    [InfoBox("Leave the field blank to use the default camera.", visibleIf: "NoDebugCamera")]
+                    [InfoBox("Leave the field blank to use the default camera.", visibleIf: "EditorProp_NoDebugCamera")]
                     [InlineEditor, AssetsOnly]
                     [SerializeField] private Camera _debugCamera;
                     
@@ -196,10 +196,14 @@ namespace KDebugger.Services.Settings
                     
                     public Camera DebugCamera => _debugCamera;
                     
+                    #region EDITOR - TRI INSPECTOR
+                    
 #if UNITY_EDITOR
                     [UsedImplicitly]
-                    private bool NoDebugCamera => !_debugCamera && _renderMode == RenderMode.ScreenSpaceCamera;
+                    private bool EditorProp_NoDebugCamera => !_debugCamera && _renderMode == RenderMode.ScreenSpaceCamera;
 #endif
+                    
+                    #endregion
                 }
                 
                 [Serializable]
@@ -404,7 +408,7 @@ namespace KDebugger.Services.Settings
             public class KeyboardShortcut
             {
                 [EnumToggleButtons]
-                [SerializeField] private Modifiers _modifiers = 0;
+                [SerializeField] private Modifiers _modifiers;
                 
                 [SerializeField] private KeyCode _key;
                 
