@@ -1,11 +1,17 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
-    <uie:Toolbar style="background-color: rgba(56, 56, 56, 255);" />
+    <uie:Toolbar style="background-color: rgb(56, 56, 56); justify-content: flex-start;">
+        <uie:ToolbarButton text="Add addon" display-tooltip-when-elided="true" style="-unity-text-align: middle-left;" />
+        <uie:ToolbarButton text="Create new addon" display-tooltip-when-elided="true" style="-unity-text-align: middle-left; border-left-width: 0;" />
+        <uie:ToolbarSpacer style="flex-shrink: 0; flex-grow: 1;" />
+        <uie:ToolbarSearchField focusable="true" />
+    </uie:Toolbar>
     <ui:VisualElement name="mainContainer" style="flex-grow: 1; flex-direction: row;">
         <ui:ScrollView name="leftContainer" show-vertical-scroller="true" style="width: 200px;">
-            <ui:VisualElement name="element" focusable="true" style="height: 24.76px; border-left-color: rgba(35, 35, 35, 255); border-right-color: rgba(35, 35, 35, 255); border-top-color: rgba(35, 35, 35, 255); border-bottom-color: rgba(35, 35, 35, 255); border-bottom-width: 1px;">
-                <ui:Label text="Label" display-tooltip-when-elided="true" style="padding-left: 4px; padding-right: 4px; padding-top: 0; padding-bottom: 0; flex-grow: 1; justify-content: center; align-items: flex-start; -unity-text-align: middle-left;" />
+            <ui:VisualElement name="element" focusable="true" style="height: 24.76px; border-left-color: rgb(35, 35, 35); border-right-color: rgb(35, 35, 35); border-top-color: rgb(35, 35, 35); border-bottom-color: rgb(35, 35, 35); border-bottom-width: 1px; flex-direction: row;">
+                <ui:Label text="Label" display-tooltip-when-elided="true" name="name" style="padding-left: 6px; padding-right: 4px; padding-top: 0; padding-bottom: 0; justify-content: center; align-items: flex-start; -unity-text-align: middle-left; flex-grow: 1;" />
+                <ui:Label text="1.0.0" display-tooltip-when-elided="true" name="version" style="padding-left: 4px; padding-right: 8px; padding-top: 0; padding-bottom: 0; flex-grow: 0; justify-content: center; align-items: flex-start; -unity-text-align: middle-left;" />
             </ui:VisualElement>
         </ui:ScrollView>
-        <ui:VisualElement name="rightContainer" style="flex-grow: 1; border-left-width: 1px; border-left-color: rgba(35, 35, 35, 255); border-right-color: rgba(35, 35, 35, 255); border-top-color: rgba(35, 35, 35, 255); border-bottom-color: rgba(35, 35, 35, 255);" />
+        <ui:ScrollView name="rightContainer" style="flex-grow: 1;" />
     </ui:VisualElement>
 </ui:UXML>
