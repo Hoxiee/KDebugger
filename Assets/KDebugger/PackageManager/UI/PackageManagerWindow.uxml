@@ -1,17 +1,11 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
-    <uie:Toolbar style="background-color: rgb(56, 56, 56); justify-content: flex-start;">
-        <uie:ToolbarButton text="Add addon" display-tooltip-when-elided="true" style="-unity-text-align: middle-left;" />
-        <uie:ToolbarButton text="Create new addon" display-tooltip-when-elided="true" style="-unity-text-align: middle-left; border-left-width: 0;" />
+    <Style src="project://database/Assets/KDebugger/PackageManager/UI/PackageManagerStyle.uss?fileID=7433441132597879392&amp;guid=f94681e9931503647a2af5d1385aa2e1&amp;type=3#PackageManagerStyle" />
+    <uie:Toolbar style="background-color: rgb(60, 60, 60); justify-content: flex-start;">
+        <uie:ToolbarMenu tabindex="-1" display-tooltip-when-elided="true" text="Add" name="addon-add" enable-rich-text="false" style="-unity-text-align: middle-left; border-left-width: 0; margin-left: 0;" />
+        <uie:ToolbarButton text="Create new addon" display-tooltip-when-elided="true" name="addon-create" enable-rich-text="false" binding-path="ShowAddonCreator" style="-unity-text-align: middle-left; padding-top: 0;" />
         <uie:ToolbarSpacer style="flex-shrink: 0; flex-grow: 1;" />
-        <uie:ToolbarSearchField focusable="true" />
+        <uie:ToolbarButton text="KDebugger docs" display-tooltip-when-elided="true" name="kdebugger-docs" enable-rich-text="false" binding-path="OpenKDebuggerDocs" style="-unity-text-align: middle-left; padding-top: 0; white-space: nowrap;" />
+        <uie:ToolbarSearchField focusable="true" name="addon-search" style="width: 200px;" />
     </uie:Toolbar>
-    <ui:VisualElement name="mainContainer" style="flex-grow: 1; flex-direction: row;">
-        <ui:ScrollView name="leftContainer" show-vertical-scroller="true" style="width: 200px;">
-            <ui:VisualElement name="element" focusable="true" style="height: 24.76px; border-left-color: rgb(35, 35, 35); border-right-color: rgb(35, 35, 35); border-top-color: rgb(35, 35, 35); border-bottom-color: rgb(35, 35, 35); border-bottom-width: 1px; flex-direction: row;">
-                <ui:Label text="Label" display-tooltip-when-elided="true" name="name" style="padding-left: 6px; padding-right: 4px; padding-top: 0; padding-bottom: 0; justify-content: center; align-items: flex-start; -unity-text-align: middle-left; flex-grow: 1;" />
-                <ui:Label text="1.0.0" display-tooltip-when-elided="true" name="version" style="padding-left: 4px; padding-right: 8px; padding-top: 0; padding-bottom: 0; flex-grow: 0; justify-content: center; align-items: flex-start; -unity-text-align: middle-left;" />
-            </ui:VisualElement>
-        </ui:ScrollView>
-        <ui:ScrollView name="rightContainer" style="flex-grow: 1;" />
-    </ui:VisualElement>
+    <ui:VisualElement name="mainContainer" style="flex-direction: row; flex-grow: 1;" />
 </ui:UXML>

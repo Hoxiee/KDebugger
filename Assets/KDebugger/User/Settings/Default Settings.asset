@@ -18,13 +18,13 @@ MonoBehaviour:
   _tabs:
   - _tab: {fileID: 4288062166311992902, guid: cb524020439aa3345943d2fa2070e001, type: 3}
     _tabSettings:
-      id: 0
+      rid: 0
   - _tab: {fileID: 7666586112949167399, guid: af899038eb4e3e44a85fb5d1edd4122a, type: 3}
     _tabSettings:
-      id: 1
+      rid: 1
   - _tab: {fileID: 7854925519936807, guid: 2c0c6be16cd65fc419bd299c54fd5c96, type: 3}
     _tabSettings:
-      id: 2
+      rid: 2
   _ui:
     _autoShowCursor: 1
     _autoGenEventSystem: 1
@@ -134,8 +134,9 @@ MonoBehaviour:
     _fpsCounterPollingTime: 0.5
     _enabledSettingGroups: -1
   references:
-    version: 1
-    00000000:
+    version: 2
+    RefIds:
+    - rid: 0
       type: {class: SystemTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
       data:
         _defaultSortIndex: 1000
@@ -144,7 +145,7 @@ MonoBehaviour:
         _pinnedChangeAlpha: 1
         _pinnedUnlockedAlpha: 255
         _pinnedLockedAlpha: 96
-    00000001:
+    - rid: 1
       type: {class: ConsoleTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
       data:
         _syncWithUnityConsole: 0
@@ -156,7 +157,7 @@ MonoBehaviour:
         _infoIcon: {fileID: 21300000, guid: 1e38199f2f5770e459578489fa1eed81, type: 3}
         _warnIcon: {fileID: 21300000, guid: f45011885fe6089449a43cdfd6684a38, type: 3}
         _errorIcon: {fileID: 21300000, guid: f6918172694a22b4db3709a01de23141, type: 3}
-    00000002:
+    - rid: 2
       type: {class: PlayerPrefsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
       data:
         _disableTabIfNotAvailable: 1

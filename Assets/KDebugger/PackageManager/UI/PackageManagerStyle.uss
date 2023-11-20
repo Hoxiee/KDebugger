@@ -1,0 +1,39 @@
+.selected {
+    background-color: var(--unity-colors-button-background);
+}
+
+.border {
+    border-color: var(--unity-colors-window-border);
+}
+
+.border__background-color {
+    background-color: var(--unity-colors-window-border);
+}
+
+.separator {
+    color: var(--unity-colors-window-border);
+}
+
+.link {
+    color: var(--unity-colors-link-text);
+}
+
+.cursor__link {
+    cursor: link;
+}
+
+.input-field-background {
+    background-color: var(--unity-colors-input_field-background);
+}
+
+.detail-content {
+    background-color: var(--unity-colors-window-border);
+}
+
+.icon__installed {
+    background-image: resource("Installed");
+}
+
+.icon__update-available {
+    background-image: resource("Update-Available");
+}

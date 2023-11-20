@@ -1,0 +1,29 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="project://database/Assets/KDebugger/PackageManager/UI/PackageManagerStyle.uss?fileID=7433441132597879392&amp;guid=f94681e9931503647a2af5d1385aa2e1&amp;type=3#PackageManagerStyle" />
+    <ui:VisualElement name="rightContainer" style="flex-grow: 1;">
+        <ui:VisualElement name="header" class="background-color" style="padding-left: 5px; padding-top: 10px; padding-bottom: 10px; padding-right: 5px;">
+            <ui:VisualElement name="titleToolbarContainer" style="margin-left: 4px; margin-right: 2px; flex-wrap: wrap; align-items: center; flex-grow: 0; flex-shrink: 0; justify-content: space-between; flex-direction: row;">
+                <ui:Label tabindex="-1" text="Essentials" display-tooltip-when-elided="true" name="addon-name" enable-rich-text="false" style="flex-direction: row; flex-grow: 1; font-size: 19px; min-width: 100px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-font-style: bold;" />
+                <ui:VisualElement name="controls" style="flex-grow: 0; flex-direction: row;">
+                    <ui:Button text="Update" display-tooltip-when-elided="true" name="update" enable-rich-text="false" />
+                    <ui:Button text="Download &amp; Install" display-tooltip-when-elided="true" name="download" enable-rich-text="false" />
+                    <ui:Button text="Install" display-tooltip-when-elided="true" name="install" enable-rich-text="false" />
+                    <ui:Button text="Remove" display-tooltip-when-elided="true" name="remove" enable-rich-text="false" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label tabindex="-1" text="1.0.0 · September 11, 2023" display-tooltip-when-elided="true" name="addon-version" enable-rich-text="false" style="justify-content: flex-start; margin-top: 4px; margin-right: 2px; margin-left: 2px; padding-left: 2px;" />
+            <ui:Label tabindex="-1" text="From &lt;b&gt;KDebugger&lt;/b&gt; registry by HoSHIZA." display-tooltip-when-elided="true" name="addon-author" style="justify-content: flex-start; margin-top: 4px; margin-left: 2px; margin-right: 2px; padding-left: 2px;" />
+            <ui:Label tabindex="-1" text="kdebugger.essentials" display-tooltip-when-elided="true" name="addon-package" enable-rich-text="false" style="justify-content: flex-start; -unity-font-style: italic; margin-top: 4px; margin-right: 2px; margin-left: 2px; padding-right: 2px; padding-left: 2px;" />
+            <ui:VisualElement name="linksContainer" style="margin-left: 4px; margin-right: 2px; align-items: center; justify-content: flex-start; flex-direction: row; flex-wrap: wrap; flex-shrink: 0; margin-top: 4px; margin-bottom: 4px;">
+                <ui:Button text="Documentation" display-tooltip-when-elided="true" enable-rich-text="false" name="addon-documentation" style="align-self: flex-start; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; background-color: rgba(88, 88, 88, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0; -unity-text-align: upper-left; color: rgb(76, 126, 255);" />
+                <ui:Label tabindex="-1" text="|" display-tooltip-when-elided="true" name="separator" class="separator" style="padding-left: 2px;" />
+                <ui:Button text="Changelog" display-tooltip-when-elided="true" enable-rich-text="false" name="addon-changelog" style="align-self: flex-start; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; background-color: rgba(88, 88, 88, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0; -unity-text-align: upper-left; color: rgb(76, 126, 255);" />
+                <ui:Label tabindex="-1" text="|" display-tooltip-when-elided="true" name="separator" class="separator" style="padding-left: 2px;" />
+                <ui:Button text="License" display-tooltip-when-elided="true" enable-rich-text="false" name="addon-license" style="align-self: flex-start; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; background-color: rgba(88, 88, 88, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0; -unity-text-align: upper-left; color: rgb(76, 126, 255);" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:ScrollView name="content" class="border__background-color" style="flex-grow: 1; flex-shrink: 0;">
+            <ui:Label tabindex="-1" text="Description" display-tooltip-when-elided="true" name="addon-description" style="margin-top: 10px; margin-right: 5px; margin-bottom: 5px; margin-left: 5px; padding-right: 4px; padding-left: 4px; padding-top: 4px;" />
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

@@ -124,7 +124,9 @@ namespace KDebugger.Services.Commands
                     return;
                 }
                 
+                this.EnsureServicesWithAttributes();
                 _event.EnsureServicesWithAttributes();
+                
                 _event.Execute();
                 _eventBus.Fire(_event.GetType());
             }

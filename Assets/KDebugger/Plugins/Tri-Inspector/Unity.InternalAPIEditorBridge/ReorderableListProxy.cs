@@ -9,9 +9,7 @@ namespace KDebugger.Plugins.TriInspector.UnityInternalBridge
 {
     internal static class ReorderableListProxy
     {
-#if !UNITY_2021_3_OR_NEWER
         private static readonly MethodInfo ClearCacheMethod;
-#endif
 
         private static ReorderableList.Defaults _defaultBehaviours;
 
@@ -31,11 +29,9 @@ namespace KDebugger.Plugins.TriInspector.UnityInternalBridge
 
         static ReorderableListProxy()
         {
-#if !UNITY_2021_3_OR_NEWER
             const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
             ClearCacheMethod = typeof(ReorderableList).GetMethod("InvalidateCacheRecursive", flags) ??
                                typeof(ReorderableList).GetMethod("ClearCacheRecursive", flags);
-#endif
         }
         
         private static MethodInfo _doAddButtonMethod;
@@ -64,11 +60,7 @@ namespace KDebugger.Plugins.TriInspector.UnityInternalBridge
 
         public static void ClearCacheRecursive(ReorderableList list)
         {
-#if UNITY_2021_3_OR_NEWER
-            list.InvalidateCacheRecursive();
-#else
             ClearCacheMethod?.Invoke(list, Array.Empty<object>());
-#endif
         }
 
         public static void DoAddButton(ReorderableList list, Object value)
