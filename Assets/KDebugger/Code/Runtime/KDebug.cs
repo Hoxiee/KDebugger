@@ -148,7 +148,7 @@ public static class KDebug
 
         var examplesContainer = new GameObject("Examples");
         examplesContainer.transform.SetParent(_container);
-
+        
         foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
         {
             foreach (var type in assembly.GetTypes())
@@ -184,7 +184,7 @@ public static class KDebug
             }
         }
     }
-    
+
     #endregion
     
     #region Service Registration

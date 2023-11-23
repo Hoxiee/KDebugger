@@ -1,0 +1,7 @@
+.icon__installed {
+    background-image: resource("Installed");
+}
+
+.icon__update-available {
+    background-image: resource("Update-Available");
+}

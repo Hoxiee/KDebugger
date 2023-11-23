@@ -1,0 +1,27 @@
+﻿[
+    {
+        "package": "essentials",
+        "type": "path",
+        "path": "Essentials"
+    },
+    {
+        "package": "kdebugger.bug-reporting",
+        "type": "path",
+        "path": "But Reporting"
+    },
+    {
+        "package": "kdebugger.playerprefs_editor",
+        "type": "path",
+        "path": "PlayerPrefs Editor"
+    },
+    {
+        "package": "kdebugger.scene_switcher",
+        "type": "path",
+        "path": "Scene Switcher"
+    },
+    {
+        "package": "kdebugger.runtime_inspector",
+        "type": "git",
+        "path": "https://github.com/HoSHIZA/KDebugger-RuntimeInspector-Module.git"
+    }
+]
