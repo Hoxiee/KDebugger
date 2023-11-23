@@ -1,12 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using Newtonsoft.Json;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace KDebugger.PackageManager
+namespace KDebugger.Editor.PackageManager
 {
     public static class KPackageManager
     {
@@ -44,8 +42,10 @@ namespace KDebugger.PackageManager
                 {
                 }
             }
+
+            var registry = JsonUtility.FromJson<RegistryCollection>(File.ReadAllText(pathModules));
             
-            var registry = JsonConvert.DeserializeObject<RegistryCollection>(File.ReadAllText(pathModules));
+            // var registry = JsonConvert.DeserializeObject<RegistryCollection>(File.ReadAllText(pathModules));
             
             foreach (var reg in registry)
             {

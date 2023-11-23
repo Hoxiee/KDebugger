@@ -1,8 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
+using KDebugger.Editor.PackageManager;
 using KDebugger.Editor.UI.ModuleCreator;
-using KDebugger.PackageManager;
-using Newtonsoft.Json;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -95,7 +94,7 @@ namespace KDebugger.Editor.UI.PackageManager
         
         private Dictionary<string, string> GetInstalledModules()
         {
-            var modules = JsonConvert.DeserializeObject<Dictionary<string, string>>(
+            var modules = JsonUtility.FromJson<Dictionary<string, string>>(
                 File.ReadAllText(KDebugEditorConst.ModulesJson));
             
             
@@ -115,7 +114,7 @@ namespace KDebugger.Editor.UI.PackageManager
         {
             var directory = Path.GetDirectoryName(moduleJson);
             
-            var module = JsonConvert.DeserializeObject<KDebuggerModule>(File.ReadAllText(moduleJson));
+            var module = JsonUtility.FromJson<KDebuggerModule>(File.ReadAllText(moduleJson));
             
             if (string.IsNullOrEmpty(module.Package)) return;
             

@@ -1,35 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Newtonsoft.Json;
 
-namespace KDebugger.PackageManager
+namespace KDebugger.Editor.PackageManager
 {
-    [JsonObject]
     [Serializable]
     public readonly struct RegistryInfo
     {
-        [JsonProperty("name")] 
         public readonly string Name;
-
-        [JsonProperty("repository")] 
         public readonly RepositoryInfo Repository;
     }
     
-    [JsonObject]
     [Serializable]
     public readonly struct RepositoryInfo
     {
-        [JsonProperty("type")] 
         public readonly string Type;
-
-        [JsonProperty("url")] 
         public readonly string UrlTemplate;
-
-        [JsonProperty("header")] 
         public readonly Dictionary<string, string> Header;
-
-        [JsonProperty("args")] 
         public readonly Dictionary<string, string> Args;
                 
         public string Url => FormatTemplate(UrlTemplate);

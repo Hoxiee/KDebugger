@@ -91,7 +91,7 @@ namespace KDebugger.Editor
             }
         }
 #else
-        private static IEnumerable<BuildTargetGroup> GetBuildTargetGroups()
+        private static IEnumerable<BuildTargetGroup> GetBuildTargets()
         {
             var type = typeof(BuildTargetGroup);
             var names = Enum.GetNames(type);

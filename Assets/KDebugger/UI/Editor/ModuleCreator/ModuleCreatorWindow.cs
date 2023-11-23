@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using KDebugger.PackageManager;
+using KDebugger.Editor.PackageManager;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -13,8 +13,8 @@ namespace KDebugger.Editor.UI.ModuleCreator
     {
         [SerializeField] private VisualTreeAsset _visualTree;
 
-        private readonly List<DependencyInfo> _dependency = new();
-        private readonly List<LinkInfo> _links = new();
+        private readonly List<DependencyInfo> _dependency = new List<DependencyInfo>();
+        private readonly List<LinkInfo> _links = new List<LinkInfo>();
         
         public static void ShowWindow()
         {
@@ -64,13 +64,17 @@ namespace KDebugger.Editor.UI.ModuleCreator
                             name = "name",
                             maxLength = 24,
                             style = { width = Length.Percent(40f) },
+#if UNITY_2022_1_OR_NEWER
                             textEdition = { placeholder = "name..." },
+#endif
                         };
                         var url = new TextField
                         {
                             name = "url",
                             style = { width = Length.Percent(60f) },
+#if UNITY_2022_1_OR_NEWER
                             textEdition = { placeholder = "url..." },
+#endif
                         };
                         
                         element.Add(linkName);
@@ -104,14 +108,18 @@ namespace KDebugger.Editor.UI.ModuleCreator
                             name = "package",
                             maxLength = 48,
                             style = { width = Length.Percent(70f) },
+#if UNITY_2022_1_OR_NEWER
                             textEdition = { placeholder = "package..." },
+#endif
                         };
                         var version = new TextField
                         {
                             name = "version",
                             maxLength = 16,
                             style = { width = Length.Percent(30f) },
+#if UNITY_2022_1_OR_NEWER
                             textEdition = { placeholder = "version..." },
+#endif
                         };
                         
                         element.Add(package);
