@@ -184,7 +184,7 @@ public static class KDebug
             }
         }
     }
-
+    
     #endregion
     
     #region Service Registration

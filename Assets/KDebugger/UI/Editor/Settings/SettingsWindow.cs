@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace KDebugger.Editor.UI.Settings
 {
-    public class KDebuggerSettingsWindow : EditorWindow
+    internal class SettingsWindow : EditorWindow
     {
         [Header("Base")]
         [SerializeField] private VisualTreeAsset _visualTree;
@@ -12,7 +12,7 @@ namespace KDebugger.Editor.UI.Settings
         [MenuItem("KDebugger/Settings")]
         public static void ShowWindow()
         {
-            var window = GetWindow<KDebuggerSettingsWindow>();
+            var window = GetWindow<SettingsWindow>();
             window.minSize = new Vector2(800, 415);
             
             window.titleContent = new GUIContent("KDebugger Settings");
