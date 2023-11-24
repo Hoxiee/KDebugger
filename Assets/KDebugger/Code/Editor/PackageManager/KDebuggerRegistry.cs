@@ -5,25 +5,25 @@ using System.Linq;
 namespace KDebugger.Editor.PackageManager
 {
     [Serializable]
-    public readonly struct RegistryInfo
+    public class RegistryInfo
     {
-        public readonly string Name;
-        public readonly RepositoryInfo Repository;
+        public readonly string name;
+        public readonly RepositoryInfo repository;
     }
     
     [Serializable]
-    public readonly struct RepositoryInfo
+    public class RepositoryInfo
     {
-        public readonly string Type;
-        public readonly string UrlTemplate;
-        public readonly Dictionary<string, string> Header;
-        public readonly Dictionary<string, string> Args;
-                
-        public string Url => FormatTemplate(UrlTemplate);
+        public readonly string type;
+        public readonly string urlTemplate;
+        public readonly Dictionary<string, string> header;
+        public readonly Dictionary<string, string> args;
+        
+        public string Url => FormatTemplate(urlTemplate);
                 
         public string FormatTemplate(string input)
         {
-            return Args.Aggregate(UrlTemplate, (current, arg) 
+            return args.Aggregate(input, (current, arg) 
                 => current.Replace($"{{{arg.Key}}}", arg.Value));
         }
     }
@@ -33,12 +33,12 @@ namespace KDebugger.Editor.PackageManager
     {
         public RegistryInfo GetRegistryByName(string name)
         {
-            return this.FirstOrDefault(t => t.Name == name);
+            return this.FirstOrDefault(t => t.name == name);
         }
         
         public RepositoryInfo GetRepositoryByName(string name)
         {
-            return this.FirstOrDefault(t => t.Name == name).Repository;
+            return this.FirstOrDefault(t => t.name == name).repository;
         }
     }
 }

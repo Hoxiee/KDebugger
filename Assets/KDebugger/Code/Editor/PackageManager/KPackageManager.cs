@@ -95,13 +95,13 @@ namespace KDebugger.Editor.PackageManager
         
         private static UnityWebRequest MakeRequest(RegistryInfo registry)
         {
-            var request = UnityWebRequest.Get(registry.Repository.Url);
+            var request = UnityWebRequest.Get(registry.repository.Url);
             
             request.SetRequestHeader("User-Agent", "UnityWebRequest");
             
-            foreach (var header in registry.Repository.Header)
+            foreach (var header in registry.repository.header)
             {
-                var formattedValue = registry.Repository.FormatTemplate(header.Value);
+                var formattedValue = registry.repository.FormatTemplate(header.Value);
                 
                 request.SetRequestHeader(header.Key, formattedValue);
             }
