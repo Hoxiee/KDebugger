@@ -6,6 +6,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+#if UNITY_2021_2_OR_NEWER
+using System.Globalization;
+#endif
+
 namespace KDebugger.Services.VisualParameters.Parameters
 {
     public sealed class ResolutionVisualParameter : VisualParameterBase<Resolution>
@@ -29,7 +33,13 @@ namespace KDebugger.Services.VisualParameters.Parameters
             foreach (var resolution in Screen.resolutions.Reverse())
             {
                 var res = GetResolutionString(resolution);
+// #if UNITY_2021_2_OR_NEWER
+//                 var hz = resolution.refreshRateRatio.value.ToString(CultureInfo.CurrentCulture);
+// #else
+#pragma warning disable CS0618 // Type or member is obsolete
                 var hz = resolution.refreshRate.ToString();
+#pragma warning restore CS0618 // Type or member is obsolete
+// #endif
 
                 if (!_resolutions.ContainsKey(res))
                 {
@@ -55,7 +65,30 @@ namespace KDebugger.Services.VisualParameters.Parameters
             
             SetupRefreshRateDropdown(res.DropdownIndex);
             
-            _refreshRateDropdown.SetValueWithoutNotify(res.RefreshRates.IndexOf(value.refreshRate.ToString()));
+            var hz =
+// #if UNITY_2021_2_OR_NEWER
+//                 value.refreshRateRatio.value.ToString(CultureInfo.CurrentCulture);
+// #else
+#pragma warning disable CS0618 // Type or member is obsolete
+                value.refreshRate.ToString();
+#pragma warning restore CS0618 // Type or member is obsolete
+// #endif
+            
+            _refreshRateDropdown.SetValueWithoutNotify(res.RefreshRates.IndexOf(hz));
+        }
+
+        protected override void OnReadOnly()
+        {
+            _resolutionDropdown.interactable = false;
+            _refreshRateDropdown.interactable = false;
+            _submitButton.interactable = false;
+        }
+
+        protected override void OnEditable()
+        {
+            _resolutionDropdown.interactable = true;
+            _refreshRateDropdown.interactable = true;
+            _submitButton.interactable = true;
         }
 
         private void SetupRefreshRateDropdown(int index)
@@ -72,22 +105,12 @@ namespace KDebugger.Services.VisualParameters.Parameters
             {
                 width = res.Width,
                 height = res.Height,
+#pragma warning disable CS0618 // Type or member is obsolete
                 refreshRate = int.Parse(_refreshRateDropdown.captionText.text),
+#pragma warning restore CS0618 // Type or member is obsolete
             };
             
             SetValue(resolution);
-
-            // foreach (var resolution in Screen.resolutions)
-            // {
-            //     var n = $"{res.Width.ToString()} x {res.Height.ToString()} @ {_refreshRateDropdown.captionText.text}Hz";
-            //
-            //     if (resolution.ToString() == n)
-            //     {
-            //         SetValue(resolution);
-            //         
-            //         break;
-            //     }
-            // }
         }
 
         private string GetResolutionString(Resolution resolution)

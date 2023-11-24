@@ -110,11 +110,7 @@ namespace KDebugger.Tabs.SystemData.Block
         {
             EnsureOnScreenBlock();
 
-            var value = !OnScreenBlock.gameObject.activeSelf;
-
-            _onScreenStatus.gameObject.SetActive(value);
-            
-            OnScreenBlock.gameObject.SetActive(value);
+            ChangeOnScreenBlockStatus(!OnScreenBlock.gameObject.activeSelf);
         }
         
         private void ChangeOnScreenBlockStatus(bool active)

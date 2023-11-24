@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
+using KDebugger;
 using KDebugger.Core;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.DebugCamera;
@@ -82,7 +83,7 @@ public static class KDebug
         
         Register_DebugPanel();
         
-        SetupLayer();
+        _container.gameObject.AddComponent<SetupLayer>().SetupForAllChildren = true;
         
         EnsureEventSystem();
         EnsureExamples();
@@ -90,7 +91,7 @@ public static class KDebug
         
         if (_bootSettings.CurrentSettings.CollectGarbageAfterStartup)
         {
-            new GameObject("GC Startup Collector").AddComponent<GCStartupCollector>().transform.SetParent(_container);
+            new GameObject("Startup GC.Collect()").AddComponent<GCStartupCollector>();
         }
     }
 
@@ -109,6 +110,36 @@ public static class KDebug
 
         GC.Collect();
     }
+
+    /// <summary>
+    /// Displays a message in the console with the added categories.
+    /// </summary>
+    /// <param name="message">Message to output.</param>
+    /// <param name="categories">Categories to add before output.</param>
+    public static void Log(string message, params string[] categories)
+    {
+        Log(LogType.Log, message, categories);
+    }
+    
+    /// <summary>
+    /// Displays a warning message in the console with the added categories.
+    /// </summary>
+    /// <param name="message">Message to output.</param>
+    /// <param name="categories">Categories to add before output.</param>
+    public static void LogWarning(string message, params string[] categories)
+    {
+        Log(LogType.Warning, message, categories);
+    }
+    
+    /// <summary>
+    /// Displays a error message in the console with the added categories.
+    /// </summary>
+    /// <param name="message">Message to output.</param>
+    /// <param name="categories">Categories to add before output.</param>
+    public static void LogError(string message, params string[] categories)
+    {
+        Log(LogType.Error, message, categories);
+    }
     
     /// <summary>
     /// Check for KDebugger initialization, if not, it will return false
@@ -125,13 +156,37 @@ public static class KDebug
         return !Initialized;
     }
     
-    [MethodImpl(256)]
-    private static void SetupLayer()
-    {
-        _container.gameObject.AddComponent<SetupLayer>().SetupForAllChildren = true;
-    }
+    #region Private Methods
     
-    #region Methods of Ensure Systems
+    private static void Log(LogType logType, string message, params string[] categories)
+    {
+        var categoryString = $"[<color={KDebugConst.LOG_MESSAGE_CATEGORY_COLOR}>{KDebugConst.LOG_MESSAGE_PREFIX}</color>]";
+        
+        foreach (var category in categories)
+        {
+            categoryString = string.Format("{0}[<color={1}>{2}</color>]", 
+                categoryString, KDebugConst.LOG_MESSAGE_CATEGORY_COLOR, category);
+        }
+        
+        var logText = string.Format("{0} {1}", categoryString, message);
+        
+        switch (logType)
+        {
+            case LogType.Log:
+                Debug.Log(logText);
+                break;
+            case LogType.Warning:
+                Debug.LogWarning(logText);
+                break;
+            case LogType.Error:
+            case LogType.Assert:
+            case LogType.Exception:
+                Debug.LogError(logText);
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(logType), logType, null);
+        }
+    }
     
     private static void EnsureEventSystem()
     {
@@ -192,13 +247,12 @@ public static class KDebug
     [MethodImpl(256)]
     private static void Register_Services()
     {
-        Register_Logger();
         Register_EventBus();
         Register_Commands();
         Register_ThemeDatabase();
         Register_VisualParameters();
         Register_DebugCamera();
-        Register_DebugStatistic();
+        Register_DebugStatistics();
     }
     
     private static void Register_DebugPanel()
@@ -216,12 +270,6 @@ public static class KDebug
     {
         Services.RegisterInstance(_bootSettings);
         Services.RegisterInstance(_bootSettings.CurrentSettings);
-    }
-    
-    [MethodImpl(256)]
-    private static void Register_Logger()
-    {
-        Services.RegisterInstance(_bootSettings.LoggerImpl);
     }
     
     [MethodImpl(256)]
@@ -269,9 +317,10 @@ public static class KDebug
         }
     }
     
-    private static void Register_DebugStatistic()
+    private static void Register_DebugStatistics()
     {
         var instance = new GameObject("Debug Statistics").AddComponent<DebugStatistics>();
+        instance.transform.SetParent(_container);
         
         Services.RegisterInstance<IDebugStatistics>(instance);
     }

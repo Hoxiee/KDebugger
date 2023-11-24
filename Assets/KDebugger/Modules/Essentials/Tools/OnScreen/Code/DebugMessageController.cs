@@ -107,6 +107,84 @@ namespace KDebugger.Tools.OnScreen
             
             SortMessages();
         }
+        
+        public void AddOrUpdateDebugMessage(int key, float timeToDisplay, float pollingTime, Func<string> debugMessageGetter,
+            bool newerOnTop = false, Color displayColor = default, uint textSize = 0)
+        {
+            timeToDisplay = timeToDisplay >= 0 ? timeToDisplay : 0;
+
+            if (key == 0)
+            {
+                var message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
+                
+                message.Set(key, timeToDisplay, pollingTime, debugMessageGetter, newerOnTop, displayColor, textSize);
+                
+                if (newerOnTop)
+                {
+                    message.transform.SetAsFirstSibling();
+                }
+                else
+                {
+                    message.transform.SetAsLastSibling();
+                }
+            }
+            else
+            {
+                if (Messages.TryGetValue(key, out var message))
+                {
+                    message.Set(key, timeToDisplay, pollingTime, debugMessageGetter, false, displayColor, textSize);
+                }
+                else
+                {
+                    message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
+                    
+                    message.Set(key, timeToDisplay, pollingTime, debugMessageGetter, false, displayColor, textSize);
+                    
+                    Messages.Add(key, message);
+                }
+            }
+            
+            SortMessages();
+        }
+
+        public void AddOrUpdateDebugMessage(int key, float pollingTime, Func<string> debugMessage, Func<bool> expression, 
+            bool newerOnTop = false, Color displayColor = default, uint textSize = 0)
+        {
+            if (expression == null) return;
+            
+            if (key == 0)
+            {
+                var message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
+                
+                message.Set(key, pollingTime, expression, debugMessage, newerOnTop, displayColor, textSize);
+
+                if (newerOnTop)
+                {
+                    message.transform.SetAsFirstSibling();
+                }
+                else
+                {
+                    message.transform.SetAsLastSibling();
+                }
+            }
+            else
+            {
+                if (Messages.TryGetValue(key, out var message))
+                {
+                    message.Set(key, pollingTime, expression, debugMessage, false, displayColor, textSize);
+                }
+                else
+                {
+                    message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
+                    
+                    message.Set(key, pollingTime, expression, debugMessage, false, displayColor, textSize);
+                    
+                    Messages.Add(key, message);
+                }
+            }
+            
+            SortMessages();
+        }
 
         public void RemoveDebugMessage(int key)
         {

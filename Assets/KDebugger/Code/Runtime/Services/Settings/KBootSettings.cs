@@ -3,7 +3,6 @@ using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Commands;
 using KDebugger.Services.EventBus;
-using KDebugger.Services.Logger;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Styling;
 using KDebugger.Services.VisualParameters;
@@ -13,7 +12,7 @@ using UnityEngine;
 namespace KDebugger.Services.Settings
 {
 #if KDEBUGGER_DEV
-    [CreateAssetMenu(menuName = MenuPaths.INTERNAL + "Boot Settings", fileName = "Boot Settings", order = 111)]
+    [CreateAssetMenu(menuName = MenuPaths.INTERNAL + "Boot Settings", fileName = "Boot Settings", order = 51)]
 #endif
     [HideMonoScript]
     [DeclareTabGroup("Tabs")]
@@ -42,7 +41,6 @@ namespace KDebugger.Services.Settings
         [GroupNext("Tabs"), Tab("Internal")]
         [Title("Implementations")]
         [SerializeReference] private IEventBus _eventBus;
-        [SerializeReference] private IDebugLogger _logger;
 
         [Title("Prefabs")]
         [Required]
@@ -69,11 +67,6 @@ namespace KDebugger.Services.Settings
         /// Selected IEventBus implementation.
         /// </summary>
         internal IEventBus EventBusImpl => _eventBus;
-        
-        /// <summary>
-        /// Selected IDebugLogger implementation.
-        /// </summary>
-        internal IDebugLogger LoggerImpl => _logger;
         
         /// <summary>
         /// The DebugPanel prefab to be instantiated when KDebugger is initialized.

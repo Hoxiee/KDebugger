@@ -456,7 +456,7 @@ namespace KDebugger.Services.Settings
                         
                         if (!commands) return list;
 
-                        foreach (var command in commands.GetCommands())
+                        foreach (var command in commands.Commands)
                         {
                             list.Add(command.Name, command.Alias);
                         }

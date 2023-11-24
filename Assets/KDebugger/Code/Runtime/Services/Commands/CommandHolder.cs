@@ -4,14 +4,13 @@ using JetBrains.Annotations;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.EventBus;
-using KDebugger.Services.Logger;
 using KDebugger.Workflow;
 using UnityEngine;
 
 namespace KDebugger.Services.Commands
 {
 #if KDEBUGGER_DEV
-    [CreateAssetMenu(menuName = MenuPaths.INTERNAL + "Command Holder", fileName = "Commands", order = 111)]
+    [CreateAssetMenu(menuName = MenuPaths.INTERNAL + "Command Holder", fileName = "Commands", order = 51)]
 #endif
     [HideMonoScript]
     public sealed class CommandHolder : DebugScriptableObject, IDebugService
@@ -28,7 +27,7 @@ namespace KDebugger.Services.Commands
 #endif
         [SerializeField] private List<CommandProvider> _providers = new List<CommandProvider>();
         
-        private List<Command> Commands
+        public Command[] Commands
         {
             get
             {
@@ -42,17 +41,19 @@ namespace KDebugger.Services.Commands
                     }
                 }
                 
-                return list;
+                return list.ToArray();
             }
         }
-
-        internal void AddProvider(CommandProvider provider)
+        
+#if UNITY_EDITOR
+        internal void Editor_AddProvider(CommandProvider provider)
         {
             if (_providers.Contains(provider)) return;
             
             _providers.Add(provider);
         }
-
+#endif
+        
         /// <summary>
         /// Executes a command by alias.
         /// </summary>
@@ -71,11 +72,6 @@ namespace KDebugger.Services.Commands
             }
             
             return false;
-        }
-        
-        public Command[] GetCommands()
-        {
-            return Commands.ToArray();
         }
         
         /// <summary>
@@ -107,9 +103,6 @@ namespace KDebugger.Services.Commands
             public string Alias => _alias;
             
             [UsedImplicitly]
-            [Resolve(true)] private IDebugLogger _logger;
-            
-            [UsedImplicitly]
             [Resolve(true)] private IEventBus _eventBus;
             
             /// <summary>
@@ -119,7 +112,7 @@ namespace KDebugger.Services.Commands
             {
                 if (_event == null)
                 {
-                    _logger.LogError($"Shortcut event \"{_name}\" is empty.");
+                    KDebug.LogError($"Event \"{_name}\" is empty.", "Shortcuts");
                     
                     return;
                 }

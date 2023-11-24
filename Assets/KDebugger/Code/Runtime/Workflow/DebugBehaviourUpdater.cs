@@ -13,6 +13,7 @@ namespace KDebugger.Workflow
         
         private void Awake()
         {
+            // gameObject.hideFlags = HideFlags.HideInHierarchy;
             if (_instance)
             {
                 Destroy(this);

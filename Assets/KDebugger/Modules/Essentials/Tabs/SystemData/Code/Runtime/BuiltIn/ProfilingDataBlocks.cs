@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Globalization;
 using KDebugger.Services.Statistics;
 using Unity.Profiling;
 using UnityEngine.Profiling;
-#if UNITY_STANDALONE_WIN
 
+#if UNITY_STANDALONE_WIN
+using System.Diagnostics;
 #elif UNITY_STANDALONE_OSX
 
 #endif
@@ -34,7 +34,7 @@ namespace KDebugger.Tabs.SystemData.BuiltIn
             Setup_RamUsage();
             Setup_CpuUsage();
             Setup_ObjectStatistics();
-            Setup_Audio();
+            // Setup_Audio();
             Setup_Rendering();
         }
         
@@ -69,10 +69,17 @@ namespace KDebugger.Tabs.SystemData.BuiltIn
             
             var counter = new PerformanceCounter("Processor", "% Processor Time", "_Total");
             
-            entries.Add(TextDataEntry.Field("Total", 
-                () => $"{counter.NextValue().ToString(CultureInfo.CurrentCulture)}%"));
+            entries.Add(TextDataEntry.Field("Total", () =>
+            {
+                var currentProcess = Process.GetCurrentProcess();
+                
+                var cpuUsage = 
+                    (float)currentProcess.TotalProcessorTime.TotalSeconds / currentProcess.TotalProcessorTime.TotalSeconds * 100f;
+                
+                return $"{cpuUsage.ToString(CultureInfo.CurrentCulture)}%";
+            }));
             
-            _tab.AddTextBlock("CPU usage", entries, sortIndex: _sortIndex++, refreshTime: 0.5f);
+            _tab.AddTextBlock("CPU usage", entries, sortIndex: _sortIndex++, refreshTime: 1f);
         }
 
         private static void Setup_ObjectStatistics()
@@ -94,17 +101,17 @@ namespace KDebugger.Tabs.SystemData.BuiltIn
             _tab.AddTextBlock("Object Statistics", entries, sortIndex: _sortIndex++, refreshTime: 1f);
         }
 
-        private static void Setup_Audio()
-        {
-            var entries = new List<TextDataEntry>
-            {
-                TextDataEntry.Field("Volume", () => $"0 dB"),
-            };
-
-            _tab.AddTextBlock("Audio", entries, sortIndex: _sortIndex++, refreshTime: 0);
-            
-            // _tab.AddGraphBlock("Audio");
-        }
+        // private static void Setup_Audio()
+        // {
+        //     var entries = new List<TextDataEntry>
+        //     {
+        //         TextDataEntry.Field("Volume", () => $"0 dB"),
+        //     };
+        //
+        //     _tab.AddTextBlock("Audio", entries, sortIndex: _sortIndex++, refreshTime: 0);
+        //     
+        //     // _tab.AddGraphBlock("Audio");
+        // }
 
         private static void Setup_Rendering()
         {

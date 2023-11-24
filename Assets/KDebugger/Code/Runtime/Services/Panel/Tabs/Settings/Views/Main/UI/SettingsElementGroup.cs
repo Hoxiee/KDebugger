@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using KDebugger.Core.Components;
 using KDebugger.Core.Providers;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Services.Logger;
 using KDebugger.Services.Settings;
 using KDebugger.Services.VisualParameters;
 using KDebugger.Services.VisualParameters.Parameters;
@@ -29,7 +28,6 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI
         public IReadOnlyDictionary<string, VisualParameterBase> Entries => _entries;
         
         [Resolve] private KSettings _settings;
-        [Resolve] private IDebugLogger _logger;
         [Resolve] private VisualParameterHolder _visualParameters;
         
         public void Setup(string title, bool collapse = false)
@@ -49,22 +47,21 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI
             }
         }
         
-        public (bool IsSuccess, VisualParameterBase<T> Parameter) AddVisualParameter<T>(string title, PropertyProvider property)
+        public (bool IsSuccess, VisualParameterBase<T> Parameter) AddVisualParameter<T>(string title, 
+            PropertyProvider property)
         {
             if (!_visualParameters.TryGetParameter<T>(out var paramPrefab))
             {
-                _logger.LogWarning(string.Format(
-                    "<color=#{0}>[SETTINGS]</color> ({1}) Parameter with type \"{2}\" was not found.",
-                    ColorUtility.ToHtmlStringRGB(_logger.PrefixColor), title, typeof(T).Name));
+                KDebug.LogWarning(string.Format("({0}) Parameter with type \"{1}\" was not found.", 
+                    title, typeof(T).Name), "Tab", "Settings");
                 
                 return (false, null);
             }
             
             if (_entries.ContainsKey(title.ToLower()))
             {
-                _logger.LogWarning(string.Format(
-                    "<color=#{0}>[SETTINGS]</color> ({1}) Parameter by that name already exists.",
-                    ColorUtility.ToHtmlStringRGB(_logger.PrefixColor), title));
+                KDebug.LogWarning(string.Format("({0}) Parameter by that name already exists.",
+                    title), "Tab", "Settings");
                 
                 return (false, null);
             }
@@ -79,9 +76,8 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI
             {
                 Destroy(paramInstance.gameObject);
                 
-                _logger.LogError(string.Format(
-                    "<color=#{0}>[SETTINGS]</color> ({1}) Failed to add a parameter due to an error. Exception message:\n{2}",
-                    ColorUtility.ToHtmlStringRGB(_logger.PrefixColor), title, e));
+                KDebug.LogError(string.Format("({0}) Failed to add a parameter due to an error. Exception message:\n{1}",
+                    title, e), "Tab", "Settings");
                 
                 return (false, null);
             }
@@ -100,18 +96,16 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI
         {
             if (!_visualParameters.TryGetSpecificParameter<TParam>(out var paramPrefab))
             {
-                _logger.LogWarning(string.Format(
-                    "<color=#{0}>[SETTINGS]</color> ({1}) Parameter with type \"{2}:{3}\" was not found.",
-                    ColorUtility.ToHtmlStringRGB(_logger.PrefixColor), title, typeof(TParam).Name, typeof(TParamValue).Name));
+                KDebug.LogWarning(string.Format("({0}) Parameter with type \"{1}:{2}\" was not found.",
+                    title, typeof(TParam).Name, typeof(TParamValue).Name), "Tab", "Settings");
                 
                 return (false, null);
             }
             
             if (_entries.ContainsKey(title.ToLower()))
             {
-                _logger.LogWarning(string.Format(
-                    "<color=#{0}>[SETTINGS]</color> ({1}) Parameter by that name already exists.",
-                    ColorUtility.ToHtmlStringRGB(_logger.PrefixColor), title));
+                KDebug.LogWarning(string.Format("({1}) Parameter by that name already exists.",
+                    title), "Tab", "Settings");
                 
                 return (false, null);
             }
@@ -130,21 +124,22 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI
             {
                 Destroy(paramInstance.gameObject);
                 
-                _logger.LogError(string.Format(
-                    "<color=#{0}>[SETTINGS]</color> ({1}) Failed to add a parameter due to an error. Exception message:\n{2}",
-                    ColorUtility.ToHtmlStringRGB(_logger.PrefixColor), title, e));
+                KDebug.LogError(string.Format("({1}) Failed to add a parameter due to an error. Exception message:\n{2}",
+                    title, e), "Tab", "Settings");
 
                 return (false, null);
             }
             
-            paramInstance.name = string.Format("{0} [{1} ({2})]", title, typeof(TParam).Name, typeof(TParamValue).Name);
+            paramInstance.name = string.Format("{0} [{1} ({2})]", 
+                title, typeof(TParam).Name, typeof(TParamValue).Name);
             
             _entries.Add(title.ToLower(), paramInstance);
             
             return (true, paramInstance);
         }
 
-        public TitleVisualParameter AddTitleVisualParameter(string text, TextAlignmentOptions? alignment = null, FontStyles? fontStyle = null)
+        public TitleVisualParameter AddTitleVisualParameter(string text, TextAlignmentOptions? alignment = null, 
+            FontStyles? fontStyle = null)
         {
             var paramPrefab = _visualParameters.TitleParameter;
 

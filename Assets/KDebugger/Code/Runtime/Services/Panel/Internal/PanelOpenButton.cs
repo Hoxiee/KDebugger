@@ -3,7 +3,6 @@ using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.ShizoGames.ShizoExtensions;
 using KDebugger.Plugins.ShizoGames.UGUIExtended.Components;
 using KDebugger.Services.EventBus;
-using KDebugger.Services.Logger;
 using KDebugger.Services.Settings;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -20,7 +19,6 @@ namespace KDebugger.Services.Panel.Internal
         
         [Resolve] private KSettings _settings;
         [Resolve] private IEventBus _eventBus;
-        [Resolve] private IDebugLogger _logger;
         
         private IDebugPanel _debugPanel;
         
@@ -30,7 +28,7 @@ namespace KDebugger.Services.Panel.Internal
             
             if (_debugPanel == null)
             {
-                _logger.LogError("Open Button should be a child of DebugPanel");
+                KDebug.LogError("Open Button should be a child of DebugPanel", "Debug Panel");
                 
                 return;
             }

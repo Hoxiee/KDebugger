@@ -82,6 +82,16 @@ namespace KDebugger.Tweener
 
             return this;
         }
+        
+        /// <summary>
+        /// Cancel the tween.
+        /// </summary>
+        public Tween<T> Cancel()
+        {
+            _target.StopCoroutine(_routine);
+            
+            return this;
+        }
 
         /// <summary>
         /// Starts the tween with the specified coroutine.

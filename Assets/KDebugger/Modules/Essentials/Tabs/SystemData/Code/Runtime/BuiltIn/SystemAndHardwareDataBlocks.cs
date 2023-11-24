@@ -76,7 +76,12 @@ namespace KDebugger.Tabs.SystemData.BuiltIn
             _tab.AddTextBlock("Display", new[]
             {
                 TextDataEntry.Field("Resolution", () => 
+#if UNITY_2021_2_OR_NEWER
+                    $"{Screen.width.ToString()} x {Screen.height.ToString()} @ " +
+                    $"{Screen.currentResolution.refreshRateRatio.value.ToString(CultureInfo.CurrentCulture)}Hz"),
+#else
                     $"{Screen.width.ToString()} x {Screen.height.ToString()} @ {Screen.currentResolution.refreshRate.ToString()}Hz"),
+#endif
                 TextDataEntry.Field("VSync Count", () => QualitySettings.vSyncCount.ToString()),
                 TextDataEntry.Field("DPI", () => Screen.dpi.ToString(CultureInfo.CurrentCulture)),
                 TextDataEntry.Field("Fullscreen Mode", () => Screen.fullScreenMode),

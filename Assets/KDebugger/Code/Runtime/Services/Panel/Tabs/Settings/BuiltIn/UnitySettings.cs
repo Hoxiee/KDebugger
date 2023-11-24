@@ -44,7 +44,11 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
                 () => Screen.currentResolution,
                 value =>
                 {
+#if UNITY_2021_2_OR_NEWER
+                    Screen.SetResolution(value.width, value.height, Screen.fullScreenMode, value.refreshRateRatio);
+#else
                     Screen.SetResolution(value.width, value.height, Screen.fullScreenMode, value.refreshRate);
+#endif
                 });
             
             // var resolution = tabAPI.Parameters.AddDropdown(SCREEN_GROUP, "Resolution",

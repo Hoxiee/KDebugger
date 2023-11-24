@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Commands;
 using KDebugger.Services.EventBus;
-using KDebugger.Services.Logger;
 using KDebugger.Services.Settings;
 using KDebugger.Workflow;
 using KDebugger.Workflow.Events;
@@ -17,7 +16,6 @@ namespace KDebugger.Services.Panel
 {
     public sealed class ShortcutListener : DebugBehaviour
     {
-        [Resolve] private IDebugLogger _logger;
         [Resolve] private KSettings _settings;
         [Resolve] private CommandHolder _commands;
         
@@ -33,7 +31,8 @@ namespace KDebugger.Services.Panel
             
             if (_debugPanel == null)
             {
-                _logger.LogError(nameof(IDebugPanel) + " required");
+                KDebug.LogError("ShortcutListener must be on an object with an IDebugPanel component", 
+                    "Debug Panel");
                 
                 return;
             }

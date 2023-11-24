@@ -1,12 +1,11 @@
 ﻿using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
-using KDebugger.Services.Logger;
 using KDebugger.Workflow;
 using UnityEngine;
 
 namespace KDebugger.Services.Panel.Components
 {
-    [AddComponentMenu(MenuPaths.PANEL + "Escape Lockers/Add Target GameObject To Escape Locker")]
+    [AddComponentMenu(MenuPaths.UI + "Panel/Escape Lockers/Add Target GameObject To Escape Locker")]
     public sealed class AddTargetGameObjectToEscapeLocker : DebugBehaviour
     {
         [SerializeField] private WorkMode _mode = WorkMode.OnEnableAndDisable;
@@ -14,7 +13,6 @@ namespace KDebugger.Services.Panel.Components
         [Space]
         [SerializeField, Required] private GameObject _target;
         
-        [Resolve] private IDebugLogger _logger;
         [Resolve] private IDebugPanel _debugPanel;
         
         protected override void Awaked()
