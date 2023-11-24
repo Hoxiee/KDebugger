@@ -11,7 +11,7 @@ using UnityEngine;
 namespace KDebugger.Services.VisualParameters
 {
 #if KDEBUGGER_DEV
-    [CreateAssetMenu(menuName = MenuPaths.INTERNAL + "Visual Parameter Holder", fileName = "Visual Parameters", order = 51)]
+    [CreateAssetMenu(menuName = MenuPaths.INTERNAL + "Visual Parameter Holder", fileName = "Visual Parameters", order = MenuPaths.ITEM_ORDER_INTERNAL)]
 #endif
     [HideMonoScript]
     public sealed class VisualParameterHolder : DebugScriptableObject, IDebugService

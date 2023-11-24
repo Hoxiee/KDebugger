@@ -13,7 +13,7 @@ using KDebugger.Plugins.ShizoGames.ShizoUtility;
 
 namespace KDebugger.Services.Styling
 {
-    [CreateAssetMenu(menuName = MenuPaths.ROOT + "Styling/Theme", fileName = "New Theme", order = 111)]
+    [CreateAssetMenu(menuName = MenuPaths.ROOT + "Styling/Theme", fileName = "New Theme", order = MenuPaths.ITEM_ORDER_STYLING)]
     public sealed class Theme : DebugScriptableObject
     {
         // TODO: Make once init in inspector to select attached database.

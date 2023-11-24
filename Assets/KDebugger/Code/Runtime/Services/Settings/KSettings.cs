@@ -19,7 +19,7 @@ namespace KDebugger.Services.Settings
 {
     [HideMonoScript]
     [DeclareTabGroup("Tabs")]
-    [CreateAssetMenu(menuName = MenuPaths.ROOT + "Settings Profile", fileName = "New Settings", order = 111)]
+    [CreateAssetMenu(menuName = MenuPaths.ROOT + "Settings Profile", fileName = "New Settings", order = MenuPaths.ITEM_ORDER_SETTINGS)]
     public sealed class KSettings : DebugScriptableObject, IDebugService
     {
         [GroupNext("Tabs"), Tab("Main")]

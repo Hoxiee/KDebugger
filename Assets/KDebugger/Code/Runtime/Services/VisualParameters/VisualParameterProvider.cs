@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace KDebugger.Services.VisualParameters
 {
-    [CreateAssetMenu(menuName = MenuPaths.DEV_PROVIDERS + "VisualParameters Provider", fileName = "VisualParameters Provider", order = 111)]
+    [CreateAssetMenu(menuName = MenuPaths.DEV_PROVIDERS + "Visual Parameters Provider", fileName = "Visual Parameters Provider", order = MenuPaths.ITEM_ORDER_DEV)]
     public sealed class VisualParameterProvider : DebugScriptableObject
     {
         [SerializeField] private VisualParameterBase[] _parameters;

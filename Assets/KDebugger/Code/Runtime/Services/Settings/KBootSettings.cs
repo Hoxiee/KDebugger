@@ -12,7 +12,7 @@ using UnityEngine;
 namespace KDebugger.Services.Settings
 {
 #if KDEBUGGER_DEV
-    [CreateAssetMenu(menuName = MenuPaths.INTERNAL + "Boot Settings", fileName = "Boot Settings", order = 51)]
+    [CreateAssetMenu(menuName = MenuPaths.INTERNAL + "Boot Settings", fileName = "Boot Settings", order = MenuPaths.ITEM_ORDER_INTERNAL)]
 #endif
     [HideMonoScript]
     [DeclareTabGroup("Tabs")]

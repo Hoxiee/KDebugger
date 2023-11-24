@@ -12,7 +12,7 @@ using JetBrains.Annotations;
 namespace KDebugger.Services.Styling
 {
     [HideMonoScript]
-    [CreateAssetMenu(menuName = MenuPaths.ROOT + "Styling/Theme Database", fileName = "New ThemeDatabase", order = 111)]
+    [CreateAssetMenu(menuName = MenuPaths.ROOT + "Styling/Theme Database", fileName = "New ThemeDatabase", order = MenuPaths.ITEM_ORDER_STYLING)]
     public sealed class ThemeDatabase : DebugScriptableObject, IDebugService
     {
         [ValidateInput("Editor_Validation_Name")]
@@ -38,7 +38,7 @@ namespace KDebugger.Services.Styling
         
         public ThemeDefinition Definition => _definition;
         public IReadOnlyList<Theme> Themes => _themes;
-
+        
         [PublicAPI]
         public bool TrySetTheme(string theme)
         {
@@ -237,6 +237,7 @@ namespace KDebugger.Services.Styling
             #region EDITOR - TRI INSPECTOR
 
 #if UNITY_EDITOR
+            [UsedImplicitly]
             private TriValidationResult Editor_Validation_Entries()
             {
                 var emptyEntries = _entries.Where(t => string.IsNullOrEmpty(t.ID)).ToArray();

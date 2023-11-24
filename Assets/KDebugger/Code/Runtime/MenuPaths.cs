@@ -12,5 +12,10 @@
         public const string SETUP = ROOT + "Setup/";
         public const string PANEL = ROOT + "Panel/";
         public const string STYLING = ROOT + "Styling/";
+
+        public const int ITEM_ORDER_INTERNAL = 256;
+        public const int ITEM_ORDER_DEV = 224;
+        public const int ITEM_ORDER_STYLING = 192;
+        public const int ITEM_ORDER_SETTINGS = 164;
     }
 }

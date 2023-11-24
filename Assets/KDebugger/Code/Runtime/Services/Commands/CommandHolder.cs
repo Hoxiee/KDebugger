@@ -10,7 +10,7 @@ using UnityEngine;
 namespace KDebugger.Services.Commands
 {
 #if KDEBUGGER_DEV
-    [CreateAssetMenu(menuName = MenuPaths.INTERNAL + "Command Holder", fileName = "Commands", order = 51)]
+    [CreateAssetMenu(menuName = MenuPaths.INTERNAL + "Command Holder", fileName = "Commands", order = MenuPaths.ITEM_ORDER_INTERNAL)]
 #endif
     [HideMonoScript]
     public sealed class CommandHolder : DebugScriptableObject, IDebugService
