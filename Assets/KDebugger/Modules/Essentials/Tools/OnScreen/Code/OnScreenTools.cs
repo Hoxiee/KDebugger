@@ -108,7 +108,7 @@ public sealed partial class DebugToolsContainer
 {
     private OnScreenTools _onScreenTools;
     
-    internal OnScreenTools OnScreenTools => _onScreenTools ??= Object.FindObjectOfType<OnScreenTools>();
+    internal OnScreenTools OnScreenTools => _onScreenTools ??= Object.FindAnyObjectByType<OnScreenTools>();
     
     /// <summary>
     /// A method similar to the <b>AddOnScreenDebugMessage</b> function from <b>UnrealEngine</b>. <br/>
