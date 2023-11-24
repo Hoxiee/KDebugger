@@ -1,5 +1,4 @@
-﻿using System;
-using KDebugger.Services.Settings;
+﻿using KDebugger.Services.Settings;
 using KDebugger.Services.VisualParameters.Parameters.Base;
 using KDebugger.Workflow;
 using UnityEngine;
