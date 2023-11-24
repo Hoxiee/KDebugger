@@ -120,16 +120,16 @@ namespace KDebugger.Tabs.SystemData.BuiltIn
             var entries = new List<TextDataEntry>
             {
                 TextDataEntry.Field("Draw Calls", () => 
-                    _statistics.GetProfilerStat(ProfilerCategory.Render, "Draw Calls Count")),
+                    _statistics.GetProfilerStat(ProfilerCategory.Render, "Draw Calls Count", true)),
                 
                 TextDataEntry.Field("Triangles", () => 
-                    _statistics.GetProfilerStat(ProfilerCategory.Render, "Triangles Count")),
+                    _statistics.GetProfilerStat(ProfilerCategory.Render, "Triangles Count", true)),
                 
                 TextDataEntry.Field("Vertices", () => 
-                    _statistics.GetProfilerStat(ProfilerCategory.Render, "Vertices Count")),
+                    _statistics.GetProfilerStat(ProfilerCategory.Render, "Vertices Count", true)),
                 
                 TextDataEntry.Field("SetPass Calls", () => 
-                    _statistics.GetProfilerStat(ProfilerCategory.Render, "SetPass Calls Count")),
+                    _statistics.GetProfilerStat(ProfilerCategory.Render, "SetPass Calls Count", true)),
             };
             
             _tab.AddTextBlock("Rendering Statistics", entries, sortIndex: _sortIndex++, refreshTime: 0.2f);

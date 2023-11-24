@@ -13,18 +13,15 @@ namespace KDebugger.Services.Statistics.Stats.Base
         
         public void Update()
         {
-            if (PollingTime > 0)
-            {
-                ElapsedTime += Time.unscaledDeltaTime;
-            }
-            
             OnFrameUpdate();
+            
+            ElapsedTime += Time.unscaledDeltaTime;
             
             if (ElapsedTime >= PollingTime)
             {
-                ElapsedTime -= PollingTime;
-
                 OnPolling();
+
+                ElapsedTime -= PollingTime;
             
                 ValueUpdated?.Invoke();
             }

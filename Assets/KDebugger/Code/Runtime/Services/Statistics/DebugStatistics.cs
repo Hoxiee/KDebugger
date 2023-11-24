@@ -72,7 +72,7 @@ namespace KDebugger.Services.Statistics
         
         public T GetStat<T>() where T : DebugStat
         {
-            for (var i = 0; i < _debugStats.Length - 1; i++)
+            for (var i = 0; i < _debugStats.Length; i++)
             {
                 if (_debugStats[i].GetType() == typeof(T))
                 {

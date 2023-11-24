@@ -31,8 +31,8 @@ namespace KDebugger.Tabs.SystemData.BuiltIn
         {
             _tab.AddTextBlock("Game", new[]
             {
-                // TextDataEntry.Field("FPS",
-                //     () => _statistics.GetStat<FpsCounterStat>().Value.ToString()),
+                TextDataEntry.Field("FPS", 
+                    () => _statistics.GetStat<FpsCounterStat>().Value.ToString()),
                 TextDataEntry.Field("Play Time",
                     () => TimeSpan.FromSeconds(Time.unscaledTime).ToString("hh':'mm':'ss")),
                 TextDataEntry.Field("Level Play Time",

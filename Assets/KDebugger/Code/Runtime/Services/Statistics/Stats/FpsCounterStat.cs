@@ -24,6 +24,8 @@ namespace KDebugger.Services.Statistics.Stats
         protected override void OnPolling()
         {
             var frameRate = Mathf.RoundToInt(_frameCount / ElapsedTime);
+
+            Debug.LogWarning(ElapsedTime);
             
             _prevFrameCount = frameRate;
             _frameCount = 0;
