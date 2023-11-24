@@ -52,6 +52,17 @@ namespace KDebugger.Services.Commands
             
             _providers.Add(provider);
         }
+        
+        internal void Editor_RemoveNullProviders()
+        {
+            for (var i = 0; i < _providers.Count; i++)
+            {
+                if (_providers[i] == null)
+                {
+                    _providers.RemoveAt(i);
+                }
+            }
+        }
 #endif
         
         /// <summary>

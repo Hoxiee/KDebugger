@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using JetBrains.Annotations;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
@@ -21,13 +22,56 @@ namespace KDebugger.Services.VisualParameters
         [Space]
         [SerializeField] private VisualParameterBase[] _parameters = Array.Empty<VisualParameterBase>();
         
-        [PublicAPI] public VisualParameterBase FallbackParameter => _fallbackParameter;
-        [PublicAPI] public TitleVisualParameter TitleParameter => _titleParameter;
+#if KDEBUGGER_DEV
+        [ReadOnly]
+        [ListDrawerSettings(AlwaysExpanded = true, HideAddButton = true, HideRemoveButton = true)]
+#else
+        [HideInInspector]
+#endif
+        [SerializeField] private List<VisualParameterProvider> _providers = new List<VisualParameterProvider>();
         
-        [PublicAPI] public VisualParameterBase[] Parameters => _parameters;
+        public VisualParameterBase FallbackParameter => _fallbackParameter;
+        public TitleVisualParameter TitleParameter => _titleParameter;
+        public VisualParameterBase[] Parameters
+        {
+            get
+            {
+                var list = new List<VisualParameterBase>(_parameters);
+
+                foreach (var provider in _providers)
+                {
+                    if (provider.Parameters != null)
+                    {
+                        list.AddRange(provider.Parameters);
+                    }
+                }
+                
+                return list.ToArray();
+            }
+        }
         
         public const float INTEGER_DRAG_DELTA = 1f / 2f;
         public const float DECIMAL_DRAG_DELTA = 1f / 51f;
+        
+#if UNITY_EDITOR
+        internal void Editor_AddProvider(VisualParameterProvider provider)
+        {
+            if (_providers.Contains(provider)) return;
+            
+            _providers.Add(provider);
+        }
+        
+        internal void Editor_RemoveNullProviders()
+        {
+            for (var i = 0; i < _providers.Count; i++)
+            {
+                if (_providers[i] == null)
+                {
+                    _providers.RemoveAt(i);
+                }
+            }
+        }
+#endif
         
         [PublicAPI]
         public VisualParameterBase GetParameter(Type type)

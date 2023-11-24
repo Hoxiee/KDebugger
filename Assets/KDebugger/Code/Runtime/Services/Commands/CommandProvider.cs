@@ -18,6 +18,14 @@ namespace KDebugger.Services.Commands
                 bootSettings.Commands.Editor_AddProvider(this);
             }
         }
+        
+        private void OnDestroy()
+        {
+            if (KBootSettings.TryGetInstance(out var bootSettings))
+            {
+                bootSettings.VisualParameters.Editor_RemoveNullProviders();
+            }
+        }
 #endif
     }
 }

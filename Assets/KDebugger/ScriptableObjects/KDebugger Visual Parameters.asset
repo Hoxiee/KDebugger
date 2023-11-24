@@ -28,3 +28,4 @@ MonoBehaviour:
   - {fileID: 7375563109243010801, guid: a4ad098f502daca44ba1ed28d48674de, type: 3}
   - {fileID: 4261904582913061272, guid: 118cf79fa21c775409c75b74229d1c6c, type: 3}
   - {fileID: 3980834296357196225, guid: cd8877ad8eef74543b1b5ce12cfccd0d, type: 3}
+  _providers: []
