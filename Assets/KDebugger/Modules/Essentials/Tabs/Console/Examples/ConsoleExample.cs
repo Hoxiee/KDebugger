@@ -39,11 +39,11 @@ namespace KDebugger.Tabs.Examples
             "In efficitur quam dapibus nulla commodo, in aliquam nulla bibendum.",
         };
         
+        private static readonly string[] _consoleCategories = { "Example", "Console" };
+        
         public override void Setup()
         {
             if (!KDebug.Services.Resolve<IDebugPanel>().Tabs.Has<ConsoleTab>()) return;
-            
-            
             
             // if (!KDebug.DebugPanel.TabController.HasTabControl("kdebugger.commands")) return;
             //
@@ -115,7 +115,10 @@ namespace KDebugger.Tabs.Examples
             }
             stopwatch.Stop();
 
-            Debug.Log($"[KDebugger][Example][Console] Posted {testQuantity.ToString()} log messages in {stopwatch.Elapsed.TotalSeconds.ToString(CultureInfo.CurrentCulture)} seconds");
+            KDebug.Log(string.Format("Posted {0} log messages in {1} seconds", 
+                    testQuantity.ToString(),
+                    stopwatch.Elapsed.TotalSeconds.ToString(CultureInfo.CurrentCulture)), 
+                _consoleCategories);
         }
 
         public void Cmd_TestLongMessage()
@@ -134,27 +137,27 @@ namespace KDebugger.Tabs.Examples
                 s = s + "\n" + l;
             }
 
-            Debug.Log(s);
+            KDebug.Log(s, _consoleCategories);
         }
 
         public void Cmd_LogInfo()
         {
-            Debug.Log("[KDebugger][Example][Console] Example Log Info");
+            KDebug.Log("Example Log Info", _consoleCategories);
         }
 
         public void Cmd_LogWarning()
         {
-            Debug.LogWarning("[KDebugger][Example][Console] Example Log Warning");
+            KDebug.LogWarning("Example Log Warning", _consoleCategories);
         }
 
         public void Cmd_LogError()
         {
-            Debug.LogError("[KDebugger][Example][Console] Example Log Error");
+            KDebug.LogError("Example Log Error", _consoleCategories);
         }
 
         public void Cmd_TestRichText()
         {
-            Debug.Log("[KDebugger][Example][Console] <b>Example</b> <color=orange>Rich</color> <color=yellow>text</color> <b><i>usage</i></b> in console");
+            KDebug.Log("<b>Example</b> <color=orange>Rich</color> <color=yellow>text</color> <b><i>usage</i></b> in console", _consoleCategories);
         }
 
         private void Cmd_ThrowException()

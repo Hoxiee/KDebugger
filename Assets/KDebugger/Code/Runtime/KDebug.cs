@@ -59,14 +59,14 @@ public static class KDebug
         {
             if (!KBootSettings.TryGetInstance(out _bootSettings))
             {
-                Debug.LogError($"[KDEBUGGER] Error when initialization! <color=yellow>BootSettings</color> not found.\n" +
+                KDebug.LogError($"Error when initialization! <color=yellow>BootSettings</color> not found.\n" +
                                $"<color=yellow>BootSettings</color> cannot be found in the path: \"{KBootSettings.RESOURCES_PATH}\"");
 
                 return;
             }
         }
         
-        var container = new GameObject("[KDEBUGGER]");
+        var container = new GameObject($"[{KDebugConst.DEBUGGER_NAME}]");
         container.AddComponent<DebugBehaviourUpdater>();
         
         Object.DontDestroyOnLoad(container);
@@ -146,7 +146,7 @@ public static class KDebug
     /// </summary>
     /// <param name="logIfNot">Whether to output to text in the console if not initialized</param>
     /// <returns></returns>
-    public static bool CheckIfInitialized(bool logIfNot = true)
+    public static bool CheckInitialization(bool logIfNot = true)
     {
         if (!Initialized && logIfNot)
         {
@@ -160,7 +160,7 @@ public static class KDebug
     
     private static void Log(LogType logType, string message, params string[] categories)
     {
-        var categoryString = $"[<color={KDebugConst.LOG_MESSAGE_CATEGORY_COLOR}>{KDebugConst.LOG_MESSAGE_PREFIX}</color>]";
+        var categoryString = $"[<color={KDebugConst.LOG_MESSAGE_CATEGORY_COLOR}>{KDebugConst.DEBUGGER_NAME}</color>]";
         
         foreach (var category in categories)
         {
@@ -196,25 +196,7 @@ public static class KDebug
 
         SceneManager.sceneLoaded += (scene, mode) => KDebuggerUtility.EnsureEventSystem();
     }
-    
-    private static void EnsureExamples()
-    {
-        if (!_bootSettings.CurrentSettings.EnableExamples) return;
 
-        var examplesContainer = new GameObject("Examples");
-        examplesContainer.transform.SetParent(_container);
-        
-        foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
-        {
-            foreach (var type in assembly.GetTypes())
-            {
-                if (type.IsAbstract || !type.IsClass || !type.IsSubclassOf(typeof(KExample))) continue;
-
-                examplesContainer.AddComponent(type);
-            }
-        }
-    }
-    
     private static void EnsureMonoTools()
     {
         var examplesContainer = new GameObject("Tools");
@@ -239,7 +221,25 @@ public static class KDebug
             }
         }
     }
-    
+
+    private static void EnsureExamples()
+    {
+        if (!_bootSettings.CurrentSettings.EnableExamples) return;
+
+        var examplesContainer = new GameObject("Examples");
+        examplesContainer.transform.SetParent(_container);
+        
+        foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
+        {
+            foreach (var type in assembly.GetTypes())
+            {
+                if (type.IsAbstract || !type.IsClass || !type.IsSubclassOf(typeof(KExample))) continue;
+
+                examplesContainer.AddComponent(type);
+            }
+        }
+    }
+
     #endregion
     
     #region Service Registration
