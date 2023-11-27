@@ -110,6 +110,8 @@ public static class KDebug
 
         GC.Collect();
     }
+    
+    #region Public Methods
 
     /// <summary>
     /// Displays a message in the console with the added categories.
@@ -155,6 +157,8 @@ public static class KDebug
 
         return !Initialized;
     }
+    
+    #endregion
     
     #region Private Methods
     

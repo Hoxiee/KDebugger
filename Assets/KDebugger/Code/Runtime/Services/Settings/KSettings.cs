@@ -28,6 +28,10 @@ namespace KDebugger.Services.Settings
         [SerializeField] private bool _collectGarbageAfterStartup = true;
         
         [Space]
+        [SerializeField] private bool _enableAboutTab = true;
+        [SerializeField] private bool _enableSettingsTab = true;
+        
+        [Space]
         [ListDrawerSettings(AlwaysExpanded = true)]
         [SerializeField] private DebugTabDefinition[] _tabs = Array.Empty<DebugTabDefinition>();
         
@@ -46,6 +50,9 @@ namespace KDebugger.Services.Settings
         public LogTypeLevel LogLevel => _logLevel;
         public bool EnableExamples => _enableExamples;
         public bool CollectGarbageAfterStartup => _collectGarbageAfterStartup;
+
+        internal bool EnableAboutTab => _enableAboutTab;
+        internal bool EnableSettingsTab => _enableSettingsTab;
         
         internal DebugTabDefinition[] Tabs => _tabs;
         
@@ -412,7 +419,7 @@ namespace KDebugger.Services.Settings
                 
                 [SerializeField] private KeyCode _key;
                 
-                [Dropdown("EditorProp_ActionList", ValidationMessageType = TriMessageType.None)]
+                [KDebugger.Plugins.TriInspector.Dropdown("EditorProp_ActionList", ValidationMessageType = TriMessageType.None)]
                 [SerializeField] private string _action;
 
                 public string Action => _action;
@@ -486,6 +493,8 @@ namespace KDebugger.Services.Settings
             
             [Space]
             [SerializeField] private float _fpsCounterPollingTime = 0.5f;
+
+            [Space]
             [SerializeField] private SettingGroups _enabledSettingGroups = (SettingGroups)int.MaxValue;
             
             public string ProjectDescription => _projectDescription;

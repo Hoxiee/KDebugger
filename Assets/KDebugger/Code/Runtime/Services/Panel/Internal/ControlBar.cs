@@ -1,5 +1,9 @@
 ﻿using System;
+using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
+using KDebugger.Services.Panel.Tabs.About;
+using KDebugger.Services.Panel.Tabs.Settings;
+using KDebugger.Services.Settings;
 using KDebugger.Services.Tabs;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -15,6 +19,8 @@ namespace KDebugger.Services.Panel.Internal
         [ListDrawerSettings(AlwaysExpanded = true)]
         [SerializeField] private DebugTabWithButton[] _tabs = Array.Empty<DebugTabWithButton>();
 
+        [Resolve] private KSettings _settings;
+        
         private TabController _tabController;
         
         protected override void Awaked()
@@ -22,9 +28,19 @@ namespace KDebugger.Services.Panel.Internal
             _tabController = GetComponentInParent<IDebugPanel>().Tabs;
             
             _shutdownButton.onClick.AddListener(Button_Shutdown);
-
+            
             foreach (var tab in _tabs)
             {
+                switch (tab.Tab)
+                {
+                    case AboutTab when !_settings.EnableAboutTab:
+                        tab.Button.gameObject.SetActive(false);
+                        continue;
+                    case SettingsTab when !_settings.EnableSettingsTab:
+                        tab.Button.gameObject.SetActive(false);
+                        continue;
+                }
+                
                 _tabController.Add(tab.Tab, tab.Button);
             }
         }

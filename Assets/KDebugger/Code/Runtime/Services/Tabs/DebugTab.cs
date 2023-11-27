@@ -125,11 +125,11 @@ namespace KDebugger.Services.Tabs
     public sealed class DebugTabDefinition
     {
         [Group("Tab")]
-        [OnValueChanged("OnTabChanged")]
+        [OnValueChanged("Editor_OnTabChanged")]
         [SerializeField] private DebugTab _tab;
         
         [Group("Settings")]
-        [ShowIf("TabHasSettings")]
+        [ShowIf("EditorProp_TabHasSettings")]
         [HideLabel, InlineProperty]
         [SerializeReference, HideReferencePicker] private DebugTabSettings _tabSettings;
         
@@ -140,9 +140,9 @@ namespace KDebugger.Services.Tabs
         
 #if UNITY_EDITOR
         [UsedImplicitly]
-        private bool TabHasSettings => _tab != null && _tab is IDebugTabSettings;
+        private bool EditorProp_TabHasSettings => _tab != null && _tab is IDebugTabSettings;
         
-        private void OnTabChanged()
+        private void Editor_OnTabChanged()
         {
             _tabSettings = _tab != null && _tab is IDebugTabSettings tabSettings ? tabSettings.Settings : null;
         }

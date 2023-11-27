@@ -25,6 +25,10 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
                         if (camera != null)
                         {
                             camera.gameObject.AddComponent<ShowWireframe>();
+
+                            var wireframeCamera = Object.Instantiate(camera.gameObject);
+
+                            wireframeCamera.AddComponent<ShowWireframe>();
                         }
                     }
                     else

@@ -295,7 +295,7 @@ namespace KDebugger.Services.Styling
                 [SerializeField] private string _id = string.Empty;
                 
                 [HideLabel]
-                [Dropdown("EditorProp_Dropdown_BinderTypes", ValidationMessageType = TriMessageType.None)]
+                [KDebugger.Plugins.TriInspector.Dropdown("EditorProp_Dropdown_BinderTypes", ValidationMessageType = TriMessageType.None)]
                 [SerializeField] private string _type = string.Empty;
                 
                 public string ID => _id;
