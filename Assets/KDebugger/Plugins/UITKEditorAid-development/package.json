@@ -1,0 +1,20 @@
+{
+  "name": "com.artehacker.uitkeditoraid",
+  "version": "3.1.1",
+  "displayName": "UITK Editor Aid",
+  "description": "UI Toolkit elements and utilities for custom Editor interfaces in Unity.",
+  "unity": "2021.3",
+  "keywords": [
+    "UIToolkit",
+    "Editor",
+    "UITK",
+    "UIElements"
+  ],
+  "author": {
+    "name": "Oscar Abraham",
+    "url": "https://www.artehacker.com"
+  },
+  "license": "MIT",
+  "documentationUrl": "https://artehacker.com/UITKEditorAid/",
+  "changelogUrl": "https://github.com/OscarAbraham/UITKEditorAid/releases"
+}
