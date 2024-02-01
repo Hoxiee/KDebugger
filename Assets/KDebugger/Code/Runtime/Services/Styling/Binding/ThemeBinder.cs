@@ -174,10 +174,9 @@ namespace KDebugger.Services.Styling.Binding
                 }
                 else
                 {
-                    if (!KBootSettings.TryGetInstance(out var bootSettings)) return themeDatabase;
-                    if (!bootSettings.ThemeDatabase) return themeDatabase;
+                    if (!KBootSettings.ThemeDatabase) return themeDatabase;
                 
-                    themeDatabase = bootSettings.ThemeDatabase;
+                    themeDatabase = KBootSettings.ThemeDatabase;
                 }
 
                 return themeDatabase;
@@ -199,17 +198,12 @@ namespace KDebugger.Services.Styling.Binding
             
             if (!_overrideThemeDatabase)
             {
-                if (!KBootSettings.TryGetInstance(out var bootSettings))
-                {
-                    return TriValidationResult.Error("Boot Settings was not found");
-                }
-                
-                if (!bootSettings.ThemeDatabase)
+                if (!KBootSettings.ThemeDatabase)
                 {
                     return TriValidationResult.Error("Theme Database was not assigned in Boot Settings");
                 }
                 
-                themeDatabase = bootSettings.ThemeDatabase;
+                themeDatabase = KBootSettings.ThemeDatabase;
             }
             
             if (!themeDatabase)

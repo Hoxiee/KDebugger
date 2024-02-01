@@ -1,5 +1,4 @@
-﻿using KDebugger.Core;
-using KDebugger.Services.Settings;
+﻿using KDebugger.Services.Settings;
 using KDebugger.Setup.Base;
 using TMPro;
 using UnityEngine;
@@ -14,7 +13,7 @@ namespace KDebugger.Setup.Project
         
         protected override void Setup(TextMeshProUGUI component, KSettings settings)
         {
-            component.SetText(settings.UI.ShowVersion ? $"{_prefix}{VersionInfo.VERSION}" : string.Empty);
+            component.SetText(settings.UI.Styling.ShowDebuggerVersion ? $"{_prefix}{VersionInfo.VERSION}" : string.Empty);
         }
     }
 }

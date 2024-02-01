@@ -39,7 +39,7 @@ namespace KDebugger.Core.Components
         {
             TryInit();
             
-            if (_settings.UI.EnableAnimations)
+            if (_settings.UI.Styling.Animations.Enabled)
             {
                 CanvasGroup.alpha = visible ? 1f : 0f;
                 
@@ -48,13 +48,13 @@ namespace KDebugger.Core.Components
                     gameObject.SetActive(true);
                     
                     CanvasGroup
-                        .TweenCanvasGroupAlpha(1f, _settings.UI.AnimationDuration)
+                        .TweenCanvasGroupAlpha(1f, _settings.UI.Styling.Animations.AnimationDuration)
                         .SetUseUnscaledTime(true);
                 }
                 else
                 {
                     CanvasGroup
-                        .TweenCanvasGroupAlpha(0f, _settings.UI.AnimationDuration)
+                        .TweenCanvasGroupAlpha(0f, _settings.UI.Styling.Animations.AnimationDuration)
                         .SetOnComplete(() => gameObject.SetActive(false))
                         .SetUseUnscaledTime(true);
                 }

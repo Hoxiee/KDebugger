@@ -48,11 +48,7 @@ namespace KDebugger.Services.Panel.Shortcuts
             {
                 var list = new TriDropdownList<string>();
                 
-                if (!KBootSettings.TryGetCurrentSettings(out var settings)) return list;
-                
-                var tabs = settings.Tabs;
-                
-                foreach (var definition in tabs)
+                foreach (var definition in KBootSettings.CurrentSettings.Tabs)
                 {
                     list.Add(definition.Tab.Title, definition.Tab.GetType().AssemblyQualifiedName);
                 }

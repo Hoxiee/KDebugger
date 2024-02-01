@@ -33,10 +33,10 @@ namespace KDebugger.Services.Panel.Internal
             {
                 switch (tab.Tab)
                 {
-                    case AboutTab when !_settings.EnableAboutTab:
+                    case AboutTab when !_settings.Features.EnableAboutTab:
                         tab.Button.gameObject.SetActive(false);
                         continue;
-                    case SettingsTab when !_settings.EnableSettingsTab:
+                    case SettingsTab when !_settings.Features.EnableSettingsTab:
                         tab.Button.gameObject.SetActive(false);
                         continue;
                 }

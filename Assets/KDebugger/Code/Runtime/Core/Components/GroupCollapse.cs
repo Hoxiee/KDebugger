@@ -51,9 +51,9 @@ namespace KDebugger.Core.Components
             
             var rotation = !collapse ? 0 : 90;
             
-            if (_settings.UI.EnableAnimations)
+            if (_settings.UI.Styling.Animations.Enabled)
             {
-                _arrow.TweenLocalRotationZ(rotation, _settings.UI.AnimationDuration).SetUseUnscaledTime(true);
+                _arrow.TweenLocalRotationZ(rotation, _settings.UI.Styling.Animations.AnimationDuration).SetUseUnscaledTime(true);
             }
             else
             {

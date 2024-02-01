@@ -69,16 +69,16 @@ namespace KDebugger.Core.Components
         {
             _container.gameObject.SetActive(true);
             
-            if (!skipAnimation && _settings.UI.EnableAnimations)
+            if (!skipAnimation && _settings.UI.Styling.Animations.Enabled)
             {
                 _containerCanvasGroup.alpha = 0f;
-                _containerCanvasGroup.TweenCanvasGroupAlpha(1f, _settings.UI.AnimationDuration)
+                _containerCanvasGroup.TweenCanvasGroupAlpha(1f, _settings.UI.Styling.Animations.AnimationDuration)
                     .SetUseUnscaledTime(true);
             }
 
             _blocker = UIUtility.CreateBlocker(
                 _debugPanel.Canvas, RectTransform, () => Hide(), 
-                _blockerColor, _settings.UI.AnimationDuration);
+                _blockerColor, _settings.UI.Styling.Animations.AnimationDuration);
 
             if (addToEscapeLocker)
             {
@@ -97,11 +97,11 @@ namespace KDebugger.Core.Components
                 return;
             }
 
-            if (!skipAnimation && _settings.UI.EnableAnimations)
+            if (!skipAnimation && _settings.UI.Styling.Animations.Enabled)
             {
-                UIUtility.DestroyBlocker(_blocker, _settings.UI.AnimationDuration);
+                UIUtility.DestroyBlocker(_blocker, _settings.UI.Styling.Animations.AnimationDuration);
 
-                _containerCanvasGroup.TweenCanvasGroupAlpha(0f, _settings.UI.AnimationDuration)
+                _containerCanvasGroup.TweenCanvasGroupAlpha(0f, _settings.UI.Styling.Animations.AnimationDuration)
                     .SetOnComplete(() =>
                     {
                         _container.gameObject.SetActive(false);

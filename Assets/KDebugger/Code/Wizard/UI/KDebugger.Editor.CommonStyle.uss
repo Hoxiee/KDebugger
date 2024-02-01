@@ -1,0 +1,63 @@
+.selected {
+    background-color: var(--unity-colors-button-background);
+}
+
+.common__background-color {
+    background-color: rgb(43, 41, 43);
+}
+
+.border__color {
+    color: var(--unity-colors-window-border);
+}
+
+.border__border-color {
+    border-color: var(--unity-colors-window-border);
+}
+
+.border__background-color {
+    background-color: var(--unity-colors-window-border);
+}
+
+.window__background {
+    background-color: var(--unity-colors-window-background);
+}
+
+.window__border {
+    border-color: var(--unity-colors-window-border);
+}
+
+.highlight__background-color:hover {
+    background-color: var(--unity-colors-highlight-background-hover);
+}
+
+.highlight__background-color_inactive {
+    background-color: var(--unity-colors-highlight-background-inactive);
+}
+
+.link {
+    color: var(--unity-colors-link-text);
+}
+
+.link__cursor {
+    cursor: link;
+}
+
+.input-field__background-color {
+    background-color: var(--unity-colors-input_field-background);
+}
+
+.object_field__background-color {
+    background-color: var(--unity-colors-object_field-background);
+}
+
+.button__background-color {
+    background-color: var(--unity-colors-button-background);
+}
+
+.help-box__background-color {
+    background-color: var(--unity-colors-helpbox-background);
+}
+
+.help-box__border {
+    border-color: var(--unity-colors-helpbox-border);
+}

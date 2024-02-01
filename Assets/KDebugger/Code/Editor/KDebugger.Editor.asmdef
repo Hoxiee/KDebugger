@@ -3,7 +3,9 @@
     "rootNamespace": "",
     "references": [
         "KDebugger",
-        "KDebugger.Plugins.Editor"
+        "KDebugger.Plugins.Editor",
+        "KDebugger.Plugins",
+        "KDebugger.Wizard"
     ],
     "includePlatforms": [
         "Editor"

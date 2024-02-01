@@ -1,0 +1,87 @@
+﻿using System;
+using JetBrains.Annotations;
+using UnityEditor;
+
+namespace KDebugger.Editor
+{
+    public static partial class KDebugEditor
+    {
+        public static bool Enabled =>
+#if KDEBUGGER
+            true;
+#else
+            false;
+#endif
+
+#if !KDEBUGGER
+        [InitializeOnLoadMethod]
+        public static void Init()
+        {
+            var playerPrefsKey = $"KDebugger.Init_{KDebugEditorData.ProjectID}";
+            var initialized = EditorPrefs.GetBool(playerPrefsKey, false);
+
+            if (initialized) return;
+            
+            SetEnable(true);
+            
+            EditorPrefs.SetBool(playerPrefsKey, true);
+        }
+#endif
+        
+#if KDEBUGGER
+        [MenuItem("KDebugger/Disable", priority = 999)]
+#else
+        [UsedImplicitly]
+#endif
+        public static void DisableKDebugger()
+        {
+            SetEnable(false);
+        }
+        
+#if !KDEBUGGER
+        [MenuItem("KDebugger/Enable", priority = 999)]
+#else
+        [UsedImplicitly]
+#endif
+        public static void EnableKDebugger()
+        {
+            SetEnable(true);
+        }
+        
+        public static void SetEnable(bool enable)
+        {
+            if (EditorApplication.isPlaying || EditorApplication.isCompiling)
+            {
+                throw new InvalidOperationException(
+                    $"KDebugger can't {(enable ? "enable" : "disable")} while in play mode or compiling");
+            }
+            
+#if KDEBUGGER
+            AssetDatabase.SaveAssets();
+            
+            GC.Collect();
+            EditorUtility.UnloadUnusedAssetsImmediate(true);
+#endif
+            
+            AssetDatabase.ReleaseCachedFileHandles();
+
+            if (enable)
+            {
+                Compiler.AddDefine(Compiler.COMPILER_DEFINE);
+                
+                Resources.SetEnableResources(true);
+            }
+            else
+            {
+                Compiler.RemoveDefine(Compiler.COMPILER_DEFINE);
+                
+                if (KDebugEditorData.SwitchResourcesWhenDisable)
+                {
+                    Resources.SetEnableResources(false);
+                }
+            }
+            
+            Compiler.Recompile();
+        }
+    }
+}

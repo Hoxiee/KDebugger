@@ -1,0 +1,20 @@
+{
+    "name": "KDebugger.Wizard",
+    "rootNamespace": "",
+    "references": [
+        "GUID:409c851c1a1c96b4d9294926216bb4f3",
+        "GUID:b3658e4cbd9f2c14aae82b331bba3f3d",
+        "GUID:6aaa4aeeee8fc104eb473050a4755249"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

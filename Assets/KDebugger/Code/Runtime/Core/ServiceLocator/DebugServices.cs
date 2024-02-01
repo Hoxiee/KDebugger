@@ -35,8 +35,6 @@ namespace KDebugger.Core.ServiceLocator
             where TService : IDebugService 
             where TImpl : TService
         {
-            if (KDebug.CheckInitialization()) return;
-            
             _services[typeof(TService)] = Activator.CreateInstance<TImpl>();
         }
 
@@ -48,11 +46,9 @@ namespace KDebugger.Core.ServiceLocator
         public void RegisterInstance<TService>(TService instance) 
             where TService : IDebugService
         {
-            if (KDebug.CheckInitialization()) return;
-            
             _services[typeof(TService)] = instance;
         }
-
+        
         /// <summary>
         /// Registers a prefab as a debug service.
         /// </summary>
@@ -65,8 +61,6 @@ namespace KDebugger.Core.ServiceLocator
             where TService : IDebugService
             where TImpl : DebugBehaviour, TService
         {
-            if (KDebug.CheckInitialization()) return;
-
             var obj = Object.Instantiate(prefab, parent);
             obj.name = string.IsNullOrEmpty(name) ? obj.name : name;
 
@@ -81,8 +75,6 @@ namespace KDebugger.Core.ServiceLocator
         public TService Resolve<TService>(bool suspendError = false) 
             where TService : IDebugService
         {
-            if (KDebug.CheckInitialization()) return default;
-
             if (_services.TryGetValue(typeof(TService), out var service))
             {
                 return (TService)service;
@@ -104,8 +96,6 @@ namespace KDebugger.Core.ServiceLocator
         /// <returns>The resolved instance of the service.</returns>
         public IDebugService Resolve(Type service, bool suspendError = false)
         {
-            if (KDebug.CheckInitialization()) return default;
-
             if (_services.TryGetValue(service, out var result))
             {
                 return result;

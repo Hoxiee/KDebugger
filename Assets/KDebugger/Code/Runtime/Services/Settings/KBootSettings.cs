@@ -16,128 +16,120 @@ namespace KDebugger.Services.Settings
 #endif
     [HideMonoScript]
     [DeclareTabGroup("Tabs")]
-    [DeclareToggleGroup("Tabs/Override Settings", Title = "Override")]
     public sealed class KBootSettings : DebugScriptableObject, IDebugService
     {
-        /// <summary>
-        /// The path to the boot settings asset in Resources.
-        /// </summary>
         internal const string RESOURCES_PATH = "KDebugger/Internal/Boot Settings";
         
-        [GroupNext("Tabs"), Tab("Main")]
-        [SerializeField] private bool _autoInit = true;
+        private static KBootSettings _instance;
         
+        internal static KBootSettings Instance
+        {
+            get
+            {
+                if (_instance) return _instance;
+                
+                _instance = Resources.Load<KBootSettings>(RESOURCES_PATH);
+                
+                return _instance ??= CreateInstance<KBootSettings>();
+            }
+        }
+
+        [GroupNext("Tabs"), Tab("Main")]
+        [SerializeField] private InitializationMode _initMode = InitializationMode.Automatic;
+        [SerializeField] private bool _enableAuth;
+
+        [Title("Auth [WIP]")]
+        [ShowIf(nameof(_enableAuth))]
+        [InlineProperty, HideLabel] 
+        [SerializeField] private AuthSettings _auth;
+
         [Title("Settings")]
         [Required]
         [SerializeField] private KSettings _settings;
-        
-        [Group("Tabs/Override Settings")]
-        [SerializeField] private bool _override;
-        
-        [Group("Tabs/Override Settings")]
-        [InlineProperty, HideLabel]
+
+        [Title("Override Settings")] 
+        [InlineProperty, HideLabel] 
         [SerializeField] private SettingOverride _overrides;
 
-        [GroupNext("Tabs"), Tab("Internal")]
-        [Title("Implementations")]
+        [GroupNext("Tabs"), Tab("Internal")] 
+        [Title("Implementations")] 
         [SerializeReference] private IEventBus _eventBus;
-
-        [Title("Prefabs")]
-        [Required]
+        
+        [Title("Prefabs")] 
+        [Required] 
         [SerializeField] private DebugPanel _debugPanelPrefab;
-
+    
         [Title("Scriptable Objects")]
-        [InlineEditor, Required]
+        [Required]
+#if !UNITY_2021_2_OR_NEWER
+        [InlineEditor]
+#endif
         [SerializeField] private CommandHolder _commands;
         
-        [InlineEditor, Required]
-        [SerializeField] private VisualParameterHolder _visualParameters;
+        [Required]
+#if !UNITY_2021_2_OR_NEWER
+        [InlineEditor]
+#endif
+        [SerializeField]
+        private VisualParameterHolder _visualParameters;
         
-        [InlineEditor, Required]
-        [SerializeField] private ThemeDatabase _themeDatabase;
+        [Required]
+#if !UNITY_2021_2_OR_NEWER
+        [InlineEditor]
+#endif
+        [SerializeField]
+        private ThemeDatabase _themeDatabase;
         
         private KSettings _currentSettings;
         
-        /// <summary>
-        /// Determines whether KDebugger should be auto-initialized on start.
-        /// </summary>
-        public bool AutoInit => _autoInit;
+        internal static event Action OnAuthSuccess;
         
-        /// <summary>
-        /// Selected IEventBus implementation.
-        /// </summary>
-        internal IEventBus EventBusImpl => _eventBus;
+        /// <remarks>Setter only for Editor!</remarks>
+        public static InitializationMode InitMode
+        {
+            get => Instance._initMode;
+#if UNITY_EDITOR
+            internal set => Instance._initMode = value;
+#endif
+        }
         
-        /// <summary>
-        /// The DebugPanel prefab to be instantiated when KDebugger is initialized.
-        /// </summary>
-        internal DebugPanel DebugPanelPrefab => _debugPanelPrefab;
-        
-        /// <summary>
-        /// Current command holder.
-        /// </summary>
-        internal CommandHolder Commands => _commands;
+        /// <remarks>Setter only for Editor!</remarks>
+        public static bool EnableAuth
+        {
+            get => Instance._enableAuth;
+#if UNITY_EDITOR
+            internal set => Instance._enableAuth = value;
+#endif
+        }
 
-        /// <summary>
-        /// Current visual parameter holder
-        /// </summary>
-        internal VisualParameterHolder VisualParameters => _visualParameters;
+        public static AuthSettings Auth => Instance._auth;
         
-        /// <summary>
-        /// Current theme entries.
-        /// </summary>
-        internal ThemeDatabase ThemeDatabase => _themeDatabase;
+        internal static IEventBus EventBusImpl => Instance._eventBus;
         
-        /// <summary>
-        /// The current KDebugger settings.
-        /// </summary>
-        public KSettings CurrentSettings => _currentSettings
-            ? _currentSettings
-            : _currentSettings = GetCurrentSettings();
+        internal static DebugPanel DebugPanelPrefab => Instance._debugPanelPrefab;
         
-        /// <summary>
-        /// Returns instance of boot settings from path.
-        /// </summary>
-        /// <returns>BootSettings instance.</returns>
-        internal static KBootSettings GetInstance()
+        internal static CommandHolder Commands => Instance._commands;
+        internal static VisualParameterHolder VisualParameters => Instance._visualParameters;
+        internal static ThemeDatabase ThemeDatabase => Instance._themeDatabase;
+        
+        public static KSettings CurrentSettings => Instance._currentSettings
+            ? Instance._currentSettings
+            : Instance._currentSettings = Instance.GetCurrentSettings();
+        
+        public static bool TryAuth(string accessCode)
         {
-            return Resources.Load<KBootSettings>(RESOURCES_PATH);
-        }
-        
-        /// <summary>
-        /// Returns true if boot settings is loaded.
-        /// </summary>
-        /// <param name="bootSettings">BootSettings instance. Null if not assigned.</param>
-        public static bool TryGetInstance(out KBootSettings bootSettings)
-        {
-            bootSettings = Resources.Load<KBootSettings>(RESOURCES_PATH);
-            
-            return bootSettings;
-        }
-        
-        /// <summary>
-        /// Returns true if KSettings is assigned.
-        /// </summary>
-        /// <param name="settings">KSettings instance. Null if not assigned.</param>
-        public static bool TryGetCurrentSettings(out KSettings settings)
-        {
-            settings = null;
-            
-            if (TryGetInstance(out var instance) && instance.CurrentSettings)
+            if (Instance._auth.TryAuth(accessCode))
             {
-                settings = instance.CurrentSettings;
+                OnAuthSuccess?.Invoke();
+                
+                return true;
             }
             
-            return settings;
+            return false;
         }
         
-        /// <summary>
-        /// Returns the appropriate KSettings based on the current platform.
-        /// </summary>
         private KSettings GetCurrentSettings()
         {
-            if (!_override) return _settings;
-            
 #if UNITY_EDITOR
             return TryGetSettings(_overrides.EditorSettings);
 #elif UNITY_STANDALONE_WIN
@@ -164,10 +156,42 @@ namespace KDebugger.Services.Settings
         {
             return settings ? settings : _settings;
         }
+
+        public enum InitializationMode
+        {
+            Disabled,
+            Manual,
+            Automatic,
+            
+        }
         
-        /// <summary>
-        /// Contains settings for each platform override.
-        /// </summary>
+        [Serializable]
+        public sealed class AuthSettings
+        {
+            [SerializeField] private AuthScreen _screen = AuthScreen.Pin;
+            [SerializeField] private bool _everyTime;
+            [SerializeField] private bool _saveStateToPlayerPrefs;
+            [SerializeField] private string _accessCode = "0000";
+
+            public bool AuthSuccess { get; private set; }
+            
+            internal AuthScreen Screen => _screen;
+
+            internal bool EveryTime => _everyTime;
+
+            internal bool SaveStateToPlayerPrefs => _saveStateToPlayerPrefs;
+
+            public bool TryAuth(string accessCode)
+            {
+                return AuthSuccess = _accessCode == accessCode;
+            }
+            
+            public enum AuthScreen
+            {
+                Pin,
+            }
+        }
+        
         [Serializable]
         public sealed class SettingOverride
         {

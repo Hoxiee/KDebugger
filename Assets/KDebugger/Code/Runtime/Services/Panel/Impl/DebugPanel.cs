@@ -148,7 +148,7 @@ namespace KDebugger.Services.Panel
             const string panelIn = "Panel In";
             const string panelOut = "Panel Out";
             
-            if (_settings.UI.OpenPanelAnimation && 
+            if (_settings.UI.Styling.Animations.OpenPanelAnimation && 
                 !_animation.GetClip(panelIn) && 
                 !_animation.GetClip(panelOut))
             {

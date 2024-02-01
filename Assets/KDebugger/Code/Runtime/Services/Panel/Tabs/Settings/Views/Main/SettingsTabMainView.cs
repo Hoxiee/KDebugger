@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using KDebugger.Core.Providers;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.TriInspector;
-using KDebugger.Services.EventBus;
 using KDebugger.Services.Panel.Tabs.Settings.BuiltIn;
 using KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI;
 using KDebugger.Services.Settings;
@@ -34,7 +33,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
         
         protected override void OnSetup()
         {
-            if (_settings.Other.EnabledSettingGroups != KSettings.OtherSettings.SettingGroups.None)
+            if (_settings.Features.Configs.EnabledSettingGroups != KSettings.FeatureSettings.Config.SettingGroups.None)
             {
                 InstallBuiltInParameterGroups();
             }
@@ -95,14 +94,14 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
 
         public SettingsElementGroup GetGroup(string groupName)
         {
-            return _groups.TryGetValue(groupName.ToLower(), out var group) ? group : null;
+            return _groups.GetValueOrDefault(groupName.ToLower());
         }
 
         private void InstallBuiltInParameterGroups()
         {
             #region Game Settings
 
-            if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Features) != 0)
+            if ((_settings.Features.Configs.EnabledSettingGroups & KSettings.FeatureSettings.Config.SettingGroups.Features) != 0)
             {
                 GameSettings.Install_Features(Tab.API);
             }
@@ -111,27 +110,27 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
             
             #region Unity Settings
 
-            if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Application) != 0)
+            if ((_settings.Features.Configs.EnabledSettingGroups & KSettings.FeatureSettings.Config.SettingGroups.Application) != 0)
             {
                 UnitySettings.Install_Application(Tab.API);
             }
             
-            if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Screen) != 0)
+            if ((_settings.Features.Configs.EnabledSettingGroups & KSettings.FeatureSettings.Config.SettingGroups.Screen) != 0)
             {
                 UnitySettings.Install_Screen(Tab.API);
             }
             
-            if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Audio) != 0)
+            if ((_settings.Features.Configs.EnabledSettingGroups & KSettings.FeatureSettings.Config.SettingGroups.Audio) != 0)
             {
                 UnitySettings.Install_Audio(Tab.API);
             }
             
-            if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Quality) != 0)
+            if ((_settings.Features.Configs.EnabledSettingGroups & KSettings.FeatureSettings.Config.SettingGroups.Quality) != 0)
             {
                 UnitySettings.Install_Quality(Tab.API);
             }
             
-            if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.Physics) != 0)
+            if ((_settings.Features.Configs.EnabledSettingGroups & KSettings.FeatureSettings.Config.SettingGroups.Physics) != 0)
             {
                 UnitySettings.Install_Physics(Tab.API);
             }
@@ -140,7 +139,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
 
             #region KDebugger Settings
             
-            if ((_settings.Other.EnabledSettingGroups & KSettings.OtherSettings.SettingGroups.KDebugger) != 0)
+            if ((_settings.Features.Configs.EnabledSettingGroups & KSettings.FeatureSettings.Config.SettingGroups.KDebugger) != 0)
             {
                 KDebuggerSettings.Install(Tab.API, _settings, KDebug.Services.Resolve<ThemeDatabase>());
             }

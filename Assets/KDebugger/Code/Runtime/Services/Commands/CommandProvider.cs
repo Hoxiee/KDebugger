@@ -13,18 +13,12 @@ namespace KDebugger.Services.Commands
 #if UNITY_EDITOR
         private void OnEnable()
         {
-            if (KBootSettings.TryGetInstance(out var bootSettings))
-            {
-                bootSettings.Commands.Editor_AddProvider(this);
-            }
+            KBootSettings.Commands.Editor_AddProvider(this);
         }
         
         private void OnDestroy()
         {
-            if (KBootSettings.TryGetInstance(out var bootSettings))
-            {
-                bootSettings.VisualParameters.Editor_RemoveNullProviders();
-            }
+            KBootSettings.VisualParameters.Editor_RemoveNullProviders();
         }
 #endif
     }

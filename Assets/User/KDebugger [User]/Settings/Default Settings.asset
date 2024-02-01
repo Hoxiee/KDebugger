@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9ed73ae78ce4937877a4a82fdfcf917, type: 3}
+  m_Name: Default Settings
+  m_EditorClassIdentifier: 
+  _tabs:
+  - _tab: {fileID: 4288062166311992902, guid: cb524020439aa3345943d2fa2070e001, type: 3}
+    _tabSettings:
+      rid: 0
+  - _tab: {fileID: 7666586112949167399, guid: af899038eb4e3e44a85fb5d1edd4122a, type: 3}
+    _tabSettings:
+      rid: 1
+  - _tab: {fileID: 7854925519936807, guid: 2c0c6be16cd65fc419bd299c54fd5c96, type: 3}
+    _tabSettings:
+      rid: 2
+  _project:
+    _logLevel: -1
+    _collectGarbageAfterStartup: 1
+    _description: 
+  _features:
+    _enableAboutTab: 1
+    _enableSettingsTab: 1
+    _enableExamples: 0
+    _configs:
+      _fpsCounterPollingTime: 0.5
+      _enabledSettingGroups: -1
+  _shortcuts:
+    _enable: 1
+    _closePanelOnEscape: 1
+    _allShortcuts:
+    - _modifiers: 0
+      _key: 96
+      _action: debug_panel.toggle
+    - _modifiers: 0
+      _key: 286
+      _action: debug_panel.reload_active_tab
+    - _modifiers: 1
+      _key: 49
+      _action: debug_panel.open_tab.0
+    - _modifiers: 1
+      _key: 50
+      _action: debug_panel.open_tab.1
+    - _modifiers: 1
+      _key: 51
+      _action: debug_panel.open_tab.2
+    - _modifiers: 1
+      _key: 52
+      _action: debug_panel.open_tab.3
+    - _modifiers: 1
+      _key: 53
+      _action: debug_panel.open_tab.4
+    - _modifiers: 1
+      _key: 54
+      _action: debug_panel.open_tab.5
+    - _modifiers: 1
+      _key: 55
+      _action: debug_panel.open_tab.6
+    - _modifiers: 1
+      _key: 56
+      _action: debug_panel.open_tab.7
+    - _modifiers: 1
+      _key: 57
+      _action: debug_panel.open_tab.8
+    - _modifiers: 1
+      _key: 48
+      _action: debug_panel.open_tab.settings
+    - _modifiers: 6
+      _key: 113
+      _action: action.quit
+    - _modifiers: 6
+      _key: 112
+      _action: actions.pause
+    - _modifiers: 3
+      _key: 99
+      _action: action.gc_collect
+    - _modifiers: 6
+      _key: 104
+      _action: action.hide_debug_ui
+    - _modifiers: 6
+      _key: 119
+      _action: feature.show_wireframes
+    - _modifiers: 6
+      _key: 99
+      _action: action.clear_messages_without_key
+  _ui:
+    _autoShowCursor: 1
+    _autoGenEventSystem: 1
+    _genEventSystemType: 0
+    _styling:
+      _showDebuggerVersion: 1
+      _theme: {fileID: 0}
+      _animations:
+        _enabled: 1
+        _openPanelAnimation: 1
+        _animationDuration: 0.15
+    _openTrigger:
+      _selectedTypes: -1
+      _overrideOnMobile: 0
+      _configs:
+        _screenButton:
+          _draggable: 1
+          _strict: 1
+          _alignment: 2
+          _indent: 16
+          _alpha: 1
+        _tapOnCorner:
+          _mode: 0
+          _alignment: 0
+          _alpha: 1
+          _size: 64
+    _infoPanel:
+      _enabled: 1
+      _refreshRate: 0.25
+      _elements: 0
+    _setup:
+      _liveUpdateInEditor: 1
+      _layer:
+        serializedVersion: 2
+        m_Bits: 0
+      _scrollSensitivity: 50
+      _graphic:
+        _sortingOrder: 20000
+      _canvas:
+        _renderMode: 0
+        _debugCamera: {fileID: 0}
+      _canvasScaler:
+        _scaleMode: 1
+        _scaleFactor: 1
+        _referenceResolution: {x: 1920, y: 1080}
+        _screenMatchMode: 0
+        _matchWidthOrHeight: 0.75
+        _defaultScreenDPI: 96
+        _fallbackScreenDPI: 96
+        _referencePixelsPerUnit: 100
+  references:
+    version: 2
+    RefIds:
+    - rid: 0
+      type: {class: SystemTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
+      data:
+        _defaultSortIndex: 1000
+        _infoBlocks: -1
+        _pinnedStrict: 1
+        _pinnedChangeAlpha: 1
+        _pinnedUnlockedAlpha: 255
+        _pinnedLockedAlpha: 96
+    - rid: 1
+      type: {class: ConsoleTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
+      data:
+        _syncWithUnityConsole: 0
+        _enableUnityConsoleInBuild: 0
+        _richTextEnabled: 1
+        _collapseEntriesByDefault: 1
+        _consoleEntries: 1000
+        _visibleMessageLength: 199
+        _infoIcon: {fileID: 21300000, guid: 1e38199f2f5770e459578489fa1eed81, type: 3}
+        _warnIcon: {fileID: 21300000, guid: f45011885fe6089449a43cdfd6684a38, type: 3}
+        _errorIcon: {fileID: 21300000, guid: f6918172694a22b4db3709a01de23141, type: 3}
+    - rid: 2
+      type: {class: PlayerPrefsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
+      data:
+        _disableTabIfNotAvailable: 1
+        _readOnly: 0
+        _hideUnnecessaryPrefs: 1
+        _hiddenPlayerPrefs:
+        - '[Uu]nity*'
+        - Screenmanager*
+        - Addressables*
+        - ToolchainAutomaticallyInstallPackage
+        - __UNITY_PLAYERPREFS_VERSION__

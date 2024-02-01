@@ -1,7 +1,0 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
-    <ui:VisualElement name="boot-container" style="flex-grow: 0;">
-        <ui:DropdownField label="Dropdown" name="settings" />
-        <ui:Foldout text="Platform Overrides" name="settings-override" />
-    </ui:VisualElement>
-    <ui:VisualElement name="settings-container" style="flex-grow: 1;" />
-</ui:UXML>

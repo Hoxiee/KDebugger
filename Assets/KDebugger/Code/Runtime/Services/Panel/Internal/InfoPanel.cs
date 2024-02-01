@@ -99,17 +99,18 @@ namespace KDebugger.Services.Panel.Internal
                 }
             }
             
-            if (_settings.UI.InfoPanel.Elements.Date)
+            if ((_settings.UI.InfoPanel.Elements & KSettings.UISettings.InfoPanelSettings.InfoBarElements.Date) != 0)
             {
                 infoString.Append($"{GetDateString()}  ");
             }
             
-            if (_settings.UI.InfoPanel.Elements.Time)
+            if ((_settings.UI.InfoPanel.Elements & KSettings.UISettings.InfoPanelSettings.InfoBarElements.Time) != 0)
             {
                 infoString.Append($"{GetTimeString()}  ");
             }
             
-            if (_settings.UI.InfoPanel.Elements.Battery && SystemInfo.batteryStatus != BatteryStatus.Unknown)
+            if ((_settings.UI.InfoPanel.Elements & KSettings.UISettings.InfoPanelSettings.InfoBarElements.Battery) != 0 && 
+                SystemInfo.batteryStatus != BatteryStatus.Unknown)
             {
                 infoString.Append(GetBatteryString());
             }
@@ -121,13 +122,13 @@ namespace KDebugger.Services.Panel.Internal
 
         private void AddDefaultElements()
         {
-            if (_settings.UI.InfoPanel.Elements.InGameTime)
+            if ((_settings.UI.InfoPanel.Elements & KSettings.UISettings.InfoPanelSettings.InfoBarElements.InGameTime) != 0)
             {
                 AddElement("IN GAME", () =>
                     string.Format("{0}", TimeSpan.FromSeconds(Time.realtimeSinceStartup).ToString("hh':'mm':'ss")));
             }
             
-            if (_settings.UI.InfoPanel.Elements.MemoryUsage)
+            if ((_settings.UI.InfoPanel.Elements & KSettings.UISettings.InfoPanelSettings.InfoBarElements.MemoryUsage) != 0)
             {
                 AddElement("MEMORY", () =>
                     string.Format("{0} MB", (Profiler.GetTotalAllocatedMemoryLong() / 1_048_576D).ToString("0.00")));

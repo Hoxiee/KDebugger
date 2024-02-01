@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="message-box" class="help-box__background-color help-box__border" style="padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px; font-size: 11px; flex-direction: row; border-top-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; border-bottom-left-radius: 3px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; margin-bottom: 8px; align-items: center;">
+        <ui:VisualElement class="icon__info" style="max-width: 24px; min-width: 24px; max-height: 24px; min-height: 24px;" />
+        <ui:Label text="All code sections that use KDebugger must be wrapped in the `#if KDEBUGGER` compilation directive." style="margin-top: 0; margin-right: 5px; margin-bottom: 0; margin-left: 5px; -unity-text-align: middle-center; flex-grow: 1; white-space: normal; flex-shrink: 1;" />
+    </ui:VisualElement>
+</ui:UXML>

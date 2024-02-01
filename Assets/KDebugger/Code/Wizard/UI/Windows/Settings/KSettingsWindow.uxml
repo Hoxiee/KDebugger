@@ -1,0 +1,189 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
+    <Style src="project://database/Assets/KDebugger/Code/Wizard/UI/Windows/Settings/KSettingsWindow.uss?fileID=7433441132597879392&amp;guid=31d2745bfd387a148810322ffb0733dd&amp;type=3#KSettingsWindow" />
+    <Style src="project://database/Assets/KDebugger/Code/Wizard/UI/KDebugger.Editor.CommonStyle.uss?fileID=7433441132597879392&amp;guid=a05cd937271eb6c4280bdf9204d15bb4&amp;type=3#KDebugger.Editor.CommonStyle" />
+    <Style src="project://database/Assets/KDebugger/Code/Wizard/UI/Windows/DebuggerPreferences/DebuggerPreferencesWindow.uss?fileID=7433441132597879392&amp;guid=bfa273f009883ea4ea646c7dd094d59f&amp;type=3#DebuggerPreferencesWindow" />
+    <ui:VisualElement name="tab-buttons" class="border__border-color" style="flex-grow: 0; height: 24px; border-bottom-width: 1px; flex-direction: row; flex-wrap: wrap; flex-shrink: 0;">
+        <ui:Label text="Project" name="project" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
+        <ui:Label text="Tabs" name="tabs" class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+        <ui:Label text="UI" name="ui" class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+        <ui:Label text="Shortcuts" name="shortcuts" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+    </ui:VisualElement>
+    <ui:VisualElement name="tab-content" style="flex-grow: 1;">
+        <ui:ScrollView name="project" horizontal-scroller-visibility="Hidden" style="padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px; display: none;">
+            <ui:VisualElement name="group__kdebugger" style="flex-shrink: 1;">
+                <ui:VisualElement name="header">
+                    <ui:Label text="KDebugger" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="content">
+                    <uie:EnumFlagsField label="Log Level" value="-1" type="KDebugger.Services.Settings.KSettings+LogTypeLevel, KDebugger" name="log-level" binding-path="_project._logLevel" tooltip="Logging level using the &lt;b&gt;KDebug.Log()&lt;/b&gt; method." style="margin-right: 0; margin-left: 0;" />
+                    <ui:Toggle label="Collect Garbage After Startup   " binding-path="_project._collectGarbageAfterStartup" name="collect-garbage-after-startup" tooltip="Starts garbage collection after all systems have been initialized." style="margin-left: 0; margin-right: 0;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="__space--double" />
+            <ui:VisualElement name="group__features" style="flex-shrink: 1;">
+                <ui:VisualElement name="header">
+                    <ui:Label text="Features" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="content">
+                    <ui:Toggle label="Enable About Tab         " name="enable-about-tab" binding-path="_features._enableAboutTab" tooltip="Activates the special built-in `About` tab." style="margin-right: 0; margin-left: 0;" />
+                    <ui:Toggle label="Enable Settings Tab     " name="enable-settings-tab" binding-path="_features._enableSettingsTab" tooltip="Activates the special built-in `Settings` tab." style="margin-left: 0; margin-right: 0;" />
+                    <ui:VisualElement name="__space" />
+                    <ui:Toggle label="Enable Examples          " binding-path="_features._enableExamples" name="enable-examples" tooltip="Activates all examples in the panel as well as in active modules." style="margin-left: 0; margin-right: 0;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="__space--double" />
+            <ui:VisualElement name="group__feature-configs">
+                <ui:VisualElement name="header">
+                    <ui:Label text="Feature Configs" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="content">
+                    <ui:FloatField label="FPS Counter Polling Time  " name="fps-counter-polling-time" binding-path="_features._configs._fpsCounterPollingTime" tooltip="The polling frequency of the built-in FPS counter." style="margin-left: 0; margin-right: 0;" />
+                    <uie:EnumFlagsField label="Enabled Setting Groups     " value="-1" type="SettingG" name="enabled-setting-groups" binding-path="_features._configs._enabledSettingGroups" style="margin-left: 0; margin-right: 0; margin-top: 13px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="__space--double" />
+            <ui:VisualElement name="group__project" style="flex-shrink: 1;">
+                <ui:VisualElement name="header">
+                    <ui:Label text="About Project" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="content">
+                    <ui:TextField label="Description&#10;&#10;&#10;" name="description" tooltip="Description displayed on the `About` tab if enabled." binding-path="_project._description" style="margin-left: 0; margin-right: 0;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:ScrollView>
+        <ui:ScrollView name="tabs" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px; display: none;" />
+        <ui:VisualElement name="ui" style="flex-grow: 1; display: flex;">
+            <ui:VisualElement name="tab-buttons" class="border__border-color" style="flex-grow: 0; height: 24px; border-bottom-width: 1px; flex-direction: row; flex-wrap: wrap;">
+                <ui:Label text="Main" name="main" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
+                <ui:Label text="Styling" name="styling" class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+                <ui:Label text="Open Trigger" name="open-trigger" class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+                <ui:Label text="Info Panel" name="info-panel" class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+                <ui:Label text="Setup" name="setup" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+            </ui:VisualElement>
+            <ui:ScrollView name="tab-content" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; flex-shrink: 1;">
+                <ui:VisualElement name="main" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
+                    <ui:Toggle label="Auto Show Cursor" name="auto-show-cursor" binding-path="_ui._autoShowCursor" tooltip="Enables automatic display of the cursor when the panel is opened if the cursor is off." style="margin-left: 0; margin-right: 0;" />
+                    <ui:VisualElement name="__space" style="flex-grow: 1;" />
+                    <ui:Toggle label="Gen EventSystem" name="auto-gen-event-system" binding-path="_ui._autoGenEventSystem" tooltip="Creates an EventSystem for the current input mode if there is none in the scene." style="margin-right: 0; margin-left: 0;" />
+                    <ui:EnumField label="EventSystem Type" type="KDebugger.Services.Settings.KSettings+UISettings+EventSystemType, KDebugger" name="gen-event-system-type" binding-path="_ui._genEventSystemType" tooltip="Input mode to be used when creating EventSystem" class="unity-disabled" style="margin-left: 0; margin-right: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="styling" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
+                    <ui:Toggle label="Show Debugger Version  " name="show-debugger-version" binding-path="_ui._styling._showDebuggerVersion" tooltip="Enables automatic display of the cursor when the panel is opened if the cursor is off." style="margin-left: 0; margin-right: 0;" />
+                    <ui:VisualElement name="__space--double" />
+                    <ui:VisualElement name="group__visual-style" style="flex-shrink: 1;">
+                        <ui:VisualElement name="header">
+                            <ui:Label text="Visual Style" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="content">
+                            <uie:ObjectField label="Theme" name="theme" type="KDebugger.Services.Styling.Theme, KDebugger" allow-scene-objects="false" binding-path="_ui._styling._theme" style="margin-left: 0; margin-right: 0;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="__space--double" />
+                    <ui:VisualElement name="group__animations" style="flex-shrink: 1;">
+                        <ui:VisualElement name="header">
+                            <ui:Label text="Animations" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="content">
+                            <ui:Toggle label="Enable Animations" name="enable-animations" binding-path="_ui._styling._animations._enabled" tooltip="Enable all animations." style="margin-right: 0; margin-left: 0;" />
+                            <ui:Toggle label="When Open Panel" name="open-panel-animations" binding-path="_ui._styling._animations._openPanelAnimation" tooltip="Enables the panel opening animation. (Independent of `Enable Animations`)" style="margin-right: 0; margin-left: 0;" />
+                            <ui:VisualElement name="__space" style="flex-grow: 1;" />
+                            <ui:FloatField label="Animation Duration" name="animation-duration" keyboard-type="NumberPad" binding-path="_ui._styling._animations._animationDuration" tooltip="The duration of the animation playback." style="margin-left: 0; margin-right: 0;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="open-trigger" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
+                    <uie:EnumFlagsField label="Trigger Type" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+TriggerType, KDebugger" name="trigger-type" binding-path="_ui._openTrigger._selectedTypes" style="margin-left: 0; margin-right: 0;" />
+                    <uie:EnumFlagsField label="Override on Mobile" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+TriggerType, KDebugger" name="override-on-mobile-trigger-type" binding-path="_ui._openTrigger._overrideOnMobile" style="margin-left: 0; margin-right: 0;" />
+                    <ui:VisualElement name="__space--double" />
+                    <ui:VisualElement name="group__trigger__screen-button" style="flex-shrink: 1;">
+                        <ui:VisualElement name="header">
+                            <ui:Label text="Config - Screen Button" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="content">
+                            <ui:Toggle label="Draggable" binding-path="_ui._openTrigger._configs._screenButton._draggable" name="draggable" style="margin-right: 0; margin-left: 0;" />
+                            <ui:Toggle label="Strict" binding-path="_ui._openTrigger._configs._screenButton._strict" name="strict" style="margin-right: 0; margin-left: 0;" />
+                            <ui:VisualElement name="__space" style="flex-grow: 1;" />
+                            <ui:EnumField label="Alignment" value="Center" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+TriggerPosition, KDebugger" name="alignment" binding-path="_ui._openTrigger._configs._screenButton._alignment" style="margin-left: 0; margin-right: 0;" />
+                            <ui:Slider label="Indent" high-value="100" name="indent" show-input-field="true" binding-path="_ui._openTrigger._configs._screenButton._indent" style="margin-left: 0; margin-right: 0;" />
+                            <ui:Slider label="Alpha" high-value="1" name="alpha" show-input-field="true" binding-path="_ui._openTrigger._configs._screenButton._alpha" style="margin-left: 0; margin-right: 0;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="__space--double" />
+                    <ui:VisualElement name="group__trigger__tap-on-corner" style="flex-shrink: 1;">
+                        <ui:VisualElement name="header">
+                            <ui:Label text="Config - Tap on Corner" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="content">
+                            <ui:EnumField label="Mode" value="Center" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+Config+TapOnCornerConfig+TapMode, KDebugger" name="mode" binding-path="_ui._openTrigger._configs._tapOnCorner._mode" style="margin-left: 0; margin-right: 0;" />
+                            <ui:EnumField label="Alignment" value="Center" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+TriggerPosition, KDebugger" name="alignment" binding-path="_ui._openTrigger._configs._tapOnCorner._alignment" style="margin-left: 0; margin-right: 0;" />
+                            <ui:VisualElement name="__space" style="flex-grow: 1;" />
+                            <ui:Slider label="Alpha" high-value="1" name="alpha" show-input-field="true" binding-path="_ui._openTrigger._configs._tapOnCorner._alpha" style="margin-left: 0; margin-right: 0;" />
+                            <ui:Slider label="Size" high-value="1" name="size" show-input-field="true" binding-path="_ui._openTrigger._configs._tapOnCorner._size" style="margin-left: 0; margin-right: 0;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="info-panel" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
+                    <ui:Toggle label="Enabled" name="enabled" binding-path="_ui._infoPanel._enabled" style="margin-left: 0; margin-right: 0;" />
+                    <ui:VisualElement name="__space" style="flex-grow: 1;" />
+                    <ui:Slider label="Refresh Rate" value="42" high-value="3600" name="refresh-rate" show-input-field="true" tooltip="Refresh rate of the information panel in seconds." binding-path="_ui._infoPanel._refreshRate" style="margin-left: 0; margin-right: 0;" />
+                    <uie:EnumFlagsField label="Built-In Elements" value="-1" type="KDebugger.Services.Settings.KSettings+UISettings+InfoPanelSettings+InfoBarElements, KDebugger" name="built-in-elements" binding-path="_ui._infoPanel._elements" style="margin-left: 0; margin-right: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="setup" style="flex-grow: 1; display: flex;">
+                    <ui:VisualElement name="tab-buttons" class="border__border-color" style="flex-grow: 0; height: 24px; border-bottom-width: 1px; flex-direction: row; flex-wrap: wrap;">
+                        <ui:Label text="Behaviour" name="behaviour" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
+                        <ui:Label text="Graphic" name="graphic" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
+                        <ui:Label text="Canvas" name="canvas" class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+                        <ui:Label text="Canvas Scaler" name="canvas-scaler" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="content" style="padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
+                        <ui:Toggle label="Live Update in Editor  " tooltip="Enables setting default values when editing an item in the editor." binding-path="_ui._setup._liveUpdateInEditor" name="live-update-in-editor" style="margin-left: 0; margin-right: 0;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="group__config" style="flex-shrink: 1; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
+                        <ui:VisualElement name="header">
+                            <ui:Label text="Setup Config" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                        </ui:VisualElement>
+                        <ui:ScrollView name="tab-content" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; flex-shrink: 1;">
+                            <ui:VisualElement name="behaviour" style="flex-grow: 1; display: none;">
+                                <ui:Slider label="Scroll Sensetivity" value="42" high-value="65536" binding-path="_ui._setup._scrollSensitivity" show-input-field="true" name="scroll-sensetivity" style="margin-left: 0; margin-right: 0;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="graphic" style="flex-grow: 1; display: none;">
+                                <ui:IntegerField label="Sorting Order" value="42" name="sorting-order" binding-path="_ui._setup._graphic._sortingOrder" style="margin-right: 0; margin-left: 0;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="canvas" style="flex-grow: 1; display: none;">
+                                <ui:EnumField label="Render Mode" value="Center" type="UnityEngine.RenderMode, UnityEngine.UIModule" binding-path="_ui._setup._canvas._renderMode" name="render-mode" style="margin-left: 0; margin-right: 0;" />
+                                <uie:ObjectField label="Debug Camera" type="UnityEngine.Camera, UnityEngine.CoreModule" name="camera" binding-path="_ui._setup._canvas._debugCamera" style="margin-left: 0; margin-right: 0;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="canvas-scaler" style="flex-grow: 1; display: none;">
+                                <ui:EnumField label="Scale Mode" value="ConstantPixelSize" type="UnityEngine.UI.CanvasScaler+ScaleMode, UnityEngine.UI" binding-path="_ui._setup._canvasScaler._scaleMode" name="scale-mode" style="margin-left: 0; margin-right: 0;" />
+                                <ui:VisualElement name="mode__constant-pixel-size" style="display: none; margin-top: 12px;">
+                                    <ui:FloatField label="Scale Factor" binding-path="_ui._setup._canvasScaler._scaleFactor" name="scale-factor" style="margin-left: 0; margin-right: 0;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="mode__scale-with-screen-size" style="display: flex; margin-top: 12px;">
+                                    <ui:EnumField label="Screen Match Mode" value="MatchWidthOrHeight" type="UnityEngine.UI.CanvasScaler+ScreenMatchMode, UnityEngine.UI" binding-path="_ui._setup._canvasScaler._screenMatchMode" name="screen-match-mode" style="margin-left: 0; margin-right: 0;" />
+                                    <ui:Vector2Field label="Refresh Resolution" name="reference-resolution" value="1920,1080" binding-path="_ui._setup._canvasScaler._referenceResolution" style="margin-right: 0; margin-left: 0;" />
+                                    <ui:VisualElement style="flex-grow: 1;">
+                                        <ui:Slider label="Match" high-value="1" name="match" binding-path="_ui._setup._canvasScaler._matchWidthOrHeight" low-value="0" show-input-field="true" value="-0.03" style="margin-right: 0; margin-left: 0;" />
+                                        <ui:VisualElement style="flex-grow: 1; flex-direction: row; justify-content: space-between; top: -6px;">
+                                            <ui:Label text="Width" style="left: 120px;" />
+                                            <ui:Label text="Height" style="right: 52px;" />
+                                        </ui:VisualElement>
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
+                                <ui:VisualElement name="mode__constant-physical-size" style="display: none; margin-top: 12px;">
+                                    <ui:FloatField label="Default Screen DPI" binding-path="_ui._setup._canvasScaler._defaultScreenDPI" name="default-screen-dpi" style="margin-left: 0; margin-right: 0;" />
+                                    <ui:FloatField label="Fallback Screen DPI" binding-path="_ui._setup._canvasScaler._fallbackScreenDPI" name="fallback-screen-dpi" style="margin-left: 0; margin-right: 0;" />
+                                </ui:VisualElement>
+                                <ui:FloatField label="Reference Pixels Per Unit  " binding-path="_ui._setup._canvasScaler._referencePixelsPerUnit" name="reference-pixels-per-unit" style="margin-left: 0; margin-right: 0;" />
+                            </ui:VisualElement>
+                        </ui:ScrollView>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:ScrollView>
+        </ui:VisualElement>
+        <ui:ScrollView name="shortcuts" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px; display: none;" />
+    </ui:VisualElement>
+    <ui:VisualElement name="bottom-bar" class="border__border-color" style="flex-direction: row; border-top-width: 2px; align-items: center; padding-right: 6px; padding-left: 6px; padding-top: 6px; padding-bottom: 6px; flex-shrink: 0;">
+        <uie:ObjectField label="Selected for Editing" type="KDebugger.Services.Settings.KSettings, KDebugger" allow-scene-objects="false" name="selected-for-editing-settings" style="flex-shrink: 1; flex-grow: 1; height: 18px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+        <ui:Button text="Select Target Platform Settings" name="select-target-platform-settings" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 6px; height: 18px; padding-left: 8px;" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -2,7 +2,6 @@ using System;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
-using KDebugger;
 using KDebugger.Core;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.DebugCamera;
@@ -29,58 +28,64 @@ public static class KDebug
     public static DebugTabsContainer Tabs { get; private set; }
     public static DebugToolsContainer Tools { get; private set; }
     
-    private static KBootSettings _bootSettings;
-    
     private static Transform _container;
     
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void AutoInit()
     {
-        if (_bootSettings.AutoInit)
-        {
-            Init();
-        }
-    }
-    
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void PreInit()
-    {
-        KBootSettings.TryGetInstance(out _bootSettings);
+        if (KBootSettings.InitMode != KBootSettings.InitializationMode.Automatic) return;
+        
+        Init();
     }
     
     /// <summary>
     /// Used to initialize all objects and services necessary for KDebugger to work.
+    /// If auth is enabled, enter the correct accessCode for init.
     /// </summary>
-    public static void Init()
+    public static void Init(string accessCode = null)
     {
         if (Initialized) return;
-
-        if (!_bootSettings)
+        
+        if (KBootSettings.EnableAuth)
         {
-            if (!KBootSettings.TryGetInstance(out _bootSettings))
-            {
-                KDebug.LogError($"Error when initialization! <color=yellow>BootSettings</color> not found.\n" +
-                               $"<color=yellow>BootSettings</color> cannot be found in the path: \"{KBootSettings.RESOURCES_PATH}\"");
+            InitAuthScreen(accessCode);
+        }
+        else
+        {
+            InitDebugger();
+        }
+    }
+    
+    [Obfuscation]
+    private static void InitAuthScreen(string accessCode = null)
+    {
+        if (Initialized) return;
+        
+        InitBase();
 
-                return;
-            }
+        if (string.IsNullOrEmpty(accessCode))
+        {
+            Tabs = new DebugTabsContainer(null);
+            Tools = new DebugToolsContainer(null);
+            
+            // TODO: Make auth screen
+        }
+        else
+        {
+            KBootSettings.TryAuth(accessCode);
         }
         
-        var container = new GameObject($"[{KDebugConst.DEBUGGER_NAME}]");
-        container.AddComponent<DebugBehaviourUpdater>();
+        KBootSettings.OnAuthSuccess += InitDebugger;
+    }
+    
+    [Obfuscation]
+    private static void InitDebugger()
+    {
+        InitBase();
         
-        Object.DontDestroyOnLoad(container);
-        
-        _container = container.transform;
-        
-        Services = new DebugServices();
-        
-        Initialized = true;
-        
-        Register_Settings();
+        if (Tabs != null && Tools != null) return;
         
         Register_Services();
-        
         Register_DebugPanel();
         
         _container.gameObject.AddComponent<SetupLayer>().SetupForAllChildren = true;
@@ -89,10 +94,30 @@ public static class KDebug
         EnsureExamples();
         EnsureMonoTools();
         
-        if (_bootSettings.CurrentSettings.CollectGarbageAfterStartup)
+        if (KBootSettings.CurrentSettings.Project.CollectGarbageAfterStartup)
         {
             new GameObject("Startup GC.Collect()").AddComponent<GCStartupCollector>();
         }
+    }
+    
+    [Obfuscation]
+    private static void InitBase()
+    {
+        if (Initialized) return;
+        
+        var container = new GameObject("[KDebugger]").AddComponent<DebugBehaviourUpdater>();
+        
+        Object.DontDestroyOnLoad(container);
+        
+        _container = container.transform;
+        
+        _container.hideFlags |= HideFlags.NotEditable;
+        
+        Services = new DebugServices();
+        
+        Register_Settings();
+        
+        Initialized = true;
     }
 
     public static void Dispose()
@@ -102,12 +127,11 @@ public static class KDebug
         Object.Destroy(_container.gameObject);
 
         _container = null;
-        _bootSettings = null;
 
         Services = null;
 
         Initialized = false;
-
+        
         GC.Collect();
     }
     
@@ -164,15 +188,14 @@ public static class KDebug
     
     private static void Log(LogType logType, string message, params string[] categories)
     {
-        var categoryString = $"[<color={KDebugConst.LOG_MESSAGE_CATEGORY_COLOR}>{KDebugConst.DEBUGGER_NAME}</color>]";
+        var categoryString = $"[<color=yellow>KDebugger</color>]";
         
         foreach (var category in categories)
         {
-            categoryString = string.Format("{0}[<color={1}>{2}</color>]", 
-                categoryString, KDebugConst.LOG_MESSAGE_CATEGORY_COLOR, category);
+            categoryString = $"{categoryString}[<color=yellow>{category}</color>]";
         }
         
-        var logText = string.Format("{0} {1}", categoryString, message);
+        var logText = $"{categoryString} {message}";
         
         switch (logType)
         {
@@ -194,7 +217,7 @@ public static class KDebug
     
     private static void EnsureEventSystem()
     {
-        if (!_bootSettings.CurrentSettings.UI.AutoGenEventSystem) return;
+        if (!KBootSettings.CurrentSettings.UI.AutoGenEventSystem) return;
 
         KDebuggerUtility.EnsureEventSystem();
 
@@ -228,7 +251,7 @@ public static class KDebug
 
     private static void EnsureExamples()
     {
-        if (!_bootSettings.CurrentSettings.EnableExamples) return;
+        if (!KBootSettings.CurrentSettings.Features.EnableExamples) return;
 
         var examplesContainer = new GameObject("Examples");
         examplesContainer.transform.SetParent(_container);
@@ -261,7 +284,7 @@ public static class KDebug
     
     private static void Register_DebugPanel()
     {
-        Services.RegisterPrefab<IDebugPanel, DebugPanel>(_bootSettings.DebugPanelPrefab, _container, "Debug Panel");
+        Services.RegisterPrefab<IDebugPanel, DebugPanel>(KBootSettings.DebugPanelPrefab, _container, "Debug Panel");
         
         var debugPanel = Services.Resolve<IDebugPanel>();
         
@@ -272,46 +295,45 @@ public static class KDebug
     [MethodImpl(256)]
     private static void Register_Settings()
     {
-        Services.RegisterInstance(_bootSettings);
-        Services.RegisterInstance(_bootSettings.CurrentSettings);
+        Services.RegisterInstance(KBootSettings.CurrentSettings);
     }
     
     [MethodImpl(256)]
     private static void Register_EventBus()
     {
-        Services.RegisterInstance(_bootSettings.EventBusImpl);
+        Services.RegisterInstance(KBootSettings.EventBusImpl);
     }
     
     [MethodImpl(256)]
     private static void Register_Commands()
     {
-        Services.RegisterInstance(_bootSettings.Commands);
+        Services.RegisterInstance(KBootSettings.Commands);
     }
 
     [MethodImpl(256)]
     private static void Register_VisualParameters()
     {
-        Services.RegisterInstance(_bootSettings.VisualParameters);
+        Services.RegisterInstance(KBootSettings.VisualParameters);
     }
     
     private static void Register_ThemeDatabase()
     {
-        Services.RegisterInstance(_bootSettings.ThemeDatabase);
+        Services.RegisterInstance(KBootSettings.ThemeDatabase);
         
         var themeDatabase = Services.Resolve<ThemeDatabase>();
         
-        themeDatabase.TrySetTheme(_bootSettings.CurrentSettings.UI.Theme);
+        themeDatabase.TrySetTheme(KBootSettings.CurrentSettings.UI.Styling.Theme);
     }
     
     private static void Register_DebugCamera()
     {
-        if (_bootSettings.CurrentSettings.UI.Setup.Canvas.RenderMode == RenderMode.ScreenSpaceCamera &&
-            _bootSettings.CurrentSettings.UI.Setup.Canvas.DebugCamera)
+        if (KBootSettings.CurrentSettings.UI.Setup.Canvas.RenderMode == RenderMode.ScreenSpaceCamera &&
+            KBootSettings.CurrentSettings.UI.Setup.Canvas.DebugCamera)
         {
-            var camera = Object.Instantiate(_bootSettings.CurrentSettings.UI.Setup.Canvas.DebugCamera, _container);
+            var camera = Object.Instantiate(KBootSettings.CurrentSettings.UI.Setup.Canvas.DebugCamera, _container);
             
             camera.name = "Debug Camera";
-            camera.cullingMask = 1 << _bootSettings.CurrentSettings.UI.Setup.Layer;
+            camera.cullingMask = 1 << KBootSettings.CurrentSettings.UI.Setup.Layer;
             
             Services.RegisterInstance<IDebugCamera>(new DebugCamera(camera));
         }
@@ -330,16 +352,6 @@ public static class KDebug
     }
 
     #endregion
-    
-    private sealed class GCStartupCollector : MonoBehaviour
-    {
-        private void Start()
-        {
-            GC.Collect();
-            
-            Destroy(gameObject);
-        }
-    }
 }
 
 // ReSharper disable once CheckNamespace
@@ -348,11 +360,11 @@ public sealed partial class DebugTabsContainer
 {
     private IDebugPanel DebugPanel { get; }
     private TabController Tabs { get; }
-
+    
     public DebugTabsContainer(IDebugPanel debugPanel)
     {
         DebugPanel = debugPanel;
-        Tabs = debugPanel.Tabs;
+        Tabs = debugPanel?.Tabs;
     }
 }
 

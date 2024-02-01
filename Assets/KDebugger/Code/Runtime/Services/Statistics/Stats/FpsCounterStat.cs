@@ -7,7 +7,7 @@ namespace KDebugger.Services.Statistics.Stats
 {
     public sealed class FpsCounterStat : DebugStat
     {
-        protected override float PollingTime => _settings.Other.FpsCounterPollingTime;
+        protected override float PollingTime => _settings.Features.Configs.FpsCounterPollingTime;
         
         [Resolve] private KSettings _settings;
         

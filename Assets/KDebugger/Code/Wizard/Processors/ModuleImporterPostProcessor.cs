@@ -1,0 +1,28 @@
+﻿using System.IO;
+using KDebugger.Editor.PackageManager;
+using UnityEditor;
+
+namespace KDebugger.Editor.Processors
+{
+    public class ModuleImporterPostProcessor : AssetPostprocessor
+    {
+        private static void OnPostprocessAllAssets(string[] imported, string[] deleted, string[] moved, string[] movedFromAssetPaths)
+        {
+            foreach (var assetPath in imported)
+            {
+                if (Path.GetFileName(assetPath).ToLower() == "kdbg_package.json")
+                {
+                    KPackageManager.Install(assetPath);
+                }
+            }
+            
+            foreach (var assetPath in deleted)
+            {
+                if (Path.GetFileName(assetPath).ToLower() == "kdbg_package.json")
+                {
+                    KPackageManager.Uninstall(assetPath);
+                }
+            }
+        }
+    }
+}

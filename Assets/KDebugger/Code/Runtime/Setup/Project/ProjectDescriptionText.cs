@@ -11,7 +11,7 @@ namespace KDebugger.Setup.Project
     {
         protected override void Setup(TextMeshProUGUI component, KSettings settings)
         {
-            component.SetText(settings.Other.ProjectDescription);
+            component.SetText(settings.Project.Description);
         }
     }
 }

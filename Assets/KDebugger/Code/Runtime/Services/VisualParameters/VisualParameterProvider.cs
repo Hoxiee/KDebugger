@@ -15,18 +15,12 @@ namespace KDebugger.Services.VisualParameters
 #if UNITY_EDITOR
         private void OnEnable()
         {
-            if (KBootSettings.TryGetInstance(out var bootSettings))
-            {
-                bootSettings.VisualParameters.Editor_AddProvider(this);
-            }
+            KBootSettings.VisualParameters.Editor_AddProvider(this);
         }
 
         private void OnDestroy()
         {
-            if (KBootSettings.TryGetInstance(out var bootSettings))
-            {
-                bootSettings.VisualParameters.Editor_RemoveNullProviders();
-            }
+            KBootSettings.VisualParameters.Editor_RemoveNullProviders();
         }
 #endif
     }

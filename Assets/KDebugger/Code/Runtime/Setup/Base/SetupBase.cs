@@ -1,5 +1,4 @@
-﻿using KDebugger.Core;
-using KDebugger.Services.Settings;
+﻿using KDebugger.Services.Settings;
 using UnityEngine;
 
 namespace KDebugger.Setup.Base
@@ -29,12 +28,10 @@ namespace KDebugger.Setup.Base
         {
             if (Application.isPlaying) return;
             
-            if (!KBootSettings.TryGetInstance(out var bootSettings)) return;
+            var settings = KBootSettings.CurrentSettings;
             
-            var settings = bootSettings.CurrentSettings;
-            
-            if (!bootSettings.CurrentSettings) return;
-            if (!bootSettings.CurrentSettings.UI.Setup.LiveUpdateInEditor) return;
+            if (!settings) return;
+            if (!settings.UI.Setup.LiveUpdateInEditor) return;
             
             _settings = settings;
             
