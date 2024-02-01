@@ -1,6 +1,5 @@
 ﻿using System;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Commands;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Panel;
@@ -14,8 +13,6 @@ namespace KDebugger.Services.Settings
 #if KDEBUGGER_DEV
     [CreateAssetMenu(menuName = MenuPaths.INTERNAL + "Boot Settings", fileName = "Boot Settings", order = MenuPaths.ITEM_ORDER_INTERNAL)]
 #endif
-    [HideMonoScript]
-    [DeclareTabGroup("Tabs")]
     public sealed class KBootSettings : DebugScriptableObject, IDebugService
     {
         internal const string RESOURCES_PATH = "KDebugger/Internal/Boot Settings";
@@ -33,52 +30,27 @@ namespace KDebugger.Services.Settings
                 return _instance ??= CreateInstance<KBootSettings>();
             }
         }
-
-        [GroupNext("Tabs"), Tab("Main")]
+        
         [SerializeField] private InitializationMode _initMode = InitializationMode.Automatic;
         [SerializeField] private bool _enableAuth;
 
-        [Title("Auth [WIP]")]
-        [ShowIf(nameof(_enableAuth))]
-        [InlineProperty, HideLabel] 
+        [Header("Auth [WIP]")]
         [SerializeField] private AuthSettings _auth;
 
-        [Title("Settings")]
-        [Required]
+        [Space]
         [SerializeField] private KSettings _settings;
-
-        [Title("Override Settings")] 
-        [InlineProperty, HideLabel] 
         [SerializeField] private SettingOverride _overrides;
-
-        [GroupNext("Tabs"), Tab("Internal")] 
-        [Title("Implementations")] 
-        [SerializeReference] private IEventBus _eventBus;
         
-        [Title("Prefabs")] 
-        [Required] 
+        [Header("Implementations")] 
+        [SerializeReference] private IEventBus _eventBus = new BasicEventBus();
+        
+        [Header("Prefabs")]
         [SerializeField] private DebugPanel _debugPanelPrefab;
-    
-        [Title("Scriptable Objects")]
-        [Required]
-#if !UNITY_2021_2_OR_NEWER
-        [InlineEditor]
-#endif
+        
+        [Header("Scriptable Objects")]
         [SerializeField] private CommandHolder _commands;
-        
-        [Required]
-#if !UNITY_2021_2_OR_NEWER
-        [InlineEditor]
-#endif
-        [SerializeField]
-        private VisualParameterHolder _visualParameters;
-        
-        [Required]
-#if !UNITY_2021_2_OR_NEWER
-        [InlineEditor]
-#endif
-        [SerializeField]
-        private ThemeDatabase _themeDatabase;
+        [SerializeField] private VisualParameterHolder _visualParameters;
+        [SerializeField] private ThemeDatabase _themeDatabase;
         
         private KSettings _currentSettings;
         

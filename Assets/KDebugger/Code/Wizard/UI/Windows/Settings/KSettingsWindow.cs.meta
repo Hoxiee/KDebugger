@@ -4,6 +4,9 @@ MonoImporter:
   externalObjects: {}
   serializedVersion: 2
   defaultReferences:
+  - _commonStyleSheet: {fileID: 7433441132597879392, guid: a05cd937271eb6c4280bdf9204d15bb4, type: 3}
+  - _preferencesStyleSheet: {fileID: 7433441132597879392, guid: bfa273f009883ea4ea646c7dd094d59f, type: 3}
+  - _styleSheet: {fileID: 7433441132597879392, guid: 31d2745bfd387a148810322ffb0733dd, type: 3}
   - _visualTree: {fileID: 9197481963319205126, guid: 678badfd5ca22a846be8892329f52a30, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}

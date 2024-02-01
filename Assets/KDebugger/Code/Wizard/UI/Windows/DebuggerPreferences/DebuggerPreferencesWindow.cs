@@ -1,21 +1,27 @@
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+#if UNITY_2021_2_OR_NEWER
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using KDebugger.Editor.Helpers.Extensions;
 using KDebugger.Editor.UI.Windows.Settings;
 using KDebugger.Services.Settings;
-using UnityEditor;
 using UnityEditor.UIElements;
-using UnityEngine;
-using UnityEngine.UIElements;
 using TabView = KDebugger.UI.Editor.Elements.TabView;
+using System.Runtime.CompilerServices;
+#endif
 
 namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
 {
     public sealed class DebuggerPreferencesWindow : EditorWindow
     {
         [SerializeField] private VisualTreeAsset _visualTree;
+        
+        [SerializeField] private StyleSheet _commonStyleSheet;
+        [SerializeField] private StyleSheet _styleSheet;
         
         [SerializeField] private Texture2D _kdebuggerIcon;
         [SerializeField] private Texture2D _settingsBootIcon;
@@ -25,6 +31,8 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
         [SerializeField] private Texture2D _packageManagerBuiltInModulesIcon;
         [SerializeField] private Texture2D _docsIcon;
         [SerializeField] private Texture2D _linkIcon;
+        
+        #if UNITY_2021_2_OR_NEWER
         
         public const string TAB_LINK_BUTTON_CLASS = "tab__link-button";
         public const string BUTTON_CLICKED_CLASS = "button__clicked";
@@ -59,6 +67,9 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                 
                 tree.style.flexGrow = 1;
 
+                root.styleSheets.Add(_commonStyleSheet);
+                root.styleSheets.Add(_styleSheet);
+                
                 root.Add(tree);
             }
             
@@ -360,7 +371,7 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                 ConfigureCurrentSettingProfileTab(KBootSettings.CurrentSettings);
                 
                 return;
-
+                
                 [MethodImpl(256)]
                 void ShowRequiredMessageBox()
                 {
@@ -374,7 +385,7 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                     settingsRequired.SetDisplay(!settingsField.value);
                 }
                 
-                [MethodImpl(256)]
+            [MethodImpl(256)]
                 void ConfigureSettingProfiles()
                 {
                     var platformsContainer = group.Q("platforms");
@@ -403,7 +414,7 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                         edit.SetDisplay(field.value != null);
                     }
                 }
-
+                
                 [MethodImpl(256)]
                 void ConfigureCurrentSettingProfileTab(KSettings profile)
                 {
@@ -429,5 +440,7 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
         }
 
         #endregion
+        
+        #endif
     }
 }

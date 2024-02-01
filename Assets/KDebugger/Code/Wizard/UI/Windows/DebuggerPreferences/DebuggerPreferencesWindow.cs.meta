@@ -5,6 +5,8 @@ MonoImporter:
   serializedVersion: 2
   defaultReferences:
   - m_ViewDataDictionary: {instanceID: 0}
+  - _commonStyleSheet: {fileID: 7433441132597879392, guid: a05cd937271eb6c4280bdf9204d15bb4, type: 3}
+  - _styleSheet: {fileID: 7433441132597879392, guid: bfa273f009883ea4ea646c7dd094d59f, type: 3}
   - _visualTree: {fileID: 9197481963319205126, guid: 44b81f956f8bcab498269ff474ca9b4d, type: 3}
   - _kdebuggerIcon: {fileID: 2800000, guid: 64617f13296cb7c49986e75f67d78edd, type: 3}
   - _settingsBootIcon: {fileID: 2800000, guid: f72dae942428359498edf949ea6eded1, type: 3}

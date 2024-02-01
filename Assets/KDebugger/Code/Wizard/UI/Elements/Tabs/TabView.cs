@@ -65,7 +65,7 @@ namespace KDebugger.UI.Editor.Elements
         [MethodImpl(256)]
         public TabPair GetTab(string tabName)
         {
-            return Tabs.GetValueOrDefault(tabName);
+            return Tabs.TryGetValue(tabName, out var tabPair) ? tabPair : null;
         }
         
         [MethodImpl(256)]

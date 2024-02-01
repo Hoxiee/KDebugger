@@ -1,28 +1,46 @@
+using UnityEngine;
+using UnityEngine.UIElements;
+
+#if UNITY_2021_2_OR_NEWER
 using System.Runtime.CompilerServices;
 using KDebugger.Editor.Helpers.Extensions;
 using KDebugger.Services.Settings;
 using UnityEditor;
 using UnityEditor.UIElements;
-using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.UIElements;
 using Button = UnityEngine.UIElements.Button;
 using TabView = KDebugger.UI.Editor.Elements.TabView;
 using Toggle = UnityEngine.UIElements.Toggle;
+#endif
 
 namespace KDebugger.Editor.UI.Windows.Settings
 {
     public sealed class KSettingsWindow : ScriptableObject
     {
+#if UNITY_2021_2_OR_NEWER
         private static KSettingsWindow _instance;
         
         private static KSettingsWindow Instance => _instance ??= CreateInstance<KSettingsWindow>();
+#endif
         
         [SerializeField] private VisualTreeAsset _visualTree;
         
+        [SerializeField] private StyleSheet _commonStyleSheet;
+        [SerializeField] private StyleSheet _preferencesStyleSheet;
+        [SerializeField] private StyleSheet _styleSheet;
+
+#if UNITY_2021_2_OR_NEWER
         public static void ShowWindow(KSettings settings)
         {
             Window.Show(settings);
+        }
+
+        [MenuItem("CONTEXT/KSettings/Show Editor Window")]
+        public static void OpenEditor(MenuCommand command)
+        {
+            var settings = (KSettings)command.context;
+
+            ShowWindow(settings);
         }
         
         [MethodImpl(256)]
@@ -46,11 +64,15 @@ namespace KDebugger.Editor.UI.Windows.Settings
                     flexGrow = 1f
                 }
             };
-            
+
             {
                 var tree = Instance._visualTree.Instantiate();
                 
                 tree.style.flexGrow = 1;
+                
+                root.styleSheets.Add(Instance._commonStyleSheet);
+                root.styleSheets.Add(Instance._preferencesStyleSheet);
+                root.styleSheets.Add(Instance._styleSheet);
                 
                 root.Add(tree);
             }
@@ -72,7 +94,9 @@ namespace KDebugger.Editor.UI.Windows.Settings
             
             return root;
             
+#if UNITY_2021_2_OR_NEWER
             [MethodImpl(256)]
+#endif
             void ConfigureSelectedForEditing()
             {
                 var bottomBar = root.Q("bottom-bar");
@@ -102,7 +126,9 @@ namespace KDebugger.Editor.UI.Windows.Settings
                 selectedForEditingSettings.value = settingsObj.targetObject;
             }
             
+#if UNITY_2021_2_OR_NEWER
             [MethodImpl(256)]
+#endif
             void Category_Project()
             {
                 var category = tabs.GetTab("project");
@@ -116,7 +142,9 @@ namespace KDebugger.Editor.UI.Windows.Settings
                 });
             }
             
+#if UNITY_2021_2_OR_NEWER
             [MethodImpl(256)]
+#endif
             void Category_Tabs()
             {
                 var category = tabs.GetTab("tabs");
@@ -124,7 +152,9 @@ namespace KDebugger.Editor.UI.Windows.Settings
                 
             }
             
+#if UNITY_2021_2_OR_NEWER
             [MethodImpl(256)]
+#endif
             void Category_UI()
             {
                 var category = tabs.GetTab("ui");
@@ -141,19 +171,25 @@ namespace KDebugger.Editor.UI.Windows.Settings
                 
                 return;
                 
+#if UNITY_2021_2_OR_NEWER
                 [MethodImpl(256)]
+#endif
                 void SubCategory_Main()
                 {
                     var subCategory = categoryTabs.GetTab("main");
                 }
                 
+#if UNITY_2021_2_OR_NEWER
                 [MethodImpl(256)]
+#endif
                 void SubCategory_Styling()
                 {
                     var subCategory = categoryTabs.GetTab("styling");
                 }
                 
+#if UNITY_2021_2_OR_NEWER
                 [MethodImpl(256)]
+#endif
                 void SubCategory_OpenTrigger()
                 {
                     var subCategory = categoryTabs.GetTab("open-trigger");
@@ -189,13 +225,17 @@ namespace KDebugger.Editor.UI.Windows.Settings
                     }
                 }
                 
+#if UNITY_2021_2_OR_NEWER
                 [MethodImpl(256)]
+#endif
                 void SubCategory_InfoPanel()
                 {
                     var subCategory = categoryTabs.GetTab("info-panel");
                 }
                 
+#if UNITY_2021_2_OR_NEWER
                 [MethodImpl(256)]
+#endif
                 void SubCategory_Setup()
                 {
                     var subCategory = categoryTabs.GetTab("setup");
@@ -211,25 +251,33 @@ namespace KDebugger.Editor.UI.Windows.Settings
                     
                     return;
                     
+#if UNITY_2021_2_OR_NEWER
                     [MethodImpl(256)]
+#endif
                     void SubSubCategory_Behaviour()
                     {
                         var subSubCategory = subCategoryTabs.GetTab("behaviour");
                     }
                     
+#if UNITY_2021_2_OR_NEWER
                     [MethodImpl(256)]
+#endif
                     void SubSubCategory_Graphic()
                     {
                         var subSubCategory = subCategoryTabs.GetTab("graphic");
                     }
                     
+#if UNITY_2021_2_OR_NEWER
                     [MethodImpl(256)]
+#endif
                     void SubSubCategory_Canvas()
                     {
                         var subSubCategory = subCategoryTabs.GetTab("canvas");
                     }
                     
+#if UNITY_2021_2_OR_NEWER
                     [MethodImpl(256)]
+#endif
                     void SubSubCategory_CanvasScaler()
                     {
                         var subSubCategory = subCategoryTabs.GetTab("canvas-scaler");
@@ -249,7 +297,9 @@ namespace KDebugger.Editor.UI.Windows.Settings
                         
                         return;
                         
+#if UNITY_2021_2_OR_NEWER
                         [MethodImpl(256)]
+#endif
                         void ShowRequiredSubSubCategories()
                         {
                             modeConstantPixelSize.SetDisplay(settings.UI.Setup.CanvasScaler.ScaleMode == CanvasScaler.ScaleMode.ConstantPixelSize);
@@ -260,7 +310,9 @@ namespace KDebugger.Editor.UI.Windows.Settings
                 }
             }
             
+#if UNITY_2021_2_OR_NEWER
             [MethodImpl(256)]
+#endif
             void Category_Shortcuts()
             {
                 var category = tabs.GetTab("shortcuts");
@@ -292,5 +344,6 @@ namespace KDebugger.Editor.UI.Windows.Settings
                 window.rootVisualElement.Add(gui);
             }
         }
+#endif
     }
 }

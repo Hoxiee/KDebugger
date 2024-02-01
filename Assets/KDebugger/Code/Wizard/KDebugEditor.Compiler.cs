@@ -177,16 +177,22 @@ namespace KDebugger.Editor
 
                 return true;
             }
-
+            
             private static string[] ReadDefinesFromCscRsp()
             {
                 var input = File.ReadAllText(KDebugEditorData.CscRsp.AbsPath);
-
+                
                 var matches = _defineRegex.Matches(input);
+                
+                var result = new string[matches.Count];
+                for (var i = 0; i < matches.Count; i++)
+                {
+                    result[i] = matches[i].Groups[1].Value;
+                }
 
-                return matches.Select(t => t.Groups[1].Value).ToArray();
+                return result;
             }
-
+            
             private static void WriteDefinesToCscRsp(string[] defines)
             {
                 var content = new StringBuilder();

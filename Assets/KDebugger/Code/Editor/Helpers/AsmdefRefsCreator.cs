@@ -73,8 +73,18 @@ namespace KDebugger.Editor.Helpers
             if (string.IsNullOrEmpty(path)) return;
             
             var assetPath = Path.Combine(path, assetName);
-            
-            if (AssetDatabase.AssetPathExists(assetPath)) return;
+
+#if UNITY_2023_1_OR_NEWER
+            if (AssetDatabase.AssetPathExists(assetPath))
+#else
+            if (AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(assetPath))
+#endif
+            {
+                EditorUtility.DisplayDialog("Error when adding asmref", 
+                    "Failed to add asmref because it already exists in this folder.", "Ok");
+                
+                return;
+            }
             
             using (var writer = File.CreateText(assetPath))
             {
@@ -92,7 +102,17 @@ namespace KDebugger.Editor.Helpers
             
             var assetPath = Path.Combine(path, assetName);
             
-            if (AssetDatabase.AssetPathExists(assetPath)) return;
+#if UNITY_2023_1_OR_NEWER
+            if (AssetDatabase.AssetPathExists(assetPath))
+#else
+            if (AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(assetPath))
+#endif
+            {
+                EditorUtility.DisplayDialog("Error when adding asmref", 
+                    "Failed to add asmref because it already exists in this folder.", "Ok");
+                
+                return;
+            }
             
             using (var writer = File.CreateText(assetPath))
             {

@@ -94,7 +94,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
 
         public SettingsElementGroup GetGroup(string groupName)
         {
-            return _groups.GetValueOrDefault(groupName.ToLower());
+            return _groups.TryGetValue(groupName.ToLower(), out var group) ? group : null;
         }
 
         private void InstallBuiltInParameterGroups()
