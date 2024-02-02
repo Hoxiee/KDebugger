@@ -120,7 +120,7 @@ MonoBehaviour:
     _infoPanel:
       _enabled: 1
       _refreshRate: 0.25
-      _elements: 0
+      _elements: 3
     _setup:
       _liveUpdateInEditor: 1
       _layer:
@@ -133,7 +133,7 @@ MonoBehaviour:
         _renderMode: 0
         _debugCamera: {fileID: 0}
       _canvasScaler:
-        _scaleMode: 1
+        _scaleMode: 2
         _scaleFactor: 1
         _referenceResolution: {x: 1920, y: 1080}
         _screenMatchMode: 0

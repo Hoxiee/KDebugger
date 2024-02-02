@@ -63,14 +63,10 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
             
             #region Root
             {
-                var tree = _visualTree.Instantiate();
+                _visualTree.CloneTree(root);
                 
-                tree.style.flexGrow = 1;
-
                 root.styleSheets.Add(_commonStyleSheet);
                 root.styleSheets.Add(_styleSheet);
-                
-                root.Add(tree);
             }
             
             _categoryContainer = root.Q("root-tab-buttons");
@@ -385,7 +381,7 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                     settingsRequired.SetDisplay(!settingsField.value);
                 }
                 
-            [MethodImpl(256)]
+                [MethodImpl(256)]
                 void ConfigureSettingProfiles()
                 {
                     var platformsContainer = group.Q("platforms");

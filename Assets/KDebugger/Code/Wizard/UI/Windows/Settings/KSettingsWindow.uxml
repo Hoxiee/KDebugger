@@ -1,4 +1,4 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
+﻿<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
     <ui:VisualElement name="tab-buttons" class="border__border-color" style="flex-grow: 0; height: 24px; border-bottom-width: 1px; flex-direction: row; flex-wrap: wrap; flex-shrink: 0;">
         <ui:Label text="Project" name="project" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
         <ui:Label text="Tabs" name="tabs" class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
@@ -12,7 +12,7 @@
                     <ui:Label text="KDebugger" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
                 </ui:VisualElement>
                 <ui:VisualElement name="content">
-                    <uie:EnumFlagsField label="Log Level" value="-1" type="KDebugger.Services.Settings.KSettings+LogTypeLevel, KDebugger" name="log-level" binding-path="_project._logLevel" tooltip="Logging level using the &lt;b&gt;KDebug.Log()&lt;/b&gt; method." style="margin-right: 0; margin-left: 0;" />
+                    <uie:EnumFlagsField label="Log Level" type="KDebugger.Services.Settings.KSettings+LogLevelMask, KDebugger" name="log-level" binding-path="_project._logLevel" tooltip="Logging level using the &lt;b&gt;KDebug.Log()&lt;/b&gt; method." style="margin-right: 0; margin-left: 0;" />
                     <ui:Toggle label="Collect Garbage After Startup   " binding-path="_project._collectGarbageAfterStartup" name="collect-garbage-after-startup" tooltip="Starts garbage collection after all systems have been initialized." style="margin-left: 0; margin-right: 0;" />
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -34,8 +34,8 @@
                     <ui:Label text="Feature Configs" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
                 </ui:VisualElement>
                 <ui:VisualElement name="content">
-                    <ui:FloatField label="FPS Counter Polling Time  " name="fps-counter-polling-time" binding-path="_features._configs._fpsCounterPollingTime" tooltip="The polling frequency of the built-in FPS counter." style="margin-left: 0; margin-right: 0;" />
-                    <uie:EnumFlagsField label="Enabled Setting Groups     " value="-1" type="SettingG" name="enabled-setting-groups" binding-path="_features._configs._enabledSettingGroups" style="margin-left: 0; margin-right: 0; margin-top: 13px;" />
+                    <uie:FloatField label="FPS Counter Polling Time  " name="fps-counter-polling-time" binding-path="_features._configs._fpsCounterPollingTime" tooltip="The polling frequency of the built-in FPS counter." style="margin-left: 0; margin-right: 0;" />
+                    <uie:EnumFlagsField label="Enabled Setting Groups     " type="KDebugger.Services.Settings.KSettings+FeatureSettings+Config+SettingGroups, KDebugger" name="enabled-setting-groups" binding-path="_features._configs._enabledSettingGroups" style="margin-left: 0; margin-right: 0; margin-top: 13px;" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="__space--double" />
@@ -62,7 +62,7 @@
                     <ui:Toggle label="Auto Show Cursor" name="auto-show-cursor" binding-path="_ui._autoShowCursor" tooltip="Enables automatic display of the cursor when the panel is opened if the cursor is off." style="margin-left: 0; margin-right: 0;" />
                     <ui:VisualElement name="__space" style="flex-grow: 1;" />
                     <ui:Toggle label="Gen EventSystem" name="auto-gen-event-system" binding-path="_ui._autoGenEventSystem" tooltip="Creates an EventSystem for the current input mode if there is none in the scene." style="margin-right: 0; margin-left: 0;" />
-                    <ui:EnumField label="EventSystem Type" type="KDebugger.Services.Settings.KSettings+UISettings+EventSystemType, KDebugger" name="gen-event-system-type" binding-path="_ui._genEventSystemType" tooltip="Input mode to be used when creating EventSystem" class="unity-disabled" style="margin-left: 0; margin-right: 0;" />
+                    <uie:EnumField label="EventSystem Type" type="KDebugger.Services.Settings.KSettings+UISettings+EventSystemType, KDebugger" name="gen-event-system-type" binding-path="_ui._genEventSystemType" tooltip="Input mode to be used when creating EventSystem" class="unity-disabled" style="margin-left: 0; margin-right: 0;" />
                 </ui:VisualElement>
                 <ui:VisualElement name="styling" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
                     <ui:Toggle label="Show Debugger Version  " name="show-debugger-version" binding-path="_ui._styling._showDebuggerVersion" tooltip="Enables automatic display of the cursor when the panel is opened if the cursor is off." style="margin-left: 0; margin-right: 0;" />
@@ -84,13 +84,13 @@
                             <ui:Toggle label="Enable Animations" name="enable-animations" binding-path="_ui._styling._animations._enabled" tooltip="Enable all animations." style="margin-right: 0; margin-left: 0;" />
                             <ui:Toggle label="When Open Panel" name="open-panel-animations" binding-path="_ui._styling._animations._openPanelAnimation" tooltip="Enables the panel opening animation. (Independent of `Enable Animations`)" style="margin-right: 0; margin-left: 0;" />
                             <ui:VisualElement name="__space" style="flex-grow: 1;" />
-                            <ui:FloatField label="Animation Duration" name="animation-duration" keyboard-type="NumberPad" binding-path="_ui._styling._animations._animationDuration" tooltip="The duration of the animation playback." style="margin-left: 0; margin-right: 0;" />
+                            <uie:FloatField label="Animation Duration" name="animation-duration" keyboard-type="NumberPad" binding-path="_ui._styling._animations._animationDuration" tooltip="The duration of the animation playback." style="margin-left: 0; margin-right: 0;" />
                         </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="open-trigger" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
-                    <uie:EnumFlagsField label="Trigger Type" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+TriggerType, KDebugger" name="trigger-type" binding-path="_ui._openTrigger._selectedTypes" style="margin-left: 0; margin-right: 0;" />
-                    <uie:EnumFlagsField label="Override on Mobile" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+TriggerType, KDebugger" name="override-on-mobile-trigger-type" binding-path="_ui._openTrigger._overrideOnMobile" style="margin-left: 0; margin-right: 0;" />
+                    <uie:EnumFlagsField label="Trigger Type" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+SelectedTriggerTypes, KDebugger" name="trigger-type" binding-path="_ui._openTrigger._selectedTypes" style="margin-left: 0; margin-right: 0;" />
+                    <uie:EnumFlagsField label="Override on Mobile" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+SelectedTriggerTypes, KDebugger" name="override-on-mobile-trigger-type" binding-path="_ui._openTrigger._overrideOnMobile" style="margin-left: 0; margin-right: 0;" />
                     <ui:VisualElement name="__space--double" />
                     <ui:VisualElement name="group__trigger__screen-button" style="flex-shrink: 1;">
                         <ui:VisualElement name="header">
@@ -100,7 +100,7 @@
                             <ui:Toggle label="Draggable" binding-path="_ui._openTrigger._configs._screenButton._draggable" name="draggable" style="margin-right: 0; margin-left: 0;" />
                             <ui:Toggle label="Strict" binding-path="_ui._openTrigger._configs._screenButton._strict" name="strict" style="margin-right: 0; margin-left: 0;" />
                             <ui:VisualElement name="__space" style="flex-grow: 1;" />
-                            <ui:EnumField label="Alignment" value="Center" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+TriggerPosition, KDebugger" name="alignment" binding-path="_ui._openTrigger._configs._screenButton._alignment" style="margin-left: 0; margin-right: 0;" />
+                            <uie:EnumField label="Alignment" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+TriggerPosition, KDebugger" name="alignment" binding-path="_ui._openTrigger._configs._screenButton._alignment" style="margin-left: 0; margin-right: 0;" />
                             <ui:Slider label="Indent" high-value="100" name="indent" show-input-field="true" binding-path="_ui._openTrigger._configs._screenButton._indent" style="margin-left: 0; margin-right: 0;" />
                             <ui:Slider label="Alpha" high-value="1" name="alpha" show-input-field="true" binding-path="_ui._openTrigger._configs._screenButton._alpha" style="margin-left: 0; margin-right: 0;" />
                         </ui:VisualElement>
@@ -111,8 +111,8 @@
                             <ui:Label text="Config - Tap on Corner" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
                         </ui:VisualElement>
                         <ui:VisualElement name="content">
-                            <ui:EnumField label="Mode" value="Center" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+Config+TapOnCornerConfig+TapMode, KDebugger" name="mode" binding-path="_ui._openTrigger._configs._tapOnCorner._mode" style="margin-left: 0; margin-right: 0;" />
-                            <ui:EnumField label="Alignment" value="Center" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+TriggerPosition, KDebugger" name="alignment" binding-path="_ui._openTrigger._configs._tapOnCorner._alignment" style="margin-left: 0; margin-right: 0;" />
+                            <uie:EnumField label="Mode" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+Config+TapOnCornerConfig+TapMode, KDebugger" name="mode" binding-path="_ui._openTrigger._configs._tapOnCorner._mode" style="margin-left: 0; margin-right: 0;" />
+                            <uie:EnumField label="Alignment" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+TriggerPosition, KDebugger" name="alignment" binding-path="_ui._openTrigger._configs._tapOnCorner._alignment" style="margin-left: 0; margin-right: 0;" />
                             <ui:VisualElement name="__space" style="flex-grow: 1;" />
                             <ui:Slider label="Alpha" high-value="1" name="alpha" show-input-field="true" binding-path="_ui._openTrigger._configs._tapOnCorner._alpha" style="margin-left: 0; margin-right: 0;" />
                             <ui:Slider label="Size" high-value="1" name="size" show-input-field="true" binding-path="_ui._openTrigger._configs._tapOnCorner._size" style="margin-left: 0; margin-right: 0;" />
@@ -122,8 +122,8 @@
                 <ui:VisualElement name="info-panel" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
                     <ui:Toggle label="Enabled" name="enabled" binding-path="_ui._infoPanel._enabled" style="margin-left: 0; margin-right: 0;" />
                     <ui:VisualElement name="__space" style="flex-grow: 1;" />
-                    <ui:Slider label="Refresh Rate" value="42" high-value="3600" name="refresh-rate" show-input-field="true" tooltip="Refresh rate of the information panel in seconds." binding-path="_ui._infoPanel._refreshRate" style="margin-left: 0; margin-right: 0;" />
-                    <uie:EnumFlagsField label="Built-In Elements" value="-1" type="KDebugger.Services.Settings.KSettings+UISettings+InfoPanelSettings+InfoBarElements, KDebugger" name="built-in-elements" binding-path="_ui._infoPanel._elements" style="margin-left: 0; margin-right: 0;" />
+                    <ui:Slider label="Refresh Rate" high-value="3600" name="refresh-rate" show-input-field="true" tooltip="Refresh rate of the information panel in seconds." binding-path="_ui._infoPanel._refreshRate" style="margin-left: 0; margin-right: 0;" />
+                    <uie:EnumFlagsField label="Built-In Elements" type="KDebugger.Services.Settings.KSettings+UISettings+InfoPanelSettings+InfoBarElements, KDebugger" name="built-in-elements" binding-path="_ui._infoPanel._elements" style="margin-left: 0; margin-right: 0;" />
                 </ui:VisualElement>
                 <ui:VisualElement name="setup" style="flex-grow: 1; display: flex;">
                     <ui:VisualElement name="tab-buttons" class="border__border-color" style="flex-grow: 0; height: 24px; border-bottom-width: 1px; flex-direction: row; flex-wrap: wrap;">
@@ -141,23 +141,23 @@
                         </ui:VisualElement>
                         <ui:ScrollView name="tab-content" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; flex-shrink: 1;">
                             <ui:VisualElement name="behaviour" style="flex-grow: 1; display: none;">
-                                <ui:Slider label="Scroll Sensetivity" value="42" high-value="65536" binding-path="_ui._setup._scrollSensitivity" show-input-field="true" name="scroll-sensetivity" style="margin-left: 0; margin-right: 0;" />
+                                <ui:Slider label="Scroll Sensetivity" high-value="65536" binding-path="_ui._setup._scrollSensitivity" show-input-field="true" name="scroll-sensetivity" style="margin-left: 0; margin-right: 0;" />
                             </ui:VisualElement>
                             <ui:VisualElement name="graphic" style="flex-grow: 1; display: none;">
-                                <ui:IntegerField label="Sorting Order" value="42" name="sorting-order" binding-path="_ui._setup._graphic._sortingOrder" style="margin-right: 0; margin-left: 0;" />
+                                <uie:IntegerField label="Sorting Order" name="sorting-order" binding-path="_ui._setup._graphic._sortingOrder" style="margin-right: 0; margin-left: 0;" />
                             </ui:VisualElement>
                             <ui:VisualElement name="canvas" style="flex-grow: 1; display: none;">
-                                <ui:EnumField label="Render Mode" value="Center" type="UnityEngine.RenderMode, UnityEngine.UIModule" binding-path="_ui._setup._canvas._renderMode" name="render-mode" style="margin-left: 0; margin-right: 0;" />
+                                <uie:EnumField label="Render Mode" type="UnityEngine.RenderMode, UnityEngine.UIModule" binding-path="_ui._setup._canvas._renderMode" name="render-mode" style="margin-left: 0; margin-right: 0;" />
                                 <uie:ObjectField label="Debug Camera" type="UnityEngine.Camera, UnityEngine.CoreModule" name="camera" binding-path="_ui._setup._canvas._debugCamera" style="margin-left: 0; margin-right: 0;" />
                             </ui:VisualElement>
                             <ui:VisualElement name="canvas-scaler" style="flex-grow: 1; display: none;">
-                                <ui:EnumField label="Scale Mode" value="ConstantPixelSize" type="UnityEngine.UI.CanvasScaler+ScaleMode, UnityEngine.UI" binding-path="_ui._setup._canvasScaler._scaleMode" name="scale-mode" style="margin-left: 0; margin-right: 0;" />
+                                <uie:EnumField label="Scale Mode" type="UnityEngine.UI.CanvasScaler+ScaleMode, UnityEngine.UI" binding-path="_ui._setup._canvasScaler._scaleMode" name="scale-mode" style="margin-left: 0; margin-right: 0;" />
                                 <ui:VisualElement name="mode__constant-pixel-size" style="display: none; margin-top: 12px;">
-                                    <ui:FloatField label="Scale Factor" binding-path="_ui._setup._canvasScaler._scaleFactor" name="scale-factor" style="margin-left: 0; margin-right: 0;" />
+                                    <uie:FloatField label="Scale Factor" binding-path="_ui._setup._canvasScaler._scaleFactor" name="scale-factor" style="margin-left: 0; margin-right: 0;" />
                                 </ui:VisualElement>
-                                <ui:VisualElement name="mode__scale-with-screen-size" style="display: flex; margin-top: 12px;">
-                                    <ui:EnumField label="Screen Match Mode" value="MatchWidthOrHeight" type="UnityEngine.UI.CanvasScaler+ScreenMatchMode, UnityEngine.UI" binding-path="_ui._setup._canvasScaler._screenMatchMode" name="screen-match-mode" style="margin-left: 0; margin-right: 0;" />
-                                    <ui:Vector2Field label="Refresh Resolution" name="reference-resolution" value="1920,1080" binding-path="_ui._setup._canvasScaler._referenceResolution" style="margin-right: 0; margin-left: 0;" />
+                                <ui:VisualElement name="mode__scale-with-screen-scale" style="display: flex; margin-top: 12px;">
+                                    <uie:EnumField label="Screen Match Mode" type="UnityEngine.UI.CanvasScaler+ScreenMatchMode, UnityEngine.UI" binding-path="_ui._setup._canvasScaler._screenMatchMode" name="screen-match-mode" style="margin-left: 0; margin-right: 0;" />
+                                    <uie:Vector2Field label="Refresh Resolution" name="reference-resolution" binding-path="_ui._setup._canvasScaler._referenceResolution" style="margin-right: 0; margin-left: 0;" />
                                     <ui:VisualElement style="flex-grow: 1;">
                                         <ui:Slider label="Match" high-value="1" name="match" binding-path="_ui._setup._canvasScaler._matchWidthOrHeight" low-value="0" show-input-field="true" value="-0.03" style="margin-right: 0; margin-left: 0;" />
                                         <ui:VisualElement style="flex-grow: 1; flex-direction: row; justify-content: space-between; top: -6px;">
@@ -167,10 +167,10 @@
                                     </ui:VisualElement>
                                 </ui:VisualElement>
                                 <ui:VisualElement name="mode__constant-physical-size" style="display: none; margin-top: 12px;">
-                                    <ui:FloatField label="Default Screen DPI" binding-path="_ui._setup._canvasScaler._defaultScreenDPI" name="default-screen-dpi" style="margin-left: 0; margin-right: 0;" />
-                                    <ui:FloatField label="Fallback Screen DPI" binding-path="_ui._setup._canvasScaler._fallbackScreenDPI" name="fallback-screen-dpi" style="margin-left: 0; margin-right: 0;" />
+                                    <uie:FloatField label="Default Screen DPI" binding-path="_ui._setup._canvasScaler._defaultScreenDPI" name="default-screen-dpi" style="margin-left: 0; margin-right: 0;" />
+                                    <uie:FloatField label="Fallback Screen DPI" binding-path="_ui._setup._canvasScaler._fallbackScreenDPI" name="fallback-screen-dpi" style="margin-left: 0; margin-right: 0;" />
                                 </ui:VisualElement>
-                                <ui:FloatField label="Reference Pixels Per Unit  " binding-path="_ui._setup._canvasScaler._referencePixelsPerUnit" name="reference-pixels-per-unit" style="margin-left: 0; margin-right: 0;" />
+                                <uie:FloatField label="Reference Pixels Per Unit  " binding-path="_ui._setup._canvasScaler._referencePixelsPerUnit" name="reference-pixels-per-unit" style="margin-left: 0; margin-right: 0;" />
                             </ui:VisualElement>
                         </ui:ScrollView>
                     </ui:VisualElement>

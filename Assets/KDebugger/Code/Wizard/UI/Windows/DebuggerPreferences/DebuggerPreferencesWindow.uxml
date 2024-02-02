@@ -83,8 +83,8 @@
                             <ui:Label text="KDebugger Auth" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
                         </ui:VisualElement>
                         <ui:VisualElement name="content" style="flex-grow: 1;">
-                            <ui:EnumField label="Auth Screen" value="Center" type="KDebugger.Services.Settings.KBootSettings+AuthSettings+AuthScreen, KDebugger" name="screen" binding-path="_auth._screen" style="margin-left: 0; margin-right: 0; margin-top: 0; height: 18px;" />
-                            <ui:TextField label="Access Code" max-length="12" value="0000" name="access-code" binding-path="_auth._accessCode" style="margin-right: 0; margin-left: 0;" />
+                            <uie:EnumField label="Auth Screen" vtype="KDebugger.Services.Settings.KBootSettings+AuthSettings+AuthScreen, KDebugger" name="screen" binding-path="_auth._screen" style="margin-left: 0; margin-right: 0; margin-top: 0; height: 18px;" />
+                            <ui:TextField label="Access Code" max-length="12" name="access-code" binding-path="_auth._accessCode" style="margin-right: 0; margin-left: 0;" />
                             <ui:Toggle label="Entry Every Time" name="entry-every-time" binding-path="_auth._everyTime" style="margin-right: 0; margin-bottom: 1px; margin-left: 0; margin-top: 2px;" />
                             <ui:Toggle label="Save Access Code" name="save-state" binding-path="_auth._saveStateToPlayerPrefs" style="margin-right: 0; margin-bottom: 1px; margin-left: 0; flex-grow: 1; margin-top: 2px;" />
                         </ui:VisualElement>

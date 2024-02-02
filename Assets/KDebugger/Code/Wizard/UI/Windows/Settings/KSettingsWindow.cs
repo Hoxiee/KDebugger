@@ -66,15 +66,11 @@ namespace KDebugger.Editor.UI.Windows.Settings
             };
 
             {
-                var tree = Instance._visualTree.Instantiate();
-                
-                tree.style.flexGrow = 1;
+                Instance._visualTree.CloneTree(root);
                 
                 root.styleSheets.Add(Instance._commonStyleSheet);
                 root.styleSheets.Add(Instance._preferencesStyleSheet);
                 root.styleSheets.Add(Instance._styleSheet);
-                
-                root.Add(tree);
             }
             
             root.Bind(settingsObj);
@@ -94,9 +90,7 @@ namespace KDebugger.Editor.UI.Windows.Settings
             
             return root;
             
-#if UNITY_2021_2_OR_NEWER
             [MethodImpl(256)]
-#endif
             void ConfigureSelectedForEditing()
             {
                 var bottomBar = root.Q("bottom-bar");
@@ -126,9 +120,7 @@ namespace KDebugger.Editor.UI.Windows.Settings
                 selectedForEditingSettings.value = settingsObj.targetObject;
             }
             
-#if UNITY_2021_2_OR_NEWER
             [MethodImpl(256)]
-#endif
             void Category_Project()
             {
                 var category = tabs.GetTab("project");
@@ -142,9 +134,7 @@ namespace KDebugger.Editor.UI.Windows.Settings
                 });
             }
             
-#if UNITY_2021_2_OR_NEWER
             [MethodImpl(256)]
-#endif
             void Category_Tabs()
             {
                 var category = tabs.GetTab("tabs");
@@ -152,9 +142,7 @@ namespace KDebugger.Editor.UI.Windows.Settings
                 
             }
             
-#if UNITY_2021_2_OR_NEWER
             [MethodImpl(256)]
-#endif
             void Category_UI()
             {
                 var category = tabs.GetTab("ui");
@@ -171,25 +159,19 @@ namespace KDebugger.Editor.UI.Windows.Settings
                 
                 return;
                 
-#if UNITY_2021_2_OR_NEWER
                 [MethodImpl(256)]
-#endif
                 void SubCategory_Main()
                 {
                     var subCategory = categoryTabs.GetTab("main");
                 }
                 
-#if UNITY_2021_2_OR_NEWER
                 [MethodImpl(256)]
-#endif
                 void SubCategory_Styling()
                 {
                     var subCategory = categoryTabs.GetTab("styling");
                 }
                 
-#if UNITY_2021_2_OR_NEWER
                 [MethodImpl(256)]
-#endif
                 void SubCategory_OpenTrigger()
                 {
                     var subCategory = categoryTabs.GetTab("open-trigger");
@@ -225,17 +207,13 @@ namespace KDebugger.Editor.UI.Windows.Settings
                     }
                 }
                 
-#if UNITY_2021_2_OR_NEWER
                 [MethodImpl(256)]
-#endif
                 void SubCategory_InfoPanel()
                 {
                     var subCategory = categoryTabs.GetTab("info-panel");
                 }
                 
-#if UNITY_2021_2_OR_NEWER
                 [MethodImpl(256)]
-#endif
                 void SubCategory_Setup()
                 {
                     var subCategory = categoryTabs.GetTab("setup");
@@ -251,33 +229,25 @@ namespace KDebugger.Editor.UI.Windows.Settings
                     
                     return;
                     
-#if UNITY_2021_2_OR_NEWER
                     [MethodImpl(256)]
-#endif
                     void SubSubCategory_Behaviour()
                     {
                         var subSubCategory = subCategoryTabs.GetTab("behaviour");
                     }
                     
-#if UNITY_2021_2_OR_NEWER
                     [MethodImpl(256)]
-#endif
                     void SubSubCategory_Graphic()
                     {
                         var subSubCategory = subCategoryTabs.GetTab("graphic");
                     }
                     
-#if UNITY_2021_2_OR_NEWER
                     [MethodImpl(256)]
-#endif
                     void SubSubCategory_Canvas()
                     {
                         var subSubCategory = subCategoryTabs.GetTab("canvas");
                     }
                     
-#if UNITY_2021_2_OR_NEWER
                     [MethodImpl(256)]
-#endif
                     void SubSubCategory_CanvasScaler()
                     {
                         var subSubCategory = subCategoryTabs.GetTab("canvas-scaler");
@@ -297,9 +267,7 @@ namespace KDebugger.Editor.UI.Windows.Settings
                         
                         return;
                         
-#if UNITY_2021_2_OR_NEWER
                         [MethodImpl(256)]
-#endif
                         void ShowRequiredSubSubCategories()
                         {
                             modeConstantPixelSize.SetDisplay(settings.UI.Setup.CanvasScaler.ScaleMode == CanvasScaler.ScaleMode.ConstantPixelSize);
@@ -310,9 +278,7 @@ namespace KDebugger.Editor.UI.Windows.Settings
                 }
             }
             
-#if UNITY_2021_2_OR_NEWER
             [MethodImpl(256)]
-#endif
             void Category_Shortcuts()
             {
                 var category = tabs.GetTab("shortcuts");

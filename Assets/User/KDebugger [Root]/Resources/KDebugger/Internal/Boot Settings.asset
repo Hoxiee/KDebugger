@@ -22,8 +22,8 @@ MonoBehaviour:
   _settings: {fileID: 11400000, guid: 1ebe18e0b4c66c74a8b9f77c0b9093dc, type: 2}
   _overrides:
     _editorSettings: {fileID: 0}
-    _windowsSettings: {fileID: 11400000, guid: 7a2d60a4b3adf9f4290394818153f308, type: 2}
-    _osxSettings: {fileID: 11400000, guid: 1ebe18e0b4c66c74a8b9f77c0b9093dc, type: 2}
+    _windowsSettings: {fileID: 0}
+    _osxSettings: {fileID: 0}
     _linuxSettings: {fileID: 0}
     _webglSettings: {fileID: 0}
     _androidSettings: {fileID: 0}
@@ -39,4 +39,3 @@ MonoBehaviour:
     RefIds:
     - rid: 0
       type: {class: BasicEventBus, ns: KDebugger.Services.EventBus, asm: KDebugger}
-      data: 
