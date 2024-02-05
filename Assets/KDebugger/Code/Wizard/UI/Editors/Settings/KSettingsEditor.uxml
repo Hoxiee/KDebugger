@@ -1,8 +1,11 @@
-﻿<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
+    <Style src="project://database/Assets/KDebugger/Code/Wizard/UI/KDebugger.Editor.CommonStyle.uss?fileID=7433441132597879392&amp;guid=a05cd937271eb6c4280bdf9204d15bb4&amp;type=3#KDebugger.Editor.CommonStyle" />
+    <Style src="project://database/Assets/KDebugger/Code/Wizard/UI/Windows/DebuggerPreferences/DebuggerPreferencesWindow.uss?fileID=7433441132597879392&amp;guid=bfa273f009883ea4ea646c7dd094d59f&amp;type=3#DebuggerPreferencesWindow" />
+    <Style src="project://database/Assets/KDebugger/Code/Wizard/UI/Windows/Settings/KSettingsWindow.uss?fileID=7433441132597879392&amp;guid=31d2745bfd387a148810322ffb0733dd&amp;type=3#KSettingsWindow" />
     <ui:VisualElement name="tab-buttons" class="border__border-color" style="flex-grow: 0; height: 24px; border-bottom-width: 1px; flex-direction: row; flex-wrap: wrap; flex-shrink: 0;">
-        <ui:Label text="Project" name="project" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
-        <ui:Label text="Tabs" name="tabs" class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
-        <ui:Label text="UI" name="ui" class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+        <ui:Label text="Project" name="project" tooltip="Basic settings for the project." class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
+        <ui:Label text="Tabs" name="tabs" tooltip="Enabling and customizing tabs in the debug panel." class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+        <ui:Label text="UI" name="ui" tooltip="Settings for the entire user interface associated with KDebugger." class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
         <ui:Label text="Shortcuts" name="shortcuts" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
     </ui:VisualElement>
     <ui:VisualElement name="tab-content" style="flex-grow: 1;">
@@ -12,8 +15,9 @@
                     <ui:Label text="KDebugger" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
                 </ui:VisualElement>
                 <ui:VisualElement name="content">
-                    <uie:EnumFlagsField label="Log Level" type="KDebugger.Services.Settings.KSettings+LogLevelMask, KDebugger" name="log-level" binding-path="_project._logLevel" tooltip="Logging level using the &lt;b&gt;KDebug.Log()&lt;/b&gt; method." style="margin-right: 0; margin-left: 0;" />
+                    <uie:EnumFlagsField label="Log Level" type="KDebugger.Services.Settings.KSettings+LogLevelMask, KDebugger" name="log-level" binding-path="_project._logLevel" tooltip="Logging level using the KDebug.Log() method." style="margin-right: 0; margin-left: 0;" />
                     <ui:Toggle label="Collect Garbage After Startup   " binding-path="_project._collectGarbageAfterStartup" name="collect-garbage-after-startup" tooltip="Starts garbage collection after all systems have been initialized." style="margin-left: 0; margin-right: 0;" />
+                    <ui:Toggle label="Hide in Hierarchy" binding-path="_project._hideInHierarchy" name="hide-in-hierarchy" tooltip="Hides all KDebugger related objects in the hierarchy." style="margin-left: 0; margin-right: 0;" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="__space--double" />
@@ -48,14 +52,30 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:ScrollView>
-        <ui:ScrollView name="tabs" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px; display: none;" />
-        <ui:VisualElement name="ui" style="flex-grow: 1; display: flex;">
+        <ui:VisualElement name="tabs" style="flex-grow: 1; display: none;">
+            <ui:VisualElement name="tab-buttons" class="border__border-color" style="flex-grow: 0; height: 24px; border-bottom-width: 1px; flex-direction: row; flex-wrap: wrap; flex-shrink: 0;">
+                <ui:Label text="Enable Tabs" name="enable-tabs" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 16px; padding-bottom: 0; padding-left: 18px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
+                <ui:Label text="Configure Tabs" name="configure-tabs" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+            </ui:VisualElement>
+            <ui:ScrollView name="tab-content" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; flex-shrink: 1;">
+                <ui:VisualElement name="enable-tabs" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
+                    <ui:VisualElement name="group__enable-tabs" style="flex-shrink: 1;">
+                        <ui:VisualElement name="header">
+                            <ui:Label text="Enable Tabs" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="content" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="configure-tabs" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;" />
+            </ui:ScrollView>
+        </ui:VisualElement>
+        <ui:VisualElement name="ui" style="flex-grow: 1; display: none;">
             <ui:VisualElement name="tab-buttons" class="border__border-color" style="flex-grow: 0; height: 24px; border-bottom-width: 1px; flex-direction: row; flex-wrap: wrap;">
-                <ui:Label text="Main" name="main" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
-                <ui:Label text="Styling" name="styling" class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
-                <ui:Label text="Open Trigger" name="open-trigger" class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
-                <ui:Label text="Info Panel" name="info-panel" class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
-                <ui:Label text="Setup" name="setup" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+                <ui:Label text="Main" name="main" tooltip="Basic settings for the user interface." class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
+                <ui:Label text="Styling" name="styling" tooltip="Styling and appearance settings." class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+                <ui:Label text="Open Trigger" name="open-trigger" tooltip="Settings for all available panel opening triggers." class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+                <ui:Label text="Info Panel" name="info-panel" tooltip="Information panel settings in the debug panel." class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+                <ui:Label text="Setup" name="setup" tooltip="Settings for the primary configuration of visual elements." class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
             </ui:VisualElement>
             <ui:ScrollView name="tab-content" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; flex-shrink: 1;">
                 <ui:VisualElement name="main" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
@@ -125,7 +145,7 @@
                     <ui:Slider label="Refresh Rate" high-value="3600" name="refresh-rate" show-input-field="true" tooltip="Refresh rate of the information panel in seconds." binding-path="_ui._infoPanel._refreshRate" style="margin-left: 0; margin-right: 0;" />
                     <uie:EnumFlagsField label="Built-In Elements" type="KDebugger.Services.Settings.KSettings+UISettings+InfoPanelSettings+InfoBarElements, KDebugger" name="built-in-elements" binding-path="_ui._infoPanel._elements" style="margin-left: 0; margin-right: 0;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="setup" style="flex-grow: 1; display: flex;">
+                <ui:VisualElement name="setup" style="flex-grow: 1; display: none;">
                     <ui:VisualElement name="tab-buttons" class="border__border-color" style="flex-grow: 0; height: 24px; border-bottom-width: 1px; flex-direction: row; flex-wrap: wrap;">
                         <ui:Label text="Behaviour" name="behaviour" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
                         <ui:Label text="Graphic" name="graphic" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
@@ -177,7 +197,17 @@
                 </ui:VisualElement>
             </ui:ScrollView>
         </ui:VisualElement>
-        <ui:ScrollView name="shortcuts" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px; display: none;" />
+        <ui:ScrollView name="shortcuts" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px; display: none;">
+            <ui:Toggle label="Enabled" name="enabled" binding-path="_shortcuts._enable" style="margin-left: 0; margin-right: 0;" />
+            <ui:Toggle label="Close Panel on Esc" name="close-panel-on-esc" binding-path="_shortcuts._closePanelOnEscape" style="margin-left: 0; margin-right: 0;" />
+            <ui:VisualElement name="__space" style="flex-grow: 1;" />
+            <ui:VisualElement name="group__shortcuts" style="flex-shrink: 1;">
+                <ui:VisualElement name="header" style="flex-direction: row;">
+                    <ui:Label text="Shortcuts" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="content" />
+            </ui:VisualElement>
+        </ui:ScrollView>
     </ui:VisualElement>
     <ui:VisualElement name="bottom-bar" class="border__border-color" style="flex-direction: row; border-top-width: 2px; align-items: center; padding-right: 6px; padding-left: 6px; padding-top: 6px; padding-bottom: 6px; flex-shrink: 0;">
         <uie:ObjectField label="Selected for Editing" type="KDebugger.Services.Settings.KSettings, KDebugger" allow-scene-objects="false" name="selected-for-editing-settings" style="flex-shrink: 1; flex-grow: 1; height: 18px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />

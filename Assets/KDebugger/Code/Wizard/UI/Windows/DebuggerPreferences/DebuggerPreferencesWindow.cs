@@ -7,11 +7,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using KDebugger.Editor.Helpers.Extensions;
-using KDebugger.Editor.UI.Windows.Settings;
 using KDebugger.Services.Settings;
 using UnityEditor.UIElements;
 using TabView = KDebugger.UI.Editor.Elements.TabView;
 using System.Runtime.CompilerServices;
+using KDebugger.Editor.UI.Editors;
 #endif
 
 namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
@@ -32,10 +32,7 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
         [SerializeField] private Texture2D _docsIcon;
         [SerializeField] private Texture2D _linkIcon;
         
-        #if UNITY_2021_2_OR_NEWER
-        
-        public const string TAB_LINK_BUTTON_CLASS = "tab__link-button";
-        public const string BUTTON_CLICKED_CLASS = "button__clicked";
+#if UNITY_2021_2_OR_NEWER
         
         [MenuItem("KDebugger/Preferences")]
         public static void ShowWindow()
@@ -93,14 +90,19 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                 };
                 
                 Create_Tab_KDebugger();
-                
+
+#if KDEBUGGER
                 Create_Tab_Settings_Boot();
                 Create_Tab_Settings_Current();
-                Create_Tab_Settings_Editor();
+#endif
                 
+                Create_Tab_Settings_Editor();
+
+#if KDEBUGGER
                 // Create_Tab_PackageManager();
                 // Create_Tab_PackageManager_BuiltIn();
                 // Create_Tab_PackageManager_Registry();
+#endif
             }
         }
         
@@ -134,7 +136,7 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
         
         private void Create_SideBar_Docs()
         {
-            _categoryContainer.Query(className: TAB_LINK_BUTTON_CLASS).ForEach(btn =>
+            _categoryContainer.Query(className: "tab__link-button").ForEach(btn =>
             {
                 var link = btn.Q<Label>("link");
                 var icon = btn.Q("icon");
@@ -156,7 +158,7 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
         
         #endregion
         
-        #region Draw Methods - Content
+        #region Create Methods - Content
         
         private void Create_Tab_KDebugger()
         {
@@ -173,6 +175,8 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
             [MethodImpl(256)]
             void Group_KDebuggerLoading()
             {
+                const string buttonClickedClass = "button__clicked";
+                
                 var group = tab.Q("group__loading");
                 var groupAuth = tab.Q("group__auth");
                 
@@ -204,7 +208,7 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                 {
                     KBootSettings.EnableAuth = !KBootSettings.EnableAuth;
                     
-                    enableAuthButton.EnableInClassList(BUTTON_CLICKED_CLASS, KBootSettings.EnableAuth);
+                    enableAuthButton.EnableInClassList(buttonClickedClass, KBootSettings.EnableAuth);
                     groupAuth.SetDisplay(KBootSettings.EnableAuth);
                 };
 
@@ -222,21 +226,21 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                         break;
                 }
                 
-                enableAuthButton.EnableInClassList(BUTTON_CLICKED_CLASS, KBootSettings.EnableAuth);
+                enableAuthButton.EnableInClassList(buttonClickedClass, KBootSettings.EnableAuth);
                 groupAuth.SetDisplay(KBootSettings.EnableAuth);
                 
                 return;
                 
                 void ClickButton(Button clicked)
                 {
-                    if (clicked.ClassListContains(BUTTON_CLICKED_CLASS)) return;
+                    if (clicked.ClassListContains(buttonClickedClass)) return;
 
                     foreach (var btn in buttons)
                     {
                         var isThisButton = btn == clicked;
 
                         btn.SetEnabled(!isThisButton);
-                        btn.EnableInClassList(BUTTON_CLICKED_CLASS, isThisButton);
+                        btn.EnableInClassList(buttonClickedClass, isThisButton);
 
                         btn.style.opacity = 1;
                     }
@@ -343,6 +347,8 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
             }
         }
         
+#if KDEBUGGER
+        
         private void Create_Tab_Settings_Boot()
         {
             var tab = _tabs.GetTab("settings__boot");
@@ -404,7 +410,7 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                         });
                         edit.RegisterCallback<ContextClickEvent>(evt =>
                         {
-                            KSettingsWindow.ShowWindow(field.value as KSettings);
+                            KSettingsEditor.ShowWindow(field.value as KSettings);
                         });
                         
                         edit.SetDisplay(field.value != null);
@@ -415,10 +421,12 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                 void ConfigureCurrentSettingProfileTab(KSettings profile)
                 {
                     var settingsTab = _tabs.GetTab("settings__current");
-                    var gui = KSettingsWindow.CreateGUI(profile);
+                    var gui = KSettingsEditor.CreateGUI(profile);
                     
                     settingsTab.Content.Clear();
                     settingsTab.Content.Add(gui);
+
+                    settingsTab.Button.tooltip = $"Editing: {profile.name}";
                 }
             }
         }
@@ -426,13 +434,51 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
         private void Create_Tab_Settings_Current()
         {
             var tab = _tabs.GetTab("settings__current");
-            
-            
         }
 
+#endif
+        
         private void Create_Tab_Settings_Editor()
         {
-            var tab = _tabs.GetTab("settings__editor");
+            var category = _tabs.GetTab("settings__editor");
+
+            var categoryTabs = new TabView(
+                buttonsContainer: category.Q("tab-buttons"),
+                contentContainer: category.Q("tab-content")).Init();
+            
+            category.Content.Bind(_editorDataObj);
+            
+            Category_Main();
+            Category_References();
+            
+            return;
+
+            [MethodImpl(256)]
+            void Category_Main()
+            {
+                var subCategory = categoryTabs.GetTab("main");
+                
+                var list = subCategory.Q<ListView>("directories-to-disable");
+                
+                var scrollView = list.Q<ScrollView>();
+                
+                scrollView.style.backgroundColor = new StyleColor(StyleKeyword.None);
+            }
+            
+            [MethodImpl(256)]
+            void Category_References()
+            {
+                var subCategory = categoryTabs.GetTab("references");
+                
+                foreach (var child in _editorDataObj.FindProperty("_refs").Children())
+                {
+                    var childProp = new PropertyField();
+                    childProp.Bind(_editorDataObj);
+                    childProp.BindProperty(child);
+                    
+                    subCategory.Content.Add(childProp);
+                }
+            }
         }
 
         #endregion

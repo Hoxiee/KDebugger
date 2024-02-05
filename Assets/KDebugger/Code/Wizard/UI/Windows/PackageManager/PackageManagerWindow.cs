@@ -96,7 +96,7 @@ namespace KDebugger.Editor.UI.PackageManager
         private Dictionary<string, string> GetInstalledModules()
         {
             var modules = JsonUtility.FromJson<Dictionary<string, string>>(
-                File.ReadAllText(KDebugEditorData.ModulesJson.AbsPath));
+                File.ReadAllText(KDebugEditorData.Refs.ModulesJson.AbsPath));
             
             
             
@@ -121,9 +121,9 @@ namespace KDebugger.Editor.UI.PackageManager
             
             Debug.Log(module.ToString());
             
-            if (Directory.Exists($"{KDebugEditorData.UserModulesFolder}/{Path.GetFileName(directory)}")) return;
+            if (Directory.Exists($"{KDebugEditorData.Refs.UserModulesFolder}/{Path.GetFileName(directory)}")) return;
             
-            FileUtil.CopyFileOrDirectory(directory, KDebugEditorData.UserModulesFolder.AbsPath);
+            FileUtil.CopyFileOrDirectory(directory, KDebugEditorData.Refs.UserModulesFolder.AbsPath);
         }
 
         private void ReloadModuleList()

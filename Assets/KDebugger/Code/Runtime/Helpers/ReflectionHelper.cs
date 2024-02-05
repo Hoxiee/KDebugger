@@ -19,5 +19,20 @@ namespace KDebugger
                 
             field.SetValue(obj, value);
         }
+        
+        public static FieldInfo GetField<T>(T obj, string name, 
+            BindingFlags bindingFlags = BindingFlags.Instance | BindingFlags.NonPublic)
+        {
+            var field = typeof(T).GetField(name, bindingFlags);
+            
+            if (field == null)
+            {
+                Debug.LogError($"Field with name `{name}` of an object of type `{typeof(T)}` was not found.");
+                    
+                return null;
+            }
+
+            return field;
+        }
     }
 }

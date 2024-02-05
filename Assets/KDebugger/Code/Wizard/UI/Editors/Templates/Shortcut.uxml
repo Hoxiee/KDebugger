@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
+    <ui:VisualElement name="shortcut" style="flex-direction: row; margin-top: 1px; margin-bottom: 1px; margin-left: 3px; margin-right: 3px; height: 22px;">
+        <ui:Button text="Alt" name="alt" focusable="false" style="margin-left: 0; margin-right: 0; padding-left: 6px; padding-right: 6px; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+        <ui:Button text="Ctrl" name="ctrl" focusable="false" style="margin-left: 0; margin-right: 0; padding-left: 6px; padding-right: 6px; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0; border-right-width: 0; border-left-width: 0;" />
+        <ui:Button text="Shift" name="shift" focusable="false" style="margin-left: 0; margin-right: 0; padding-left: 6px; padding-right: 6px; border-top-left-radius: 0; border-bottom-left-radius: 0;" />
+        <ui:VisualElement style="flex-direction: row; flex-grow: 1; margin-left: 5px;">
+            <ui:EnumField type="UnityEngine.KeyCode, UnityEngine.CoreModule" name="key" style="margin-right: 4px; width: 25%; flex-shrink: 1; min-width: 75px; margin-left: 0;" />
+            <ui:DropdownField name="action" style="margin-right: 0; margin-left: 0; flex-grow: 1; width: 75%; flex-shrink: 1;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

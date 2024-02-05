@@ -6,7 +6,6 @@ using UnityEngine;
 
 namespace KDebugger.Services.Tabs
 {
-    [DeclareFoldoutGroup("Tab Setup")]
     [DisallowMultipleComponent]
     public abstract class DebugTab : DebugBehaviour
     {
@@ -135,6 +134,12 @@ namespace KDebugger.Services.Tabs
         
         public DebugTab Tab => _tab;
         public DebugTabSettings TabSettings => _tabSettings;
+
+        internal DebugTabDefinition(DebugTab tab)
+        {
+            _tab = tab;
+            _tabSettings = _tab is IDebugTabSettings tabSettings ? tabSettings.Settings : null;
+        }
 
         #region EDITOR - TRI INSPECTOR
         

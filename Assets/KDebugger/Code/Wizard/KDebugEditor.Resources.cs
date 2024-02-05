@@ -16,9 +16,9 @@
                 "internal:Plugins",
 #endif
                 
-                KDebugEditorData.UserModulesFolder.Path,
-                KDebugEditorData.UserRootFolder.Path,
-                KDebugEditorData.UserUserFolder.Path,
+                KDebugEditorData.Refs.UserModulesFolder.Path,
+                KDebugEditorData.Refs.UserRootFolder.Path,
+                KDebugEditorData.Refs.UserUserFolder.Path,
                 
                 "all:KDebuggerContent",
             };

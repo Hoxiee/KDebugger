@@ -27,6 +27,11 @@ namespace KDebugger.Services.Settings
         
         internal DebugTabDefinition[] Tabs => _tabs;
         
+        /// <remarks>Property only for Editor!</remarks>
+#if UNITY_EDITOR
+        internal ref DebugTabDefinition[] TabsRef => ref _tabs;
+#endif
+        
         public ProjectSettings Project => _project;
         public FeatureSettings Features => _features;
         public ShortcutSettings Shortcuts => _shortcuts;
@@ -37,11 +42,13 @@ namespace KDebugger.Services.Settings
         {
             [SerializeField] private LogLevelMask _logLevel = (LogLevelMask)int.MaxValue;
             [SerializeField] private bool _collectGarbageAfterStartup = true;
+            [SerializeField] private bool _hideInHierarchy = false;
             
             [SerializeField] private string _description = string.Empty;
             
             public LogLevelMask LogLevel => _logLevel;
             public bool CollectGarbageAfterStartup => _collectGarbageAfterStartup;
+            public bool HideInHierarchy => _hideInHierarchy;
             
             public string Description => _description;
         }
@@ -122,8 +129,15 @@ namespace KDebugger.Services.Settings
             public bool Enable => _enable;
             public bool ClosePanelOnEscape => _closePanelOnEscape;
             
-            public KeyboardShortcut[] AllShortcuts => _allShortcuts;
-            
+            /// <remarks>Setter only for Editor!</remarks>
+            public KeyboardShortcut[] AllShortcuts
+            {
+                get => _allShortcuts;
+#if UNITY_EDITOR
+                set => _allShortcuts = value;
+#endif
+            }
+
             #region EDITOR - TRI INSPECTOR
             
 // #if UNITY_EDITOR
@@ -158,14 +172,38 @@ namespace KDebugger.Services.Settings
                 [SerializeField] private Modifiers _modifiers;
                 [SerializeField] private KeyCode _key;
                 [SerializeField] private string _action;
-
-                public string Action => _action;
                 
+                /// <remarks>Setter only for Editor!</remarks>
+                public string Action
+                {
+                    get => _action;
+#if UNITY_EDITOR
+                    internal set => _action = value;
+#endif
+                }
+
                 public bool Alt => (_modifiers & Modifiers.Alt) != 0;
                 public bool Ctrl => (_modifiers & Modifiers.Ctrl) != 0;
                 public bool Shift => (_modifiers & Modifiers.Shift) != 0;
-                public KeyCode Key => _key;
+
+                /// <remarks>Property only for Editor!</remarks>
+#if UNITY_EDITOR
+                internal Modifiers Modifier
+                {
+                    get => _modifiers;
+                    set => _modifiers = value;
+                }
+#endif
                 
+                /// <remarks>Setter only for Editor!</remarks>
+                public KeyCode Key
+                {
+                    get => _key;
+#if UNITY_EDITOR
+                    internal set => _key = value;
+#endif
+                }
+
 #if ENABLE_INPUT_SYSTEM
                 private Key _inputSystemKey;
                 
@@ -173,6 +211,10 @@ namespace KDebugger.Services.Settings
                     ? _inputSystemKey 
                     : _inputSystemKey = _key.ToInputSystemKey();
 #endif
+
+                public KeyboardShortcut()
+                {
+                }
 
                 internal KeyboardShortcut(Modifiers modifiers, KeyCode key, string action)
                 {

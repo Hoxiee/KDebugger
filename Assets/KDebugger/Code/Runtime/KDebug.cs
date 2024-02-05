@@ -89,6 +89,11 @@ public static class KDebug
         Register_DebugPanel();
         
         _container.gameObject.AddComponent<SetupLayer>().SetupForAllChildren = true;
+
+        if (KBootSettings.CurrentSettings.Project.HideInHierarchy)
+        {
+            _container.hideFlags = HideFlags.HideInHierarchy;
+        }
         
         EnsureEventSystem();
         EnsureExamples();
@@ -188,6 +193,8 @@ public static class KDebug
     
     private static void Log(LogType logType, string message, params string[] categories)
     {
+        if (KBootSettings.CurrentSettings.Project.LogLevel == KSettings.LogLevelMask.None) return;
+        
         var categoryString = $"[<color=yellow>KDebugger</color>]";
         
         foreach (var category in categories)
@@ -200,14 +207,17 @@ public static class KDebug
         switch (logType)
         {
             case LogType.Log:
+                if ((KBootSettings.CurrentSettings.Project.LogLevel & KSettings.LogLevelMask.Log) == 0) return;
                 Debug.Log(logText);
                 break;
             case LogType.Warning:
+                if ((KBootSettings.CurrentSettings.Project.LogLevel & KSettings.LogLevelMask.Warning) == 0) return;
                 Debug.LogWarning(logText);
                 break;
             case LogType.Error:
             case LogType.Assert:
             case LogType.Exception:
+                if ((KBootSettings.CurrentSettings.Project.LogLevel & KSettings.LogLevelMask.Error) == 0) return;
                 Debug.LogError(logText);
                 break;
             default:

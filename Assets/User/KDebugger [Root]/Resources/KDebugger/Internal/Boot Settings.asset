@@ -39,3 +39,4 @@ MonoBehaviour:
     RefIds:
     - rid: 0
       type: {class: BasicEventBus, ns: KDebugger.Services.EventBus, asm: KDebugger}
+      data: 

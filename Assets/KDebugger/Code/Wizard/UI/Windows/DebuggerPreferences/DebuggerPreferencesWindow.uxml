@@ -1,4 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
+    <Style src="project://database/Assets/KDebugger/Code/Wizard/UI/KDebugger.Editor.CommonStyle.uss?fileID=7433441132597879392&amp;guid=a05cd937271eb6c4280bdf9204d15bb4&amp;type=3#KDebugger.Editor.CommonStyle" />
+    <Style src="project://database/Assets/KDebugger/Code/Wizard/UI/Windows/DebuggerPreferences/DebuggerPreferencesWindow.uss?fileID=7433441132597879392&amp;guid=bfa273f009883ea4ea646c7dd094d59f&amp;type=3#DebuggerPreferencesWindow" />
     <ui:VisualElement name="mainContainer" style="flex-grow: 1; flex-direction: row;">
         <ui:VisualElement name="root-tab-buttons" class="border__border-color common__background-color" style="min-width: 225px; border-right-width: 2px; padding-top: 12px; width: 225px;">
             <ui:VisualElement name="kdebugger" class="tab__clickable" style="flex-direction: row; align-items: center;">
@@ -188,8 +190,24 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:ScrollView>
-            <ui:VisualElement name="settings__current" style="flex-grow: 1; display: flex;" />
-            <ui:VisualElement name="settings__editor" style="flex-grow: 1; display: none;" />
+            <ui:VisualElement name="settings__current" style="flex-grow: 1; display: none;" />
+            <ui:VisualElement name="settings__editor" style="flex-grow: 1; display: flex;">
+                <ui:VisualElement name="tab-buttons" class="border__border-color" style="flex-grow: 0; height: 24px; border-bottom-width: 1px; flex-direction: row; flex-wrap: wrap; flex-shrink: 0;">
+                    <ui:Label text="Main" name="main" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 16px; padding-bottom: 0; padding-left: 18px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
+                    <ui:Label text="References" name="references" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+                </ui:VisualElement>
+                <ui:ScrollView name="tab-content" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; flex-shrink: 1;">
+                    <ui:VisualElement name="main" style="flex-grow: 1; display: flex; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
+                        <ui:Toggle label="Switch Resources when Disable   " binding-path="_switchResourcesWhenDisable" name="switch-resources-when-disable" style="margin-left: 0; margin-right: 0;" />
+                        <ui:VisualElement name="__space" style="flex-grow: 1;" />
+                        <ui:ListView binding-path="_directoriesToDisable" show-border="true" reorderable="true" show-foldout-header="true" header-title="Directories to Disable" reorder-mode="Animated" binding-source-selection-mode="AutoAssign" show-add-remove-footer="true" name="directories-to-disable" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="references" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;" />
+                </ui:ScrollView>
+                <ui:VisualElement name="bottom-bar" class="border__border-color" style="flex-direction: row; border-top-width: 2px; align-items: center; padding-right: 6px; padding-left: 6px; padding-top: 6px; padding-bottom: 6px; flex-shrink: 0;">
+                    <ui:TextField label="Project ID" name="project-id" hide-placeholder-on-focus="true" readonly="true" focusable="false" enabled="false" binding-path="_projectID" style="flex-shrink: 1; flex-grow: 1; height: 18px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
             <ui:VisualElement name="pm" style="flex-grow: 1; display: none;">
                 <ui:ScrollView name="module-list" />
             </ui:VisualElement>

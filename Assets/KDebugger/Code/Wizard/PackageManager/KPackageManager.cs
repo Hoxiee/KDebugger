@@ -13,13 +13,13 @@ namespace KDebugger.Editor.PackageManager
         {
             var module = GetModuleFromPackageInfo(moduleInfoPath);
             
-            if (module == null) return;
-            
             Install(module);
         }
         
         public static void Install(KDebuggerModule module)
         {
+            if (module == null) return;
+            
             var def = module.define.ToLower().StartsWith("kdbg__") 
                 ? module.define 
                 : $"kdbg__{module.define}";

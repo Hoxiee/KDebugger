@@ -22,7 +22,7 @@ namespace KDebugger.Editor
 
             internal static void Recompile()
             {
-                AssetDatabase.ImportAsset(KDebugEditorData.RootAsmdef.Path, ImportAssetOptions.ForceUpdate);
+                AssetDatabase.ImportAsset(KDebugEditorData.Refs.RootAsmdef.Path, ImportAssetOptions.ForceUpdate);
             }
 
             #region Compiler defines
@@ -180,7 +180,7 @@ namespace KDebugger.Editor
             
             private static string[] ReadDefinesFromCscRsp()
             {
-                var input = File.ReadAllText(KDebugEditorData.CscRsp.AbsPath);
+                var input = File.ReadAllText(KDebugEditorData.Refs.CscRsp.AbsPath);
                 
                 var matches = _defineRegex.Matches(input);
                 
@@ -202,7 +202,7 @@ namespace KDebugger.Editor
                     content.AppendFormat("-define:{0}\n", def.ToUpper());
                 }
 
-                File.WriteAllText(KDebugEditorData.CscRsp.AbsPath, content.ToString());
+                File.WriteAllText(KDebugEditorData.Refs.CscRsp.AbsPath, content.ToString());
 
                 AssetDatabase.Refresh();
             }

@@ -13,23 +13,24 @@ MonoBehaviour:
   m_Name: Default Settings
   m_EditorClassIdentifier: 
   _tabs:
-  - _tab: {fileID: 4288062166311992902, guid: cb524020439aa3345943d2fa2070e001, type: 3}
-    _tabSettings:
-      rid: 0
   - _tab: {fileID: 7666586112949167399, guid: af899038eb4e3e44a85fb5d1edd4122a, type: 3}
     _tabSettings:
       rid: 1
   - _tab: {fileID: 7854925519936807, guid: 2c0c6be16cd65fc419bd299c54fd5c96, type: 3}
     _tabSettings:
       rid: 2
+  - _tab: {fileID: 4288062166311992902, guid: cb524020439aa3345943d2fa2070e001, type: 3}
+    _tabSettings:
+      rid: 0
   _project:
     _logLevel: -1
     _collectGarbageAfterStartup: 1
+    _hideInHierarchy: 1
     _description: 
   _features:
     _enableAboutTab: 1
     _enableSettingsTab: 1
-    _enableExamples: 0
+    _enableExamples: 1
     _configs:
       _fpsCounterPollingTime: 0.5
       _enabledSettingGroups: -1
@@ -97,7 +98,7 @@ MonoBehaviour:
     _genEventSystemType: 0
     _styling:
       _showDebuggerVersion: 1
-      _theme: {fileID: 0}
+      _theme: {fileID: 11400000, guid: 8dcdb76718a1c6540a74a9bf24534048, type: 2}
       _animations:
         _enabled: 1
         _openPanelAnimation: 1
@@ -116,7 +117,7 @@ MonoBehaviour:
           _mode: 0
           _alignment: 0
           _alpha: 1
-          _size: 64
+          _size: 1
     _infoPanel:
       _enabled: 1
       _refreshRate: 0.25
@@ -133,7 +134,7 @@ MonoBehaviour:
         _renderMode: 0
         _debugCamera: {fileID: 0}
       _canvasScaler:
-        _scaleMode: 2
+        _scaleMode: 1
         _scaleFactor: 1
         _referenceResolution: {x: 1920, y: 1080}
         _screenMatchMode: 0

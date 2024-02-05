@@ -9,52 +9,52 @@ namespace KDebugger.Editor.Helpers
         public static void Create_Debugger_Reference(MenuCommand command)
         {
             CreateAssemblyReferenceAssetInActiveFolder("KDebugger.Reference.asmref", 
-                KDebugEditorData.RootAsmdef.Guid);
+                KDebugEditorData.Refs.RootAsmdef.Guid);
         }
         
         [MenuItem("Assets/Create/KDebugger/Dev/Asmrefs/KDebugger [Editor]")]
         public static void Create_DebuggerEditor_Reference(MenuCommand command)
         {
             CreateAssemblyReferenceAssetInActiveFolder("KDebugger.Reference.Editor.asmref", 
-                KDebugEditorData.RootEditorAsmdef.Guid);
+                KDebugEditorData.Refs.RootEditorAsmdef.Guid);
         }
         
         [MenuItem("Assets/Create/KDebugger/Dev/Asmrefs/KDebugger Plugins [Runtime]")]
         public static void Create_Plugins_Reference(MenuCommand command)
         {
             CreateAssemblyReferenceAssetInActiveFolder("KDebugger.Plugins.Reference.asmref", 
-                KDebugEditorData.PluginsAsmdef.Guid);
+                KDebugEditorData.Refs.PluginsAsmdef.Guid);
         }
         
         [MenuItem("Assets/Create/KDebugger/Dev/Asmrefs/KDebugger Plugins [Editor]")]
         public static void Create_PluginsEditor_Reference(MenuCommand command)
         {
             CreateAssemblyReferenceAssetInActiveFolder("KDebugger.Plugins.Editor.Reference.asmref", 
-                KDebugEditorData.PluginsEditorAsmdef.Guid);
+                KDebugEditorData.Refs.PluginsEditorAsmdef.Guid);
         }
         
         public static void Create_Debugger_Reference(string path)
         {
             CreateAssemblyReferenceAssetInActiveFolder("KDebugger.Reference.asmref", 
-                KDebugEditorData.RootAsmdef.Guid);
+                KDebugEditorData.Refs.RootAsmdef.Guid);
         }
         
         public static void Create_DebuggerEditor_Reference(string path)
         {
             CreateAssemblyReferenceAssetInActiveFolder("KDebugger.Reference.Editor.asmref", 
-                KDebugEditorData.RootEditorAsmdef.Guid);
+                KDebugEditorData.Refs.RootEditorAsmdef.Guid);
         }
         
         public static void Create_Plugins_Reference(string path)
         {
             CreateAssemblyReferenceAssetInActiveFolder("KDebugger.Plugins.Reference.asmref", 
-                KDebugEditorData.PluginsAsmdef.Guid);
+                KDebugEditorData.Refs.PluginsAsmdef.Guid);
         }
         
         public static void Create_PluginsEditor_Reference(string path)
         {
             CreateAssemblyReferenceAssetInActiveFolder("KDebugger.Plugins.Editor.Reference.asmref", 
-                KDebugEditorData.PluginsEditorAsmdef.Guid);
+                KDebugEditorData.Refs.PluginsEditorAsmdef.Guid);
         }
         
         #region Private
