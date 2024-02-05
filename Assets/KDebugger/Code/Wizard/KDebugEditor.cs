@@ -13,20 +13,20 @@ namespace KDebugger.Editor
             false;
 #endif
 
-#if !KDEBUGGER
-        [InitializeOnLoadMethod]
-        public static void Init()
-        {
-            var playerPrefsKey = $"KDebugger.Init_{KDebugEditorData.ProjectID}";
-            var initialized = EditorPrefs.GetBool(playerPrefsKey, false);
-
-            if (initialized) return;
-            
-            SetEnable(true);
-            
-            EditorPrefs.SetBool(playerPrefsKey, true);
-        }
-#endif
+// #if !KDEBUGGER
+//         [InitializeOnLoadMethod]
+//         public static void Init()
+//         {
+//             var playerPrefsKey = $"KDebugger.Init_{KDebugEditorData.ProjectID}";
+//             var initialized = EditorPrefs.GetBool(playerPrefsKey, false);
+//
+//             if (initialized) return;
+//             
+//             SetEnable(true);
+//             
+//             EditorPrefs.SetBool(playerPrefsKey, true);
+//         }
+// #endif
         
 #if KDEBUGGER && !UNITY_2021_2_OR_NEWER
         [MenuItem("KDebugger/Disable", priority = 999)]

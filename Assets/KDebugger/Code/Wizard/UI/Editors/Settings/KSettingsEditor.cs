@@ -6,16 +6,20 @@ using System;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using KDebugger.Editor.Helpers.Extensions;
-using KDebugger.Services.Panel.Tabs.About;
-using KDebugger.Services.Panel.Tabs.Settings;
-using KDebugger.Services.Settings;
-using KDebugger.Services.Tabs;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UI;
 using Button = UnityEngine.UIElements.Button;
 using TabView = KDebugger.UI.Editor.Elements.TabView;
 using Toggle = UnityEngine.UIElements.Toggle;
+
+#if KDEBUGGER
+using KDebugger.Services.Panel.Tabs.About;
+using KDebugger.Services.Panel.Tabs.Settings;
+using KDebugger.Services.Settings;
+using KDebugger.Services.Tabs;
+#endif
+
 #endif
 
 namespace KDebugger.Editor.UI.Editors

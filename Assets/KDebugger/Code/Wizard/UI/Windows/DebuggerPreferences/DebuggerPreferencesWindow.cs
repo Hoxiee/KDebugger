@@ -4,7 +4,6 @@ using UnityEngine.UIElements;
 
 #if UNITY_2021_2_OR_NEWER
 using System.Collections.Generic;
-using KDebugger.Services.Settings;
 using TabView = KDebugger.UI.Editor.Elements.TabView;
 using System.Runtime.CompilerServices;
 
@@ -13,6 +12,7 @@ using System.Linq;
 using System.Reflection;
 using KDebugger.Editor.Helpers.Extensions;
 using KDebugger.Editor.UI.Editors;
+using KDebugger.Services.Settings;
 using UnityEditor.UIElements;
 #endif
 
@@ -46,66 +46,69 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
             window.minSize = new Vector2(750, 415);
             window.titleContent = new GUIContent("KDebugger Preferences", EditorGUIUtility.IconContent("Settings").image);
         }
-        
+
+#if KDEBUGGER
         private SerializedObject _bootSettingsObj;
         private SerializedObject _editorDataObj;
+#endif
         
         private TabView _tabs;
         
         private VisualElement _categoryContainer;
         private VisualElement _contentContainer;
-        
+
         private void CreateGUI()
         {
             var root = rootVisualElement;
-            
+
+#if KDEBUGGER
             _bootSettingsObj = new SerializedObject(KBootSettings.Instance);
             _editorDataObj = new SerializedObject(KDebugEditorData.Instance);
-            
+#endif
+
             #region Root
             {
+#if !KDEBUGGER
+                Debug.unityLogger.logEnabled = false;
+#endif
                 _visualTree.CloneTree(root);
+#if !KDEBUGGER
+                Debug.unityLogger.logEnabled = true;
+#endif
                 
                 root.styleSheets.Add(_commonStyleSheet);
                 root.styleSheets.Add(_styleSheet);
             }
-            
+
             _categoryContainer = root.Q("root-tab-buttons");
             _contentContainer = root.Q("root-tab-content");
-            
-            #endregion
-            
-            // SideBar
-            {
-                Create_SideBar_Tabs();
-                Create_SideBar_Docs();
-            }
-            
-            // Content
-            {
-                _contentContainer.SetEnabled(!EditorApplication.isPlaying);
-                
-                EditorApplication.playModeStateChanged += state =>
-                {
-                    if (state == PlayModeStateChange.EnteredEditMode)
-                    {
-                        _contentContainer.SetEnabled(true);
-                    }
-                };
-                
-                Create_Tab_KDebugger();
-                
-                Create_Tab_Settings_Boot();
-                Create_Tab_Settings_Current();
-                Create_Tab_Settings_Editor();
 
-                // Create_Tab_PackageManager();
-                // Create_Tab_PackageManager_BuiltIn();
-                // Create_Tab_PackageManager_Registry();
-#endif
-            }
+            #endregion
+
+            Create_SideBar_Tabs();
+            Create_SideBar_Docs();
+
+            _contentContainer.SetEnabled(!EditorApplication.isPlaying);
+
+            EditorApplication.playModeStateChanged += state =>
+            {
+                if (state == PlayModeStateChange.EnteredEditMode)
+                {
+                    _contentContainer.SetEnabled(true);
+                }
+            };
+
+            Create_Tab_KDebugger();
+
+            Create_Tab_Settings_Boot();
+            Create_Tab_Settings_Current();
+            Create_Tab_Settings_Editor();
+
+            // Create_Tab_PackageManager();
+            // Create_Tab_PackageManager_BuiltIn();
+            // Create_Tab_PackageManager_Registry();
         }
-        
+
         #region Create Methods - SideBar
         
         private void Create_SideBar_Tabs()
@@ -338,9 +341,9 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                 
                 disableDebuggerButton.clicked += () => EditorApplication.delayCall += () =>
                 {
-                    KDebugEditor.SetEnable(!KDebugEditor.Enabled);
+                    rootVisualElement.SetEnabled(false);
                     
-                    SetupDisableButton();
+                    KDebugEditor.SetEnable(!KDebugEditor.Enabled);
                 };
                 
                 SetupDisableButton();
@@ -514,5 +517,7 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
         }
 
         #endregion
+        
+#endif
     }
 }
