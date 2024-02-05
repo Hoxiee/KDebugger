@@ -1,7 +1,4 @@
-﻿// #undef UNITY_2021_2_OR_NEWER
-// #undef KDEBUGGER
-
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UIElements;
 
 #if UNITY_2021_2_OR_NEWER

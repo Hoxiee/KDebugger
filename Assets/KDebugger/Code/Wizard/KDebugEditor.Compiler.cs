@@ -1,4 +1,7 @@
-﻿using System;
+﻿#undef UNITY_2021_2_OR_NEWER
+#pragma warning disable CS0618 // Type or member is obsolete
+
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -81,12 +84,9 @@ namespace KDebugger.Editor
             
             public static bool HasDefine(string define)
             {
-                // TODO: Remove obsolete code
-#pragma warning disable CS0618 // Type or member is obsolete
                 PlayerSettings.GetScriptingDefineSymbolsForGroup(
                     BuildPipeline.GetBuildTargetGroup(EditorUserBuildSettings.activeBuildTarget), 
                     out var defines);
-#pragma warning restore CS0618 // Type or member is obsolete
                 
                 return defines.Any(d => string.Equals(define, d, StringComparison.CurrentCultureIgnoreCase));
             }
@@ -94,21 +94,15 @@ namespace KDebugger.Editor
 #if UNITY_2021_2_OR_NEWER
             private static IEnumerable<NamedBuildTarget> GetBuildTargets()
             {
-                var type = typeof(NamedBuildTarget);
-                var names = Enum.GetNames(type);
+                var type = typeof(BuildTargetGroup);
                 var values = Enum.GetValues(type);
 
-                for (var i = 0; i < names.Length; i++)
+                for (var i = 0; i < values.Length; i++)
                 {
-                    var value = (NamedBuildTarget)values.GetValue(i);
+                    var value = NamedBuildTarget.FromBuildTargetGroup((BuildTargetGroup)values.GetValue(i));
 
                     if (value == NamedBuildTarget.Unknown) continue;
-
-                    var entry = type.GetMember(names[i]).FirstOrDefault(p => p.DeclaringType == type);
-
-                    if (entry == null) continue;
-                    if (entry.GetCustomAttributes(typeof(ObsoleteAttribute), true).Length != 0) continue;
-
+                    
                     yield return value;
                 }
             }

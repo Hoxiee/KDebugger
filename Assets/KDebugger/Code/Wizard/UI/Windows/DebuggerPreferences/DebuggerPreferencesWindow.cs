@@ -4,14 +4,18 @@ using UnityEngine.UIElements;
 
 #if UNITY_2021_2_OR_NEWER
 using System.Collections.Generic;
+using KDebugger.Services.Settings;
+using TabView = KDebugger.UI.Editor.Elements.TabView;
+using System.Runtime.CompilerServices;
+
+#if KDEBUGGER
 using System.Linq;
 using System.Reflection;
 using KDebugger.Editor.Helpers.Extensions;
-using KDebugger.Services.Settings;
-using UnityEditor.UIElements;
-using TabView = KDebugger.UI.Editor.Elements.TabView;
-using System.Runtime.CompilerServices;
 using KDebugger.Editor.UI.Editors;
+using UnityEditor.UIElements;
+#endif
+
 #endif
 
 namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
@@ -90,15 +94,11 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                 };
                 
                 Create_Tab_KDebugger();
-
-#if KDEBUGGER
+                
                 Create_Tab_Settings_Boot();
                 Create_Tab_Settings_Current();
-#endif
-                
                 Create_Tab_Settings_Editor();
 
-#if KDEBUGGER
                 // Create_Tab_PackageManager();
                 // Create_Tab_PackageManager_BuiltIn();
                 // Create_Tab_PackageManager_Registry();
@@ -164,22 +164,28 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
         {
             var tab = _tabs.GetTab("kdebugger").Content;
             
+#if KDEBUGGER
             tab.Bind(_bootSettingsObj);
+#endif
             
             Group_KDebuggerLoading();
             Group_KDebuggerDashboard();
+            
             Group_KDebuggerDisableButton();
             
             return;
-            
+
             [MethodImpl(256)]
             void Group_KDebuggerLoading()
             {
+#if KDEBUGGER
                 const string buttonClickedClass = "button__clicked";
-                
+#endif
+
                 var group = tab.Q("group__loading");
                 var groupAuth = tab.Q("group__auth");
                 
+#if KDEBUGGER
                 var buttons = new List<Button>(group.Query("buttons").Children<Button>().ToList());
                 
                 var disabledButton = buttons.First(t => t.name == "disabled");
@@ -245,6 +251,10 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                         btn.style.opacity = 1;
                     }
                 }
+#else
+                group.parent.Remove(group);
+                groupAuth.parent.Remove(groupAuth);
+#endif
             }
             
             [MethodImpl(256)]
@@ -253,31 +263,33 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                 // Enable Plugins Button
                 {
                     var button = tab.Q<Button>("enable-plugins");
-                    
-                    var hasDefne = KDebugEditor.Compiler.HasDefine(KDebugEditor.Compiler.COMPILER_PLUGINS_ENABLED_DEFINE);
-                    
+
+#if KDEBUGGER
                     button.clicked += () =>
                     {
-                        if (hasDefne)
-                        {
-                            KDebugEditor.Compiler.RemoveDefine(KDebugEditor.Compiler.COMPILER_PLUGINS_ENABLED_DEFINE);
-                        }
-                        else
-                        {
-                            KDebugEditor.Compiler.AddDefine(KDebugEditor.Compiler.COMPILER_PLUGINS_ENABLED_DEFINE);
-                        }
+#if KDEBUGGER_PLUGINS_ENABLED
+                        KDebugEditor.Compiler.RemoveDefine(KDebugEditor.Compiler.COMPILER_PLUGINS_ENABLED_DEFINE);
+#else
+                        KDebugEditor.Compiler.AddDefine(KDebugEditor.Compiler.COMPILER_PLUGINS_ENABLED_DEFINE);
+#endif
                         
                         SetButtonText();
                     };
+#else
+                    button.SetEnabled(false);
+#endif
                     
                     SetButtonText();
 
                     [MethodImpl(256)]
                     void SetButtonText()
                     {
-                        button.text = hasDefne
-                            ? $"Add `{KDebugEditor.Compiler.COMPILER_PLUGINS_ENABLED_DEFINE}` compilation directive"
-                            : $"Remove `{KDebugEditor.Compiler.COMPILER_PLUGINS_ENABLED_DEFINE}` compilation directive";
+                        button.text =
+#if KDEBUGGER_PLUGINS_ENABLED
+                            $"Remove `{KDebugEditor.Compiler.COMPILER_PLUGINS_ENABLED_DEFINE}` compilation directive";
+#else
+                            $"Add `{KDebugEditor.Compiler.COMPILER_PLUGINS_ENABLED_DEFINE}` compilation directive";
+#endif
                     }
                 }
                 
@@ -285,9 +297,10 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                 {
                     var button = tab.Q<Button>("enable-resource-disabling");
 
+#if KDEBUGGER
                     var switchResourcesWhenDisableField = typeof(KDebugEditorData)
                         .GetField("_switchResourcesWhenDisable", BindingFlags.Instance | BindingFlags.NonPublic);
-                    
+
                     button.clicked += () =>
                     {
                         switchResourcesWhenDisableField?.SetValue(
@@ -295,6 +308,9 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                         
                         SetButtonText();
                     };
+#else
+                    button.SetEnabled(false);
+#endif
                     
                     SetButtonText();
                     
@@ -309,6 +325,10 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                             : "Enables KDebugger resource management when disabling.";
                     }
                 }
+
+#if !KDEBUGGER
+                tab.Q("group__dashboard").RemoveAt(0);
+#endif
             }
             
             [MethodImpl(256)]
@@ -316,16 +336,11 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
             {
                 var disableDebuggerButton = tab.Q<Button>("disable-kdebugger");
                 
-                var hasPlugins = KDebugEditor.Compiler.HasDefine(KDebugEditor.Compiler.COMPILER_PLUGINS_ENABLED_DEFINE);
-                
                 disableDebuggerButton.clicked += () => EditorApplication.delayCall += () =>
                 {
                     KDebugEditor.SetEnable(!KDebugEditor.Enabled);
                     
                     SetupDisableButton();
-                  
-                    // Set to disabled or enabled view mode
-                    // Reset();
                 };
                 
                 SetupDisableButton();
@@ -335,24 +350,29 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                 [MethodImpl(256)]
                 void SetupDisableButton()
                 {
-                    // TODO: hasPlugins not work
-                    
-                    disableDebuggerButton.text = KDebugEditor.Enabled ? "Disable KDebugger" : "Enable KDebugger";
-                    disableDebuggerButton.tooltip = KDebugEditor.Enabled
-                        ? $"If disabled, the following will be affected:\n- Scripts" +
-                          $"{(KDebugEditorData.SwitchResourcesWhenDisable ? "\n- Assets" : "")}" +
-                          $"{(hasPlugins ? "\n- Plugins" : "")}"
-                        : $"Enabling all disabled resources.";
+#if KDEBUGGER
+                    disableDebuggerButton.text = "Disable KDebugger";
+                    disableDebuggerButton.tooltip = 
+                        $"If disabled, the following will be affected:\n- Scripts" + 
+                        $"{(KDebugEditorData.SwitchResourcesWhenDisable ? "\n- Assets\\Resources" : "")}" + 
+#if KDEBUGGER_PLUGINS_ENABLED
+                        "\n- Plugins";
+#else
+                        "";
+#endif
+#else
+                    disableDebuggerButton.text = "Enable KDebugger";
+                    disableDebuggerButton.tooltip = $"Enabling all disabled resources.";
+#endif
                 }
             }
         }
-        
-#if KDEBUGGER
         
         private void Create_Tab_Settings_Boot()
         {
             var tab = _tabs.GetTab("settings__boot");
             
+#if KDEBUGGER
             tab.Content.Bind(_bootSettingsObj);
             
             Group_SettingsProfile();
@@ -429,24 +449,32 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                     settingsTab.Button.tooltip = $"Editing: {profile.name}";
                 }
             }
+#else
+            tab.Button.SetEnabled(false);
+            tab.Content.Clear();
+#endif
         }
         
         private void Create_Tab_Settings_Current()
         {
             var tab = _tabs.GetTab("settings__current");
-        }
-
+            
+#if !KDEBUGGER
+            tab.Button.SetEnabled(false);
+            tab.Content.Clear();
 #endif
+        }
         
         private void Create_Tab_Settings_Editor()
         {
-            var category = _tabs.GetTab("settings__editor");
+            var tab = _tabs.GetTab("settings__editor");
 
+#if KDEBUGGER
             var categoryTabs = new TabView(
-                buttonsContainer: category.Q("tab-buttons"),
-                contentContainer: category.Q("tab-content")).Init();
+                buttonsContainer: tab.Q("tab-buttons"),
+                contentContainer: tab.Q("tab-content")).Init();
             
-            category.Content.Bind(_editorDataObj);
+            tab.Content.Bind(_editorDataObj);
             
             Category_Main();
             Category_References();
@@ -479,10 +507,12 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
                     subCategory.Content.Add(childProp);
                 }
             }
+#else
+            tab.Button.SetEnabled(false);
+            tab.Content.Clear();
+#endif
         }
 
         #endregion
-        
-        #endif
     }
 }
