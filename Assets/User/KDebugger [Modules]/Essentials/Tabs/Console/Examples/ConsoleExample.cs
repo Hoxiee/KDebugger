@@ -43,7 +43,7 @@ namespace KDebugger.Tabs.Examples
         
         public override void Setup()
         {
-            if (!KDebug.Services.Resolve<IDebugPanel>().Tabs.Has<ConsoleTab>()) return;
+            if (!KDebug.Tabs.Commands.Available) return;
             
             // if (!KDebug.DebugPanel.TabController.HasTabControl("kdebugger.commands")) return;
             //
