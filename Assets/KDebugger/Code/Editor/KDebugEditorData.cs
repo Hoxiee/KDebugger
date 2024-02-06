@@ -1,6 +1,5 @@
 ﻿using System;
 using JetBrains.Annotations;
-using KDebugger.Editor.Workflow;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -11,7 +10,7 @@ namespace KDebugger.Editor
     [CreateAssetMenu(menuName = "KDebugger/_Internal/Editor Data", fileName = "Editor Data", order = 51)]
 #endif
     [PublicAPI]
-    public sealed class KDebugEditorData : WizardScriptableObject
+    public sealed class KDebugEditorData : ScriptableObject
     {
         internal const string RESOURCES_PATH = "KDebugger/Internal/Editor Data";
         

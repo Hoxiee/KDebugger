@@ -1,7 +1,7 @@
 ﻿using System.IO;
 using UnityEditor;
 
-namespace KDebugger.Editor.Helpers
+namespace KDebugger.Editor.Tools
 {
     internal static class AsmdefRefsCreator
     {

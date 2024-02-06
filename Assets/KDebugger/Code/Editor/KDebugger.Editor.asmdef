@@ -2,10 +2,9 @@
     "name": "KDebugger.Editor",
     "rootNamespace": "",
     "references": [
-        "KDebugger",
-        "KDebugger.Plugins.Editor",
-        "KDebugger.Plugins",
-        "KDebugger.Wizard"
+        "GUID:6aaa4aeeee8fc104eb473050a4755249",
+        "GUID:409c851c1a1c96b4d9294926216bb4f3",
+        "GUID:b3658e4cbd9f2c14aae82b331bba3f3d"
     ],
     "includePlatforms": [
         "Editor"
@@ -15,9 +14,7 @@
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": true,
-    "defineConstraints": [
-        "KDEBUGGER"
-    ],
+    "defineConstraints": [],
     "versionDefines": [],
     "noEngineReferences": false
 }

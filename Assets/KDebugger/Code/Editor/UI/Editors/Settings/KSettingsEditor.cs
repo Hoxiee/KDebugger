@@ -10,7 +10,7 @@ using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UI;
 using Button = UnityEngine.UIElements.Button;
-using TabView = KDebugger.UI.Editor.Elements.TabView;
+using TabView = KDebugger.Editor.UI.TabView;
 using Toggle = UnityEngine.UIElements.Toggle;
 
 #if KDEBUGGER
@@ -149,7 +149,7 @@ namespace KDebugger.Editor.UI.Editors
             {
                 var category = tabs.GetTab("tabs");
 
-                var categoryTabs = new KDebugger.UI.Editor.Elements.TabView(
+                var categoryTabs = new TabView(
                     category.Q("tab-buttons"), 
                     category.Q("tab-content")).Init();
 
@@ -259,7 +259,7 @@ namespace KDebugger.Editor.UI.Editors
             {
                 var category = tabs.GetTab("ui");
                 
-                var categoryTabs = new KDebugger.UI.Editor.Elements.TabView(
+                var categoryTabs = new TabView(
                     buttonsContainer: category.Q("tab-buttons"),
                     contentContainer: category.Q("tab-content")).Init();
                 

@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 using KDebugger.Editor.Helpers.Extensions;
 using UnityEngine.UIElements;
 
-namespace KDebugger.UI.Editor.Elements
+namespace KDebugger.Editor.UI
 {
     public class TabView
     {

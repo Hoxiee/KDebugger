@@ -4,7 +4,6 @@ using UnityEngine.UIElements;
 
 #if UNITY_2021_2_OR_NEWER
 using System.Collections.Generic;
-using TabView = KDebugger.UI.Editor.Elements.TabView;
 using System.Runtime.CompilerServices;
 
 #if KDEBUGGER
@@ -18,7 +17,7 @@ using UnityEditor.UIElements;
 
 #endif
 
-namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
+namespace KDebugger.Editor.UI.Windows
 {
     public sealed class DebuggerPreferencesWindow : EditorWindow
     {

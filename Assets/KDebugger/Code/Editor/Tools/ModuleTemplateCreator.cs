@@ -1,4 +1,4 @@
-﻿namespace KDebugger.Editor.Helpers
+﻿namespace KDebugger.Editor.Tools
 {
     internal static class ModuleTemplateCreator
     {

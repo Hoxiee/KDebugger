@@ -19,7 +19,7 @@ MonoBehaviour:
   _refs:
     _cscRsp: {fileID: 102900000, guid: 96606359f8ac4d149d7c019d3fdbe2c3, type: 3}
     _rootAsmdef: {fileID: 5897886265953266890, guid: 6aaa4aeeee8fc104eb473050a4755249, type: 3}
-    _rootEditorAsmdef: {fileID: 5897886265953266890, guid: c6bee3b6042f86047ab994bebf94bba6, type: 3}
+    _rootEditorAsmdef: {fileID: 11400000}
     _pluginsAsmdef: {fileID: 5897886265953266890, guid: 409c851c1a1c96b4d9294926216bb4f3, type: 3}
     _pluginsEditorAsmdef: {fileID: 5897886265953266890, guid: b3658e4cbd9f2c14aae82b331bba3f3d, type: 3}
     _rootFolder: {fileID: 102900000, guid: 3005689e9448f7e4cb1eecb598251646, type: 3}
