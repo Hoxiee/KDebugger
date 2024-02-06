@@ -81,15 +81,6 @@ namespace KDebugger.Editor
                     }
                 }
             }
-            
-            public static bool HasDefine(string define)
-            {
-                PlayerSettings.GetScriptingDefineSymbolsForGroup(
-                    BuildPipeline.GetBuildTargetGroup(EditorUserBuildSettings.activeBuildTarget), 
-                    out var defines);
-                
-                return defines.Any(d => string.Equals(define, d, StringComparison.CurrentCultureIgnoreCase));
-            }
 
 #if UNITY_2021_2_OR_NEWER
             private static IEnumerable<NamedBuildTarget> GetBuildTargets()

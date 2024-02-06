@@ -165,10 +165,12 @@ namespace KDebugger.Editor.UI.Windows.DebuggerPreferences
         
         private void Create_Tab_KDebugger()
         {
-            var tab = _tabs.GetTab("kdebugger").Content;
+            var tab = _tabs.GetTab("kdebugger");
             
 #if KDEBUGGER
-            tab.Bind(_bootSettingsObj);
+            tab.Content.Bind(_bootSettingsObj);
+#else
+            tab.Button.Q<Label>("label").text = "KDebugger [Disabled]";
 #endif
             
             Group_KDebuggerLoading();
