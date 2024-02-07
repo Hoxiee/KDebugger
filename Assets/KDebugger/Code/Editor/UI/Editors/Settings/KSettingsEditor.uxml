@@ -1,7 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
-    <Style src="project://database/Assets/KDebugger/Code/Wizard/UI/KDebugger.Editor.CommonStyle.uss?fileID=7433441132597879392&amp;guid=a05cd937271eb6c4280bdf9204d15bb4&amp;type=3#KDebugger.Editor.CommonStyle" />
-    <Style src="project://database/Assets/KDebugger/Code/Wizard/UI/Windows/DebuggerPreferences/DebuggerPreferencesWindow.uss?fileID=7433441132597879392&amp;guid=bfa273f009883ea4ea646c7dd094d59f&amp;type=3#DebuggerPreferencesWindow" />
-    <Style src="project://database/Assets/KDebugger/Code/Wizard/UI/Windows/Settings/KSettingsWindow.uss?fileID=7433441132597879392&amp;guid=31d2745bfd387a148810322ffb0733dd&amp;type=3#KSettingsWindow" />
+    <Style src="project://database/Assets/KDebugger/Code/Editor/UI/KDebugger.Editor.CommonStyle.uss?fileID=7433441132597879392&amp;guid=a05cd937271eb6c4280bdf9204d15bb4&amp;type=3#KDebugger.Editor.CommonStyle" />
+    <Style src="project://database/Assets/KDebugger/Code/Editor/UI/Editors/Settings/KSettingsEditor.uss?fileID=7433441132597879392&amp;guid=31d2745bfd387a148810322ffb0733dd&amp;type=3#KSettingsEditor" />
     <ui:VisualElement name="tab-buttons" class="border__border-color" style="flex-grow: 0; height: 24px; border-bottom-width: 1px; flex-direction: row; flex-wrap: wrap; flex-shrink: 0;">
         <ui:Label text="Project" name="project" tooltip="Basic settings for the project." class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
         <ui:Label text="Tabs" name="tabs" tooltip="Enabling and customizing tabs in the debug panel." class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
@@ -52,18 +51,20 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:ScrollView>
-        <ui:VisualElement name="tabs" style="flex-grow: 1; display: none;">
+        <ui:VisualElement name="tabs" style="flex-grow: 1; display: flex;">
             <ui:VisualElement name="tab-buttons" class="border__border-color" style="flex-grow: 0; height: 24px; border-bottom-width: 1px; flex-direction: row; flex-wrap: wrap; flex-shrink: 0;">
                 <ui:Label text="Enable Tabs" name="enable-tabs" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 16px; padding-bottom: 0; padding-left: 18px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
                 <ui:Label text="Configure Tabs" name="configure-tabs" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
             </ui:VisualElement>
             <ui:ScrollView name="tab-content" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; flex-shrink: 1;">
-                <ui:VisualElement name="enable-tabs" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
+                <ui:VisualElement name="enable-tabs" style="flex-grow: 1; display: flex; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
                     <ui:VisualElement name="group__enable-tabs" style="flex-shrink: 1;">
-                        <ui:VisualElement name="header">
+                        <ui:VisualElement name="header" style="flex-direction: row;">
                             <ui:Label text="Enable Tabs" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
                         </ui:VisualElement>
-                        <ui:VisualElement name="content" />
+                        <ui:VisualElement name="content">
+                            <ui:ListView name="tab-list" show-border="true" reorderable="true" reorder-mode="Animated" />
+                        </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="configure-tabs" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;" />
@@ -205,7 +206,9 @@
                 <ui:VisualElement name="header" style="flex-direction: row;">
                     <ui:Label text="Shortcuts" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="content" />
+                <ui:VisualElement name="content">
+                    <ui:ListView name="shortcut-list" binding-path="_shortcuts._allShortcuts" show-border="true" reorderable="true" show-add-remove-footer="true" fixed-item-height="26" />
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:ScrollView>
     </ui:VisualElement>

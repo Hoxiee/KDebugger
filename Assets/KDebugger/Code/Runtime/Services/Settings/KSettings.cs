@@ -26,9 +26,9 @@ namespace KDebugger.Services.Settings
         [SerializeField] private UISettings _ui = new UISettings();
         
         internal DebugTabDefinition[] Tabs => _tabs;
-        
+
+#if UNITY_EDITOR && UNITY_2021_2_OR_NEWER
         /// <remarks>Property only for Editor!</remarks>
-#if UNITY_EDITOR
         internal ref DebugTabDefinition[] TabsRef => ref _tabs;
 #endif
         
@@ -186,8 +186,8 @@ namespace KDebugger.Services.Settings
                 public bool Ctrl => (_modifiers & Modifiers.Ctrl) != 0;
                 public bool Shift => (_modifiers & Modifiers.Shift) != 0;
 
-                /// <remarks>Property only for Editor!</remarks>
 #if UNITY_EDITOR
+                /// <remarks>Property only for Editor!</remarks>
                 internal Modifiers Modifier
                 {
                     get => _modifiers;
@@ -212,7 +212,7 @@ namespace KDebugger.Services.Settings
                     : _inputSystemKey = _key.ToInputSystemKey();
 #endif
 
-                public KeyboardShortcut()
+                internal KeyboardShortcut()
                 {
                 }
 
@@ -222,33 +222,6 @@ namespace KDebugger.Services.Settings
                     _key = key;
                     _action = action;
                 }
-                
-                #region EDITOR - TRI INSPECTOR
-                
-// #if UNITY_EDITOR
-//                 [UsedImplicitly]
-//                 private TriDropdownList<string> EditorProp_ActionList
-//                 {
-//                     get
-//                     {
-//                         var list = new TriDropdownList<string>
-//                         {
-//                             { "[None]", string.Empty }
-//                         };
-//                         
-//                         if (!KBootSettings.Commands) return list;
-//
-//                         foreach (var command in KBootSettings.Commands.Commands)
-//                         {
-//                             list.Add(command.Name, command.Alias);
-//                         }
-//                         
-//                         return list;
-//                     }
-//                 }
-// #endif
-                
-                #endregion
                 
                 [Flags]
                 internal enum Modifiers
@@ -266,9 +239,6 @@ namespace KDebugger.Services.Settings
             [SerializeField] private bool _autoShowCursor = true;
             [SerializeField] private bool _autoGenEventSystem = true;
             
-// #if (ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER) || (!ENABLE_INPUT_SYSTEM && ENABLE_LEGACY_INPUT_MANAGER)
-//             [ReadOnly]
-// #endif
             [SerializeField] private EventSystemType _genEventSystemType =
 #if ENABLE_INPUT_SYSTEM
                 EventSystemType.NewInputSystem;

@@ -12,16 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9ed73ae78ce4937877a4a82fdfcf917, type: 3}
   m_Name: Default Settings
   m_EditorClassIdentifier: 
-  _tabs:
-  - _tab: {fileID: 7666586112949167399, guid: af899038eb4e3e44a85fb5d1edd4122a, type: 3}
-    _tabSettings:
-      rid: 1
-  - _tab: {fileID: 7854925519936807, guid: 2c0c6be16cd65fc419bd299c54fd5c96, type: 3}
-    _tabSettings:
-      rid: 2
-  - _tab: {fileID: 4288062166311992902, guid: cb524020439aa3345943d2fa2070e001, type: 3}
-    _tabSettings:
-      rid: 0
+  _tabs: []
   _project:
     _logLevel: -1
     _collectGarbageAfterStartup: 1
@@ -144,37 +135,4 @@ MonoBehaviour:
         _referencePixelsPerUnit: 100
   references:
     version: 2
-    RefIds:
-    - rid: 0
-      type: {class: SystemTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
-      data:
-        _defaultSortIndex: 1000
-        _infoBlocks: -1
-        _pinnedStrict: 1
-        _pinnedChangeAlpha: 1
-        _pinnedUnlockedAlpha: 255
-        _pinnedLockedAlpha: 96
-    - rid: 1
-      type: {class: ConsoleTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
-      data:
-        _syncWithUnityConsole: 0
-        _enableUnityConsoleInBuild: 0
-        _richTextEnabled: 1
-        _collapseEntriesByDefault: 1
-        _consoleEntries: 1000
-        _visibleMessageLength: 199
-        _infoIcon: {fileID: 21300000, guid: 1e38199f2f5770e459578489fa1eed81, type: 3}
-        _warnIcon: {fileID: 21300000, guid: f45011885fe6089449a43cdfd6684a38, type: 3}
-        _errorIcon: {fileID: 21300000, guid: f6918172694a22b4db3709a01de23141, type: 3}
-    - rid: 2
-      type: {class: PlayerPrefsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
-      data:
-        _disableTabIfNotAvailable: 1
-        _readOnly: 0
-        _hideUnnecessaryPrefs: 1
-        _hiddenPlayerPrefs:
-        - '[Uu]nity*'
-        - Screenmanager*
-        - Addressables*
-        - ToolchainAutomaticallyInstallPackage
-        - __UNITY_PLAYERPREFS_VERSION__
+    RefIds: []

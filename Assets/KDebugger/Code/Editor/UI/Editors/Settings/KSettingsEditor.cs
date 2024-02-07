@@ -2,7 +2,6 @@
 using UnityEngine.UIElements;
 
 #if UNITY_2021_2_OR_NEWER
-using System;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using KDebugger.Editor.Helpers.Extensions;
@@ -10,7 +9,6 @@ using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UI;
 using Button = UnityEngine.UIElements.Button;
-using TabView = KDebugger.Editor.UI.TabView;
 using Toggle = UnityEngine.UIElements.Toggle;
 
 #if KDEBUGGER
@@ -143,7 +141,7 @@ namespace KDebugger.Editor.UI.Editors
                     enabledSettingGroups.SetDisplay(evt.newValue);
                 });
             }
-            
+
             [MethodImpl(256)]
             void Category_Tabs()
             {
@@ -153,107 +151,115 @@ namespace KDebugger.Editor.UI.Editors
                     category.Q("tab-buttons"), 
                     category.Q("tab-content")).Init();
 
-                {
-                    var subCategoryEnableTabs = categoryTabs.GetTab("enable-tabs");
-                    var subCategoryConfigureTabs = categoryTabs.GetTab("configure-tabs");
-                    
-                    var enableTabsContent = subCategoryEnableTabs.Q("group__enable-tabs").Q("content");
-                    
-                    var tabAssets = AssetDatabase.FindAssets("t:Prefab")
-                        .Select(AssetDatabase.GUIDToAssetPath)
-                        .Select(AssetDatabase.LoadAssetAtPath<GameObject>)
-                        .Where(t => t.GetComponent<DebugTab>())
-                        .Select(t => t.GetComponent<DebugTab>())
-                        .OrderBy(t => t.name)
-                        .ToArray();
+                var subCategoryEnableTabs = categoryTabs.GetTab("enable-tabs");
+                var subCategoryConfigureTabs = categoryTabs.GetTab("configure-tabs");
 
-                    foreach (var tabAsset in tabAssets)
+                var enableTabsContent = subCategoryEnableTabs.Q("group__enable-tabs").Q("content");
+
+                var tabAssets = AssetDatabase.FindAssets("t:Prefab")
+                    .Select(t => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(t)))
+                    .Where(t => t.TryGetComponent(out DebugTab tab) && !(tab is AboutTab || tab is SettingsTab))
+                    .Select(t => t.GetComponent<DebugTab>())
+                    .ToArray();
+
+                var sortedTabAssets = settings.Tabs
+                    .Select(t => t.Tab)
+                    .Concat(tabAssets.Except(settings.Tabs.Select(t => t.Tab)))
+                    .ToArray();
+
+                var tabList = enableTabsContent.Q<ListView>("tab-list");
+                {
+                    tabList.itemsSource = sortedTabAssets;
+                    tabList.makeItem = () => new VisualElement();
+                    tabList.bindItem = (element, i) =>
                     {
-                        if (tabAsset is SettingsTab || tabAsset is AboutTab) continue;
-                        
-                        var toggle = new Toggle()
+                        var tabAsset = sortedTabAssets[i];
+                        var toggle = new Toggle();
                         {
-                            userData = tabAsset,
-                            text = $"   {tabAsset.Title}",
-                            style =
-                            {
-                                marginLeft = 0,
-                                marginRight = 0,
-                            }
-                        };
-                        
-                        var tabUserData = (DebugTab)toggle.userData;
-                        
+                            toggle.userData = tabAsset;
+                            toggle.text = $"   {tabAsset.Title}";
+                        }
+
+                        var userDataTab = (DebugTab)toggle.userData;
+
                         toggle.RegisterValueChangedCallback(evt =>
                         {
-                            var foundTab = settings.Tabs.FirstOrDefault(t => t.Tab == tabUserData);
-
-                            ref var tabArray = ref settings.TabsRef;
                             if (evt.newValue)
                             {
-                                ArrayUtility.Add(ref tabArray, new DebugTabDefinition(tabUserData));
+                                ArrayUtility.Add(ref settings.TabsRef, new DebugTabDefinition(userDataTab));
                             }
                             else
                             {
-                                if (foundTab == null) return;
-                                
-                                ArrayUtility.Remove(ref tabArray, foundTab);
+                                var existsTab = settings.Tabs.FirstOrDefault(t => t.Tab == userDataTab);
+
+                                if (existsTab == null) return;
+
+                                ArrayUtility.Remove(ref settings.TabsRef, existsTab);
                             }
                             
-                            Array.Sort(settings.TabsRef, (t1, t2) => 
-                                string.CompareOrdinal(t1.Tab.name, t2.Tab.name));
-                            
+                            SortTabs();
+
                             settingsObj.Update();
-                            
+
                             subCategoryConfigureTabs.Content.Clear();
                             CreateConfigureTabs(new SerializedObject(settings), subCategoryConfigureTabs.Content);
                         });
-                        
-                        toggle.SetValueWithoutNotify(settings.Tabs.Any(def => def.Tab == tabUserData));
-                        
-                        enableTabsContent.Add(toggle);
-                    }
-                    
-                    CreateConfigureTabs(settingsObj, subCategoryConfigureTabs.Content);
+
+                        toggle.SetValueWithoutNotify(settings.Tabs.Any(t => t.Tab == userDataTab));
+
+                        element.Add(toggle);
+                    };
+                    tabList.unbindItem = (element, i) => element.Clear();
+                    tabList.itemIndexChanged += (from, to) => SortTabs();
                 }
-                
+
+                CreateConfigureTabs(settingsObj, subCategoryConfigureTabs.Content);
+
                 return;
-                
+
+                [MethodImpl(256)]
+                void SortTabs()
+                {
+                    settings.TabsRef = sortedTabAssets
+                        .Join(settings.Tabs, tabAsset => tabAsset, tabDef => tabDef.Tab, (tabAsset, tabDef) => tabDef)
+                        .ToArray();
+                }
+
                 void CreateConfigureTabs(SerializedObject serializedObject, VisualElement configureTabsContent)
                 {
                     for (var index = 0; index < settings.Tabs.Length; index++)
                     {
                         var tab = settings.Tabs[index];
-                        
+
                         if (tab.TabSettings == null) continue;
-                        
+
                         var groupName = $"settings__{tab.Tab.name}";
-                        
+
                         var group = CreateGroup(groupName, tab.Tab.Title);
-                        
+
                         var tabSettings = serializedObject.FindProperty("_tabs")
                             .GetArrayElementAtIndex(index)
                             .FindPropertyRelative("_tabSettings");
-                        
+
                         foreach (var child in tabSettings.Children())
                         {
                             var childProp = new PropertyField();
                             childProp.Bind(serializedObject);
                             childProp.BindProperty(child);
-                            
+
                             group.Content.Add(childProp);
                         }
-                        
+
                         if (configureTabsContent.childCount > 0)
                         {
                             configureTabsContent.Add(new VisualElement { name = "__space--double" });
                         }
-                        
+
                         configureTabsContent.Add(group.Root);
                     }
                 }
             }
-            
+
             [MethodImpl(256)]
             void Category_UI()
             {
@@ -414,71 +420,61 @@ namespace KDebugger.Editor.UI.Editors
                 var choices = KBootSettings.Commands.Commands
                     .ToDictionary(k => k.Name, v => v.Alias);
 
-                var list = new ListView(settings.Shortcuts.AllShortcuts, 26,
-                    makeItem: () => Instance._shortcutTemplate.Instantiate(),
-                    bindItem: (element, i) =>
-                    {
-                        var alt = element.Q<Button>("alt");
-                        var ctrl = element.Q<Button>("ctrl");
-                        var shift = element.Q<Button>("shift");
+                var shortcutList = group.Q<ListView>("shortcut-list");
 
-                        var key = element.Q<EnumField>("key");
-                        var action = element.Q<DropdownField>("action");
-
-                        var shortcut = settings.Shortcuts.AllShortcuts[i];
-
-                        action.choices = choices.Keys.ToList();
-
-                        alt.clicked += () => SetModifierButtonState(alt, KSettings.ShortcutSettings.KeyboardShortcut.Modifiers.Alt);
-                        ctrl.clicked += () => SetModifierButtonState(ctrl, KSettings.ShortcutSettings.KeyboardShortcut.Modifiers.Ctrl);
-                        shift.clicked += () => SetModifierButtonState(shift, KSettings.ShortcutSettings.KeyboardShortcut.Modifiers.Shift);
-
-                        key.RegisterValueChangedCallback(evt => shortcut.Key = (KeyCode)evt.newValue);
-                        action.RegisterValueChangedCallback(evt => shortcut.Action = choices[evt.newValue]);
-
-                        SetModButtonVisual(alt, shortcut.Alt);
-                        SetModButtonVisual(ctrl, shortcut.Ctrl);
-                        SetModButtonVisual(shift, shortcut.Shift);
-
-                        key.SetValueWithoutNotify(shortcut.Key);
-                        action.SetValueWithoutNotify(choices.FirstOrDefault(t => t.Value == shortcut.Action).Key);
-                        
-                        return;
-
-                        void SetModifierButtonState(Button btn, KSettings.ShortcutSettings.KeyboardShortcut.Modifiers modifier)
-                        {
-                            shortcut.Modifier = (shortcut.Modifier & modifier) != 0
-                                ? shortcut.Modifier & ~modifier
-                                : shortcut.Modifier ^ modifier;
-
-                            SetModButtonVisual(btn, (shortcut.Modifier & modifier) != 0);
-                        }
-
-                        [MethodImpl(256)]
-                        void SetModButtonVisual(Button btn, bool enable)
-                        {
-                            btn.EnableInClassList("button__clicked", enable);
-                        }
-                    })
+                shortcutList.makeItem = () => Instance._shortcutTemplate.Instantiate();
+                shortcutList.bindItem = (element, i) =>
                 {
-                    name = "shortcut-list",
-                    bindingPath = "_shortcuts._allShortcuts",
-                    reorderable = true,
-                    virtualizationMethod = CollectionVirtualizationMethod.FixedHeight,
-                    showAlternatingRowBackgrounds = AlternatingRowBackground.None,
-                    allowRemove = true,
-                    allowAdd = true,
-                    showAddRemoveFooter = true,
-                    showBorder = true,
+                    var alt = element.Q<Button>("alt");
+                    var ctrl = element.Q<Button>("ctrl");
+                    var shift = element.Q<Button>("shift");
+
+                    var key = element.Q<EnumField>("key");
+                    var action = element.Q<DropdownField>("action");
+
+                    var shortcut = settings.Shortcuts.AllShortcuts[i];
+
+                    action.choices = choices.Keys.ToList();
+
+                    alt.clicked += () => SetModifierButtonState(alt, KSettings.ShortcutSettings.KeyboardShortcut.Modifiers.Alt);
+                    ctrl.clicked += () => SetModifierButtonState(ctrl, KSettings.ShortcutSettings.KeyboardShortcut.Modifiers.Ctrl);
+                    shift.clicked += () => SetModifierButtonState(shift, KSettings.ShortcutSettings.KeyboardShortcut.Modifiers.Shift);
+
+                    key.RegisterValueChangedCallback(evt => shortcut.Key = (KeyCode)evt.newValue);
+                    action.RegisterValueChangedCallback(evt => shortcut.Action = choices[evt.newValue]);
+
+                    SetModButtonVisual(alt, shortcut.Alt);
+                    SetModButtonVisual(ctrl, shortcut.Ctrl);
+                    SetModButtonVisual(shift, shortcut.Shift);
+
+                    key.SetValueWithoutNotify(shortcut.Key);
+                    action.SetValueWithoutNotify(choices.FirstOrDefault(t => t.Value == shortcut.Action).Key);
+
+                    return;
+
+                    void SetModifierButtonState(Button btn, KSettings.ShortcutSettings.KeyboardShortcut.Modifiers modifier)
+                    {
+                        shortcut.Modifier = (shortcut.Modifier & modifier) != 0
+                            ? shortcut.Modifier & ~modifier
+                            : shortcut.Modifier ^ modifier;
+
+                        SetModButtonVisual(btn, (shortcut.Modifier & modifier) != 0);
+                    }
+
+                    [MethodImpl(256)]
+                    void SetModButtonVisual(Button btn, bool enable)
+                    {
+                        btn.EnableInClassList("button__clicked", enable);
+                    }
                 };
                 
                 {
-                    var scrollView = list.Q<ScrollView>();
-                
+                    var scrollView = shortcutList.Q<ScrollView>();
+
                     scrollView.style.backgroundColor = new StyleColor(StyleKeyword.None);
                 }
                 
-                group.Add(list);
+                group.Add(shortcutList);
             }
         }
         
