@@ -232,14 +232,16 @@ namespace KDebugger.Editor.UI.Editors
                         var tab = settings.Tabs[index];
 
                         if (tab.TabSettings == null) continue;
-
-                        var groupName = $"settings__{tab.Tab.name}";
-
-                        var group = CreateGroup(groupName, tab.Tab.Title);
-
+                        
                         var tabSettings = serializedObject.FindProperty("_tabs")
                             .GetArrayElementAtIndex(index)
                             .FindPropertyRelative("_tabSettings");
+                        
+                        if (!tabSettings.hasVisibleChildren) continue;
+                        
+                        var groupName = $"settings__{tab.Tab.name}";
+
+                        var group = CreateGroup(groupName, tab.Tab.Title);
 
                         foreach (var child in tabSettings.Children())
                         {
