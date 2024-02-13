@@ -5,17 +5,17 @@ MonoImporter:
   serializedVersion: 2
   defaultReferences:
   - m_ViewDataDictionary: {instanceID: 0}
+  - _visualTree: {fileID: 9197481963319205126, guid: 44b81f956f8bcab498269ff474ca9b4d, type: 3}
   - _commonStyleSheet: {fileID: 7433441132597879392, guid: a05cd937271eb6c4280bdf9204d15bb4, type: 3}
   - _styleSheet: {fileID: 7433441132597879392, guid: bfa273f009883ea4ea646c7dd094d59f, type: 3}
-  - _visualTree: {fileID: 9197481963319205126, guid: 44b81f956f8bcab498269ff474ca9b4d, type: 3}
-  - _kdebuggerIcon: {fileID: 2800000, guid: 64617f13296cb7c49986e75f67d78edd, type: 3}
-  - _settingsBootIcon: {fileID: 2800000, guid: f72dae942428359498edf949ea6eded1, type: 3}
-  - _settingsCurrentIcon: {fileID: 2800000, guid: 858c999dc32ded8459e41c5dc283c942, type: 3}
-  - _settingsEditorIcon: {fileID: 2800000, guid: ee6f08b4bb5d1f8439ccab69b4bb8fe8, type: 3}
-  - _packageManagerIcon: {fileID: 2800000, guid: f4b4c51671f90f64486362f82d16cafd, type: 3}
-  - _packageManagerBuiltInModulesIcon: {fileID: 2800000, guid: 24934727bd070744cad9b865e4291f9d, type: 3}
-  - _docsIcon: {fileID: 2800000, guid: ac199c997d201d14390bb788282de692, type: 3}
-  - _linkIcon: {fileID: 2800000, guid: b5b3eb924921fe549b5f18ac3889d673, type: 3}
+  - _kdebuggerIcon: {fileID: 2800000, guid: c89fd185e5ca77c49b745686b1ad7a67, type: 3}
+  - _settingsBootIcon: {fileID: 2800000, guid: ebaa1ac0735bfef42bb992d1f806794d, type: 3}
+  - _settingsCurrentIcon: {fileID: 2800000, guid: 8a7502203e5d5df4699767661005038f, type: 3}
+  - _settingsEditorIcon: {fileID: 2800000, guid: 6facc241da0ef1b488319e3972eff1eb, type: 3}
+  - _packageManagerIcon: {fileID: 2800000, guid: 860bced41ca79de43a76eb6afb331d9e, type: 3}
+  - _packageManagerBuiltInModulesIcon: {fileID: 2800000, guid: cd646a4bef71ec249bce68aa09db25b0, type: 3}
+  - _docsIcon: {fileID: 2800000, guid: 39a9d41b25072c147b5e8f178178c6f0, type: 3}
+  - _linkIcon: {fileID: 2800000, guid: 38e60cebd8945804a926e2a0325436f9, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

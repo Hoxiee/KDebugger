@@ -2,7 +2,7 @@
 using System.Collections;
 using UnityEngine;
 
-namespace KDebugger.Tweener
+namespace KDebugger
 {
     /// <summary>
     /// Tween class for performing value tweening on MonoBehaviour properties.
@@ -25,8 +25,7 @@ namespace KDebugger.Tweener
         /// <summary>
         /// Constructor for Tween with parameters.
         /// </summary>
-        internal Tween(MonoBehaviour target, float duration, Func<T> getter, Action<T> setter,
-            Func<T, T, float, T> step, T to)
+        internal Tween(MonoBehaviour target, float duration, Func<T> getter, Action<T> setter, Func<T, T, float, T> step, T to)
         {
             _target = target;
             _duration = duration;

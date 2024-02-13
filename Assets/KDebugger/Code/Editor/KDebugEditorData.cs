@@ -66,14 +66,10 @@ namespace KDebugger.Editor
         [Header("Folders")]
         [SerializeField] private Object _rootFolder;
         
-        [Header("Folders/User")]
+        [Header("Folders - User")]
         [SerializeField] private Object _userModulesFolder;
         [SerializeField] private Object _userRootFolder;
         [SerializeField] private Object _userUserFolder;
-        
-        [Header("Files")]
-        [SerializeField] private Object _registriesJson;
-        [SerializeField] private Object _modulesJson;
         
         #region Paths
         
@@ -89,9 +85,6 @@ namespace KDebugger.Editor
         public ObjectRef UserModulesFolder => _userModulesFolder;
         public ObjectRef UserRootFolder => _userRootFolder;
         public ObjectRef UserUserFolder => _userUserFolder;
-
-        public ObjectRef RegistriesJson => _registriesJson;
-        public ObjectRef ModulesJson => _modulesJson;
 
         #endregion
     }

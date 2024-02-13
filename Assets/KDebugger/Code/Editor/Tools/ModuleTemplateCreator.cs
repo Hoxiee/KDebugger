@@ -251,7 +251,7 @@ namespace KDebugger.Tabs.{Tab}.Examples
             return path;
         }
 
-        public static void Create_Tab([NotNull] string modulePath, [NotNull] string folderName, [NotNull] string title, 
+        public static void Create_Tab([NotNull] string modulePath, [NotNull] string moduleName, [NotNull] string title, 
             bool example = false)
         {
             if (string.IsNullOrEmpty(modulePath)) return;
@@ -265,24 +265,33 @@ namespace KDebugger.Tabs.{Tab}.Examples
                 return;
             }
 
-            if (moduleDir.GetDirectories().Any(t => t.Name == folderName))
+            if (moduleDir.GetDirectories().Any(t => t.Name == moduleName))
             {
                 Debug.LogError("The tab already exists in such a module");
                 
                 return;
             }
             
-            var tabName = folderName.ToPascalCase();
+            var tabName = moduleName.ToPascalCase();
             
             // Folder structure
             {
-                var tabDir = moduleDir.CreateSubdirectory("Tabs").CreateSubdirectory(folderName);
+                var tabDir = moduleDir.CreateSubdirectory("Tabs").CreateSubdirectory(moduleName);
                 
                 // Resources
                 {
                     var iconsDir = tabDir.CreateSubdirectory("Art").CreateSubdirectory("Icons");
-
-                    File.Create(Path.Combine(iconsDir.FullName, $"tab_icon-{folderName.ToSnakeCase()}.stub"));
+                    
+                    using (File.Create(Path.Combine(iconsDir.FullName, $"tab_icon-{moduleName.ToSnakeCase()} (replace with your icon).stub"))) {}
+                    
+                    tabDir.CreateSubdirectory("Prefabs");
+                    
+                    tabDir.CreateSubdirectory("Resources")
+                        .CreateSubdirectory("KDebugger")
+                        .CreateSubdirectory("Modules")
+                        .CreateSubdirectory(moduleName)
+                        .CreateSubdirectory("Tabs")
+                        .CreateSubdirectory(tabName);
                 }
                 
                 // Code
@@ -296,7 +305,7 @@ namespace KDebugger.Tabs.{Tab}.Examples
                         {
                             stream.Write(SCRIPT_CONTENT_TAB
                                 .Replace("{Tab}", tabName)
-                                .Replace("{TabField}", $"_{folderName.ToCamelCase()}")
+                                .Replace("{TabField}", $"_{moduleName.ToCamelCase()}")
                             );
                         }
                     }

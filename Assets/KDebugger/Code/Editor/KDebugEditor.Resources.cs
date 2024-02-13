@@ -1,4 +1,6 @@
-﻿namespace KDebugger.Editor
+﻿using UnityEngine;
+
+namespace KDebugger.Editor
 {
     public static partial class KDebugEditor
     {
@@ -25,7 +27,7 @@
             
             public static bool SetEnableResources(bool enable)
             {
-                
+                KDebugEditorData.Refs.RootFolder.Obj.hideFlags = enable ? HideFlags.None : HideFlags.HideInHierarchy;
                 
                 return true;
             }

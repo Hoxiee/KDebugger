@@ -137,8 +137,6 @@ namespace KDebugger.Editor
 
                 defines[defines.Length - 1] = define;
 
-                Array.Sort(defines);
-
                 WriteDefinesToCscRsp(defines);
 
                 return true;
@@ -156,7 +154,6 @@ namespace KDebugger.Editor
                 var index = Array.IndexOf(defines, define);
 
                 Array.Clear(defines, index, 1);
-                Array.Sort(defines);
 
                 WriteDefinesToCscRsp(defines);
 
@@ -178,9 +175,11 @@ namespace KDebugger.Editor
                 return result;
             }
             
-            internal static void WriteDefinesToCscRsp(string[] defines)
+            internal static void WriteDefinesToCscRsp(string[] defines, bool assetDatabaseRefresh = true)
             {
                 var content = new StringBuilder();
+                
+                Array.Sort(defines);
 
                 foreach (var def in defines)
                 {
@@ -189,7 +188,10 @@ namespace KDebugger.Editor
 
                 File.WriteAllText(KDebugEditorData.Refs.CscRsp.AbsPath, content.ToString());
 
-                AssetDatabase.Refresh();
+                if (assetDatabaseRefresh)
+                {
+                    AssetDatabase.Refresh();
+                }
             }
 
             #endregion

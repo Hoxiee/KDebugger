@@ -96,7 +96,7 @@ namespace KDebugger.Services.Commands
             
             [Space]
             [Tooltip("The event on the event bus that must be called when the Execute method is triggered.")]
-            [SerializeReference] private IDebugShortcutEvent _event = null;
+            [SerializeReference, Ref] private IDebugShortcutEvent _event = null;
             
             /// <summary>
             /// Gets the name of the command.
