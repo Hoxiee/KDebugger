@@ -175,11 +175,11 @@ namespace KDebugger.Editor.UI.ModuleCreator
             var authorEmail = root.Q<TextField>("mod__email").text;
             var authorUrl = root.Q<TextField>("mod__url").text;
             
-            var author = new KDebuggerModule.AuthorInfo(null, null, null);
+            // var author = new KDebuggerModule.AuthorInfo(null, null, null);
             
             if (string.IsNullOrEmpty(authorEmail) && string.IsNullOrEmpty(authorName) && string.IsNullOrEmpty(authorUrl))
             {
-                author = new KDebuggerModule.AuthorInfo(authorName, authorEmail, authorUrl);
+                // author = new KDebuggerModule.AuthorInfo(authorName, authorEmail, authorUrl);
             }
 
             {
@@ -196,11 +196,11 @@ namespace KDebugger.Editor.UI.ModuleCreator
                     package:        package.text,
                     displayName:    displayName.text,
                     version:        version.text,
-                    define:         define.text,
-                    description:    string.IsNullOrEmpty(description.text) ? null : description.text,
-                    dependencies:   dependency,
-                    author:         author, 
-                    links:          links
+                    define:         define.text
+                    // description:    string.IsNullOrEmpty(description.text) ? null : description.text,
+                    // dependencies:   dependency,
+                    // author:         author, 
+                    // links:          links
                 );
 
                 return module;

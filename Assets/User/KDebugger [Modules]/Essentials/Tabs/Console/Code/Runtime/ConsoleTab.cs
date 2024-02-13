@@ -1,7 +1,7 @@
 ﻿using System;
 using JetBrains.Annotations;
+using KDebugger.Core;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Tabs;
 using KDebugger.Tabs;
@@ -13,17 +13,14 @@ using UnityEngine;
 // ReSharper disable once CheckNamespace
 namespace KDebugger.Tabs
 {
-    [DeclareFoldoutGroup("Views", Expanded = true)]
     public sealed class ConsoleTab : DebugTab, IDebugTabSettings
     {
         public TabAPI API { get; private set; }
         public DebugTabSettings Settings { get; set; } = new TabSettings();
         
-        [GroupNext("Views")]
+        [Title("Views", DrawLine = true)]
         [SerializeField] private ConsoleTabMainView _mainView;
         [SerializeField] private ConsoleTabStackTraceView _stackTraceView;
-        
-        [UnGroupNext]
         
         [Resolve(GetFrom.Parent)] private IDebugPanel _debugPanel;
         
@@ -32,6 +29,8 @@ namespace KDebugger.Tabs
         protected override void OnPreSetup(TabController controller)
         {
             API = new TabAPI(this, (TabSettings) Settings);
+
+            
         }
         
         protected override void OnSetup()
@@ -117,37 +116,37 @@ namespace KDebugger.Tabs
             
         }
         
-        [DeclareFoldoutGroup("Icons")]
         [Serializable]
         public sealed class TabSettings : DebugTabSettings 
         {
+            [Tooltip("Sync control with the unity console (console cleanup)")]
             [SerializeField] private bool _syncWithUnityConsole;
+            
+            [Tooltip("Enables or disables the built-in unity console in the build.")]
             [SerializeField] private bool _enableUnityConsoleInBuild;
             
-            [Space]
+            [SerializeField, Range(10, 9999)] private int _consoleEntries = 1000;
+            
+            [Header("Visual")]
             [SerializeField] private bool _richTextEnabled = true;
             [SerializeField] private bool _collapseEntriesByDefault = true;
-            
-            [Space]
-            [SerializeField, Range(10, 9999)] private int _consoleEntries = 1000;
             
             [Header("StackTrace")]
             [SerializeField, Range(100, 500)] private int _visibleMessageLength = 200;
             
-            [GroupNext("Icons")]
+            [Header("StackTrace - Icons")]
             [SerializeField] private Sprite _infoIcon;
             [SerializeField] private Sprite _warnIcon;
             [SerializeField] private Sprite _errorIcon;
-            [UnGroupNext]
             
             public bool SyncWithUnityConsole => _syncWithUnityConsole;
             public bool EnableUnityConsoleInBuild => _enableUnityConsoleInBuild;
             
+            public int ConsoleEntries => _consoleEntries;
+            
             public bool RichTextEnabled => _richTextEnabled;
             public bool CollapseEntriesByDefault => _collapseEntriesByDefault;
             
-            public int ConsoleEntries => _consoleEntries;
-
             public int VisibleMessageLength => _visibleMessageLength;
 
             public Sprite InfoIcon => _infoIcon;

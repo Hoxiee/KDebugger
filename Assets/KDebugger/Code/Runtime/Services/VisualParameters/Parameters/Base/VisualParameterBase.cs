@@ -1,9 +1,9 @@
 ﻿using System;
 using JetBrains.Annotations;
+using KDebugger.Core;
 using KDebugger.Core.Providers;
 using KDebugger.Plugins.ShizoGames.ShizoExtensions;
 using KDebugger.Plugins.ShizoGames.UGUIExtended.Responsive;
-using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.VisualParameters.Markers;
 using KDebugger.Workflow;
 using TMPro;
@@ -40,16 +40,12 @@ namespace KDebugger.Services.VisualParameters.Parameters.Base
         }
     }
     
-    [DeclareFoldoutGroup("Config")]
     public abstract class VisualParameterBase<T> : VisualParameterBase
     {
-        [Group("Config")]
+        [Title("Config", DrawLine = true)]
         [SerializeField] private bool _readOnly;
-        
-        [Group("Config")]
         [SerializeField] private bool _responsiveRect = true;
-        
-        [Group("Config")]
+        // [Separator(Position.Above)]
         [SerializeField] private bool _hideLabel;
         
         [PublicAPI] public bool IsSetup { get; private set; }

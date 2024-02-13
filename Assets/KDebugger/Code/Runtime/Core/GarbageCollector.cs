@@ -1,0 +1,15 @@
+﻿using System;
+using UnityEngine;
+
+namespace KDebugger.Core
+{
+    public sealed class GarbageCollector : MonoBehaviour
+    {
+        private void Start()
+        {
+            GC.Collect();
+            
+            Destroy(gameObject);
+        }
+    }
+}

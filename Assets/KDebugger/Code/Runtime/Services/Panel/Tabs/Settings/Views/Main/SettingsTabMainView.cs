@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using KDebugger.Core.Providers;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Panel.Tabs.Settings.BuiltIn;
 using KDebugger.Services.Panel.Tabs.Settings.Views.Main.UI;
 using KDebugger.Services.Settings;
@@ -15,14 +14,12 @@ using UnityEngine;
 
 namespace KDebugger.Services.Panel.Tabs.Settings.Views.Main
 {
-    [DeclareFoldoutGroup("Prefabs", Expanded = true)]
-    [DeclareFoldoutGroup("Components", Expanded = true)]
     internal sealed class SettingsTabMainView : DebugTabView<SettingsTab>
     {
-        [GroupNext("Prefabs")]
+        [Header("Prefabs")]
         [SerializeField] private SettingsElementGroup _groupPrefab;
         
-        [GroupNext("Components")]
+        [Header("Components")]
         [SerializeField] private RectTransform _groupContainer;
 
         private readonly Dictionary<string, SettingsElementGroup> _groups = new Dictionary<string, SettingsElementGroup>();

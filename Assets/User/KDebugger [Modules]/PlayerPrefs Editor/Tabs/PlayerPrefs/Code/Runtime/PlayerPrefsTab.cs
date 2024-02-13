@@ -1,8 +1,8 @@
 ﻿using System;
 using JetBrains.Annotations;
+using KDebugger.Core;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.ShizoGames.PlayerPrefsAccessor;
-using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Tabs;
 using KDebugger.Tabs;
@@ -13,26 +13,21 @@ using UnityEngine;
 // ReSharper disable once CheckNamespace
 namespace KDebugger.Tabs
 {
-    [DeclareFoldoutGroup("Views", Expanded = true)]
-    [DeclareFoldoutGroup("Popups", Expanded = true)]
-    [DeclareFoldoutGroup("Other", Expanded = true)]
     public sealed class PlayerPrefsTab : DebugTab, IDebugTabSettings
     {
         public TabAPI API { get; private set; }
         public DebugTabSettings Settings { get; set; } = new TabSettings();
         
-        [GroupNext("Views")]
+        [Title("Views")]
         [SerializeField] private PlayerPrefsTabMainView _mainView;
 
-        [GroupNext("Popups")]
+        [Title("Popups")]
         [SerializeField] private PlayerPrefsInfoPopup _infoPopup;
         [SerializeField] private AddPlayerPrefsPopup _addPopup;
         
-        [GroupNext("Other")]
+        [Title("Other")]
         [SerializeField] private RectTransform _notAvailableMessage;
         
-        [UnGroupNext]
-
         [Resolve] private IDebugPanel _debugPanel;
         
         #region Tab Callbacks
@@ -189,7 +184,7 @@ namespace KDebugger.Tabs
             [Space]
             [SerializeField] private bool _hideUnnecessaryPrefs = true;
             
-            [ShowIf(nameof(_hideUnnecessaryPrefs))]
+            [ConditionShow(nameof(_hideUnnecessaryPrefs))]
             [SerializeField] private string[] _hiddenPlayerPrefs = new string[]
             {
                 "[Uu]nity*",

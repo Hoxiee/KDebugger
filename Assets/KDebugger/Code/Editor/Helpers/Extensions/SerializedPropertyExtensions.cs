@@ -1,47 +1,11 @@
-﻿using System.Collections.Generic;
-using System.Reflection;
+﻿using System;
+using System.Collections.Generic;
 using UnityEditor;
-using UnityEditor.UIElements;
-using UnityEngine.UIElements;
 
 namespace KDebugger.Editor.Helpers.Extensions
 {
     public static class SerializedPropertyExtensions
     {
-#if UNITY_2021_1_OR_NEWER
-        private const string CREATE_FIELD_FROM_PROPERTY_NAME = "CreateOrUpdateFieldFromProperty";
-        private static readonly object[] _createFieldFromPropertyParameters = new object[2];
-#else
-		private const string CREATE_FIELD_FROM_PROPERTY_NAME = "CreateFieldFromProperty";
-		private static readonly object[] _createFieldFromPropertyParameters = new object[1];
-#endif
-        
-        private static readonly MethodInfo _createFieldFromPropertyMethod;
-        private static readonly PropertyField _createFieldFromPropertyInstance;
-
-        static SerializedPropertyExtensions()
-        {
-            _createFieldFromPropertyMethod = typeof(PropertyField).GetMethod(CREATE_FIELD_FROM_PROPERTY_NAME, 
-                BindingFlags.Instance | BindingFlags.NonPublic);
-            _createFieldFromPropertyInstance = new PropertyField();
-            
-            
-        }
-        
-        public static VisualElement CreateField(this SerializedProperty property)
-        {
-            _createFieldFromPropertyParameters[0] = property;
-            
-// #if UNITY_2021_1_OR_NEWER
-//             _createFieldFromPropertyParameters[1] = property.managedReferenceValue;
-// #endif
-
-            var element = _createFieldFromPropertyMethod?
-                .Invoke(_createFieldFromPropertyInstance, _createFieldFromPropertyParameters) as VisualElement;
-            
-            return element;
-        }
-        
         public static IEnumerable<SerializedProperty> Children(this SerializedProperty property)
         {
             if (property.isArray)
@@ -75,6 +39,47 @@ namespace KDebugger.Editor.Helpers.Extensions
                     
                     valid = iterator.NextVisible(false);
                 }
+            }
+        }
+
+        public static void SetPropertyValueFromString(this SerializedProperty property, string value)
+        {
+            try
+            {
+                switch (property.propertyType)
+                {
+                    case SerializedPropertyType.Integer:
+                        property.intValue = Convert.ToInt32(value);
+                        break;
+                    case SerializedPropertyType.Float:
+                        property.floatValue = Convert.ToSingle(value);
+                        break;
+                    case SerializedPropertyType.String:
+                        property.stringValue = value;
+                        break;
+                    default:
+                        EditorGUILayout.HelpBox($"The type {property.propertyType} is not supported", MessageType.Warning);
+                        break;
+                }
+            }
+            catch (FormatException)
+            {
+                EditorGUILayout.HelpBox($"Could not convert the value \"{value}\" to {property.propertyType}", MessageType.Error);
+            }
+        }
+
+        public static string GetPropertyValueAsString(this SerializedProperty property)
+        {
+            switch (property.propertyType)
+            {
+                case SerializedPropertyType.Integer:
+                    return property.intValue.ToString();
+                case SerializedPropertyType.Float:
+                    return property.floatValue.ToString();
+                case SerializedPropertyType.String:
+                    return property.stringValue;
+                default:
+                    return string.Empty;
             }
         }
     }

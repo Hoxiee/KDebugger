@@ -1,5 +1,6 @@
 ﻿using System;
 using JetBrains.Annotations;
+using KDebugger.Core;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -9,10 +10,9 @@ namespace KDebugger.Editor
 #if KDEBUGGER_DEV
     [CreateAssetMenu(menuName = "KDebugger/_Internal/Editor Data", fileName = "Editor Data", order = 51)]
 #endif
-    [PublicAPI]
     public sealed class KDebugEditorData : ScriptableObject
     {
-        internal const string RESOURCES_PATH = "KDebugger/Internal/Editor Data";
+        internal const string RESOURCE_PATH = "KDebugger/Internal/Editor Data";
         
         private static KDebugEditorData _instance;
         
@@ -22,24 +22,23 @@ namespace KDebugger.Editor
             {
                 if (_instance) return _instance;
                 
-                _instance = Resources.Load<KDebugEditorData>(RESOURCES_PATH);
+                _instance = Resources.Load<KDebugEditorData>(RESOURCE_PATH);
                 
                 return _instance ??= CreateInstance<KDebugEditorData>();
             }
         }
         
-        [SerializeField, HideInInspector] private string _projectID = Guid.NewGuid().ToString();
-        
+        [SerializeField, ReadOnly] private string _projectID = Guid.NewGuid().ToString();
         [SerializeField] private bool _switchResourcesWhenDisable = true;
         [SerializeField] private string[] _directoriesToDisable = new string[]
         {
             "KDebuggerContent"
         };
         [SerializeField] private References _refs;
-        
         [SerializeField] private string _debuggerSite = "https://hoshiza.github.io/kdebugger.github.io/";
         [SerializeField] private string _debuggerDocs = "https://hoshiza.github.io/kdebugger.github.io/docs/";
         
+        [UsedImplicitly]
         public static string ProjectID => Instance._projectID;
         
         internal static bool SwitchResourcesWhenDisable => Instance._switchResourcesWhenDisable;

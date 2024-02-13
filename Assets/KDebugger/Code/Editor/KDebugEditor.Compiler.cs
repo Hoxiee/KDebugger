@@ -163,7 +163,7 @@ namespace KDebugger.Editor
                 return true;
             }
             
-            private static string[] ReadDefinesFromCscRsp()
+            internal static string[] ReadDefinesFromCscRsp()
             {
                 var input = File.ReadAllText(KDebugEditorData.Refs.CscRsp.AbsPath);
                 
@@ -178,7 +178,7 @@ namespace KDebugger.Editor
                 return result;
             }
             
-            private static void WriteDefinesToCscRsp(string[] defines)
+            internal static void WriteDefinesToCscRsp(string[] defines)
             {
                 var content = new StringBuilder();
 

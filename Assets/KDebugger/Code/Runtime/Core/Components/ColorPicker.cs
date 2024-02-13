@@ -9,16 +9,16 @@ namespace KDebugger.Core.Components
 {
     public sealed class ColorPicker : DebugBehaviour
     {
-        [Header("General")]
+        [Title("General")]
         [SerializeField] private RectTransform _container;
         
-        [Header("Config")]
+        [Title("Config")]
         [SerializeField] private bool _useAlpha;
         [SerializeField] private bool _closeAfterTheEnd;
         [SerializeField] private bool _setupInitialColor;
         [SerializeField] private Color _initialColor;
 
-        [Header("Components")]
+        [Title("Components")]
         [SerializeField] private Slider _mainColorSlider;
         [SerializeField] private RawImage _brightnessColorImage;
         [SerializeField] private RectTransform _positionIndicator;

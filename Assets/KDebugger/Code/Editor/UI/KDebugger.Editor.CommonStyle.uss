@@ -107,3 +107,6 @@
 .help-box__border {
     border-color: var(--unity-colors-helpbox-border);
 }
+
+.advanced {
+}

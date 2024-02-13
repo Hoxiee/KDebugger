@@ -1,6 +1,5 @@
 ﻿using System;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.Panel.Tabs.About;
 using KDebugger.Services.Panel.Tabs.Settings;
 using KDebugger.Services.Settings;
@@ -16,7 +15,6 @@ namespace KDebugger.Services.Panel.Internal
     {
         [SerializeField] private Button _shutdownButton;
         
-        [ListDrawerSettings(AlwaysExpanded = true)]
         [SerializeField] private DebugTabWithButton[] _tabs = Array.Empty<DebugTabWithButton>();
 
         [Resolve] private KSettings _settings;
@@ -54,14 +52,10 @@ namespace KDebugger.Services.Panel.Internal
 #endif
         }
         
-        [DeclareHorizontalGroup("Group")]
         [Serializable]
         private class DebugTabWithButton
         {
-            [Group("Group")] [HideLabel]
             [SerializeField] private DebugTab _tab;
-            
-            [Group("Group")] [HideLabel] [SceneObjectsOnly]
             [SerializeField] private TabButton _button;
             
             public DebugTab Tab => _tab;

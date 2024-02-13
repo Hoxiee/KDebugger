@@ -1,4 +1,4 @@
-﻿using KDebugger.Plugins.TriInspector;
+﻿using KDebugger.Core;
 using KDebugger.Workflow;
 using TMPro;
 using UnityEngine;
@@ -13,7 +13,7 @@ namespace KDebugger.Services.Tabs
         [SerializeField] private TextMeshProUGUI _titleText;
         [SerializeField] private Image _iconImage;
         
-        [Required]
+        [NotNull]
         [SerializeField] private Button _button;
         
         public DebugTab AttachedTab { get; private set; }

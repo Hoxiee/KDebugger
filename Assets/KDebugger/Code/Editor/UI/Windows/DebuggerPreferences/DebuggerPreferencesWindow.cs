@@ -1,3 +1,4 @@
+using KDebugger.Editor.Drawers;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -380,6 +381,7 @@ namespace KDebugger.Editor.UI.Windows
             tab.Content.Bind(_bootSettingsObj);
             
             Group_SettingsProfile();
+            Group_Implementations();
             
             return;
             
@@ -452,6 +454,17 @@ namespace KDebugger.Editor.UI.Windows
 
                     settingsTab.Button.tooltip = $"Editing: {profile.name}";
                 }
+            }
+
+            [MethodImpl(256)]
+            void Group_Implementations()
+            {
+                var group = tab.Q("group__impl").Q("content");
+                
+                var eventBusImpl = new PropertyField();
+                eventBusImpl.BindProperty(_bootSettingsObj.FindProperty("_eventBus"));
+                
+                group.Add(eventBusImpl);
             }
 #else
             tab.Button.SetEnabled(false);

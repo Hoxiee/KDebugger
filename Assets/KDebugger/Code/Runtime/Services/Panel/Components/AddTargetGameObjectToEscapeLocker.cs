@@ -1,5 +1,4 @@
 ﻿using KDebugger.Core.ServiceLocator;
-using KDebugger.Plugins.TriInspector;
 using KDebugger.Workflow;
 using UnityEngine;
 
@@ -11,7 +10,7 @@ namespace KDebugger.Services.Panel.Components
         [SerializeField] private WorkMode _mode = WorkMode.OnEnableAndDisable;
 
         [Space]
-        [SerializeField, Required] private GameObject _target;
+        [SerializeField] private GameObject _target;
         
         [Resolve] private IDebugPanel _debugPanel;
         

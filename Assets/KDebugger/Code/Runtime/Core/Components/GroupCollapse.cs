@@ -1,5 +1,4 @@
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Plugins.TriInspector;
 using KDebugger.Plugins.UnityTweens2;
 using KDebugger.Services.Settings;
 using KDebugger.Workflow;
@@ -14,7 +13,7 @@ namespace KDebugger.Core.Components
     {
         [SerializeField] private bool _useDefaultSettings = true;
         
-        [ShowIf(nameof(_useDefaultSettings))]
+        [Tooltip("Only works when `_useDefaultSettings` is true.")]
         [SerializeField] private bool _collapseByDefault;
         
         [Space]

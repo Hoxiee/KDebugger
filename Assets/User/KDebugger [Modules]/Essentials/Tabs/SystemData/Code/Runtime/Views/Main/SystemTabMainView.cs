@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using KDebugger.Plugins.TriInspector;
+using KDebugger.Core;
 using KDebugger.Services.Tabs;
 using KDebugger.Tabs.SystemData.Block;
 using KDebugger.Tabs.SystemData.Block.Contents.Base;
@@ -9,14 +9,12 @@ using UnityEngine;
 
 namespace KDebugger.Tabs.SystemData.Main
 {
-    [DeclareFoldoutGroup("Prefabs", Expanded = true)]
-    [DeclareFoldoutGroup("Components", Expanded = true)]
     internal sealed class SystemTabMainView : DebugTabView<SystemTab>
     {
-        [GroupNext("Prefabs")]
+        [Title("Prefabs")]
         [SerializeField] private DataBlockContentBase[] _blockContentPrefabs;
         
-        [GroupNext("Components")]
+        [Title("Components")]
         [SerializeField] private RectTransform _blockContainer;
         
         private readonly Dictionary<string, LabelBlock> _labelBlocks = new Dictionary<string, LabelBlock>();

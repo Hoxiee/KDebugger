@@ -1,5 +1,4 @@
 ﻿using System;
-using KDebugger.Plugins.TriInspector;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,7 +7,6 @@ namespace KDebugger.Services.Styling.Binding
     [Serializable]
     public sealed class Image_SpriteBinder : BinderBaseWith<Image>
     {
-        [HideLabel]
         [SerializeField] private Sprite _sprite;
 
         protected override void OnInit()

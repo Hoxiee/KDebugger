@@ -101,7 +101,7 @@ public static class KDebug
         
         if (KBootSettings.CurrentSettings.Project.CollectGarbageAfterStartup)
         {
-            new GameObject("Startup GC.Collect()").AddComponent<GCStartupCollector>();
+            new GameObject("Garbage Collector").AddComponent<GarbageCollector>();
         }
     }
     

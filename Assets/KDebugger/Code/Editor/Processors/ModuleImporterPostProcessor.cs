@@ -20,7 +20,7 @@ namespace KDebugger.Editor.Processors
             {
                 if (Path.GetFileName(assetPath).ToLower() == "kdbg_package.json")
                 {
-                    KPackageManager.Uninstall(assetPath);
+                    KPackageManager.ValidateInstalls();
                 }
             }
         }

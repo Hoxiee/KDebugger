@@ -1,6 +1,4 @@
-﻿using System;
-using JetBrains.Annotations;
-using KDebugger.Plugins.TriInspector;
+﻿using KDebugger.Core;
 using KDebugger.Workflow;
 using UnityEngine;
 
@@ -12,13 +10,13 @@ namespace KDebugger.Services.Tabs
         public bool IsSetup { get; private set; }
         public bool InvokeTabEnterOnStarted { get; private set; }
         
-        [GroupNext("Tab Setup")]
+        [Title("Tab Setup", DrawLine = true)]
         [SerializeField] private bool _createButton = true;
         
-        [ShowIf(nameof(_createButton), true)]
+        [ConditionShow(nameof(_createButton))]
         [SerializeField] private Sprite _buttonIcon;
         
-        [ShowIf(nameof(_createButton), false)]
+        [ConditionHide(nameof(_createButton))]
         [SerializeField] private TabButton _buttonToAttach;
         
         [Space]
@@ -117,42 +115,5 @@ namespace KDebugger.Services.Tabs
         internal abstract void OnTabEnter();
         internal abstract void OnTabExit();
         internal abstract void OnTabReload();
-    }
-    
-    [DeclareFoldoutGroup("Settings")]
-    [Serializable]
-    public sealed class DebugTabDefinition
-    {
-        [Group("Tab")]
-        [OnValueChanged("Editor_OnTabChanged")]
-        [SerializeField] private DebugTab _tab;
-        
-        [Group("Settings")]
-        [ShowIf("EditorProp_TabHasSettings")]
-        [HideLabel, InlineProperty]
-        [SerializeReference, HideReferencePicker] private DebugTabSettings _tabSettings;
-        
-        public DebugTab Tab => _tab;
-        public DebugTabSettings TabSettings => _tabSettings;
-
-        internal DebugTabDefinition(DebugTab tab)
-        {
-            _tab = tab;
-            _tabSettings = _tab is IDebugTabSettings tabSettings ? tabSettings.Settings : null;
-        }
-
-        #region EDITOR - TRI INSPECTOR
-        
-#if UNITY_EDITOR
-        [UsedImplicitly]
-        private bool EditorProp_TabHasSettings => _tab != null && _tab is IDebugTabSettings;
-        
-        private void Editor_OnTabChanged()
-        {
-            _tabSettings = _tab != null && _tab is IDebugTabSettings tabSettings ? tabSettings.Settings : null;
-        }
-#endif
-        
-        #endregion
     }
 }

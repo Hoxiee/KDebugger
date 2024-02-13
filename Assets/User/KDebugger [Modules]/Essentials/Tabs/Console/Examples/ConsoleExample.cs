@@ -8,7 +8,7 @@ using Debug = UnityEngine.Debug;
 using Random = UnityEngine.Random;
 
 // ReSharper disable once CheckNamespace
-namespace KDebugger.Tabs.Examples
+namespace KDebugger.Tabs.Console.Examples
 {
     internal sealed class ConsoleExample : KExample
     {

@@ -87,7 +87,7 @@ namespace KDebugger.Editor.UI.PackageManager
                 
                 controls.Q<Button>("update").clicked += () =>
                 {
-                    KPackageManager.List();
+                    // KPackageManager.List();
                 };
             }
             #endregion

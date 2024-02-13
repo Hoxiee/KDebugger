@@ -16,13 +16,13 @@ namespace KDebugger.Core.Components
     [DisallowMultipleComponent]
     public class DebugPopupWindow : DebugBehaviourUI
     {
-        [Header("General")]
+        [Title("General")]
         [SerializeField] private RectTransform _container;
         
-        [Header("Config")]
+        [Title("Config")]
         [SerializeField] private Color _blockerColor = Color.black / 2;
         
-        [Header("Components")]
+        [Title("Components")]
         [SerializeField] private Button _closeButton;
         [SerializeField] private TextMeshProUGUI _title;
         

@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using KDebugger.Core;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.EventBus;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -12,16 +12,13 @@ namespace KDebugger.Services.Commands
 #if KDEBUGGER_DEV
     [CreateAssetMenu(menuName = MenuPaths.INTERNAL + "Command Holder", fileName = "Commands", order = MenuPaths.ITEM_ORDER_INTERNAL)]
 #endif
-    [HideMonoScript]
     public sealed class CommandHolder : DebugScriptableObject, IDebugService
     {
         [Tooltip("List of commands to invoke.")]
-        [ListDrawerSettings(AlwaysExpanded = true)]
         [SerializeField] private List<Command> _commands = new List<Command>();
         
 #if KDEBUGGER_DEV
         [ReadOnly]
-        [ListDrawerSettings(AlwaysExpanded = true, HideAddButton = true, HideRemoveButton = true)]
 #else
         [HideInInspector]
 #endif
@@ -89,10 +86,8 @@ namespace KDebugger.Services.Commands
         /// Represents a command that can be executed via an alias and calls a specified event on the event bus.
         /// </summary>
         [Serializable]
-        [DeclareFoldoutGroup("Foldout", Title = "$" + nameof(_name))]
         public sealed class Command
         {
-            [GroupNext("Foldout")]
             [Tooltip("The name of the shortcut, has no functionality, it is only necessary for easy recognition.")]
             [SerializeField] private string _name;
             

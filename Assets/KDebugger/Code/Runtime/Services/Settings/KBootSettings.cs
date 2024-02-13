@@ -1,4 +1,5 @@
 ﻿using System;
+using KDebugger.Core;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Commands;
 using KDebugger.Services.EventBus;
@@ -33,21 +34,11 @@ namespace KDebugger.Services.Settings
         
         [SerializeField] private InitializationMode _initMode = InitializationMode.Automatic;
         [SerializeField] private bool _enableAuth;
-
-        [Header("Auth [WIP]")]
         [SerializeField] private AuthSettings _auth;
-
-        [Space]
         [SerializeField] private KSettings _settings;
         [SerializeField] private SettingOverride _overrides;
-        
-        [Header("Implementations")] 
-        [SerializeReference] private IEventBus _eventBus = new BasicEventBus();
-        
-        [Header("Prefabs")]
+        [SerializeReference, Ref] private IEventBus _eventBus = new BasicEventBus();
         [SerializeField] private DebugPanel _debugPanelPrefab;
-        
-        [Header("Scriptable Objects")]
         [SerializeField] private CommandHolder _commands;
         [SerializeField] private VisualParameterHolder _visualParameters;
         [SerializeField] private ThemeDatabase _themeDatabase;

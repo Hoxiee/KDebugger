@@ -6,6 +6,7 @@ namespace KDebugger.Services.EventBus
     /// <summary>
     /// Basic implementation of the IEventBus.
     /// </summary>
+    [Serializable]
     public sealed class BasicEventBus : IEventBus
     {
         private readonly Dictionary<Type, List<Delegate>> _subscribers = new Dictionary<Type, List<Delegate>>();

@@ -1,8 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
+﻿using System.IO;
+using System.Linq;
+using UnityEditor;
 using UnityEngine;
-using UnityEngine.Networking;
 
 namespace KDebugger.Editor.PackageManager
 {
@@ -19,11 +18,7 @@ namespace KDebugger.Editor.PackageManager
         {
             if (module == null) return;
             
-            var def = module.define.ToLower().StartsWith("kdbg__") 
-                ? module.define 
-                : $"kdbg__{module.define}";
-            
-            KDebugEditor.Compiler.AddDefineToCscRsp(def);
+            KDebugEditor.Compiler.AddDefineToCscRsp(GetFormattedDefine(module));
         }
         
         public static void Uninstall(string moduleInfoPath)
@@ -37,46 +32,22 @@ namespace KDebugger.Editor.PackageManager
         
         public static void Uninstall(KDebuggerModule module)
         {
-            var def = module.define.ToLower().StartsWith("kdbg__") 
-                ? module.define 
-                : $"kdbg__{module.define}";
-
-            KDebugEditor.Compiler.RemoveDefineFromCscRsp(def);
+            KDebugEditor.Compiler.RemoveDefineFromCscRsp(GetFormattedDefine(module));
         }
         
-        public static void Add(string package)
+        [RuntimeInitializeOnLoadMethod]
+        [MenuItem("KDebugger/Validate Defines")]
+        public static void ValidateInstalls()
         {
+            var defines = AssetDatabase
+                .FindAssets("kdbg_package")
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .Where(t => t.EndsWith("kdbg_package.json"))
+                .Select(GetModuleFromPackageInfo)
+                .Select(GetFormattedDefine)
+                .ToArray();
             
-        }
-        
-        public static List<KDebuggerModule> List()
-        {
-            var modules = new List<KDebuggerModule>();
-
-            var path = Path.Combine(
-                Path.GetDirectoryName(Application.dataPath) ?? Path.Combine(Application.dataPath, ".."), 
-                "Library", "KDebuggerCache");
-            var pathModules = Path.Combine(path, "available-modules.json");
-            
-            if (!File.Exists(pathModules))
-            {
-                Directory.CreateDirectory(path);
-                
-                using (File.CreateText(pathModules))
-                {
-                }
-            }
-
-            var registry = JsonUtility.FromJson<RegistryCollection>(File.ReadAllText(pathModules));
-            
-            // var registry = JsonConvert.DeserializeObject<RegistryCollection>(File.ReadAllText(pathModules));
-            
-            foreach (var reg in registry)
-            {
-                
-            }
-            
-            return modules;
+            KDebugEditor.Compiler.WriteDefinesToCscRsp(defines);
         }
         
         public static KDebuggerModule GetModuleFromPackageInfo(string assetPath)
@@ -89,59 +60,10 @@ namespace KDebugger.Editor.PackageManager
             
             return moduleInfo == null || moduleInfo.Equals(default) ? null : moduleInfo;
         }
-    }
-    
-    internal static class KDebuggerModuleDownloader
-    {
-        public static void FetchAllModuleHeaders()
-        {
-                    
-        }
-        
-        public static void DownloadModule(RegistryInfo registry, string module, 
-            Action<AsyncOperation> onComplete)
-        {
-            var request = MakeRequest(registry);
-            
-            var operation = request.SendWebRequest();
-            operation.completed += _ =>
-            {
-                if (request.result == UnityWebRequest.Result.Success)
-                {
-                    var responseJson = request.downloadHandler.text;
 
-                    Debug.Log(responseJson);
-                }
-                else
-                {
-                    Debug.LogError($"[KDebugger Package Manager] Error when downloading module: {request.error}");
-                }
-            };
-        }
-
-        public static KDebuggerModule[] FetchModuleList(RegistryInfo registry)
+        private static string GetFormattedDefine(KDebuggerModule module)
         {
-            var modules = new List<KDebuggerModule>();
-            
-            
-            
-            return modules.ToArray();
-        }
-        
-        private static UnityWebRequest MakeRequest(RegistryInfo registry)
-        {
-            var request = UnityWebRequest.Get(registry.repository.Url);
-            
-            request.SetRequestHeader("User-Agent", "UnityWebRequest");
-            
-            foreach (var header in registry.repository.header)
-            {
-                var formattedValue = registry.repository.FormatTemplate(header.Value);
-                
-                request.SetRequestHeader(header.Key, formattedValue);
-            }
-            
-            return request;
+            return module.define.ToLower().StartsWith("kdbg__") ? module.define : $"kdbg__{module.define}";
         }
     }
 }

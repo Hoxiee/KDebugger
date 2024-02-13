@@ -58,18 +58,12 @@ namespace KDebugger.Services.Settings
         {
             [SerializeField] private bool _enableAboutTab = true;
             [SerializeField] private bool _enableSettingsTab = true;
-            
-            [Space]
             [SerializeField] private bool _enableExamples;
-
-            [Space]
             [SerializeField] private Config _configs;
             
-            internal bool EnableAboutTab => _enableAboutTab;
-            internal bool EnableSettingsTab => _enableSettingsTab;
-
-            internal bool EnableExamples => _enableExamples;
-
+            public bool EnableAboutTab => _enableAboutTab;
+            public bool EnableSettingsTab => _enableSettingsTab;
+            public bool EnableExamples => _enableExamples;
             public Config Configs => _configs;
 
             [Serializable]

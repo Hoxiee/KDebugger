@@ -1,5 +1,4 @@
-﻿using KDebugger.Core;
-using KDebugger.Services.DebugCamera;
+﻿using KDebugger.Services.DebugCamera;
 using KDebugger.Services.Settings;
 using KDebugger.Setup.Base;
 using UnityEngine;
@@ -18,7 +17,7 @@ namespace KDebugger.Setup
             component.sortingOrder = settings.UI.Setup.Graphic.SortingOrder + _sortOrderIncrement;
             component.renderMode = settings.UI.Setup.Canvas.RenderMode;
 
-            if (settings.UI.Setup.Canvas.RenderMode == RenderMode.ScreenSpaceCamera)
+            if (component.renderMode == RenderMode.ScreenSpaceCamera)
             {
 #if UNITY_EDITOR
                 if (!Application.isPlaying) return;

@@ -1,20 +1,13 @@
 ﻿using System;
-using KDebugger.Plugins.TriInspector;
 using TMPro;
 using UnityEngine;
 
 namespace KDebugger.Services.Styling.Binding
 {
-    [DeclareHorizontalGroup("Hor", Sizes = new float[] { 120 })]
     [Serializable]
     public sealed class TMP_Combination_FontAndColorBinder : BinderBaseWith<TextMeshProUGUI>
     {
-        [GroupNext("Hor")]
-        [HideLabel]
-        [AssetsOnly]
         [SerializeField] private TMP_FontAsset _font;
-        
-        [HideLabel]
         [SerializeField] private Color _color = Color.white;
         
         protected override void OnInit()

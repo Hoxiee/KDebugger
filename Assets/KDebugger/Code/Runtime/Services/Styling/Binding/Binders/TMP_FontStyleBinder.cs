@@ -1,5 +1,4 @@
 ﻿using System;
-using KDebugger.Plugins.TriInspector;
 using KDebugger.Utilities;
 using TMPro;
 using UnityEngine;
@@ -9,8 +8,6 @@ namespace KDebugger.Services.Styling.Binding
     [Serializable]
     public sealed class TMP_FontStyleBinder : BinderBaseWith<TextMeshProUGUI>
     {
-        [HideLabel]
-        [EnumToggleButtons]
         [SerializeField] private FontStyleOverrides _fontStyles;
         
         protected override void OnInit()

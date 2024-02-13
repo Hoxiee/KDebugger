@@ -5,7 +5,8 @@
         <ui:Label text="Project" name="project" tooltip="Basic settings for the project." class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
         <ui:Label text="Tabs" name="tabs" tooltip="Enabling and customizing tabs in the debug panel." class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
         <ui:Label text="UI" name="ui" tooltip="Settings for the entire user interface associated with KDebugger." class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
-        <ui:Label text="Shortcuts" name="shortcuts" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+        <ui:Label text="Shortcuts" name="shortcuts" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 0;" />
+        <ui:Label text="Custom" name="custom" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; display: none;" />
     </ui:VisualElement>
     <ui:VisualElement name="tab-content" style="flex-grow: 1;">
         <ui:ScrollView name="project" horizontal-scroller-visibility="Hidden" style="padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px; display: none;">
@@ -51,13 +52,13 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:ScrollView>
-        <ui:VisualElement name="tabs" style="flex-grow: 1; display: flex;">
+        <ui:VisualElement name="tabs" style="flex-grow: 1; display: none;">
             <ui:VisualElement name="tab-buttons" class="border__border-color" style="flex-grow: 0; height: 24px; border-bottom-width: 1px; flex-direction: row; flex-wrap: wrap; flex-shrink: 0;">
                 <ui:Label text="Enable Tabs" name="enable-tabs" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 16px; padding-bottom: 0; padding-left: 18px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
                 <ui:Label text="Configure Tabs" name="configure-tabs" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
             </ui:VisualElement>
             <ui:ScrollView name="tab-content" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; flex-shrink: 1;">
-                <ui:VisualElement name="enable-tabs" style="flex-grow: 1; display: flex; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
+                <ui:VisualElement name="enable-tabs" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
                     <ui:VisualElement name="group__enable-tabs" style="flex-shrink: 1;">
                         <ui:VisualElement name="header" style="flex-direction: row;">
                             <ui:Label text="Enable Tabs" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />

@@ -1,19 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using JetBrains.Annotations;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.VisualParameters.Parameters;
 using KDebugger.Services.VisualParameters.Parameters.Base;
 using KDebugger.Workflow;
 using UnityEngine;
+
+#if KDEBUGGER_DEV
+using KDebugger.Core;
+#endif
 
 namespace KDebugger.Services.VisualParameters
 {
 #if KDEBUGGER_DEV
     [CreateAssetMenu(menuName = MenuPaths.INTERNAL + "Visual Parameter Holder", fileName = "Visual Parameters", order = MenuPaths.ITEM_ORDER_INTERNAL)]
 #endif
-    [HideMonoScript]
     public sealed class VisualParameterHolder : DebugScriptableObject, IDebugService
     {
         [SerializeField] private VisualParameterBase _fallbackParameter;
@@ -24,7 +27,6 @@ namespace KDebugger.Services.VisualParameters
         
 #if KDEBUGGER_DEV
         [ReadOnly]
-        [ListDrawerSettings(AlwaysExpanded = true, HideAddButton = true, HideRemoveButton = true)]
 #else
         [HideInInspector]
 #endif
@@ -54,6 +56,7 @@ namespace KDebugger.Services.VisualParameters
         public const float DECIMAL_DRAG_DELTA = 1f / 51f;
         
 #if UNITY_EDITOR
+        [Conditional("UNITY_EDITOR")]
         internal void Editor_AddProvider(VisualParameterProvider provider)
         {
             if (_providers.Contains(provider)) return;
@@ -61,6 +64,7 @@ namespace KDebugger.Services.VisualParameters
             _providers.Add(provider);
         }
         
+        [Conditional("UNITY_EDITOR")]
         internal void Editor_RemoveNullProviders()
         {
             for (var i = 0; i < _providers.Count; i++)

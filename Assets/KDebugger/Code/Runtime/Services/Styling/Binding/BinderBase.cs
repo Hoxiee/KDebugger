@@ -1,5 +1,4 @@
 ﻿using System;
-using KDebugger.Plugins.TriInspector;
 using UnityEngine;
 
 namespace KDebugger.Services.Styling.Binding
@@ -18,31 +17,6 @@ namespace KDebugger.Services.Styling.Binding
 
         protected abstract void OnBind(T component);
         protected abstract void OnUnbind(T component);
-
-#if UNITY_EDITOR
-        internal override TriValidationResult Validate(ThemeBinder themeBinder)
-        {
-            return ValidateComponent(themeBinder);
-        }
-        
-        /// <remarks>
-        /// Only works in unity editor.
-        /// </remarks>
-        protected TriValidationResult ValidateComponent(ThemeBinder themeBinder)
-        {
-            if (!themeBinder)
-            {
-                return TriValidationResult.Warning("ThemeBinder was not found");
-            }
-            
-            if (!themeBinder.TryGetComponent<T>(out _))
-            {
-                return TriValidationResult.Error($"{typeof(T).Name} component not found");
-            }
-            
-            return TriValidationResult.Valid;
-        }
-#endif
     }
     
     [Serializable]
@@ -72,18 +46,5 @@ namespace KDebugger.Services.Styling.Binding
         protected abstract void OnDispose();
         protected abstract void OnBind(ThemeBinder themeBinder);
         protected abstract void OnUnbind(ThemeBinder themeBinder);
-        
-#if UNITY_EDITOR
-        /// <summary>
-        /// A method for validating the binder.
-        /// </summary>
-        /// <remarks>
-        /// Only works in unity editor.
-        /// </remarks>
-        internal virtual TriValidationResult Validate(ThemeBinder themeBinder)
-        {
-            return TriValidationResult.Valid;
-        }
-#endif
     }
 }

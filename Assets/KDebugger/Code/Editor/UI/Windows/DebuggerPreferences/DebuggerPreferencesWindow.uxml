@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
-    <Style src="project://database/Assets/KDebugger/Code/Wizard/UI/KDebugger.Editor.CommonStyle.uss?fileID=7433441132597879392&amp;guid=a05cd937271eb6c4280bdf9204d15bb4&amp;type=3#KDebugger.Editor.CommonStyle" />
-    <Style src="project://database/Assets/KDebugger/Code/Wizard/UI/Windows/DebuggerPreferences/DebuggerPreferencesWindow.uss?fileID=7433441132597879392&amp;guid=bfa273f009883ea4ea646c7dd094d59f&amp;type=3#DebuggerPreferencesWindow" />
+    <Style src="project://database/Assets/KDebugger/Code/Editor/UI/KDebugger.Editor.CommonStyle.uss?fileID=7433441132597879392&amp;guid=a05cd937271eb6c4280bdf9204d15bb4&amp;type=3#KDebugger.Editor.CommonStyle" />
+    <Style src="project://database/Assets/KDebugger/Code/Editor/UI/Windows/DebuggerPreferences/DebuggerPreferencesWindow.uss?fileID=7433441132597879392&amp;guid=bfa273f009883ea4ea646c7dd094d59f&amp;type=3#DebuggerPreferencesWindow" />
     <ui:VisualElement name="mainContainer" style="flex-grow: 1; flex-direction: row;">
         <ui:VisualElement name="root-tab-buttons" class="border__border-color common__background-color" style="min-width: 225px; border-right-width: 2px; padding-top: 12px; width: 225px;">
             <ui:VisualElement name="kdebugger" class="tab__clickable" style="flex-direction: row; align-items: center;">
@@ -167,16 +167,14 @@
                         </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement name="adv__group__impl" style="flex-shrink: 1;">
+                <ui:VisualElement name="group__impl" class="advanced" style="flex-shrink: 1;">
                     <ui:VisualElement name="__space--double" />
                     <ui:VisualElement name="header">
-                        <ui:Label text="Implementations [Advanced] [WIP]" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                        <ui:Label text="Implementations [Advanced]" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
                     </ui:VisualElement>
-                    <ui:VisualElement name="content">
-                        <ui:Label text="ReferencePicker is not implemented at this time. &#10;Use instance and inspector to change the implementation." style="white-space: normal;" />
-                    </ui:VisualElement>
+                    <ui:VisualElement name="content" />
                 </ui:VisualElement>
-                <ui:VisualElement name="adv__group__references" style="flex-shrink: 1;">
+                <ui:VisualElement name="group__references" class="advanced" style="flex-shrink: 1;">
                     <ui:VisualElement name="__space--double" />
                     <ui:VisualElement name="header">
                         <ui:Label text="References [Advanced]" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />

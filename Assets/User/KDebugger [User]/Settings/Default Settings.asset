@@ -12,7 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9ed73ae78ce4937877a4a82fdfcf917, type: 3}
   m_Name: Default Settings
   m_EditorClassIdentifier: 
-  _tabs: []
+  _tabs:
+  - _tab: {fileID: 4288062166311992902, guid: cb524020439aa3345943d2fa2070e001, type: 3}
+    _tabSettings:
+      rid: 8724724992039453337
+  - _tab: {fileID: 7666586112949167399, guid: af899038eb4e3e44a85fb5d1edd4122a, type: 3}
+    _tabSettings:
+      rid: 8724724992039453342
+  - _tab: {fileID: 7244886813803743201, guid: 35534e9b503148a40b2820b0c7472791, type: 3}
+    _tabSettings:
+      rid: 8724724992039453329
+  - _tab: {fileID: 7854925519936807, guid: 2c0c6be16cd65fc419bd299c54fd5c96, type: 3}
+    _tabSettings:
+      rid: 8724724992039453336
   _project:
     _logLevel: -1
     _collectGarbageAfterStartup: 1
@@ -135,4 +147,40 @@ MonoBehaviour:
         _referencePixelsPerUnit: 100
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 8724724992039453329
+      type: {class: CommandsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
+      data: 
+    - rid: 8724724992039453336
+      type: {class: PlayerPrefsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
+      data:
+        _disableTabIfNotAvailable: 1
+        _readOnly: 0
+        _hideUnnecessaryPrefs: 1
+        _hiddenPlayerPrefs:
+        - '[Uu]nity*'
+        - Screenmanager*
+        - Addressables*
+        - ToolchainAutomaticallyInstallPackage
+        - __UNITY_PLAYERPREFS_VERSION__
+    - rid: 8724724992039453337
+      type: {class: SystemTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
+      data:
+        _defaultSortIndex: 1000
+        _infoBlocks: 2147483647
+        _strict: 1
+        _changeAlpha: 1
+        _unlockedAlpha: 255
+        _lockedAlpha: 100
+    - rid: 8724724992039453342
+      type: {class: ConsoleTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
+      data:
+        _syncWithUnityConsole: 0
+        _enableUnityConsoleInBuild: 0
+        _consoleEntries: 1000
+        _richTextEnabled: 1
+        _collapseEntriesByDefault: 1
+        _visibleMessageLength: 200
+        _infoIcon: {fileID: 0}
+        _warnIcon: {fileID: 0}
+        _errorIcon: {fileID: 0}

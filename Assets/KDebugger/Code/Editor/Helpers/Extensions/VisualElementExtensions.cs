@@ -2,7 +2,7 @@
 
 namespace KDebugger.Editor.Helpers.Extensions
 {
-    internal static class VisualElementExtensions
+    public static class VisualElementExtensions
     {
         public static void SetDisplay(this VisualElement visualElement, bool display)
         {

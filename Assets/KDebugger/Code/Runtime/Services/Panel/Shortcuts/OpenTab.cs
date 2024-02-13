@@ -1,6 +1,5 @@
 ﻿using System;
 using JetBrains.Annotations;
-using KDebugger.Plugins.TriInspector;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Panel.Tabs.About;
 using KDebugger.Services.Panel.Tabs.Settings;
@@ -13,7 +12,7 @@ namespace KDebugger.Services.Panel.Shortcuts
     [UsedImplicitly]
     public struct OpenTab : IDebugShortcutEvent
     {
-        [Dropdown("EditorProp_TabList")]
+        // [Dropdown("EditorProp_TabList")]
         [SerializeField] private string _tab;
         
         private IDebugPanel _debugPanel;
@@ -38,29 +37,29 @@ namespace KDebugger.Services.Panel.Shortcuts
             }
         }
 
-        #region EDITOR - TRI INSPECTOR
-        
-#if UNITY_EDITOR
-        [UsedImplicitly]
-        private TriDropdownList<string> EditorProp_TabList
-        {
-            get
-            {
-                var list = new TriDropdownList<string>();
-                
-                foreach (var definition in KBootSettings.CurrentSettings.Tabs)
-                {
-                    list.Add(definition.Tab.Title, definition.Tab.GetType().AssemblyQualifiedName);
-                }
-                
-                list.Add("SETTINGS", typeof(SettingsTab).AssemblyQualifiedName);
-                list.Add("ABOUT", typeof(AboutTab).AssemblyQualifiedName);
-                
-                return list;
-            }
-        }
-#endif
-        
-        #endregion
+//         #region EDITOR - TRI INSPECTOR
+//         
+// #if UNITY_EDITOR
+//         [UsedImplicitly]
+//         private TriDropdownList<string> EditorProp_TabList
+//         {
+//             get
+//             {
+//                 var list = new TriDropdownList<string>();
+//                 
+//                 foreach (var definition in KBootSettings.CurrentSettings.Tabs)
+//                 {
+//                     list.Add(definition.Tab.Title, definition.Tab.GetType().AssemblyQualifiedName);
+//                 }
+//                 
+//                 list.Add("SETTINGS", typeof(SettingsTab).AssemblyQualifiedName);
+//                 list.Add("ABOUT", typeof(AboutTab).AssemblyQualifiedName);
+//                 
+//                 return list;
+//             }
+//         }
+// #endif
+//         
+//         #endregion
     }
 }

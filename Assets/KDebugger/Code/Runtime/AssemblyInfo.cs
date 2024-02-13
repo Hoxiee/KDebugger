@@ -5,4 +5,3 @@ using System.Runtime.CompilerServices;
 [assembly: AssemblyTitle("KDebugger")]
 
 [assembly: InternalsVisibleTo("KDebugger.Editor")]
-[assembly: InternalsVisibleTo("KDebugger.Wizard")]

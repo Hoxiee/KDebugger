@@ -1,6 +1,6 @@
 ﻿using System;
 using JetBrains.Annotations;
-using KDebugger.Plugins.TriInspector;
+using KDebugger.Core;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Tabs;
 using KDebugger.Tabs;
@@ -12,25 +12,21 @@ using UnityEngine;
 // ReSharper disable once CheckNamespace
 namespace KDebugger.Tabs
 {
-    [DeclareFoldoutGroup("Views", Expanded = true)]
-    [DeclareFoldoutGroup("Prefabs")]
     public sealed class SystemTab : DebugTab, IDebugTabSettings
     {
         public TabAPI API { get; private set; }
         public DebugTabSettings Settings { get; set; } = new TabSettings();
         
-        [GroupNext("Views")]
+        [Title("Views", DrawLine = true)]
         [SerializeField] private SystemTabMainView _mainView;
 
-        [GroupNext("Prefabs")]
+        [Title("Prefabs", DrawLine = true)]
         [SerializeField] private LabelBlock _labelBlockPrefab;
         [SerializeField] private DebugDataBlock _dataBlockPrefab;
         [SerializeField] private DebugDataBlockOnScreen _dataBlockOnScreenPrefab;
         
         [Space]
         [SerializeField] private RectTransform _pinAreaPrefab;
-        
-        [UnGroupNext]
         
         #region Tab Callbacks
         
@@ -81,18 +77,18 @@ namespace KDebugger.Tabs
         // it is recommended to mark all methods in this block with the access modifier internal.
         
         internal RectTransform PinArea { get; private set; }
-
+        
         internal LabelBlock LabelBlockPrefab => _labelBlockPrefab;
         internal DebugDataBlock DataBlockPrefab => _dataBlockPrefab;
         internal DebugDataBlockOnScreen DataBlockOnScreenPrefab => _dataBlockOnScreenPrefab;
-
+        
         internal (DebugDataBlock, T) CreateDataBlock<T>(string title, bool hideTitle = false,
             bool canAttachOnScreen = true, int sortIndex = -1, float refreshTime = -1)
             where T : DataBlockContentBase
         {
             return _mainView.CreateDataBlock<T>(title, hideTitle, canAttachOnScreen, sortIndex, refreshTime);
         }
-
+        
         #endregion
         
         [PublicAPI]
@@ -149,28 +145,24 @@ namespace KDebugger.Tabs
             [SerializeField] private BuiltInInfoBlocks _infoBlocks = (BuiltInInfoBlocks) int.MaxValue;
             
             [Header("Pinned")]
-            [LabelText("Strict")]
-            [SerializeField] private bool _pinnedStrict = true;
+            [SerializeField] private bool _strict = true;
             
             [Space]
-            [LabelText("Change Alpha")]
-            [SerializeField] private bool _pinnedChangeAlpha = true;
+            [SerializeField] private bool _changeAlpha = true;
             
-            [LabelText("Unlocked Alpha")]
-            [ShowIf(nameof(_pinnedChangeAlpha))]
-            [SerializeField, Range(0, 255)] private float _pinnedUnlockedAlpha = 255;
+            [ConditionShow(nameof(_changeAlpha))]
+            [SerializeField, Range(0, 255)] private float _unlockedAlpha = 255;
             
-            [LabelText("Locked Alpha")]
-            [ShowIf(nameof(_pinnedChangeAlpha))]
-            [SerializeField, Range(0, 255)] private float _pinnedLockedAlpha = 100;
+            [ConditionShow(nameof(_changeAlpha))]
+            [SerializeField, Range(0, 255)] private float _lockedAlpha = 100;
             
             public int DefaultSortIndex => _defaultSortIndex;
             public BuiltInInfoBlocks InfoBlocks => _infoBlocks;
             
-            public bool PinnedStrict => _pinnedStrict;
-            public bool PinnedChangeAlpha => _pinnedChangeAlpha;
-            public float PinnedUnlockedAlpha => _pinnedUnlockedAlpha;
-            public float PinnedLockedAlpha => _pinnedLockedAlpha;
+            public bool PinnedStrict => _strict;
+            public bool PinnedChangeAlpha => _changeAlpha;
+            public float PinnedUnlockedAlpha => _unlockedAlpha;
+            public float PinnedLockedAlpha => _lockedAlpha;
             
             [Flags]
             public enum BuiltInInfoBlocks

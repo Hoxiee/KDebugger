@@ -29,7 +29,7 @@ MonoBehaviour:
     _androidSettings: {fileID: 0}
     _iosSettings: {fileID: 0}
   _eventBus:
-    rid: 0
+    rid: 8724725037791969560
   _debugPanelPrefab: {fileID: 4221402767783682820, guid: 14f208e04cd89dc42ac06adf1f0252dd, type: 3}
   _commands: {fileID: 11400000, guid: 3272a2975bcc2834b8155911b9734ac5, type: 2}
   _visualParameters: {fileID: 11400000, guid: 9aa41428e16a71f4eb91c21f1ab60a52, type: 2}
@@ -37,6 +37,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 0
+    - rid: 8724725037791969560
       type: {class: BasicEventBus, ns: KDebugger.Services.EventBus, asm: KDebugger}
       data: 

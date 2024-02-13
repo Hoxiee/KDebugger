@@ -1,6 +1,6 @@
 ﻿using System;
 using JetBrains.Annotations;
-using KDebugger.Plugins.TriInspector;
+using KDebugger.Core;
 using KDebugger.Services.Tabs;
 using KDebugger.Tabs;
 using KDebugger.Tabs.Commands.Views.Main;
@@ -9,18 +9,13 @@ using UnityEngine;
 // ReSharper disable once CheckNamespace
 namespace KDebugger.Tabs
 {
-    [DeclareFoldoutGroup("Views", Expanded = true)]
-    [DeclareFoldoutGroup("Popups", Expanded = true)]
-    [DeclareFoldoutGroup("Other", Expanded = true)]
     public sealed class CommandsTab : DebugTab, IDebugTabSettings
     {
         public TabAPI API { get; private set; }
         public DebugTabSettings Settings { get; set; } = new TabSettings();
         
-        [GroupNext("Views")]
+        [Title("Views", DrawLine = true)]
         [SerializeField] private CommandsTabMainView _mainView;
-        
-        [UnGroupNext]
         
         #region Tab Callbacks
         
