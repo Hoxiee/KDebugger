@@ -19,7 +19,7 @@ namespace KDebugger.Services.Styling
         [SerializeField] private Theme _currentTheme;
         [SerializeField] private ThemeDefinition _definition = new ThemeDefinition();
         
-        [ReadOnly]
+        // [ReadOnly]
         [SerializeField] private List<Theme> _themes = new List<Theme>();
         
         public event Action<Theme> ThemeChanged;

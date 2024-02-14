@@ -1,13 +1,11 @@
-﻿using UnityEngine;
-
-namespace KDebugger.Editor
+﻿namespace KDebugger.Editor
 {
     public static partial class KDebugEditor
     {
         public static class Resources
         {
             private const string DISABLED_RESOURCE_PREFIX = "_disabled~";
-
+            
             private static readonly string[] _defaultResourcesToDisable = new string[]
             {
                 "internal:Art",
@@ -27,7 +25,7 @@ namespace KDebugger.Editor
             
             public static bool SetEnableResources(bool enable)
             {
-                KDebugEditorData.Refs.RootFolder.Obj.hideFlags = enable ? HideFlags.None : HideFlags.HideInHierarchy;
+                
                 
                 return true;
             }

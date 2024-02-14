@@ -1,15 +1,17 @@
 ﻿using System;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
 using KDebugger.Editor.Helpers;
 using KDebugger.Editor.PackageManager;
-using KDebugger.Services.Commands;
-using KDebugger.Services.VisualParameters;
 using UnityEditor;
 using UnityEngine;
+
+#if KDEBUGGER
+using KDebugger.Services.Commands;
+using KDebugger.Services.VisualParameters;
+#endif
 
 namespace KDebugger.Editor.Tools
 {
@@ -189,8 +191,10 @@ namespace KDebugger.Tabs.{Tab}.Examples
             
             var module = Create_Module("Example Module", mod, new Type[]
             {
-                typeof(VisualParameterProvider),
+#if KDEBUGGER
                 typeof(CommandProvider),
+                typeof(VisualParameterProvider),
+#endif
             });
             
             Create_Tab(module, "OneTest", "One", true);

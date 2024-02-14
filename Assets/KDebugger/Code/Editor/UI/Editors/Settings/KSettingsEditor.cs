@@ -96,6 +96,15 @@ namespace KDebugger.Editor.UI.Editors
             Category_UI();
             Category_Shortcuts();
             
+            if (!EditorGUIUtility.isProSkin)
+            {
+                Color bgColor = new Color32(203, 203, 203, 255);
+                root.Query(className: "common__background-color").ForEach(element =>
+                {
+                    element.style.backgroundColor = new StyleColor(bgColor);
+                });
+            }
+            
             return root;
             
             [MethodImpl(256)]

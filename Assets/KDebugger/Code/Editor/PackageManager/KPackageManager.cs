@@ -35,7 +35,7 @@ namespace KDebugger.Editor.PackageManager
             KDebugEditor.Compiler.RemoveDefineFromCscRsp(GetFormattedDefine(module));
         }
         
-        [RuntimeInitializeOnLoadMethod]
+        [InitializeOnLoadMethod]
         [MenuItem("KDebugger/Validate Defines")]
         public static void ValidateInstalls()
         {

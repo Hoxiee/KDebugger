@@ -15,7 +15,7 @@ namespace KDebugger.Services.Panel.Tabs.Settings.BuiltIn
             tabAPI.Parameters.AddDropdown(KDEBUGGER_GROUP, "Theme",
                 () => themeDatabase.CurrentTheme.Name,
                 value => themeDatabase.TrySetTheme(value),
-                themeDatabase.Themes.Select(t => t.name));
+                themeDatabase.Themes.Select(t => t.Name));
             
             tabAPI.CollapseGroup(KDEBUGGER_GROUP);
         }

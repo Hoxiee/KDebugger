@@ -1,0 +1,326 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03718b1c1f6f45e8be94ca6c04696b4f, type: 3}
+  m_Name: Default Lite Theme
+  m_EditorClassIdentifier: 
+  _attachedDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _name: Default Light Theme
+  _entries:
+  - <GUID>k__BackingField: cc581e1745993454f81c74ed341780e0
+    _id: Colors / Primary
+    _binderDefinition:
+      rid: 0
+  - <GUID>k__BackingField: f3eed574eb64a7743b3a6299c028daca
+    _id: Colors / Primary 2
+    _binderDefinition:
+      rid: 1
+  - <GUID>k__BackingField: 454b5e199aace9645a04d38b45f1ffa4
+    _id: Colors / Secondary
+    _binderDefinition:
+      rid: 2
+  - <GUID>k__BackingField: eb73b486407141c44a1581476d40fc4a
+    _id: Colors / Tertiary
+    _binderDefinition:
+      rid: 3
+  - <GUID>k__BackingField: 7dccfbed21a09aa42ade09127cc71390
+    _id: Colors / Danger
+    _binderDefinition:
+      rid: 4
+  - <GUID>k__BackingField: 210abf2461ae18f4480cd0b03d48d41a
+    _id: Colors / Background
+    _binderDefinition:
+      rid: 5
+  - <GUID>k__BackingField: 58f9aed5836eb5a44a5264a4d2eab681
+    _id: Colors / Foreground
+    _binderDefinition:
+      rid: 6
+  - <GUID>k__BackingField: eaa4e0c5e3252d247b03027295216bd6
+    _id: 'Colors / Foreground : Outline'
+    _binderDefinition:
+      rid: 7
+  - <GUID>k__BackingField: 52e2125af4e402b47a0da5133ea71261
+    _id: Colors / Dialog
+    _binderDefinition:
+      rid: 8
+  - <GUID>k__BackingField: d0c9d7edf42917545bb72ee6a5d15d6a
+    _id: 'Colors / UI Element : Outline'
+    _binderDefinition:
+      rid: 9
+  - <GUID>k__BackingField: ed655c737f28be648a0168b82c8dd95b
+    _id: Colors / Text / Separator
+    _binderDefinition:
+      rid: 10
+  - <GUID>k__BackingField: 38dbcc16896edfb4b8640ce48844488d
+    _id: Colors / Text / Primary
+    _binderDefinition:
+      rid: 11
+  - <GUID>k__BackingField: a1d7b56019bd18a45af9c13d6f6ecff2
+    _id: Colors / Text / Secondary
+    _binderDefinition:
+      rid: 12
+  - <GUID>k__BackingField: 0b306d2f336412445bd8f5ba2a1d2024
+    _id: Colors / Text / Tertiary
+    _binderDefinition:
+      rid: 13
+  - <GUID>k__BackingField: 3a980bca2f583014999280dff5b5552d
+    _id: Colors / Text / Label
+    _binderDefinition:
+      rid: 14
+  - <GUID>k__BackingField: 9d9bfe4f4b7a12d488309622a36f5271
+    _id: Colors / Text / Clickable
+    _binderDefinition:
+      rid: 15
+  - <GUID>k__BackingField: e708809bb5e73d545aae8d1d17dc59bd
+    _id: Colors / Text / Selection
+    _binderDefinition:
+      rid: 16
+  - <GUID>k__BackingField: ba590c34f8ae21a4f99ccfac847029c9
+    _id: Shapes / UI Element
+    _binderDefinition:
+      rid: 17
+  - <GUID>k__BackingField: e8bea3bac1667ab4cac7b7fcd504513a
+    _id: 'Shapes / UI Element : Outline'
+    _binderDefinition:
+      rid: 18
+  - <GUID>k__BackingField: 3232c9e988fef8748ab3ccff361136c3
+    _id: Shapes / Foreground
+    _binderDefinition:
+      rid: 19
+  - <GUID>k__BackingField: f81e5d119b1896f41bb9f651ae1b6897
+    _id: 'Shapes / Foreground : Outline'
+    _binderDefinition:
+      rid: 20
+  - <GUID>k__BackingField: ab7cb09b8b1a64443a335416577a6ea6
+    _id: Fonts / Primary
+    _binderDefinition:
+      rid: 21
+  - <GUID>k__BackingField: 139233d6253fb0d4e8aed5b3324e2540
+    _id: Fonts / Secondary
+    _binderDefinition:
+      rid: 22
+  - <GUID>k__BackingField: fd3474dc6d05af0418b83280768c08e1
+    _id: Buttons / Primary
+    _binderDefinition:
+      rid: 23
+  - <GUID>k__BackingField: 0c28827e6ad8f194fbfd324360fee5cc
+    _id: Buttons / Secondary
+    _binderDefinition:
+      rid: 24
+  - <GUID>k__BackingField: 055e125170dd66448be76f07cd6f6943
+    _id: Buttons / Close
+    _binderDefinition:
+      rid: 25
+  - <GUID>k__BackingField: f919ec5437e47ac49915e3ac4c2b4650
+    _id: Panel / Header
+    _binderDefinition:
+      rid: 26
+  - <GUID>k__BackingField: aaaae3cced0b042458523ebe5c95a923
+    _id: Panel / Side Bar
+    _binderDefinition:
+      rid: 27
+  - <GUID>k__BackingField: 7b0a8b93e25efbb439dd5db77ee7bb73
+    _id: Panel / Border
+    _binderDefinition:
+      rid: 28
+  - <GUID>k__BackingField: d0912c6fa267e3b41ab0c59a9534c4a7
+    _id: Panel / Open Button / Icon
+    _binderDefinition:
+      rid: 29
+  - <GUID>k__BackingField: 3bcc51ff6b4d92c4f82c464396c29a00
+    _id: Panel / Open Button / Background
+    _binderDefinition:
+      rid: 30
+  - <GUID>k__BackingField: 7975acb0bcf6fd848962deb98010317a
+    _id: 'Panel / Open Button / Background : Outline'
+    _binderDefinition:
+      rid: 31
+  - <GUID>k__BackingField: c5a726ce0054fcc40a98f55f9c2d90b4
+    _id: 'Panel / KDebugger / Label : Component'
+    _binderDefinition:
+      rid: 32
+  - <GUID>k__BackingField: 19dc93d284232174ca6a3856ab0325e1
+    _id: 'Panel / KDebugger / Label : Full Value'
+    _binderDefinition:
+      rid: 33
+  - <GUID>k__BackingField: e1abb1b1167b3524787e7f2193291ca9
+    _id: 'Panel / KDebugger / Label : Short Value'
+    _binderDefinition:
+      rid: 34
+  - <GUID>k__BackingField: 512ce8b6cc7449a44b5d7f87683c1d45
+    _id: 'Panel / KDebugger / Version : Component'
+    _binderDefinition:
+      rid: 35
+  references:
+    version: 2
+    RefIds:
+    - rid: 0
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.2784314, g: 0.07450981, b: 0.50980395, a: 1}
+    - rid: 1
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.19607843, g: 0.05882353, b: 0.34901962, a: 1}
+    - rid: 2
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.2784314, g: 0.18431373, b: 0.38039216, a: 1}
+    - rid: 3
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.7764706, g: 0.77254903, b: 0.85882354, a: 1}
+    - rid: 4
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.7, g: 0.13819742, b: 0.13819742, a: 1}
+    - rid: 5
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.11764706, g: 0.105882354, b: 0.11764706, a: 1}
+    - rid: 6
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.078431375, g: 0.05490196, b: 0.101960786, a: 1}
+    - rid: 7
+      type: {class: Graphic_ColorWithAlpha, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.18431373, g: 0.15294118, b: 0.21568628, a: 1}
+    - rid: 8
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.11764706, g: 0.105882354, b: 0.11764706, a: 1}
+    - rid: 9
+      type: {class: Graphic_ColorWithAlpha, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.18431373, g: 0.15294118, b: 0.21568628, a: 1}
+    - rid: 10
+      type: {class: Graphic_ColorWithAlpha, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 1, g: 1, b: 1, a: 0.5019608}
+    - rid: 11
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 1, g: 1, b: 1, a: 1}
+    - rid: 12
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.93333334, g: 0.93333334, b: 0.93333334, a: 1}
+    - rid: 13
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.7372549, g: 0.7372549, b: 0.7372549, a: 1}
+    - rid: 14
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.7372549, g: 0.7372549, b: 0.7372549, a: 1}
+    - rid: 15
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.29803923, g: 0.49411765, b: 1, a: 1}
+    - rid: 16
+      type: {class: TMP_InputField_SelectionColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.7513037, g: 0.65882355, b: 1, a: 0.7529412}
+    - rid: 17
+      type: {class: Image_SpriteBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _sprite: {fileID: 21300000, guid: 16256b5f1c780a2449fc60bce4bd912c, type: 3}
+    - rid: 18
+      type: {class: Image_SpriteBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _sprite: {fileID: 21300000, guid: 00043e84f7f1be549a2fc97a5999f394, type: 3}
+    - rid: 19
+      type: {class: Image_SpriteBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _sprite: {fileID: 21300000, guid: 16256b5f1c780a2449fc60bce4bd912c, type: 3}
+    - rid: 20
+      type: {class: Image_SpriteBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _sprite: {fileID: 21300000, guid: 00043e84f7f1be549a2fc97a5999f394, type: 3}
+    - rid: 21
+      type: {class: TMP_FontBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _font: {fileID: 11400000, guid: fdba912b62e79424f943330472ff1302, type: 2}
+    - rid: 22
+      type: {class: TMP_FontBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _font: {fileID: 11400000, guid: b0d49e2cdc8249b4590e876de817907a, type: 2}
+    - rid: 23
+      type: {class: Selectable_ColorTintBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _normal: {r: 0.10980392, g: 0.09803922, b: 0.12156863, a: 1}
+        _highlighted: {r: 0.14117648, g: 0.1254902, b: 0.16078432, a: 1}
+        _pressed: {r: 0.18039216, g: 0.14901961, b: 0.21568628, a: 1}
+        _selected: {r: 0.14117648, g: 0.1254902, b: 0.16078432, a: 1}
+        _disabled: {r: 0.20392157, g: 0.16470589, b: 0.24705882, a: 1}
+    - rid: 24
+      type: {class: Selectable_ColorTintBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _normal: {r: 0.10980392, g: 0.09803922, b: 0.12156863, a: 1}
+        _highlighted: {r: 0.14117648, g: 0.1254902, b: 0.16078432, a: 1}
+        _pressed: {r: 0.18039216, g: 0.14901961, b: 0.21568628, a: 1}
+        _selected: {r: 0.14117648, g: 0.1254902, b: 0.16078432, a: 1}
+        _disabled: {r: 0.10980392, g: 0.09803922, b: 0.12156863, a: 0.5019608}
+    - rid: 25
+      type: {class: Selectable_ColorTintBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _normal: {r: 1, g: 1, b: 1, a: 1}
+        _highlighted: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+        _pressed: {r: 0.9137255, g: 0.42745098, b: 0.42745098, a: 1}
+        _selected: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+        _disabled: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    - rid: 26
+      type: {class: Graphic_ColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.10980392, g: 0.09803922, b: 0.12156863, a: 1}
+    - rid: 27
+      type: {class: Image_ColorWithSpriteBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _sprite: {fileID: 0}
+        _color: {r: 0.09019608, g: 0.078431375, b: 0.09019608, a: 1}
+    - rid: 28
+      type: {class: Graphic_ColorWithAlpha, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _color: {r: 0.18431373, g: 0.15294118, b: 0.21568628, a: 1}
+    - rid: 29
+      type: {class: Image_ColorWithSpriteBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _sprite: {fileID: 21300000, guid: 85d2d6b7366d675468f457675e043829, type: 3}
+        _color: {r: 1, g: 1, b: 1, a: 1}
+    - rid: 30
+      type: {class: Image_ColorWithSpriteBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _sprite: {fileID: 21300000, guid: 16256b5f1c780a2449fc60bce4bd912c, type: 3}
+        _color: {r: 0.078431375, g: 0.05490196, b: 0.101960786, a: 1}
+    - rid: 31
+      type: {class: Image_ColorWithSpriteBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _sprite: {fileID: 21300000, guid: 00043e84f7f1be549a2fc97a5999f394, type: 3}
+        _color: {r: 0.18431373, g: 0.15294118, b: 0.21568628, a: 1}
+    - rid: 32
+      type: {class: TMP_Combination_FontAndColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _font: {fileID: 11400000, guid: fdba912b62e79424f943330472ff1302, type: 2}
+        _color: {r: 1, g: 1, b: 1, a: 1}
+    - rid: 33
+      type: {class: TMP_TextBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _value: <color=#f73203>K</color>DEBUGGER
+    - rid: 34
+      type: {class: TMP_TextBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _value: <color=#f73203>K</color>DBG
+    - rid: 35
+      type: {class: TMP_Combination_FontAndColorBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
+      data:
+        _font: {fileID: 11400000, guid: fdba912b62e79424f943330472ff1302, type: 2}
+        _color: {r: 0.49411765, g: 0.49411765, b: 0.49411765, a: 1}

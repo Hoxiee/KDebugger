@@ -107,6 +107,15 @@ namespace KDebugger.Editor.UI.Windows
             // Create_Tab_PackageManager();
             // Create_Tab_PackageManager_BuiltIn();
             // Create_Tab_PackageManager_Registry();
+
+            if (!EditorGUIUtility.isProSkin)
+            {
+                Color bgColor = new Color32(203, 203, 203, 255);
+                root.Query(className: "common__background-color").ForEach(element =>
+                {
+                    element.style.backgroundColor = new StyleColor(bgColor);
+                });
+            }
         }
 
         #region Create Methods - SideBar

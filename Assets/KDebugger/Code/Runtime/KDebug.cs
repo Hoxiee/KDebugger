@@ -187,6 +187,8 @@ public static class KDebug
         return !Initialized;
     }
     
+    
+    
     #endregion
     
     #region Private Methods

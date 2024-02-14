@@ -7,9 +7,9 @@ namespace KDebugger.Services.Panel
     {
         public string Path { get; }
 
-        public DebugToolResourceAttribute(string path)
+        public DebugToolResourceAttribute(string pathInResourcesFolder)
         {
-            Path = path;
+            Path = pathInResourcesFolder;
         }
     }
 }
