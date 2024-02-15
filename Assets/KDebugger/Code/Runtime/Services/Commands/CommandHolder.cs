@@ -1,11 +1,16 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Linq;
 using JetBrains.Annotations;
 using KDebugger.Core;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.EventBus;
 using KDebugger.Workflow;
 using UnityEngine;
+
+#if UNITY_EDITOR
+using KDebugger.Plugins.ShizoGames.ShizoUtility;
+using System.Diagnostics;
+#endif
 
 namespace KDebugger.Services.Commands
 {
@@ -15,50 +20,70 @@ namespace KDebugger.Services.Commands
     public sealed class CommandHolder : DebugScriptableObject, IDebugService
     {
         [Tooltip("List of commands to invoke.")]
-        [SerializeField] private List<Command> _commands = new List<Command>();
+        [SerializeField] private Command[] _commands = Array.Empty<Command>();
         
-#if KDEBUGGER_DEV
-        [ReadOnly]
-#else
+#if !KDEBUGGER_DEV
         [HideInInspector]
 #endif
-        [SerializeField] private List<CommandProvider> _providers = new List<CommandProvider>();
+        [SerializeField] private CommandProvider[] _providers = Array.Empty<CommandProvider>();
+
+#if !UNITY_EDITOR
+        private Command[] _allCommandsCache;
+#endif
         
-        public Command[] Commands
+        public Command[] AllCommands
         {
             get
             {
-                var list = new List<Command>(_commands);
-
-                foreach (var provider in _providers)
+#if !UNITY_EDITOR
+                if (_allCommandsCache != null) 
                 {
-                    if (provider.Commands != null)
-                    {
-                        list.AddRange(provider.Commands);
-                    }
+                    return _allCommandsCache;
                 }
                 
-                return list.ToArray();
+                _allCommandsCache = new Command[_commands.Length + _providers.Sum(provider => provider.Commands.Length)];
+                
+                var i = 0;
+                foreach (var item in _commands)
+                {
+                    _allCommandsCache[i++] = item;
+                }
+                foreach (var provider in _providers)
+                {
+                    foreach (var item in provider.Commands)
+                    {
+                        _allCommandsCache[i++] = item;
+                    }
+                }
+
+                return _allCommandsCache;
+#else
+                var arr = new Command[_commands.Length + _providers.Sum(provider => provider.Commands.Length)];
+                
+                var i = 0;
+                foreach (var item in _commands)
+                {
+                    arr[i++] = item;
+                }
+                foreach (var provider in _providers)
+                {
+                    foreach (var item in provider.Commands)
+                    {
+                        arr[i++] = item;
+                    }
+                }
+
+                return arr;
+#endif
             }
         }
         
 #if UNITY_EDITOR
-        internal void Editor_AddProvider(CommandProvider provider)
+        [Conditional("UNITY_EDITOR")]
+        [ContextMenu("Update Providers")]
+        internal void Editor_UpdateProviders()
         {
-            if (_providers.Contains(provider)) return;
-            
-            _providers.Add(provider);
-        }
-        
-        internal void Editor_RemoveNullProviders()
-        {
-            for (var i = 0; i < _providers.Count; i++)
-            {
-                if (_providers[i] == null)
-                {
-                    _providers.RemoveAt(i);
-                }
-            }
+            _providers = AssetDatabaseUtility.LoadAllAssetsWithType<CommandProvider>();
         }
 #endif
         
@@ -69,7 +94,7 @@ namespace KDebugger.Services.Commands
         /// <returns>Returns true if a command was executed, otherwise false.</returns>
         public bool Execute(string alias)
         {
-            foreach (var command in Commands)
+            foreach (var command in AllCommands)
             {
                 if (string.Equals(command.Alias, alias, StringComparison.OrdinalIgnoreCase))
                 {

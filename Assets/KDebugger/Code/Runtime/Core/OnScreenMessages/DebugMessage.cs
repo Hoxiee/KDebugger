@@ -2,13 +2,12 @@
 using KDebugger.Plugins.ShizoGames.ShizoExtensions.Base;
 using KDebugger.Plugins.ToolBox.Pools;
 using KDebugger.Plugins.UnityTweens2;
-using KDebugger.Workflow;
 using TMPro;
 using UnityEngine;
 
-namespace KDebugger.Tools.OnScreen
+namespace KDebugger.Core.OnScreenMessages
 {
-    public class DebugMessage : DebugBehaviour, IPoolable
+    public class DebugMessage : MonoBehaviour, IPoolable
     {
         [SerializeField] private TextMeshProUGUI _text;
         [SerializeField] private CanvasGroup _canvasGroup;
@@ -20,10 +19,10 @@ namespace KDebugger.Tools.OnScreen
         public Func<bool> Expression { get; private set; }
         public Func<string> MessageGetter { get; private set; }
 
-        private DebugMessageController _controller;
+        private DebugMessagesController _controller;
         private float _elapsedPollingTime;
 
-        internal override void OnTick()
+        private void Update()
         {
             if (MessageGetter != null)
             {
@@ -61,7 +60,7 @@ namespace KDebugger.Tools.OnScreen
             }
         }
         
-        public void SetController(DebugMessageController controller)
+        public void SetController(DebugMessagesController controller)
         {
             if (_controller) return;
             

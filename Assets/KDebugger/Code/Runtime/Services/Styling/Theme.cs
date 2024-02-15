@@ -79,6 +79,7 @@ namespace KDebugger.Services.Styling
         }
         
 #if UNITY_EDITOR
+        /// <remarks>Method only for Editor!</remarks>
         [UsedImplicitly]
         [ContextMenu("Refresh")]
         internal void Editor_Refresh()
@@ -120,6 +121,7 @@ namespace KDebugger.Services.Styling
             }
         }
         
+        /// <remarks>Method only for Editor!</remarks>
         [UsedImplicitly]
         private void Editor_RefreshAllBinders()
         {

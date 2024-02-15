@@ -4,7 +4,7 @@ using UnityEditor;
 
 namespace KDebugger.Editor.Processors
 {
-    public class ModuleImporterPostProcessor : AssetPostprocessor
+    internal sealed class ModuleImporterPostProcessor : AssetPostprocessor
     {
         private static void OnPostprocessAllAssets(string[] imported, string[] deleted, string[] moved, string[] movedFromAssetPaths)
         {

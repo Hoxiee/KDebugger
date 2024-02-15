@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
 using JetBrains.Annotations;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.VisualParameters.Parameters;
@@ -8,8 +6,14 @@ using KDebugger.Services.VisualParameters.Parameters.Base;
 using KDebugger.Workflow;
 using UnityEngine;
 
-#if KDEBUGGER_DEV
-using KDebugger.Core;
+#if UNITY_EDITOR
+using KDebugger.Plugins.ShizoGames.ShizoUtility;
+using System.Diagnostics;
+using UnityEditor;
+#endif
+
+using System.Linq;
+#if !UNITY_EDITOR
 #endif
 
 namespace KDebugger.Services.VisualParameters
@@ -25,30 +29,62 @@ namespace KDebugger.Services.VisualParameters
         [Space]
         [SerializeField] private VisualParameterBase[] _parameters = Array.Empty<VisualParameterBase>();
         
-#if KDEBUGGER_DEV
-        [ReadOnly]
-#else
+#if !KDEBUGGER_DEV
         [HideInInspector]
 #endif
-        [SerializeField] private List<VisualParameterProvider> _providers = new List<VisualParameterProvider>();
+        [SerializeField] private VisualParameterProvider[] _providers = Array.Empty<VisualParameterProvider>();
         
         public VisualParameterBase FallbackParameter => _fallbackParameter;
         public TitleVisualParameter TitleParameter => _titleParameter;
-        public VisualParameterBase[] Parameters
+        
+#if !UNITY_EDITOR
+        private VisualParameterBase[] _allParametersCache;
+#endif
+        
+        public VisualParameterBase[] AllParameters
         {
             get
             {
-                var list = new List<VisualParameterBase>(_parameters);
-
-                foreach (var provider in _providers)
+#if !UNITY_EDITOR
+                if (_allParametersCache != null) 
                 {
-                    if (provider.Parameters != null)
-                    {
-                        list.AddRange(provider.Parameters);
-                    }
+                    return _allParametersCache;
                 }
                 
-                return list.ToArray();
+                _allParametersCache = new VisualParameterBase[_parameters.Length + _providers.Sum(provider => provider.Parameters.Length)];
+                
+                var i = 0;
+                foreach (var param in _parameters)
+                {
+                    _allParametersCache[i++] = param;
+                }
+                foreach (var provider in _providers)
+                {
+                    foreach (var item in provider.Parameters)
+                    {
+                        _allParametersCache[i++] = item;
+                    }
+                }
+
+                return _allParametersCache;
+#else
+                var arr = new VisualParameterBase[_parameters.Length + _providers.Sum(provider => provider.Parameters.Length)];
+                
+                var i = 0;
+                foreach (var item in _parameters)
+                {
+                    arr[i++] = item;
+                }
+                foreach (var provider in _providers)
+                {
+                    foreach (var item in provider.Parameters)
+                    {
+                        arr[i++] = item;
+                    }
+                }
+
+                return arr;
+#endif
             }
         }
         
@@ -57,30 +93,17 @@ namespace KDebugger.Services.VisualParameters
         
 #if UNITY_EDITOR
         [Conditional("UNITY_EDITOR")]
-        internal void Editor_AddProvider(VisualParameterProvider provider)
+        [ContextMenu("Update Providers")]
+        internal void Editor_UpdateProviders()
         {
-            if (_providers.Contains(provider)) return;
-            
-            _providers.Add(provider);
-        }
-        
-        [Conditional("UNITY_EDITOR")]
-        internal void Editor_RemoveNullProviders()
-        {
-            for (var i = 0; i < _providers.Count; i++)
-            {
-                if (_providers[i] == null)
-                {
-                    _providers.RemoveAt(i);
-                }
-            }
+            _providers = AssetDatabaseUtility.LoadAllAssetsWithType<VisualParameterProvider>();
         }
 #endif
         
         [PublicAPI]
         public VisualParameterBase GetParameter(Type type)
         {
-            foreach (var parameter in Parameters)
+            foreach (var parameter in AllParameters)
             {
                 if (parameter.CanBind(type))
                 {
@@ -94,7 +117,7 @@ namespace KDebugger.Services.VisualParameters
         [PublicAPI]
         public bool TryGetParameter<T>(out VisualParameterBase<T> param)
         {
-            foreach (var parameter in Parameters)
+            foreach (var parameter in AllParameters)
             {
                 if (parameter.CanBind(typeof(T)))
                 {
@@ -121,7 +144,7 @@ namespace KDebugger.Services.VisualParameters
         [PublicAPI]
         public bool TryGetSpecificParameter<T>(out T param) where T : VisualParameterBase
         {
-            foreach (var parameter in Parameters)
+            foreach (var parameter in AllParameters)
             {
                 if (parameter.GetType() == typeof(T))
                 {

@@ -2,28 +2,31 @@
 using System.Collections.Generic;
 using System.Linq;
 using KDebugger.Plugins.ToolBox.Pools;
-using KDebugger.Workflow;
 using UnityEngine;
 
-namespace KDebugger.Tools.OnScreen
+namespace KDebugger.Core.OnScreenMessages
 {
-    public sealed class DebugMessageController : DebugBehaviour
+    public sealed class DebugMessagesController : MonoBehaviour
     {
-        [SerializeField] private int _startItemCount = 20;
+        [SerializeField] private int _startItemOnPoolCount = 20;
+        [SerializeField] private int _maxKeylessItemCount = 100;
 
         [Space]
+        [SerializeField] private Transform _content;
         [SerializeField] private CanvasGroup _canvasGroup;
-
+        
         [Header("Prefabs")]
         [SerializeField] private DebugMessage _debugMessage;
-
+        
         public Dictionary<int, DebugMessage> Messages { get; } = new Dictionary<int, DebugMessage>(20);
 
-        public CanvasGroup CanvasGroup => _canvasGroup;
+        private Queue<DebugMessage> _keylessMessages;
         
-        protected override void Awaked()
+        private void Awake()
         {
-            _debugMessage.gameObject.Populate(_startItemCount, transform, instance =>
+            _keylessMessages = new Queue<DebugMessage>(_maxKeylessItemCount);
+            
+            _debugMessage.gameObject.Populate(_startItemOnPoolCount, _content, instance =>
             {
                 instance.GetComponent<DebugMessage>().SetController(this);
                 instance.name = "Message";
@@ -37,7 +40,7 @@ namespace KDebugger.Tools.OnScreen
 
             if (key == 0)
             {
-                var message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
+                var message = _debugMessage.gameObject.Reuse<DebugMessage>(_content);
                 
                 message.Set(key, timeToDisplay, debugMessage, newerOnTop, displayColor, textSize);
                 
@@ -49,6 +52,12 @@ namespace KDebugger.Tools.OnScreen
                 {
                     message.transform.SetAsLastSibling();
                 }
+                
+                if (_keylessMessages.Count >= _maxKeylessItemCount)
+                {
+                    _keylessMessages.Dequeue().gameObject.Release(_content);
+                    _keylessMessages.Enqueue(message);
+                }
             }
             else
             {
@@ -58,7 +67,7 @@ namespace KDebugger.Tools.OnScreen
                 }
                 else
                 {
-                    message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
+                    message = _debugMessage.gameObject.Reuse<DebugMessage>(_content);
                     
                     message.Set(key, timeToDisplay, debugMessage, false, displayColor, textSize);
                     
@@ -76,7 +85,7 @@ namespace KDebugger.Tools.OnScreen
             
             if (key == 0)
             {
-                var message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
+                var message = _debugMessage.gameObject.Reuse<DebugMessage>(_content);
                 
                 message.Set(key, expression, debugMessage, newerOnTop, displayColor, textSize);
 
@@ -88,6 +97,12 @@ namespace KDebugger.Tools.OnScreen
                 {
                     message.transform.SetAsLastSibling();
                 }
+                
+                if (_keylessMessages.Count >= _maxKeylessItemCount)
+                {
+                    _keylessMessages.Dequeue().gameObject.Release(_content);
+                    _keylessMessages.Enqueue(message);
+                }
             }
             else
             {
@@ -97,7 +112,7 @@ namespace KDebugger.Tools.OnScreen
                 }
                 else
                 {
-                    message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
+                    message = _debugMessage.gameObject.Reuse<DebugMessage>(_content);
                     
                     message.Set(key, expression, debugMessage, false, displayColor, textSize);
                     
@@ -115,7 +130,7 @@ namespace KDebugger.Tools.OnScreen
 
             if (key == 0)
             {
-                var message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
+                var message = _debugMessage.gameObject.Reuse<DebugMessage>(_content);
                 
                 message.Set(key, timeToDisplay, pollingTime, debugMessageGetter, newerOnTop, displayColor, textSize);
                 
@@ -127,6 +142,12 @@ namespace KDebugger.Tools.OnScreen
                 {
                     message.transform.SetAsLastSibling();
                 }
+                
+                if (_keylessMessages.Count >= _maxKeylessItemCount)
+                {
+                    _keylessMessages.Dequeue().gameObject.Release(_content);
+                    _keylessMessages.Enqueue(message);
+                }
             }
             else
             {
@@ -136,7 +157,7 @@ namespace KDebugger.Tools.OnScreen
                 }
                 else
                 {
-                    message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
+                    message = _debugMessage.gameObject.Reuse<DebugMessage>(_content);
                     
                     message.Set(key, timeToDisplay, pollingTime, debugMessageGetter, false, displayColor, textSize);
                     
@@ -154,7 +175,7 @@ namespace KDebugger.Tools.OnScreen
             
             if (key == 0)
             {
-                var message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
+                var message = _debugMessage.gameObject.Reuse<DebugMessage>(_content);
                 
                 message.Set(key, pollingTime, expression, debugMessage, newerOnTop, displayColor, textSize);
 
@@ -166,6 +187,12 @@ namespace KDebugger.Tools.OnScreen
                 {
                     message.transform.SetAsLastSibling();
                 }
+                
+                if (_keylessMessages.Count >= _maxKeylessItemCount)
+                {
+                    _keylessMessages.Dequeue().gameObject.Release(_content);
+                    _keylessMessages.Enqueue(message);
+                }
             }
             else
             {
@@ -175,7 +202,7 @@ namespace KDebugger.Tools.OnScreen
                 }
                 else
                 {
-                    message = _debugMessage.gameObject.Reuse<DebugMessage>(transform);
+                    message = _debugMessage.gameObject.Reuse<DebugMessage>(_content);
                     
                     message.Set(key, pollingTime, expression, debugMessage, false, displayColor, textSize);
                     
@@ -190,20 +217,27 @@ namespace KDebugger.Tools.OnScreen
         {
             if (!Messages.TryGetValue(key, out var message)) return;
             
-            message.gameObject.Release(transform);
+            message.gameObject.Release(_content);
         }
 
         public void RemoveDebugMessagesWithoutKey()
         {
-            foreach (var message in transform.GetComponentsInChildren<DebugMessage>().Where(t => t.Key == 0))
+            foreach (var message in _keylessMessages)
             {
-                message.gameObject.Release(transform);
+                if (!message) continue;
+                
+                message.gameObject.Release(_content);
             }
+        }
+
+        public void ToggleVisibility()
+        {
+            _canvasGroup.alpha = _canvasGroup.alpha == 0 ? 1 : 0;
         }
         
         private void SortMessages()
         {
-            var messages = transform.GetComponentsInChildren<DebugMessage>();
+            var messages = _content.GetComponentsInChildren<DebugMessage>();
             
             var sortedMessages = messages
                 .OrderByDescending(t => t.Key == 0 && t.NewerOnTop)

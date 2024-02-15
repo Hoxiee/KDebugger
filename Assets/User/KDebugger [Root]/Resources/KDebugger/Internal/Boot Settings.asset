@@ -31,6 +31,7 @@ MonoBehaviour:
   _eventBus:
     rid: 8724725037791969560
   _debugPanelPrefab: {fileID: 4221402767783682820, guid: 14f208e04cd89dc42ac06adf1f0252dd, type: 3}
+  _onScreenMessagesControllerPrefab: {fileID: 4115258650073262232, guid: 78e8f591c83c7084993e88dbcb44624f, type: 3}
   _commands: {fileID: 11400000, guid: 3272a2975bcc2834b8155911b9734ac5, type: 2}
   _visualParameters: {fileID: 11400000, guid: 9aa41428e16a71f4eb91c21f1ab60a52, type: 2}
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}

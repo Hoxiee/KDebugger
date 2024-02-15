@@ -9,7 +9,7 @@ namespace KDebugger.Workflow.Shortcuts
         {
             public void Execute()
             {
-                KDebug.Tools.OnScreenTools.RemoveOnScreenDebugMessagesWithoutKey();
+                KDebug.ScreenMessagesController.RemoveDebugMessagesWithoutKey();
             }
         }
     }

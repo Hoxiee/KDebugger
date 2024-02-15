@@ -16,139 +16,149 @@ MonoBehaviour:
   - _name: Panel / Toggle Visibility
     _alias: debug_panel.toggle
     _event:
-      id: 0
+      rid: 0
   - _name: Panel / Show
     _alias: debug_panel.show
     _event:
-      id: 1
+      rid: 1
   - _name: Panel / Hide
     _alias: debug_panel.hide
     _event:
-      id: 2
+      rid: 2
   - _name: Panel / Reload Active Tab
     _alias: debug_panel.reload_active_tab
     _event:
-      id: 3
+      rid: 3
   - _name: Tab / 0
     _alias: debug_panel.open_tab.0
     _event:
-      id: 4
+      rid: 4
   - _name: Tab / 1
     _alias: debug_panel.open_tab.1
     _event:
-      id: 5
+      rid: 5
   - _name: Tab / 2
     _alias: debug_panel.open_tab.2
     _event:
-      id: 6
+      rid: 6
   - _name: Tab / 3
     _alias: debug_panel.open_tab.3
     _event:
-      id: 7
+      rid: 7
   - _name: Tab / 4
     _alias: debug_panel.open_tab.4
     _event:
-      id: 8
+      rid: 8
   - _name: Tab / 5
     _alias: debug_panel.open_tab.5
     _event:
-      id: 9
+      rid: 9
   - _name: Tab / 6
     _alias: debug_panel.open_tab.6
     _event:
-      id: 10
+      rid: 10
   - _name: Tab / 7
     _alias: debug_panel.open_tab.7
     _event:
-      id: 11
+      rid: 11
   - _name: Tab / 8
     _alias: debug_panel.open_tab.8
     _event:
-      id: 12
+      rid: 12
   - _name: Tab / Settings
     _alias: debug_panel.open_tab.settings
     _event:
-      id: 13
+      rid: 13
   - _name: Actions / Pause
     _alias: actions.pause
     _event:
-      id: 14
+      rid: 14
   - _name: Actions / Quit
     _alias: action.quit
     _event:
-      id: 15
+      rid: 15
   - _name: Actions / GC.Collect()
     _alias: action.gc_collect
     _event:
-      id: 16
+      rid: 16
   - _name: Actions / Hide Debug UI
     _alias: action.hide_debug_ui
     _event:
-      id: 17
+      rid: 17
   - _name: Features / Show Wireframes
     _alias: feature.show_wireframes
     _event:
-      id: 18
+      rid: 18
   _providers:
   - {fileID: 11400000, guid: ab2029348a6ef8f489257984d0c12701, type: 2}
   references:
-    version: 1
-    00000000:
+    version: 2
+    RefIds:
+    - rid: 0
       type: {class: ToggleDebugPanel, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
-    00000001:
+      data: 
+    - rid: 1
       type: {class: ShowDebugPanel, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
-    00000002:
+      data: 
+    - rid: 2
       type: {class: HideDebugPanel, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
-    00000003:
+      data: 
+    - rid: 3
       type: {class: ReloadActiveTab, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
-    00000004:
+      data: 
+    - rid: 4
       type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 0
-    00000005:
+    - rid: 5
       type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 1
-    00000006:
+    - rid: 6
       type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 2
-    00000007:
+    - rid: 7
       type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 3
-    00000008:
+    - rid: 8
       type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 4
-    00000009:
+    - rid: 9
       type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 5
-    0000000A:
+    - rid: 10
       type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 6
-    0000000B:
+    - rid: 11
       type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 7
-    0000000C:
+    - rid: 12
       type: {class: OpenTabByIndex, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _index: 8
-    0000000D:
+    - rid: 13
       type: {class: OpenTab, ns: KDebugger.Services.Panel.Shortcuts, asm: KDebugger}
       data:
         _tab: KDebugger.Services.Panel.Tabs.Settings.SettingsTab, KDebugger, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
-    0000000E:
+    - rid: 14
       type: {class: ActionShortcuts/Pause, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}
-    0000000F:
+      data: 
+    - rid: 15
       type: {class: ActionShortcuts/Quit, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}
-    00000010:
+      data: 
+    - rid: 16
       type: {class: ActionShortcuts/GCCollect, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}
-    00000011:
+      data: 
+    - rid: 17
       type: {class: ActionShortcuts/HideDebugUI, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}
-    00000012:
+      data: 
+    - rid: 18
       type: {class: FeatureShortcuts/ShowWireframes, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}
+      data: 

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using KDebugger.Core;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 #if UNITY_2021_2_OR_NEWER
@@ -428,7 +429,7 @@ namespace KDebugger.Editor.UI.Editors
 
                 var group = category.Q("group__shortcuts").Q("content");
 
-                var choices = KBootSettings.Commands.Commands
+                var choices = KBootSettings.Commands.AllCommands
                     .ToDictionary(k => k.Name, v => v.Alias);
 
                 var shortcutList = group.Q<ListView>("shortcut-list");

@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
 using KDebugger.Core;
+using KDebugger.Core.OnScreenMessages;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.DebugCamera;
 using KDebugger.Services.Panel;
@@ -29,10 +30,23 @@ public static class KDebug
     public static DebugToolsContainer Tools { get; private set; }
     
     private static Transform _container;
+    private static DebugMessagesController _screenMessagesController;
+
+    internal static Transform Container => _container;
+    internal static DebugMessagesController ScreenMessagesController => _screenMessagesController;
     
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void AutoInit()
     {
+        _container = new GameObject("[KDebugger]").AddComponent<DebugBehaviourUpdater>().transform;
+        
+        Object.DontDestroyOnLoad(_container.gameObject);
+        
+        // _container.hideFlags = HideFlags.HideInHierarchy;
+        
+        _screenMessagesController = Object.Instantiate(KBootSettings.OnScreenMessagesControllerPrefab, _container);
+        _screenMessagesController.name = "OnScreen Messages Controller";
+        
         if (KBootSettings.InitMode != KBootSettings.InitializationMode.Automatic) return;
         
         Init();
@@ -45,6 +59,17 @@ public static class KDebug
     public static void Init(string accessCode = null)
     {
         if (Initialized) return;
+        
+        _container.gameObject.AddComponent<SetupLayer>().SetupForAllChildren = true;
+        // _container.hideFlags = KBootSettings.CurrentSettings.Project.HideInHierarchy
+        //     ? HideFlags.HideInHierarchy
+        //     : HideFlags.NotEditable;
+        
+        Services = new DebugServices();
+        
+        Register_Settings();
+        
+        Initialized = true;
         
         if (KBootSettings.EnableAuth)
         {
@@ -59,10 +84,6 @@ public static class KDebug
     [Obfuscation]
     private static void InitAuthScreen(string accessCode = null)
     {
-        if (Initialized) return;
-        
-        InitBase();
-
         if (string.IsNullOrEmpty(accessCode))
         {
             Tabs = new DebugTabsContainer(null);
@@ -81,19 +102,12 @@ public static class KDebug
     [Obfuscation]
     private static void InitDebugger()
     {
-        InitBase();
-        
-        if (Tabs != null && Tools != null) return;
+        // Debug.Log(Tabs != null);
+        // Debug.Log(Tools != null);
+        // if (Tabs != null && Tools != null) return;
         
         Register_Services();
         Register_DebugPanel();
-        
-        _container.gameObject.AddComponent<SetupLayer>().SetupForAllChildren = true;
-
-        if (KBootSettings.CurrentSettings.Project.HideInHierarchy)
-        {
-            _container.hideFlags = HideFlags.HideInHierarchy;
-        }
         
         EnsureEventSystem();
         EnsureExamples();
@@ -103,26 +117,6 @@ public static class KDebug
         {
             new GameObject("Garbage Collector").AddComponent<GarbageCollector>();
         }
-    }
-    
-    [Obfuscation]
-    private static void InitBase()
-    {
-        if (Initialized) return;
-        
-        var container = new GameObject("[KDebugger]").AddComponent<DebugBehaviourUpdater>();
-        
-        Object.DontDestroyOnLoad(container);
-        
-        _container = container.transform;
-        
-        _container.hideFlags |= HideFlags.NotEditable;
-        
-        Services = new DebugServices();
-        
-        Register_Settings();
-        
-        Initialized = true;
     }
 
     public static void Dispose()
@@ -140,7 +134,7 @@ public static class KDebug
         GC.Collect();
     }
     
-    #region Public Methods
+    #region KDebug.Log
 
     /// <summary>
     /// Displays a message in the console with the added categories.
@@ -172,6 +166,171 @@ public static class KDebug
         Log(LogType.Error, message, categories);
     }
     
+    #endregion
+
+    #region KDebug.AddOnScreenDebugMessage
+
+    /// <summary>
+    /// A method similar to the <b>AddOnScreenDebugMessage</b> function from <b>UnrealEngine</b>. <br/>
+    /// Adds a string with a debug message to the screen.
+    /// </summary>
+    /// <remarks>
+    /// Will duplicate every call because there is no key (key == 0).
+    /// </remarks>
+    /// <param name="key">A unique key to prevent the same message from being added multiple times.</param>
+    /// <param name="timeToDisplay">How long to display the message, in seconds. Cannot be less than 0.</param>
+    /// <param name="debugMessage">The message to display.</param>
+    /// <param name="displayColor">The color to display the text in.</param>
+    /// <param name="textSize">The size of the message text.</param>
+    public static void AddOnScreenDebugMessage(int key, float timeToDisplay, string debugMessage, Color displayColor = default, 
+        uint textSize = 0)
+    {
+        _screenMessagesController.AddOrUpdateDebugMessage(key, timeToDisplay, debugMessage, false, displayColor, textSize);
+    }
+    
+    /// <summary>
+    /// A method similar to the <b>AddOnScreenDebugMessage</b> function from <b>UnrealEngine</b>. <br/>
+    /// Adds a string with a debug message to the screen. <br/>
+    /// </summary>
+    /// <remarks>
+    /// Will duplicate every call because there is no key (key == 0).
+    /// </remarks>
+    /// <param name="timeToDisplay">How long to display the message, in seconds. Cannot be less than 0.</param>
+    /// <param name="debugMessage">The message to display.</param>
+    /// <param name="newerOnTop">Should there be a message at the top?</param>
+    /// <param name="displayColor">The color to display the text in.</param>
+    /// <param name="textSize">The size of the message text.</param>
+    public static void AddOnScreenDebugMessage(float timeToDisplay, string debugMessage, bool newerOnTop = false, 
+        Color displayColor = default, uint textSize = 0)
+    {
+        _screenMessagesController.AddOrUpdateDebugMessage(0, timeToDisplay, debugMessage, newerOnTop, displayColor, textSize);
+    }
+
+    /// <summary>
+    /// A method similar to the <b>AddOnScreenDebugMessage</b> function from <b>UnrealEngine</b>. <br/>
+    /// Adds a string with a debug message to the screen.
+    /// </summary>
+    /// <remarks>
+    /// Will duplicate every call because there is no key (key == 0).
+    /// </remarks>
+    /// <param name="key">A unique key to prevent the same message from being added multiple times.</param>
+    /// <param name="debugMessage">The message to display.</param>
+    /// <param name="expression">If the condition returns false, debug message will be deleted.</param>
+    /// <param name="displayColor">The color to display the text in.</param>
+    /// <param name="textSize">The size of the message text.</param>
+    public static void AddOnScreenDebugMessage(int key, string debugMessage, Func<bool> expression, 
+        Color displayColor = default, uint textSize = 0)
+    {
+        _screenMessagesController.AddOrUpdateDebugMessage(key, debugMessage, expression, false, displayColor, textSize);
+    }
+    
+    /// <summary>
+    /// A method similar to the <b>AddOnScreenDebugMessage</b> function from <b>UnrealEngine</b>. <br/>
+    /// Adds a string with a debug message to the screen. <br/>
+    /// </summary>
+    /// <remarks>
+    /// Will duplicate every call because there is no key (key == 0).
+    /// </remarks>
+    /// <param name="debugMessage">The message to display.</param>
+    /// <param name="expression">If the condition returns false, debug message will be deleted.</param>
+    /// <param name="newerOnTop">Should there be a message at the top?</param>
+    /// <param name="displayColor">The color to display the text in.</param>
+    /// <param name="textSize">The size of the message text.</param>
+    public static void AddOnScreenDebugMessage(string debugMessage, Func<bool> expression, bool newerOnTop = false, 
+        Color displayColor = default, uint textSize = 0)
+    {
+        _screenMessagesController.AddOrUpdateDebugMessage(0, debugMessage, expression, newerOnTop, displayColor, textSize);
+    }
+
+    /// <summary>
+    /// A method similar to the <b>AddOnScreenDebugMessage</b> function from <b>UnrealEngine</b>. <br/>
+    /// Adds a string with a debug message to the screen. <br/>
+    /// </summary>
+    /// <remarks>
+    /// Will duplicate every call because there is no key (key == 0).
+    /// </remarks>
+    /// <param name="key">A unique key to prevent the same message from being added multiple times.</param>
+    /// <param name="timeToDisplay">How long to display the message, in seconds. Cannot be less than 0.</param>
+    /// <param name="pollingTime">Getter polling time.</param>
+    /// <param name="debugMessageGetter">The getter message to display.</param>
+    /// <param name="displayColor">The color to display the text in.</param>
+    /// <param name="textSize">The size of the message text.</param>
+    public static void AddOnScreenDebugMessage(int key, float timeToDisplay, float pollingTime, Func<string> debugMessageGetter,
+        Color displayColor = default, uint textSize = 0)
+    {
+        _screenMessagesController.AddOrUpdateDebugMessage(key, timeToDisplay, pollingTime, debugMessageGetter, false, displayColor, textSize);
+    }
+    
+    /// <summary>
+    /// A method similar to the <b>AddOnScreenDebugMessage</b> function from <b>UnrealEngine</b>. <br/>
+    /// Adds a string with a debug message to the screen. <br/>
+    /// </summary>
+    /// <remarks>
+    /// Will duplicate every call because there is no key (key == 0).
+    /// </remarks>
+    /// <param name="timeToDisplay">How long to display the message, in seconds. Cannot be less than 0.</param>
+    /// <param name="pollingTime">Getter polling time.</param>
+    /// <param name="debugMessageGetter">The getter message to display.</param>
+    /// <param name="newerOnTop">Should there be a message at the top?</param>
+    /// <param name="displayColor">The color to display the text in.</param>
+    /// <param name="textSize">The size of the message text.</param>
+    public static void AddOnScreenDebugMessage(float timeToDisplay, float pollingTime, Func<string> debugMessageGetter,
+        bool newerOnTop = false, Color displayColor = default, uint textSize = 0)
+    {
+        _screenMessagesController.AddOrUpdateDebugMessage(0, timeToDisplay, pollingTime, debugMessageGetter, newerOnTop, displayColor, textSize);
+    }
+    
+    /// <summary>
+    /// A method similar to the <b>AddOnScreenDebugMessage</b> function from <b>UnrealEngine</b>. <br/>
+    /// Adds a string with a debug message to the screen.
+    /// </summary>
+    /// <remarks>
+    /// Will duplicate every call because there is no key (key == 0).
+    /// </remarks>
+    /// <param name="key">A unique key to prevent the same message from being added multiple times.</param>
+    /// <param name="pollingTime">Getter polling time.</param>
+    /// <param name="debugMessageGetter">The getter message to display.</param>
+    /// <param name="expression">If the condition returns false, debug message will be deleted.</param>
+    /// <param name="displayColor">The color to display the text in.</param>
+    /// <param name="textSize">The size of the message text.</param>
+    public static void AddOnScreenDebugMessage(int key, float pollingTime, Func<string> debugMessageGetter, Func<bool> expression,
+        Color displayColor = default, uint textSize = 0)
+    {
+        _screenMessagesController.AddOrUpdateDebugMessage(key, pollingTime, debugMessageGetter, expression, false, displayColor, textSize);
+    }
+    
+    /// <summary>
+    /// A method similar to the <b>AddOnScreenDebugMessage</b> function from <b>UnrealEngine</b>. <br/>
+    /// Adds a string with a debug message to the screen. <br/>
+    /// </summary>
+    /// <remarks>
+    /// Will duplicate every call because there is no key (key == 0).
+    /// </remarks>
+    /// <param name="pollingTime">Getter polling time.</param>
+    /// <param name="debugMessageGetter">The getter message to display.</param>
+    /// <param name="expression">If the condition returns false, debug message will be deleted.</param>
+    /// <param name="newerOnTop">Should there be a message at the top?</param>
+    /// <param name="displayColor">The color to display the text in.</param>
+    /// <param name="textSize">The size of the message text.</param>
+    public static void AddOnScreenDebugMessage(float pollingTime, Func<string> debugMessageGetter, Func<bool> expression,
+        bool newerOnTop = false, Color displayColor = default, uint textSize = 0)
+    {
+        _screenMessagesController.AddOrUpdateDebugMessage(0, pollingTime, debugMessageGetter, expression, false, displayColor, textSize);
+    }
+    
+    /// <summary>
+    /// Deletes the debug message, if any.
+    /// </summary>
+    /// <param name="key">The key of the unique message to be deleted.</param>
+    public static void RemoveOnScreenMessage(int key)
+    {
+        _screenMessagesController.RemoveDebugMessage(key);
+    }
+
+    #endregion
+    
+    #region Public Methods
+
     /// <summary>
     /// Check for KDebugger initialization, if not, it will return false
     /// </summary>
@@ -186,8 +345,6 @@ public static class KDebug
 
         return !Initialized;
     }
-    
-    
     
     #endregion
     
@@ -253,7 +410,11 @@ public static class KDebug
                         
                         if (type.IsSubclassOf(typeof(DebugBehaviour)) && attribute != null)
                         {
-                            Object.Instantiate(Resources.Load(attribute.Path), examplesContainer.transform);
+                            var res = Resources.Load(attribute.Path);
+                            
+                            if (!res) continue;
+                            
+                            Object.Instantiate(res, examplesContainer.transform);
                         }
                     }
                 }

@@ -19,9 +19,6 @@ MonoBehaviour:
   - _tab: {fileID: 7666586112949167399, guid: af899038eb4e3e44a85fb5d1edd4122a, type: 3}
     _tabSettings:
       rid: 8724724992039453342
-  - _tab: {fileID: 7244886813803743201, guid: 35534e9b503148a40b2820b0c7472791, type: 3}
-    _tabSettings:
-      rid: 8724724992039453329
   - _tab: {fileID: 7854925519936807, guid: 2c0c6be16cd65fc419bd299c54fd5c96, type: 3}
     _tabSettings:
       rid: 8724724992039453336
@@ -124,7 +121,7 @@ MonoBehaviour:
     _infoPanel:
       _enabled: 1
       _refreshRate: 0.25
-      _elements: 3
+      _elements: -1
     _setup:
       _liveUpdateInEditor: 1
       _layer:
@@ -148,9 +145,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 8724724992039453329
-      type: {class: CommandsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
-      data: 
     - rid: 8724724992039453336
       type: {class: PlayerPrefsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
       data:

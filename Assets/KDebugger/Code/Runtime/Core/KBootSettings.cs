@@ -1,20 +1,21 @@
 ﻿using System;
-using KDebugger.Core;
-using KDebugger.Core.ServiceLocator;
+using KDebugger.Core.OnScreenMessages;
 using KDebugger.Services.Commands;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Panel;
+using KDebugger.Services.Settings;
 using KDebugger.Services.Styling;
 using KDebugger.Services.VisualParameters;
 using KDebugger.Workflow;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-namespace KDebugger.Services.Settings
+namespace KDebugger.Core
 {
 #if KDEBUGGER_DEV
     [CreateAssetMenu(menuName = MenuPaths.INTERNAL + "Boot Settings", fileName = "Boot Settings", order = MenuPaths.ITEM_ORDER_INTERNAL)]
 #endif
-    public sealed class KBootSettings : DebugScriptableObject, IDebugService
+    public sealed class KBootSettings : DebugScriptableObject
     {
         internal const string RESOURCES_PATH = "KDebugger/Internal/Boot Settings";
         
@@ -39,6 +40,7 @@ namespace KDebugger.Services.Settings
         [SerializeField] private SettingOverride _overrides;
         [SerializeReference, Ref] private IEventBus _eventBus = new BasicEventBus();
         [SerializeField] private DebugPanel _debugPanelPrefab;
+        [SerializeField] private DebugMessagesController _onScreenMessagesControllerPrefab;
         [SerializeField] private CommandHolder _commands;
         [SerializeField] private VisualParameterHolder _visualParameters;
         [SerializeField] private ThemeDatabase _themeDatabase;
@@ -70,6 +72,7 @@ namespace KDebugger.Services.Settings
         internal static IEventBus EventBusImpl => Instance._eventBus;
         
         internal static DebugPanel DebugPanelPrefab => Instance._debugPanelPrefab;
+        internal static DebugMessagesController OnScreenMessagesControllerPrefab => Instance._onScreenMessagesControllerPrefab;
         
         internal static CommandHolder Commands => Instance._commands;
         internal static VisualParameterHolder VisualParameters => Instance._visualParameters;
