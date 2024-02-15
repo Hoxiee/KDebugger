@@ -85,12 +85,15 @@ MonoBehaviour:
     _alias: action.hide_debug_ui
     _event:
       rid: 17
+  - _name: Actions / Clear Messages Without Key
+    _alias: action.clear_messages_without_key
+    _event:
+      rid: 18
   - _name: Features / Show Wireframes
     _alias: feature.show_wireframes
     _event:
       rid: 18
-  _providers:
-  - {fileID: 11400000, guid: ab2029348a6ef8f489257984d0c12701, type: 2}
+  _providers: []
   references:
     version: 2
     RefIds:

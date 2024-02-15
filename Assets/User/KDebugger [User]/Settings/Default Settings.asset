@@ -87,11 +87,11 @@ MonoBehaviour:
       _key: 104
       _action: action.hide_debug_ui
     - _modifiers: 6
-      _key: 119
-      _action: feature.show_wireframes
-    - _modifiers: 6
       _key: 99
       _action: action.clear_messages_without_key
+    - _modifiers: 6
+      _key: 119
+      _action: feature.show_wireframes
   _ui:
     _autoShowCursor: 1
     _autoGenEventSystem: 1
