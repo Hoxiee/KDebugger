@@ -150,10 +150,10 @@ namespace KDebugger.Tabs
             [Space]
             [SerializeField] private bool _changeAlpha = true;
             
-            [ConditionShow(nameof(_changeAlpha))]
+            [ShowIf(ActionOnConditionFail.DontDraw, nameof(_changeAlpha))]
             [SerializeField, Range(0, 255)] private float _unlockedAlpha = 255;
             
-            [ConditionShow(nameof(_changeAlpha))]
+            [ShowIf(ActionOnConditionFail.DontDraw, nameof(_changeAlpha))]
             [SerializeField, Range(0, 255)] private float _lockedAlpha = 100;
             
             public int DefaultSortIndex => _defaultSortIndex;

@@ -13,10 +13,11 @@ namespace KDebugger.Services.Tabs
         [Title("Tab Setup", DrawLine = true)]
         [SerializeField] private bool _createButton = true;
         
-        [ConditionShow(nameof(_createButton))]
+        [ShowIf(ActionOnConditionFail.DontDraw, nameof(_createButton))]
         [SerializeField] private Sprite _buttonIcon;
         
-        [ConditionHide(nameof(_createButton))]
+        // Create HideIfAttribute
+        [ShowIf(ActionOnConditionFail.DontDraw, nameof(_createButton))]
         [SerializeField] private TabButton _buttonToAttach;
         
         [Space]

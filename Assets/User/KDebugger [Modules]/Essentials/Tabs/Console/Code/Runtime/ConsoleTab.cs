@@ -135,8 +135,13 @@ namespace KDebugger.Tabs
             [SerializeField, Range(100, 500)] private int _visibleMessageLength = 200;
             
             [Header("StackTrace - Icons")]
+            [Tooltip("Leave empty if you want default icons.")]
             [SerializeField] private Sprite _infoIcon;
+            
+            [Tooltip("Leave empty if you want default icons.")]
             [SerializeField] private Sprite _warnIcon;
+            
+            [Tooltip("Leave empty if you want default icons.")]
             [SerializeField] private Sprite _errorIcon;
             
             public bool SyncWithUnityConsole => _syncWithUnityConsole;
@@ -148,10 +153,10 @@ namespace KDebugger.Tabs
             public bool CollapseEntriesByDefault => _collapseEntriesByDefault;
             
             public int VisibleMessageLength => _visibleMessageLength;
-
-            public Sprite InfoIcon => _infoIcon;
-            public Sprite WarnIcon => _warnIcon;
-            public Sprite ErrorIcon => _errorIcon;
+            
+            public Sprite InfoIcon => _infoIcon ??= Resources.Load<Sprite>("KDebugger/Modules/Essentials/Console/console.infoicon");
+            public Sprite WarnIcon => _warnIcon ??= Resources.Load<Sprite>("KDebugger/Modules/Essentials/Console/console.warnicon");
+            public Sprite ErrorIcon => _errorIcon ??= Resources.Load<Sprite>("KDebugger/Modules/Essentials/Console/console.erroricon");
         }
     }
 }

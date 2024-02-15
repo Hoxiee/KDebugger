@@ -184,7 +184,7 @@ namespace KDebugger.Tabs
             [Space]
             [SerializeField] private bool _hideUnnecessaryPrefs = true;
             
-            [ConditionShow(nameof(_hideUnnecessaryPrefs))]
+            [ShowIf(ActionOnConditionFail.DontDraw, nameof(_hideUnnecessaryPrefs))]
             [SerializeField] private string[] _hiddenPlayerPrefs = new string[]
             {
                 "[Uu]nity*",
