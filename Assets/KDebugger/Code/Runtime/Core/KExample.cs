@@ -1,8 +1,10 @@
 ﻿using System;
 using KDebugger.Workflow;
+using UnityEngine.Scripting;
 
 namespace KDebugger.Core
 {
+    [Preserve]
     public abstract class KExample : DebugBehaviour, IDisposable
     {
         public bool Initialized { get; private set; }
