@@ -18,14 +18,12 @@ MonoBehaviour:
   _refs:
     _cscRsp: {fileID: 102900000, guid: 96606359f8ac4d149d7c019d3fdbe2c3, type: 3}
     _rootAsmdef: {fileID: 5897886265953266890, guid: 6aaa4aeeee8fc104eb473050a4755249, type: 3}
-    _rootEditorAsmdef: {fileID: 11400000}
+    _rootEditorAsmdef: {fileID: 5897886265953266890, guid: 20f1a1461b6a1b14fa22d63d1ca2853f, type: 3}
     _pluginsAsmdef: {fileID: 5897886265953266890, guid: 409c851c1a1c96b4d9294926216bb4f3, type: 3}
     _pluginsEditorAsmdef: {fileID: 5897886265953266890, guid: b3658e4cbd9f2c14aae82b331bba3f3d, type: 3}
     _rootFolder: {fileID: 102900000, guid: 3005689e9448f7e4cb1eecb598251646, type: 3}
     _userModulesFolder: {fileID: 102900000, guid: f55a53aa3c880d4468fb070d12e2241b, type: 3}
     _userRootFolder: {fileID: 102900000, guid: e4cf8d1ddfe61954296c37c451e61c15, type: 3}
     _userUserFolder: {fileID: 102900000, guid: a0a04594140e2704e8149dcadab96c2c, type: 3}
-    _registriesJson: {fileID: 4900000, guid: 4262d81ec07141c1a18a2722f964c672, type: 3}
-    _modulesJson: {fileID: 4900000, guid: d4c89a4b426b443baf2e036ff93c5a91, type: 3}
   _debuggerSite: https://hoshiza.github.io/kdebugger.github.io/
   _debuggerDocs: https://hoshiza.github.io/kdebugger.github.io/docs/

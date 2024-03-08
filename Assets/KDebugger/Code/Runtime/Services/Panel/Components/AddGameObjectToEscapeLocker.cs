@@ -1,4 +1,5 @@
-﻿using KDebugger.Core.ServiceLocator;
+﻿using KDebugger.Core;
+using KDebugger.Core.ServiceLocator;
 using KDebugger.Workflow;
 using UnityEngine;
 

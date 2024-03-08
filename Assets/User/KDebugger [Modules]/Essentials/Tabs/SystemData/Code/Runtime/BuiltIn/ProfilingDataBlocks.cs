@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Globalization;
 using KDebugger.Services.Statistics;
 using Unity.Profiling;
 using UnityEngine.Profiling;
 
 #if UNITY_STANDALONE_WIN
 using System.Diagnostics;
+using System.Globalization;
 #elif UNITY_STANDALONE_OSX
 
 #endif
@@ -65,21 +65,22 @@ namespace KDebugger.Tabs.SystemData.BuiltIn
 
         private static void Setup_CpuUsage()
         {
-            var entries = new List<TextDataEntry>();
-            
-            var counter = new PerformanceCounter("Processor", "% Processor Time", "_Total");
-            
-            entries.Add(TextDataEntry.Field("Total", () =>
+            var entries = new List<TextDataEntry>
             {
-                var currentProcess = Process.GetCurrentProcess();
-                
-                var cpuUsage = 
-                    (float)currentProcess.TotalProcessorTime.TotalSeconds / currentProcess.TotalProcessorTime.TotalSeconds * 100f;
-                
-                return $"{cpuUsage.ToString(CultureInfo.CurrentCulture)}%";
-            }));
+                TextDataEntry.Field("Total", () =>
+                {
+                    // var currentProcess = Process.GetCurrentProcess();
+                    //
+                    // var cpuUsage = 
+                    //     (float)currentProcess.TotalProcessorTime.TotalSeconds / currentProcess.TotalProcessorTime.TotalSeconds * 100f;
+                    //
+                    // return $"{cpuUsage.ToString(CultureInfo.CurrentCulture)}%";
+
+                    return "...%";
+                })
+            };
             
-            _tab.AddTextBlock("CPU usage", entries, sortIndex: _sortIndex++, refreshTime: 1f);
+            _tab.AddTextBlock("CPU usage [WIP]", entries, sortIndex: _sortIndex++, refreshTime: 1f);
         }
 
         private static void Setup_ObjectStatistics()

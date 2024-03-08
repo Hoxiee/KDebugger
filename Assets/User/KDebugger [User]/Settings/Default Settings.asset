@@ -19,13 +19,16 @@ MonoBehaviour:
   - _tab: {fileID: 7666586112949167399, guid: af899038eb4e3e44a85fb5d1edd4122a, type: 3}
     _tabSettings:
       rid: 8724724992039453342
+  - _tab: {fileID: 7244886813803743201, guid: 35534e9b503148a40b2820b0c7472791, type: 3}
+    _tabSettings:
+      rid: 8724725415844511829
   - _tab: {fileID: 7854925519936807, guid: 2c0c6be16cd65fc419bd299c54fd5c96, type: 3}
     _tabSettings:
       rid: 8724724992039453336
   _project:
     _logLevel: -1
     _collectGarbageAfterStartup: 1
-    _hideInHierarchy: 1
+    _hideInHierarchy: 0
     _description: 
   _features:
     _enableAboutTab: 1
@@ -162,7 +165,7 @@ MonoBehaviour:
       data:
         _defaultSortIndex: 1000
         _infoBlocks: 2147483647
-        _strict: 1
+        _strictWithinScreen: 1
         _changeAlpha: 1
         _unlockedAlpha: 255
         _lockedAlpha: 100
@@ -178,3 +181,7 @@ MonoBehaviour:
         _infoIcon: {fileID: 0}
         _warnIcon: {fileID: 0}
         _errorIcon: {fileID: 0}
+    - rid: 8724725415844511829
+      type: {class: CommandsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
+      data:
+        _collapseGroupsByDefault: 0

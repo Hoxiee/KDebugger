@@ -10,6 +10,8 @@ namespace KDebugger.Editor.Processors
 
         private static void OnPostprocessAllAssets(string[] imported, string[] deleted, string[] moved, string[] movedFromAssetPaths)
         {
+            if (imported.Length == 0 && deleted.Length == 0) return;
+            
             if (imported.Any(t => t.EndsWith(PROVIDER_ASSET_NAME)) || deleted.Any(t => t.EndsWith(PROVIDER_ASSET_NAME)))
             {
                 KBootSettings.VisualParameters.Editor_UpdateProviders();

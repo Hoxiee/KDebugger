@@ -3,12 +3,12 @@ using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using KDebugger.Plugins.ShizoGames.PlayerPrefsAccessor;
 using KDebugger.Plugins.VirtualList;
-using KDebugger.Services.Tabs;
+using KDebugger.Services.Panel.Tabs;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace KDebugger.Tabs.PlayerPrefs.Main
+namespace KDebugger.Tabs.PlayerPrefs.Views.Main
 {
     internal sealed class PlayerPrefsTabMainView : DebugTabView<PlayerPrefsTab>
     {

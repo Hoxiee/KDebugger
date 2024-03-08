@@ -35,6 +35,8 @@ MonoBehaviour:
   _commands: {fileID: 11400000, guid: 3272a2975bcc2834b8155911b9734ac5, type: 2}
   _visualParameters: {fileID: 11400000, guid: 9aa41428e16a71f4eb91c21f1ab60a52, type: 2}
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
+  _scriptableInstanceProviders:
+  - {fileID: 11400000, guid: bc05a25a5b60be749a965252ff66cb38, type: 2}
   references:
     version: 2
     RefIds:

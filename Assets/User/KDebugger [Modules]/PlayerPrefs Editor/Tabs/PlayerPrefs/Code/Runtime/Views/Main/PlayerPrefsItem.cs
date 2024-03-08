@@ -1,4 +1,5 @@
-﻿using KDebugger.Core.ServiceLocator;
+﻿using KDebugger.Core;
+using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.ShizoGames.PlayerPrefsAccessor;
 using KDebugger.Plugins.VirtualList;
 using KDebugger.Services.Styling;
@@ -8,7 +9,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace KDebugger.Tabs.PlayerPrefs.Main
+namespace KDebugger.Tabs.PlayerPrefs.Views.Main
 {
     public sealed class PlayerPrefsItem : DebugBehaviour, IViewFor<PPrefsEntry>
     {
@@ -25,20 +26,18 @@ namespace KDebugger.Tabs.PlayerPrefs.Main
 
         public PPrefsEntry PPrefsEntry { get; private set; }
         
-        [Resolve] private ThemeDatabase _themeDatabase;
-        
         private string _labelColorHex = "BCBCBC";
         
         protected override void Awaked()
         {
-            OnThemeChanged(_themeDatabase.CurrentTheme);
+            OnThemeChanged(KBootSettings.ThemeDatabase.CurrentTheme);
             
-            _themeDatabase.ThemeChanged += OnThemeChanged;
+            KBootSettings.ThemeDatabase.ThemeChanged += OnThemeChanged;
         }
 
         protected override void Destroyed()
         {
-            _themeDatabase.ThemeChanged -= OnThemeChanged;
+            KBootSettings.ThemeDatabase.ThemeChanged -= OnThemeChanged;
         }
 
         private void OnEnable()

@@ -2,7 +2,7 @@
 using System.Runtime.Serialization;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Styling;
-using KDebugger.Services.Tabs;
+using KDebugger.Services.Panel.Tabs;
 using KDebugger.Workflow;
 using UnityEngine;
 using UnityEngine.UI;

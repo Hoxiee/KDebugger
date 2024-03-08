@@ -2,7 +2,7 @@
 using System.Runtime.CompilerServices;
 using KDebugger.Core.Components;
 using KDebugger.Plugins.ShizoGames.PlayerPrefsAccessor;
-using KDebugger.Services.VisualParameters.Parameters;
+using KDebugger.Services.VisualParameters.Parameters.Impl.WithDataBinding;
 using KDebugger.Workflow;
 using TMPro;
 using UnityEngine;
@@ -35,13 +35,17 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
         {
             _key.SetText("null");
             _type.SetText("null");
-            
+
+            _popupWindow.WindowHidden += ResetAll;
+
+            _cancelButton.onClick.AddListener(Hide);
+        }
+
+        protected override void Started()
+        {
             _intParameter.Setup(typeof(int), "Value");
             _floatParameter.Setup(typeof(float), "Value");
             _stringParameter.Setup("Value");
-            
-            _deleteButton.gameObject.SetActive(!KDebug.Tabs.PlayerPrefs.TabSettings.ReadOnly);
-            _saveButton.gameObject.SetActive(!KDebug.Tabs.PlayerPrefs.TabSettings.ReadOnly);
             
             if (KDebug.Tabs.PlayerPrefs.TabSettings.ReadOnly)
             {
@@ -51,16 +55,15 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
             }
             
             ResetAndDisableValueInput();
-
-            _popupWindow.WindowHidden += ResetAll;
-
+            
+            _deleteButton.gameObject.SetActive(!KDebug.Tabs.PlayerPrefs.TabSettings.ReadOnly);
+            _saveButton.gameObject.SetActive(!KDebug.Tabs.PlayerPrefs.TabSettings.ReadOnly);
+            
             if (!KDebug.Tabs.PlayerPrefs.TabSettings.ReadOnly)
             {
                 _deleteButton.onClick.AddListener(Delete);
                 _saveButton.onClick.AddListener(Save);
             }
-
-            _cancelButton.onClick.AddListener(Hide);
         }
 
         public void ShowEntry(PPrefsEntry entry)

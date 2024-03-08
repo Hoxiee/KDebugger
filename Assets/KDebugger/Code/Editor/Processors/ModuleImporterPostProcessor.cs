@@ -8,19 +8,25 @@ namespace KDebugger.Editor.Processors
     {
         private static void OnPostprocessAllAssets(string[] imported, string[] deleted, string[] moved, string[] movedFromAssetPaths)
         {
-            foreach (var assetPath in imported)
+            if (imported.Length > 0)
             {
-                if (Path.GetFileName(assetPath).ToLower() == "kdbg_package.json")
+                foreach (var assetPath in imported)
                 {
-                    KPackageManager.Install(assetPath);
+                    if (Path.GetFileName(assetPath).ToLower() == "kdbg_package.json")
+                    {
+                        KPackageManager.Install(assetPath);
+                    }
                 }
             }
             
-            foreach (var assetPath in deleted)
+            if (deleted.Length > 0)
             {
-                if (Path.GetFileName(assetPath).ToLower() == "kdbg_package.json")
+                foreach (var assetPath in deleted)
                 {
-                    KPackageManager.ValidateInstalls();
+                    if (Path.GetFileName(assetPath).ToLower() == "kdbg_package.json")
+                    {
+                        KPackageManager.ValidateInstalls();
+                    }
                 }
             }
         }

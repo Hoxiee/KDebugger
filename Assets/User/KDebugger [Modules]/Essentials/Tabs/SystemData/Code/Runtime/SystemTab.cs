@@ -2,11 +2,11 @@
 using JetBrains.Annotations;
 using KDebugger.Core;
 using KDebugger.Services.Panel;
-using KDebugger.Services.Tabs;
+using KDebugger.Services.Panel.Tabs;
 using KDebugger.Tabs;
 using KDebugger.Tabs.SystemData.Block;
 using KDebugger.Tabs.SystemData.Block.Contents.Base;
-using KDebugger.Tabs.SystemData.Main;
+using KDebugger.Tabs.SystemData.Views.Main;
 using UnityEngine;
 
 // ReSharper disable once CheckNamespace
@@ -144,8 +144,8 @@ namespace KDebugger.Tabs
             [SerializeField] private int _defaultSortIndex = 1000;
             [SerializeField] private BuiltInInfoBlocks _infoBlocks = (BuiltInInfoBlocks) int.MaxValue;
             
-            [Header("Pinned")]
-            [SerializeField] private bool _strict = true;
+            [Header("Pinned Blocks")]
+            [SerializeField] private bool _strictWithinScreen = true;
             
             [Space]
             [SerializeField] private bool _changeAlpha = true;
@@ -159,7 +159,7 @@ namespace KDebugger.Tabs
             public int DefaultSortIndex => _defaultSortIndex;
             public BuiltInInfoBlocks InfoBlocks => _infoBlocks;
             
-            public bool PinnedStrict => _strict;
+            public bool PinnedStrictWithinScreen => _strictWithinScreen;
             public bool PinnedChangeAlpha => _changeAlpha;
             public float PinnedUnlockedAlpha => _unlockedAlpha;
             public float PinnedLockedAlpha => _lockedAlpha;

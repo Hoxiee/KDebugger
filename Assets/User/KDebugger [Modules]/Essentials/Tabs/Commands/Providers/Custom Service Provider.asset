@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34147593e7fe4952b755d34c8509fe08, type: 3}
+  m_Name: Custom Service Provider
+  m_EditorClassIdentifier: 
+  _services:
+  - {fileID: 11400000, guid: f08f0b6b85088d24b94ac5e3a5bcf1d4, type: 2}

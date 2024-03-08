@@ -1,7 +1,7 @@
 ﻿using System;
 using KDebugger.Core.Components;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Services.Tabs;
+using KDebugger.Services.Panel.Tabs;
 using UnityEngine;
 
 namespace KDebugger.Services.Panel

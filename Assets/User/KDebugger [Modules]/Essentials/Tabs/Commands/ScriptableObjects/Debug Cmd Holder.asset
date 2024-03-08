@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e98bd8834109462baaac47ace2a59859, type: 3}
+  m_Name: Debug Cmd Holder
+  m_EditorClassIdentifier: 
+  _actionCmd: {fileID: 2412392867281194798, guid: e614b560a645d5a4d98ab5ac5bf23661, type: 3}
+  _actionArgsCmd: {fileID: 3776178164665065145, guid: 0ef6f59079184e94e9ce71cb763ea6c8, type: 3}
+  _visualParameterCmd: {fileID: 5178601578484033090, guid: 2f867dc7b2cf8e246b3b93d1731b488e, type: 3}
+  _cmdWithDataBinding:
+  - {fileID: 1259991018257276020, guid: eec62c0823622c84caaa8ce28c8e415d, type: 3}

@@ -9,8 +9,7 @@ using KDebugger.Services.DebugCamera;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Settings;
 using KDebugger.Services.Statistics;
-using KDebugger.Services.Styling;
-using KDebugger.Services.Tabs;
+using KDebugger.Services.Panel.Tabs;
 using KDebugger.Setup;
 using KDebugger.Utilities;
 using KDebugger.Workflow;
@@ -61,15 +60,17 @@ public static class KDebug
         if (Initialized) return;
         
         _container.gameObject.AddComponent<SetupLayer>().SetupForAllChildren = true;
-        // _container.hideFlags = KBootSettings.CurrentSettings.Project.HideInHierarchy
-        //     ? HideFlags.HideInHierarchy
-        //     : HideFlags.NotEditable;
+        _container.hideFlags = KBootSettings.CurrentSettings.Project.HideInHierarchy
+            ? HideFlags.HideInHierarchy
+            : HideFlags.NotEditable;
         
         Services = new DebugServices();
         
         Register_Settings();
         
         Initialized = true;
+        
+        KBootSettings.ThemeDatabase.TrySetTheme(KBootSettings.CurrentSettings.UI.Styling.Theme);
         
         if (KBootSettings.EnableAuth)
         {
@@ -102,12 +103,9 @@ public static class KDebug
     [Obfuscation]
     private static void InitDebugger()
     {
-        // Debug.Log(Tabs != null);
-        // Debug.Log(Tools != null);
-        // if (Tabs != null && Tools != null) return;
-        
         Register_Services();
         Register_DebugPanel();
+        Register_CustomServices();
         
         EnsureEventSystem();
         EnsureExamples();
@@ -449,7 +447,6 @@ public static class KDebug
     {
         Register_EventBus();
         Register_Commands();
-        Register_ThemeDatabase();
         Register_VisualParameters();
         Register_DebugCamera();
         Register_DebugStatistics();
@@ -489,15 +486,15 @@ public static class KDebug
         Services.RegisterInstance(KBootSettings.VisualParameters);
     }
     
-    private static void Register_ThemeDatabase()
+    [MethodImpl(256)]
+    private static void Register_CustomServices()
     {
-        Services.RegisterInstance(KBootSettings.ThemeDatabase);
-        
-        var themeDatabase = Services.Resolve<ThemeDatabase>();
-        
-        themeDatabase.TrySetTheme(KBootSettings.CurrentSettings.UI.Styling.Theme);
+        foreach (var service in KBootSettings.CustomServices)
+        {
+            Services.RegisterInstance(service);
+        }
     }
-    
+
     private static void Register_DebugCamera()
     {
         if (KBootSettings.CurrentSettings.UI.Setup.Canvas.RenderMode == RenderMode.ScreenSpaceCamera &&

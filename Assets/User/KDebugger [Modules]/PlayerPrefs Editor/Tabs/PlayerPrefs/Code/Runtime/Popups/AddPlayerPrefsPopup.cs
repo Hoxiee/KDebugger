@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Runtime.CompilerServices;
+using KDebugger.Core;
 using KDebugger.Core.Components;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.ShizoGames.PlayerPrefsAccessor;
 using KDebugger.Services.Panel;
 using KDebugger.Services.VisualParameters.Parameters;
+using KDebugger.Services.VisualParameters.Parameters.Impl.WithDataBinding;
 using KDebugger.Workflow;
 using UnityEngine;
 using UnityEngine.UI;

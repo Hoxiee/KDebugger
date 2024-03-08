@@ -1,5 +1,6 @@
 ﻿using System;
 using JetBrains.Annotations;
+using KDebugger.Core;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Panel;

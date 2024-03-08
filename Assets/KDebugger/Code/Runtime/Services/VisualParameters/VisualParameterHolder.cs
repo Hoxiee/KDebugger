@@ -1,19 +1,15 @@
 ﻿using System;
+using System.Linq;
+using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.VisualParameters.Parameters;
-using KDebugger.Services.VisualParameters.Parameters.Base;
 using KDebugger.Workflow;
 using UnityEngine;
 
 #if UNITY_EDITOR
 using KDebugger.Plugins.ShizoGames.ShizoUtility;
 using System.Diagnostics;
-using UnityEditor;
-#endif
-
-using System.Linq;
-#if !UNITY_EDITOR
 #endif
 
 namespace KDebugger.Services.VisualParameters
@@ -23,25 +19,25 @@ namespace KDebugger.Services.VisualParameters
 #endif
     public sealed class VisualParameterHolder : DebugScriptableObject, IDebugService
     {
-        [SerializeField] private VisualParameterBase _fallbackParameter;
+        [SerializeField] private VisualParameter _fallbackParameter;
         [SerializeField] private TitleVisualParameter _titleParameter;
         
         [Space]
-        [SerializeField] private VisualParameterBase[] _parameters = Array.Empty<VisualParameterBase>();
+        [SerializeField] private VisualParameter[] _parameters = Array.Empty<VisualParameter>();
         
 #if !KDEBUGGER_DEV
         [HideInInspector]
 #endif
         [SerializeField] private VisualParameterProvider[] _providers = Array.Empty<VisualParameterProvider>();
         
-        public VisualParameterBase FallbackParameter => _fallbackParameter;
+        public VisualParameter FallbackParameter => _fallbackParameter;
         public TitleVisualParameter TitleParameter => _titleParameter;
         
 #if !UNITY_EDITOR
         private VisualParameterBase[] _allParametersCache;
 #endif
         
-        public VisualParameterBase[] AllParameters
+        public VisualParameter[] AllParameters
         {
             get
             {
@@ -68,7 +64,7 @@ namespace KDebugger.Services.VisualParameters
 
                 return _allParametersCache;
 #else
-                var arr = new VisualParameterBase[_parameters.Length + _providers.Sum(provider => provider.Parameters.Length)];
+                var arr = new VisualParameter[_parameters.Length + _providers.Sum(provider => provider.Parameters.Length)];
                 
                 var i = 0;
                 foreach (var item in _parameters)
@@ -99,9 +95,16 @@ namespace KDebugger.Services.VisualParameters
             _providers = AssetDatabaseUtility.LoadAllAssetsWithType<VisualParameterProvider>();
         }
 #endif
+
+        [PublicAPI]
+        [MethodImpl(256)]
+        public bool HasParameter(Type type)
+        {
+            return AllParameters.Any(parameter => parameter.CanBind(type));
+        }
         
         [PublicAPI]
-        public VisualParameterBase GetParameter(Type type)
+        public VisualParameter GetParameter(Type type)
         {
             foreach (var parameter in AllParameters)
             {
@@ -111,19 +114,19 @@ namespace KDebugger.Services.VisualParameters
                 }
             }
             
-            return FallbackParameter;
+            return null;
         }
         
         [PublicAPI]
-        public bool TryGetParameter<T>(out VisualParameterBase<T> param)
+        public bool TryGetParameter<T>(out VisualParameter<T> param)
         {
             foreach (var parameter in AllParameters)
             {
                 if (parameter.CanBind(typeof(T)))
                 {
-                    if (parameter.GetType().BaseType == typeof(VisualParameterBase<T>))
+                    if (parameter.GetType().BaseType == typeof(VisualParameter<T>))
                     {
-                        param = parameter as VisualParameterBase<T>;
+                        param = parameter as VisualParameter<T>;
                     }
                     else
                     {
@@ -142,7 +145,7 @@ namespace KDebugger.Services.VisualParameters
         }
         
         [PublicAPI]
-        public bool TryGetSpecificParameter<T>(out T param) where T : VisualParameterBase
+        public bool TryGetSpecificParameter<T>(out T param) where T : VisualParameter
         {
             foreach (var parameter in AllParameters)
             {

@@ -6,13 +6,16 @@ namespace KDebugger.Editor
 {
     public static partial class KDebugEditor
     {
-        public static bool Enabled =>
+        public const bool ENABLED =
 #if KDEBUGGER
             true;
 #else
             false;
 #endif
-
+        
+        public static bool IsAssetsInstall => KDebugEditorData.Refs.RootFolder.Path.StartsWith("Packages");
+        public static bool IsPackagesInstall => KDebugEditorData.Refs.RootFolder.Path.StartsWith("Assets");
+        
 // #if !KDEBUGGER
 //         [InitializeOnLoadMethod]
 //         public static void Init()

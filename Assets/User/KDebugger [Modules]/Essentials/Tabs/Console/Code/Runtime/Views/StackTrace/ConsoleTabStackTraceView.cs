@@ -1,15 +1,15 @@
 ﻿using System.Text.RegularExpressions;
-using KDebugger.Core.ServiceLocator;
+using KDebugger.Core;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Styling;
 using KDebugger.Services.Styling.Binding;
-using KDebugger.Services.Tabs;
-using KDebugger.Tabs.Console.Main.Log;
+using KDebugger.Services.Panel.Tabs;
+using KDebugger.Tabs.Console.Views.Main.Log;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace KDebugger.Tabs.Console.StackTrace
+namespace KDebugger.Tabs.Console.Views.StackTrace
 {
     internal sealed class ConsoleTabStackTraceView : DebugTabView<ConsoleTab>
     {
@@ -28,7 +28,6 @@ namespace KDebugger.Tabs.Console.StackTrace
         [SerializeField] private ScrollRect _scrollRect;
 
         [Resolve] private IDebugPanel _debugPanel;
-        [Resolve] private ThemeDatabase _themeDatabase;
         
         private LogEntry _logEntry;
         private string _stackTraceEntryHex = "4C7EFF";
@@ -38,7 +37,7 @@ namespace KDebugger.Tabs.Console.StackTrace
         
         protected override void Awaked()
         {
-            if (_themeDatabase.CurrentTheme.TryGetBinder(_stackTraceEntryKey, out Graphic_ColorBinder binder))
+            if (KBootSettings.ThemeDatabase.CurrentTheme.TryGetBinder(_stackTraceEntryKey, out Graphic_ColorBinder binder))
             {
                 _stackTraceEntryHex = ColorUtility.ToHtmlStringRGB(binder.Color);
             }

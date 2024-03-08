@@ -48,6 +48,15 @@ namespace KDebugger.Core.ServiceLocator
         {
             _services[typeof(TService)] = instance;
         }
+
+        /// <summary>
+        /// Registers an instance of a debug service interface.
+        /// </summary>
+        /// <param name="instance">The instance of the debug service to register.</param>
+        public void RegisterInstance(IDebugService instance) 
+        {
+            _services[instance.GetType()] = instance;
+        }
         
         /// <summary>
         /// Registers a prefab as a debug service.

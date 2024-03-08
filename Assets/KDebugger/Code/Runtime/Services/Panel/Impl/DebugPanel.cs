@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using KDebugger.Core;
 using KDebugger.Core.Components;
-using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.ShizoGames.ShizoUtility;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Settings;
-using KDebugger.Services.Tabs;
+using KDebugger.Services.Panel.Tabs;
 using KDebugger.Workflow;
 using KDebugger.Workflow.Events;
 using UnityEngine;
@@ -16,6 +16,7 @@ using Object = UnityEngine.Object;
 namespace KDebugger.Services.Panel
 {
     [DisallowMultipleComponent]
+    [DefaultExecutionOrder(31999)]
     public sealed class DebugPanel : DebugBehaviour, IDebugPanel
     {
         [Header("Components - Panel")]
@@ -61,6 +62,12 @@ namespace KDebugger.Services.Panel
             {
                 _closeButton.onClick.AddListener(Hide);
             }
+        }
+
+        protected override void Started()
+        {
+            _tabController.InitAllTabs();
+            _tabController.ShowByIndex(0);
             
             _panelContainer.gameObject.SetActive(false);
         }

@@ -1,13 +1,13 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using KDebugger.Core;
-using KDebugger.Services.Tabs;
+using KDebugger.Services.Panel.Tabs;
 using KDebugger.Tabs.SystemData.Block;
 using KDebugger.Tabs.SystemData.Block.Contents.Base;
 using KDebugger.Tabs.SystemData.BuiltIn;
 using UnityEngine;
 
-namespace KDebugger.Tabs.SystemData.Main
+namespace KDebugger.Tabs.SystemData.Views.Main
 {
     internal sealed class SystemTabMainView : DebugTabView<SystemTab>
     {

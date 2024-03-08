@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using KDebugger.Core;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.ShizoGames.ShizoUtility;
 using KDebugger.Services.Settings;
@@ -22,7 +23,6 @@ namespace KDebugger.Services.Panel.Internal
         [SerializeField] private string _labelColorKey = "Colors / Text / Label";
         
         [Resolve] private KSettings _settings;
-        [Resolve] private ThemeDatabase _themeDatabase;
         
         private readonly List<Func<string>> _stringGetters = new List<Func<string>>();
         private TextMeshProUGUI _infoBarText;
@@ -43,16 +43,16 @@ namespace KDebugger.Services.Panel.Internal
             
             AddDefaultElements();
             
-            OnThemeChanged(_themeDatabase.CurrentTheme);
+            OnThemeChanged(KBootSettings.ThemeDatabase.CurrentTheme);
             
-            _themeDatabase.ThemeChanged += OnThemeChanged;
+            KBootSettings.ThemeDatabase.ThemeChanged += OnThemeChanged;
         }
         
         protected override void Destroyed()
         {
             if (!_settings.UI.InfoPanel.Enabled) return;
             
-            _themeDatabase.ThemeChanged -= OnThemeChanged;
+            KBootSettings.ThemeDatabase.ThemeChanged -= OnThemeChanged;
         }
         
         protected override void Enabled()
@@ -162,7 +162,7 @@ namespace KDebugger.Services.Panel.Internal
         
         private void OnThemeChanged(Theme theme)
         {
-            _labelColorHex = _themeDatabase.CurrentTheme.TryGetBinder<Graphic_ColorBinder>(_labelColorKey, out var binder) 
+            _labelColorHex = KBootSettings.ThemeDatabase.CurrentTheme.TryGetBinder<Graphic_ColorBinder>(_labelColorKey, out var binder) 
                 ? ColorUtility.ToHtmlStringRGBA(binder.Color) 
                 : "BCBCBC";
         }

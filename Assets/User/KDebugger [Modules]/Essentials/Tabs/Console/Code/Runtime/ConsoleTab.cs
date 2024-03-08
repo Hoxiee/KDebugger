@@ -3,11 +3,11 @@ using JetBrains.Annotations;
 using KDebugger.Core;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Panel;
-using KDebugger.Services.Tabs;
+using KDebugger.Services.Panel.Tabs;
 using KDebugger.Tabs;
-using KDebugger.Tabs.Console.Main;
-using KDebugger.Tabs.Console.Main.Log;
-using KDebugger.Tabs.Console.StackTrace;
+using KDebugger.Tabs.Console.Views.Main;
+using KDebugger.Tabs.Console.Views.Main.Log;
+using KDebugger.Tabs.Console.Views.StackTrace;
 using UnityEngine;
 
 // ReSharper disable once CheckNamespace
@@ -105,7 +105,7 @@ namespace KDebugger.Tabs
             
             public bool Available => (bool) TabInstance;
             
-            public TabAPI(ConsoleTab tab, TabSettings settings)
+            internal TabAPI(ConsoleTab tab, TabSettings settings)
             {
                 TabInstance = tab;
                 TabSettings = settings;
@@ -161,6 +161,7 @@ namespace KDebugger.Tabs
     }
 }
 
+// Adds a tab to a shared container for access via `KDebug.Tabs`
 public sealed partial class DebugTabsContainer
 {
     private ConsoleTab.TabAPI _console;

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: KDebugger Theme Database
   m_EditorClassIdentifier: 
   _name: KDebugger
-  _currentTheme: {fileID: 11400000, guid: 991cc4106abbc7e4cbe779643396d0f0, type: 2}
+  _currentTheme: {fileID: 11400000, guid: 8dcdb76718a1c6540a74a9bf24534048, type: 2}
   _definition:
     _entries:
     - <GUID>k__BackingField: cc581e1745993454f81c74ed341780e0

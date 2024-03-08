@@ -363,9 +363,6 @@ PrefabInstance:
       addedObject: {fileID: 526128854534474287}
     - targetCorrespondingSourceObject: {fileID: 2382545754118767599, guid: c73517287431e5d48a7f07626c91c9a8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1596657888781906484}
-    - targetCorrespondingSourceObject: {fileID: 2382545754118767599, guid: c73517287431e5d48a7f07626c91c9a8, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 2347051171684923500}
     - targetCorrespondingSourceObject: {fileID: 2382545754118767599, guid: c73517287431e5d48a7f07626c91c9a8, type: 3}
       insertIndex: -1
@@ -384,26 +381,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4959363222454651895}
   m_CullTransparentMesh: 1
---- !u!114 &1596657888781906484
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4959363222454651895}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49120222798c7954989038e5022c79d7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &2347051171684923500
 MonoBehaviour:
   m_ObjectHideFlags: 0

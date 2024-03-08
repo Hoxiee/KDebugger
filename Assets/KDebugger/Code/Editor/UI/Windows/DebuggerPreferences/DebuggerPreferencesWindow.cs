@@ -355,7 +355,7 @@ namespace KDebugger.Editor.UI.Windows
                 {
                     rootVisualElement.SetEnabled(false);
                     
-                    KDebugEditor.SetEnable(!KDebugEditor.Enabled);
+                    KDebugEditor.SetEnable(!KDebugEditor.ENABLED);
                 };
                 
                 SetupDisableButton();

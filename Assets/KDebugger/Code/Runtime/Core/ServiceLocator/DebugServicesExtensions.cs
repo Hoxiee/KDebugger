@@ -23,7 +23,7 @@ namespace KDebugger.Core.ServiceLocator
 
             foreach (var field in fields)
             {
-                var attribute = (ResolveAttribute) Attribute.GetCustomAttribute(field, typeof(ResolveAttribute));
+                var attribute = (ResolveAttribute)Attribute.GetCustomAttribute(field, typeof(ResolveAttribute));
                 
                 if (attribute.Cache && field.GetValue(obj) != null) continue;
                 
@@ -31,6 +31,9 @@ namespace KDebugger.Core.ServiceLocator
                 
                 if (service == default)
                 {
+                    if (!field.FieldType.IsInstanceOfType(typeof(Component))) return;
+                    if (!field.FieldType.IsInterface) return;
+                    
                     if (obj is Component component)
                     {
                         Component result;
@@ -51,7 +54,7 @@ namespace KDebugger.Core.ServiceLocator
                         
                         if (result)
                         {
-                            service = (IDebugService) result;
+                            service = (IDebugService)result;
                         }
                         else
                         {

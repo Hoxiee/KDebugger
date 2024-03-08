@@ -1,4 +1,5 @@
-﻿using KDebugger.Core.Components;
+﻿using KDebugger.Core;
+using KDebugger.Core.Components;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.ShizoGames.ShizoExtensions;
 using KDebugger.Plugins.ShizoGames.UGUIExtended.Components;

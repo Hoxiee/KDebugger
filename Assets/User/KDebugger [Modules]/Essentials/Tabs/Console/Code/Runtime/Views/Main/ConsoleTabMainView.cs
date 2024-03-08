@@ -1,13 +1,13 @@
 ﻿using System.Linq;
 using KDebugger.Plugins.VirtualList;
-using KDebugger.Services.Tabs;
-using KDebugger.Tabs.Console.Main.Log;
+using KDebugger.Services.Panel.Tabs;
+using KDebugger.Tabs.Console.Views.Main.Log;
 using KDebugger.Utilities;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace KDebugger.Tabs.Console.Main
+namespace KDebugger.Tabs.Console.Views.Main
 {
     internal sealed class ConsoleTabMainView : DebugTabView<ConsoleTab>
     {

@@ -1,8 +1,8 @@
 ﻿using System;
 using JetBrains.Annotations;
 using KDebugger.Services.EventBus;
-using KDebugger.Services.Panel.Tabs.About;
-using KDebugger.Services.Panel.Tabs.Settings;
+using KDebugger.Tabs.About;
+using KDebugger.Tabs.Settings;
 using KDebugger.Services.Settings;
 using UnityEngine;
 

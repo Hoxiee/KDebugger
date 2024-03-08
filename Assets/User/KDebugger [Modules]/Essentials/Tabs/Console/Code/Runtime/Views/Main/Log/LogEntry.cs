@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace KDebugger.Tabs.Console.Main.Log
+namespace KDebugger.Tabs.Console.Views.Main.Log
 {
     public sealed class LogEntry
     {

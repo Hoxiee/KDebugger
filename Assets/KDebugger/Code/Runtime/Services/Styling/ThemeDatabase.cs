@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Styling.Binding;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -13,13 +12,13 @@ namespace KDebugger.Services.Styling
 #if KDEBUGGER_DEV
     [CreateAssetMenu(menuName = MenuPaths.INTERNAL + "Theme Database", fileName = "ThemeDatabase", order = MenuPaths.ITEM_ORDER_INTERNAL)]
 #endif
-    public sealed class ThemeDatabase : DebugScriptableObject, IDebugService
+    public sealed class ThemeDatabase : DebugScriptableObject
     {
         [SerializeField] private string _name;
         [SerializeField] private Theme _currentTheme;
         [SerializeField] private ThemeDefinition _definition = new ThemeDefinition();
         
-        // [ReadOnly]
+        [ReadOnly]
         [SerializeField] private List<Theme> _themes = new List<Theme>();
         
         public event Action<Theme> ThemeChanged;

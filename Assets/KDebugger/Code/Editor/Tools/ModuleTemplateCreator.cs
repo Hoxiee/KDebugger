@@ -17,15 +17,6 @@ namespace KDebugger.Editor.Tools
 {
     internal static class ModuleTemplateCreator
     {
-        private static string[] _tabFileStructure =
-        {
-            "Tabs/{tab}/Code/Runtime/Editor/",
-            "Tabs/{tab}/Code/Runtime/Views/",
-            "Tabs/{tab}/Art/Icons/",
-            "Tabs/{tab}/Prefabs/",
-            "Tabs/{tab}/Examples/",
-        };
-        
         private const string SCRIPT_CONTENT_TAB = @"using System;
 using JetBrains.Annotations;
 using KDebugger.Core;
@@ -47,6 +38,7 @@ namespace KDebugger.Tabs
         
         #region Tab Callbacks
         
+        // Callback for initial installation when not all components have been loaded yet.
         protected override void OnPreSetup(TabController controller)
         {
             API = new TabAPI(this, (TabSettings) Settings);
@@ -122,6 +114,7 @@ namespace KDebugger.Tabs
     }
 }
 
+// Adds a tab to a shared container for access via `KDebug.Tabs`
 public sealed partial class DebugTabsContainer
 {
     private {Tab}Tab.TabAPI {TabField};
@@ -343,12 +336,6 @@ namespace KDebugger.Tabs.{Tab}.Examples
                     }
                 }
             }
-        }
-        
-        [MethodImpl(256)]
-        private static string GetRelativeToAssets(FileSystemInfo dir)
-        {
-            return GetRelativeToAssets(dir.FullName);
         }
         
         [MethodImpl(256)]

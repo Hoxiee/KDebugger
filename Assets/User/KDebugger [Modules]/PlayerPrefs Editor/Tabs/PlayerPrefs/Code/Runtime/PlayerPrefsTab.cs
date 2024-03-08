@@ -4,9 +4,9 @@ using KDebugger.Core;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.ShizoGames.PlayerPrefsAccessor;
 using KDebugger.Services.Panel;
-using KDebugger.Services.Tabs;
+using KDebugger.Services.Panel.Tabs;
 using KDebugger.Tabs;
-using KDebugger.Tabs.PlayerPrefs.Main;
+using KDebugger.Tabs.PlayerPrefs.Views.Main;
 using KDebugger.Tabs.PlayerPrefs.Popups;
 using UnityEngine;
 

@@ -13,10 +13,10 @@ using Button = UnityEngine.UIElements.Button;
 using Toggle = UnityEngine.UIElements.Toggle;
 
 #if KDEBUGGER
-using KDebugger.Services.Panel.Tabs.About;
-using KDebugger.Services.Panel.Tabs.Settings;
+using KDebugger.Tabs.About;
+using KDebugger.Tabs.Settings;
 using KDebugger.Services.Settings;
-using KDebugger.Services.Tabs;
+using KDebugger.Services.Panel.Tabs;
 #endif
 
 #endif

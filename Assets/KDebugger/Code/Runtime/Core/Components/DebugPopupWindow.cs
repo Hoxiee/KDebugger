@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Runtime.CompilerServices;
-using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.ShizoGames.ShizoExtensions;
 using KDebugger.Plugins.ShizoGames.ShizoUtility;
 using KDebugger.Plugins.UnityTweens2;
@@ -44,6 +43,8 @@ namespace KDebugger.Core.Components
             _closeButton.onClick.AddListener(() => Hide());
             
             _container.gameObject.SetActive(false);
+
+            Debug.Log(_debugPanel);
         }
         
         protected override void Enabled()
@@ -75,7 +76,7 @@ namespace KDebugger.Core.Components
                 _containerCanvasGroup.TweenCanvasGroupAlpha(1f, _settings.UI.Styling.Animations.AnimationDuration)
                     .SetUseUnscaledTime(true);
             }
-
+            
             _blocker = UIUtility.CreateBlocker(
                 _debugPanel.Canvas, RectTransform, () => Hide(), 
                 _blockerColor, _settings.UI.Styling.Animations.AnimationDuration);

@@ -1,5 +1,4 @@
 ﻿using JetBrains.Annotations;
-using KDebugger.Plugins.ShizoGames.ShizoExtensions.Base;
 using KDebugger.Plugins.ShizoGames.UGUIExtended.Components;
 using KDebugger.Tabs.SystemData.Block.Contents.Base;
 using KDebugger.Workflow;
@@ -76,7 +75,7 @@ namespace KDebugger.Tabs.SystemData.Block
             
             _generalButton.enabled = _attachedBlock.TitleHidden;
             
-            if (KDebug.Tabs.System.TabSettings.PinnedStrict)
+            if (KDebug.Tabs.System.TabSettings.PinnedStrictWithinScreen)
             {
                 _draggableRect.Restriction = DraggableRect.DraggableRestriction.Strict;
             }

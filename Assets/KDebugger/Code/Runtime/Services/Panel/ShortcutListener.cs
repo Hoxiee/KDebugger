@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using KDebugger.Core;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Commands;
 using KDebugger.Services.EventBus;

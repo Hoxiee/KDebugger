@@ -12,14 +12,14 @@ namespace KDebugger.Workflow
             if (!KDebug.Initialized) return;
             
             this.EnsureServicesWithAttributes();
-            
+
             Awaked();
         }
         
         private void Start()
         {
             if (!KDebug.Initialized) return;
-            
+
             Started();
         }
         

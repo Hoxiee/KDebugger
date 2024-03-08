@@ -1,11 +1,14 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using KDebugger.Core;
+using KDebugger.Editor.Helpers.Extensions;
+using KDebugger.Editor.Helpers.Utilities;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace KDebugger.Editor.Drawers
 {
@@ -64,10 +67,10 @@ namespace KDebugger.Editor.Drawers
             var attr = (ShowIfAttribute)attribute;
             var target = property.serializedObject.targetObject;
             var conditionValues = new List<bool>();
-
+            
             foreach (var condition in attr.Conditions)
             {
-                var conditionField = GetField(target, condition);
+                var conditionField = ReflectionUtility.FindField(condition, target);
 
                 if (conditionField != null && conditionField.FieldType == typeof(bool))
                 {
@@ -90,32 +93,75 @@ namespace KDebugger.Editor.Drawers
 
                 return met;
             }
-
-            Debug.LogError("Invalid boolean condition fields or methods used!");
+            
+            // Debug.LogError("Invalid bool condition fields or methods used!");
             
             return true;
         }
 
+        public override VisualElement CreatePropertyGUI(SerializedProperty property)
+        {
+            var attr = (ShowIfAttribute)attribute;
+
+            var field = new VisualElement() { name = property.name };
+            var conditions = new VisualElement() { name = "conditions" };
+            var propField = new PropertyField(property) { name = "field" };
+            
+            conditions.SetDisplay(false);
+            
+            foreach (var condition in attr.Conditions)
+            {
+                var elem = new Toggle() { name = condition };
+
+                var lastDot = property.propertyPath.LastIndexOf('.');
+                
+                var propPath = lastDot <= 0
+                    ? condition 
+                    : property.propertyPath.Substring(0, lastDot) + '.' + condition;
+                
+                var prop = property.serializedObject.FindProperty(propPath);
+                
+                if (prop == null) continue;
+                
+                elem.BindProperty(prop);
+
+                elem.RegisterValueChangedCallback(evt =>
+                {
+                    // var meetsCondition = MeetsConditions(prop);
+                    var meetsCondition = evt.newValue;
+                    
+                    propField.SetDisplay(!(!meetsCondition && attr.Action == ActionOnConditionFail.DontDraw));
+                    propField.SetEnabled(meetsCondition);
+                });
+                
+                conditions.Add(elem);
+            }
+            
+            field.Add(conditions);
+            field.Add(propField);
+            
+            return field;
+        }
+
         public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
         {
-            // Calculate the property height, if we don't meet the condition and the draw mode is DontDraw, then height will be 0.
             var attr = (ShowIfAttribute)attribute;
             var meetsCondition = MeetsConditions(property);
-
+            
             if (!meetsCondition && attr.Action == ActionOnConditionFail.DontDraw) return 0;
             
             return base.GetPropertyHeight(property, label);
         }
-
+        
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
         {
             var attr = (ShowIfAttribute)attribute;
             var meetsCondition = MeetsConditions(property);
             
-            // Early out, if conditions met, draw and go.
             if (meetsCondition)
             {
                 EditorGUI.PropertyField(position, property, label, true);
+                
                 return;
             }
             

@@ -9,7 +9,7 @@ namespace KDebugger.Workflow
     {
         private static DebugBehaviourUpdater _instance;
         
-        private readonly List<DebugBehaviour> _behaviours = new List<DebugBehaviour>(64);
+        private readonly List<DebugBehaviour> _behaviours = new List<DebugBehaviour>(128);
         
         private void Awake()
         {

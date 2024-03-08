@@ -1,4 +1,5 @@
-﻿using KDebugger.Core.Components;
+﻿using KDebugger.Core;
+using KDebugger.Core.Components;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Settings;

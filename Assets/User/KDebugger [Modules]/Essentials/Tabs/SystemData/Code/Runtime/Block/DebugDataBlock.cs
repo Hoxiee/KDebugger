@@ -87,11 +87,11 @@ namespace KDebugger.Tabs.SystemData.Block
             {
                 gameObject.AddComponent<Canvas>();
                 
-                var raycaster = gameObject.AddComponent<GraphicRaycaster>();
+                var tayCaster = gameObject.AddComponent<GraphicRaycaster>();
 
-                raycaster.ignoreReversedGraphics = true;
-                raycaster.blockingObjects = GraphicRaycaster.BlockingObjects.None;
-                raycaster.blockingMask = int.MaxValue;
+                tayCaster.ignoreReversedGraphics = true;
+                tayCaster.blockingObjects = GraphicRaycaster.BlockingObjects.None;
+                tayCaster.blockingMask = int.MaxValue;
             }
             
             _content = content;

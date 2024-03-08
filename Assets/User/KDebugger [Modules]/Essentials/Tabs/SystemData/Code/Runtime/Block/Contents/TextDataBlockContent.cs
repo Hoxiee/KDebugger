@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using JetBrains.Annotations;
+using KDebugger.Core;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Styling;
 using KDebugger.Services.Styling.Binding;
@@ -24,19 +25,17 @@ namespace KDebugger.Tabs.SystemData.Block.Contents
         private string _labelColorHex = "BCBCBC";
         
         public IList<TextDataEntry> Entries { get; private set; } = new List<TextDataEntry>();
-
-        [Resolve] private ThemeDatabase _themeDatabase;
         
         protected override void Awaked()
         {
-            OnThemeChanged(_themeDatabase.CurrentTheme);
+            OnThemeChanged(KBootSettings.ThemeDatabase.CurrentTheme);
 
-            _themeDatabase.ThemeChanged += OnThemeChanged;
+            KBootSettings.ThemeDatabase.ThemeChanged += OnThemeChanged;
         }
 
         protected override void Destroyed()
         {
-            _themeDatabase.ThemeChanged -= OnThemeChanged;
+            KBootSettings.ThemeDatabase.ThemeChanged -= OnThemeChanged;
         }
         
         public override void Refresh()
@@ -100,7 +99,7 @@ namespace KDebugger.Tabs.SystemData.Block.Contents
         
         private void OnThemeChanged(Theme theme)
         {
-            _labelColorHex = _themeDatabase.CurrentTheme.TryGetBinder<Graphic_ColorBinder>(_labelColorKey, out var binder) 
+            _labelColorHex = KBootSettings.ThemeDatabase.CurrentTheme.TryGetBinder<Graphic_ColorBinder>(_labelColorKey, out var binder) 
                 ? ColorUtility.ToHtmlStringRGBA(binder.Color) 
                 : "BCBCBC";
         }
