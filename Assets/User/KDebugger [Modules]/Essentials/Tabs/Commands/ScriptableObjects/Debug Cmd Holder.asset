@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Debug Cmd Holder
   m_EditorClassIdentifier: 
   _actionCmd: {fileID: 2412392867281194798, guid: e614b560a645d5a4d98ab5ac5bf23661, type: 3}
-  _actionArgsCmd: {fileID: 3776178164665065145, guid: 0ef6f59079184e94e9ce71cb763ea6c8, type: 3}
-  _visualParameterCmd: {fileID: 5178601578484033090, guid: 2f867dc7b2cf8e246b3b93d1731b488e, type: 3}
+  _actionArgsCmd: {fileID: 3734486592134050300, guid: da043488423aa5c4f8a791154fbe047d, type: 3}
+  _visualParameterCmd: {fileID: 5972130094150004539, guid: a046264c883c755409798f30b1943112, type: 3}
+  _visualParameterIconOverrider: {fileID: 11400000, guid: 362103732afa86f4dbb0c45c881c818c, type: 2}
   _cmdWithDataBinding:
   - {fileID: 1259991018257276020, guid: eec62c0823622c84caaa8ce28c8e415d, type: 3}

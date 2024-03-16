@@ -9,6 +9,9 @@ namespace KDebugger.Tabs.Commands.Cmd.Impl
     public sealed class VisualParameterDebugCmd : DebugCmd
     {
         [SerializeField] private Button _button;
+        
+        [Space]
+        [SerializeField] private Button _extraButton;
         [SerializeField] private Image _extraButtonIcon;
         
         [Space]
@@ -37,6 +40,12 @@ namespace KDebugger.Tabs.Commands.Cmd.Impl
             Title = cmdName;
             
             _parameter.Setup(property);
+            _parameter.HideLabel();
+        }
+
+        public void ChangeIcon(Sprite icon)
+        {
+            _extraButtonIcon.sprite = icon;
         }
         
         private void Button_OnClick()

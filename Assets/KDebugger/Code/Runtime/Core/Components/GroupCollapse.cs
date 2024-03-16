@@ -1,4 +1,3 @@
-using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.UnityTweens2;
 using KDebugger.Services.Settings;
 using KDebugger.Workflow;
@@ -49,8 +48,8 @@ namespace KDebugger.Core.Components
             if (!_arrow) return;
             
             var rotation = !collapse ? 0 : 90;
-            
-            if (_settings.UI.Styling.Animations.Enabled)
+
+            if (gameObject.activeInHierarchy && _settings.UI.Styling.Animations.Enabled)
             {
                 _arrow.TweenLocalRotationZ(rotation, _settings.UI.Styling.Animations.AnimationDuration).SetUseUnscaledTime(true);
             }

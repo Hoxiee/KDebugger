@@ -31,31 +31,33 @@ namespace KDebugger.Tabs
         [Resolve] private IDebugPanel _debugPanel;
         
         #region Tab Callbacks
-
-        protected override void OnPreSetup(TabController controller)
+        
+        protected override void OnSetup(TabController controller)
         {
             API = new TabAPI(this, (TabSettings) Settings);
-
-            _mainView.Setup(this);
         }
 
-        protected override void OnSetup()
+        protected override void OnSetupViews()
         {
+            _mainView.Setup(this);
+            
             if (PPrefsAccessor.IsSupportedOnCurrentPlatform)
             {
                 Show_MainView();
             }
             else
             {
-                if (((TabSettings)Settings).DisableTabIfNotAvailable)
+                if (API.TabSettings.DisableTabIfNotAvailable)
                 {
                     _debugPanel.Tabs.Remove(_debugPanel.Tabs.Get<PlayerPrefsTab>());
+                    
+                    return;
                 }
                 
                 Show_NotAvailableMessage();
             }
         }
-        
+
         protected override void OnDispose()
         {
         }

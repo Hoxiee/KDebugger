@@ -43,8 +43,6 @@ namespace KDebugger.Core.Components
             _closeButton.onClick.AddListener(() => Hide());
             
             _container.gameObject.SetActive(false);
-
-            Debug.Log(_debugPanel);
         }
         
         protected override void Enabled()

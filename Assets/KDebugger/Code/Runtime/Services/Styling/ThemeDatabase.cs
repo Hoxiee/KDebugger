@@ -102,6 +102,7 @@ namespace KDebugger.Services.Styling
             UnityEditor.EditorUtility.SetDirty(this);
         }
         
+        /// <remarks>Method only for Editor!</remarks>
         [UsedImplicitly]
         internal void Editor_RefreshAll()
         {
@@ -109,6 +110,7 @@ namespace KDebugger.Services.Styling
             Editor_RefreshAllBinders();
         }
         
+        /// <remarks>Method only for Editor!</remarks>
         [UsedImplicitly]
         internal void Editor_RefreshAllThemes()
         {
@@ -118,6 +120,7 @@ namespace KDebugger.Services.Styling
             }
         }
         
+        /// <remarks>Method only for Editor!</remarks>
         [UsedImplicitly]
         internal void Editor_RefreshAllBinders()
         {
@@ -182,6 +185,7 @@ namespace KDebugger.Services.Styling
                 //     }
                 // }
                 
+                /// <remarks>Method only for Editor!</remarks>
                 [UsedImplicitly]
                 internal void Editor_Reset()
                 {
@@ -191,6 +195,7 @@ namespace KDebugger.Services.Styling
                     Editor_GenerateGUID();
                 }
                 
+                /// <remarks>Method only for Editor!</remarks>
                 [UsedImplicitly]
                 private void Editor_GenerateGUID()
                 {

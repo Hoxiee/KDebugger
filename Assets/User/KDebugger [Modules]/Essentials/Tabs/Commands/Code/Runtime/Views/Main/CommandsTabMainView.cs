@@ -20,6 +20,8 @@ namespace KDebugger.Tabs.Commands.Views.Main
         {
             if (!_cmdHolder)
             {
+                Debug.LogError("Cmd Holder not found");
+                
                 Destroy(gameObject);
             }
         }

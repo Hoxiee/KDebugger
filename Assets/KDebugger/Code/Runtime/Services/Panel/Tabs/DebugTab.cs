@@ -10,7 +10,7 @@ namespace KDebugger.Services.Panel.Tabs
         public bool IsSetup { get; private set; }
         public bool InvokeTabEnterOnStarted { get; private set; }
         
-        [Title("Tab Setup", DrawLine = true)]
+        [Title("Tab Setup")]
         [SerializeField] private bool _createButton = true;
         
         [ShowIf(nameof(_createButton))]
@@ -44,8 +44,8 @@ namespace KDebugger.Services.Panel.Tabs
         {
             if (IsSetup || _controller == null) return;
             
-            OnSetup();
-
+            OnSetupViews();
+            
             if (InvokeTabEnterOnStarted)
             {
                 OnTabEnter();
@@ -56,7 +56,8 @@ namespace KDebugger.Services.Panel.Tabs
             IsSetup = true;
         }
         
-        internal void Setup(TabController controller, TabButton tabButton = null, DebugTabSettings settings = null)
+        internal void Setup(TabController controller, TabButton tabButton = null, DebugTabSettings settings = null, 
+            bool forceSetupOnFirstPass = false)
         {
             if (IsSetup) return;
             
@@ -76,11 +77,17 @@ namespace KDebugger.Services.Panel.Tabs
                 tabSettings.Settings = settings;
             }
             
-            OnPreSetup(controller);
-            
+            OnSetup(controller);
+
+            if (forceSetupOnFirstPass)
+            {
+                InvokeTabEnterOnStarted = false;
+                Started();
+            }
+
             _controller = controller;
             
-            gameObject.SetActive(false);
+            gameObject.SetActive(true);
         }
         
         internal void Dispose()
@@ -110,8 +117,8 @@ namespace KDebugger.Services.Panel.Tabs
             InvokeTabEnterOnStarted = true;
         }
 
-        protected abstract void OnPreSetup(TabController controller);
-        protected abstract void OnSetup();
+        protected abstract void OnSetup(TabController controller);
+        protected abstract void OnSetupViews();
         protected abstract void OnDispose();
         
         internal abstract void OnTabEnter();

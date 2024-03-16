@@ -123,15 +123,18 @@ namespace KDebugger.Editor.Drawers
                 if (prop == null) continue;
                 
                 elem.BindProperty(prop);
+
+                // elem.RegisterValueChangedCallback(evt =>
+                // {
+                //     var meetsCondition = evt.newValue;
+                //     
+                //     propField.SetDisplay(!(!meetsCondition && attr.Action == ActionOnConditionFail.DontDraw));
+                //     propField.SetEnabled(meetsCondition);
+                // });
                 
-                elem.RegisterValueChangedCallback(evt =>
-                {
-                    // var meetsCondition = MeetsConditions(prop);
-                    var meetsCondition = !evt.newValue;
-                    
-                    propField.SetDisplay(!(!meetsCondition && attr.Action == ActionOnConditionFail.DontDraw));
-                    propField.SetEnabled(meetsCondition);
-                });
+                Update(prop);
+                
+                elem.schedule.Execute(() => Update(prop)).Every(100);
                 
                 conditions.Add(elem);
             }
@@ -141,10 +144,10 @@ namespace KDebugger.Editor.Drawers
             
             return field;
 
-            void Upd()
+            void Update(SerializedProperty prop)
             {
-                var meetsCondition = MeetsConditions(property);
-                
+                var meetsCondition = !MeetsConditions(prop);
+                    
                 propField.SetDisplay(!(!meetsCondition && attr.Action == ActionOnConditionFail.DontDraw));
                 propField.SetEnabled(meetsCondition);
             }

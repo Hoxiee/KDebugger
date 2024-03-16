@@ -15,18 +15,18 @@ MonoBehaviour:
   _tabs:
   - _tab: {fileID: 4288062166311992902, guid: cb524020439aa3345943d2fa2070e001, type: 3}
     _tabSettings:
-      rid: 8724724992039453337
+      rid: 9078947114184343564
   - _tab: {fileID: 7666586112949167399, guid: af899038eb4e3e44a85fb5d1edd4122a, type: 3}
     _tabSettings:
-      rid: 8724724992039453342
+      rid: 9078947114184343565
   - _tab: {fileID: 7244886813803743201, guid: 35534e9b503148a40b2820b0c7472791, type: 3}
     _tabSettings:
-      rid: 8724725415844511829
+      rid: 9078947114184343566
   - _tab: {fileID: 7854925519936807, guid: 2c0c6be16cd65fc419bd299c54fd5c96, type: 3}
     _tabSettings:
-      rid: 8724724992039453336
+      rid: 9078947114184343567
   _project:
-    _logLevel: -1
+    _logLevel: 2147483647
     _collectGarbageAfterStartup: 1
     _hideInHierarchy: 0
     _description: 
@@ -36,7 +36,7 @@ MonoBehaviour:
     _enableExamples: 1
     _configs:
       _fpsCounterPollingTime: 0.5
-      _enabledSettingGroups: -1
+      _enabledSettingGroups: 2147483647
   _shortcuts:
     _enable: 1
     _closePanelOnEscape: 1
@@ -82,12 +82,15 @@ MonoBehaviour:
       _action: action.quit
     - _modifiers: 6
       _key: 112
-      _action: actions.pause
+      _action: action.pause
+    - _modifiers: 6
+      _key: 114
+      _action: action.restart
     - _modifiers: 3
       _key: 99
       _action: action.gc_collect
     - _modifiers: 6
-      _key: 104
+      _key: 109
       _action: action.hide_debug_ui
     - _modifiers: 6
       _key: 99
@@ -107,7 +110,7 @@ MonoBehaviour:
         _openPanelAnimation: 1
         _animationDuration: 0.15
     _openTrigger:
-      _selectedTypes: -1
+      _selectedTypes: 1
       _overrideOnMobile: 0
       _configs:
         _screenButton:
@@ -124,13 +127,13 @@ MonoBehaviour:
     _infoPanel:
       _enabled: 1
       _refreshRate: 0.25
-      _elements: -1
+      _elements: 0
     _setup:
       _liveUpdateInEditor: 1
       _layer:
         serializedVersion: 2
         m_Bits: 0
-      _scrollSensitivity: 50
+      _scrollSensitivity: 30
       _graphic:
         _sortingOrder: 20000
       _canvas:
@@ -148,19 +151,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 8724724992039453336
-      type: {class: PlayerPrefsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
-      data:
-        _disableTabIfNotAvailable: 1
-        _readOnly: 0
-        _hideUnnecessaryPrefs: 1
-        _hiddenPlayerPrefs:
-        - '[Uu]nity*'
-        - Screenmanager*
-        - Addressables*
-        - ToolchainAutomaticallyInstallPackage
-        - __UNITY_PLAYERPREFS_VERSION__
-    - rid: 8724724992039453337
+    - rid: 9078947114184343564
       type: {class: SystemTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
       data:
         _defaultSortIndex: 1000
@@ -169,7 +160,7 @@ MonoBehaviour:
         _changeAlpha: 1
         _unlockedAlpha: 255
         _lockedAlpha: 100
-    - rid: 8724724992039453342
+    - rid: 9078947114184343565
       type: {class: ConsoleTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
       data:
         _syncWithUnityConsole: 0
@@ -181,7 +172,19 @@ MonoBehaviour:
         _infoIcon: {fileID: 0}
         _warnIcon: {fileID: 0}
         _errorIcon: {fileID: 0}
-    - rid: 8724725415844511829
+    - rid: 9078947114184343566
       type: {class: CommandsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
       data:
         _collapseGroupsByDefault: 0
+    - rid: 9078947114184343567
+      type: {class: PlayerPrefsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
+      data:
+        _disableTabIfNotAvailable: 1
+        _readOnly: 0
+        _hideUnnecessaryPrefs: 1
+        _hiddenPlayerPrefs:
+        - '[Uu]nity*'
+        - Screenmanager*
+        - Addressables*
+        - ToolchainAutomaticallyInstallPackage
+        - __UNITY_PLAYERPREFS_VERSION__

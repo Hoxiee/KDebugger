@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
+using KDebugger.Core;
 using KDebugger.Services.Styling.Binding;
 using KDebugger.Workflow;
 using UnityEngine;
@@ -11,11 +12,9 @@ namespace KDebugger.Services.Styling
     [CreateAssetMenu(menuName = MenuPaths.ROOT + "Theme", fileName = "New Theme", order = MenuPaths.ITEM_ORDER_SETTINGS)]
     public sealed class Theme : DebugScriptableObject
     {
-        [SerializeField] private ThemeDatabase _attachedDatabase;
         [SerializeField] private string _name;
         [SerializeField] private List<Entry> _entries = new List<Entry>();
         
-        public ThemeDatabase AttachedDatabase => _attachedDatabase;
         public string Name => _name;
         
 #if UNITY_EDITOR
@@ -80,11 +79,10 @@ namespace KDebugger.Services.Styling
         
 #if UNITY_EDITOR
         /// <remarks>Method only for Editor!</remarks>
-        [UsedImplicitly]
         [ContextMenu("Refresh")]
         internal void Editor_Refresh()
         {
-            if (!_attachedDatabase || _attachedDatabase.Definition == null)
+            if (!KBootSettings.ThemeDatabase || KBootSettings.ThemeDatabase.Definition == null)
             {
                 _entries.Clear();
                 
@@ -96,7 +94,7 @@ namespace KDebugger.Services.Styling
             
             _entries.Clear();
             
-            foreach (var definitionEntry in _attachedDatabase.Definition.Entries)
+            foreach (var definitionEntry in KBootSettings.ThemeDatabase.Definition.Entries)
             {
                 var result = cachedEntries
                     .FirstOrDefault(t => t.BinderType == definitionEntry.Type && t.GUID == definitionEntry.GUID);
@@ -122,10 +120,9 @@ namespace KDebugger.Services.Styling
         }
         
         /// <remarks>Method only for Editor!</remarks>
-        [UsedImplicitly]
         private void Editor_RefreshAllBinders()
         {
-            _attachedDatabase.Editor_RefreshAllBinders();
+            KBootSettings.ThemeDatabase.Editor_RefreshAllBinders();
         }
 #endif
         
@@ -155,6 +152,12 @@ namespace KDebugger.Services.Styling
             internal void UpdateID(string newID)
             {
                 _id = newID;
+            }
+            
+            /// <remarks>Method only for Editor!</remarks>
+            internal void GenerateGUID()
+            {
+                GUID = Guid.NewGuid().ToString();
             }
 #endif
         }

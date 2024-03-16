@@ -33,18 +33,19 @@ namespace KDebugger.Tabs
         public TabAPI API { get; private set; }
         public DebugTabSettings Settings { get; set; } = new TabSettings();
         
-        [Title(""Views"", DrawLine = true)]
+        [Title(""Views"")]
         [SerializeField] private {Tab}TabMainView _mainView;
         
         #region Tab Callbacks
         
         // Callback for initial installation when not all components have been loaded yet.
-        protected override void OnPreSetup(TabController controller)
+        protected override void OnSetup(TabController controller)
         {
             API = new TabAPI(this, (TabSettings) Settings);
         }
         
-        protected override void OnSetup()
+        // Callback to initialize all views. Most components are already loaded by this time.
+        protected override void OnSetupViews()
         {
             _mainView.Setup(this);
         }

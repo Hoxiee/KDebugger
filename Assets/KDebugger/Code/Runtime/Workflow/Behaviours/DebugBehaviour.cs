@@ -6,14 +6,19 @@ namespace KDebugger.Workflow
     public abstract class DebugBehaviour : MonoBehaviour
     {
         private bool _hasInLoop;
-
-        private void Awake()
+        
+        public bool DidAwake { get; private set; }
+        public bool DidStart { get; private set; }
+        
+        protected void Awake()
         {
             if (!KDebug.Initialized) return;
             
             this.EnsureServicesWithAttributes();
 
             Awaked();
+
+            DidAwake = true;
         }
         
         private void Start()
@@ -21,6 +26,8 @@ namespace KDebugger.Workflow
             if (!KDebug.Initialized) return;
 
             Started();
+
+            DidStart = true;
         }
         
         private void OnDestroy()
@@ -57,6 +64,8 @@ namespace KDebugger.Workflow
         }
         
         protected virtual void Awaked() { }
+        protected virtual void PostAwaked() { }
+        
         protected virtual void Started() { }
         protected virtual void Enabled() { }
         protected virtual void Disabled() { }

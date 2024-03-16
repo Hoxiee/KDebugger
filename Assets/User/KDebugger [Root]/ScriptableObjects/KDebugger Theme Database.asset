@@ -163,4 +163,3 @@ MonoBehaviour:
   _themes:
   - {fileID: 11400000, guid: 8dcdb76718a1c6540a74a9bf24534048, type: 2}
   - {fileID: 11400000, guid: 991cc4106abbc7e4cbe779643396d0f0, type: 2}
-  - {fileID: 11400000, guid: 525c5a587f94dfe45ba56efbf1de8b18, type: 2}

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bab1cee2047448d68bfcce555159f2fc, type: 3}
   m_Name: Boot Settings
   m_EditorClassIdentifier: 
+  _projectID: b6e3777d-e1af-4b42-8b54-95bc633e8c11
   _initMode: 2
   _enableAuth: 0
   _auth:
@@ -35,7 +36,7 @@ MonoBehaviour:
   _commands: {fileID: 11400000, guid: 3272a2975bcc2834b8155911b9734ac5, type: 2}
   _visualParameters: {fileID: 11400000, guid: 9aa41428e16a71f4eb91c21f1ab60a52, type: 2}
   _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
-  _scriptableInstanceProviders:
+  _customServiceProviders:
   - {fileID: 11400000, guid: bc05a25a5b60be749a965252ff66cb38, type: 2}
   references:
     version: 2

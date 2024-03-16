@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
@@ -15,7 +16,12 @@ using KDebugger.Utilities;
 using KDebugger.Workflow;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Debug = UnityEngine.Debug;
 using Object = UnityEngine.Object;
+
+#if UNITY_EDITOR && !KDEBUGGER_DEV
+using UnityEditor;
+#endif
 
 // ReSharper disable once CheckNamespace
 [PublicAPI]
@@ -30,9 +36,20 @@ public static class KDebug
     
     private static Transform _container;
     private static DebugMessagesController _screenMessagesController;
-
+    
     internal static Transform Container => _container;
     internal static DebugMessagesController ScreenMessagesController => _screenMessagesController;
+    
+    /// <remarks>Method only for Editor!</remarks>
+    [Conditional("UNITY_EDITOR")]
+    internal static void ImportUserData()
+    {
+#if UNITY_EDITOR && !KDEBUGGER_DEV
+        AssetDatabase.ImportAsset(AssetDatabase.GetAssetPath(Resources.Load("KDebugger/Internal/UserDataPackage")));
+        
+        AssetDatabase.Refresh();
+#endif
+    }
     
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void AutoInit()
@@ -40,8 +57,6 @@ public static class KDebug
         _container = new GameObject("[KDebugger]").AddComponent<DebugBehaviourUpdater>().transform;
         
         Object.DontDestroyOnLoad(_container.gameObject);
-        
-        // _container.hideFlags = HideFlags.HideInHierarchy;
         
         _screenMessagesController = Object.Instantiate(KBootSettings.OnScreenMessagesControllerPrefab, _container);
         _screenMessagesController.name = "OnScreen Messages Controller";
@@ -104,19 +119,19 @@ public static class KDebug
     private static void InitDebugger()
     {
         Register_Services();
-        Register_DebugPanel();
         Register_CustomServices();
+        Register_DebugPanel();
         
-        EnsureEventSystem();
-        EnsureExamples();
-        EnsureMonoTools();
+        Ensure_EventSystem();
+        Ensure_MonoTools();
+        Ensure_Examples();
         
         if (KBootSettings.CurrentSettings.Project.CollectGarbageAfterStartup)
         {
             new GameObject("Garbage Collector").AddComponent<GarbageCollector>();
         }
     }
-
+    
     public static void Dispose()
     {
         if (!Initialized) return;
@@ -139,6 +154,7 @@ public static class KDebug
     /// </summary>
     /// <param name="message">Message to output.</param>
     /// <param name="categories">Categories to add before output.</param>
+    [HideInCallstack]
     public static void Log(string message, params string[] categories)
     {
         Log(LogType.Log, message, categories);
@@ -149,6 +165,7 @@ public static class KDebug
     /// </summary>
     /// <param name="message">Message to output.</param>
     /// <param name="categories">Categories to add before output.</param>
+    [HideInCallstack]
     public static void LogWarning(string message, params string[] categories)
     {
         Log(LogType.Warning, message, categories);
@@ -159,6 +176,7 @@ public static class KDebug
     /// </summary>
     /// <param name="message">Message to output.</param>
     /// <param name="categories">Categories to add before output.</param>
+    [HideInCallstack]
     public static void LogError(string message, params string[] categories)
     {
         Log(LogType.Error, message, categories);
@@ -348,6 +366,7 @@ public static class KDebug
     
     #region Private Methods
     
+    [HideInCallstack]
     private static void Log(LogType logType, string message, params string[] categories)
     {
         if (KBootSettings.CurrentSettings.Project.LogLevel == KSettings.LogLevelMask.None) return;
@@ -382,7 +401,7 @@ public static class KDebug
         }
     }
     
-    private static void EnsureEventSystem()
+    private static void Ensure_EventSystem()
     {
         if (!KBootSettings.CurrentSettings.UI.AutoGenEventSystem) return;
 
@@ -391,7 +410,7 @@ public static class KDebug
         SceneManager.sceneLoaded += (scene, mode) => KDebuggerUtility.EnsureEventSystem();
     }
 
-    private static void EnsureMonoTools()
+    private static void Ensure_MonoTools()
     {
         var examplesContainer = new GameObject("Tools");
         examplesContainer.transform.SetParent(_container);
@@ -420,7 +439,7 @@ public static class KDebug
         }
     }
 
-    private static void EnsureExamples()
+    private static void Ensure_Examples()
     {
         if (!KBootSettings.CurrentSettings.Features.EnableExamples) return;
 
@@ -454,9 +473,8 @@ public static class KDebug
     
     private static void Register_DebugPanel()
     {
-        Services.RegisterPrefab<IDebugPanel, DebugPanel>(KBootSettings.DebugPanelPrefab, _container, "Debug Panel");
-        
-        var debugPanel = Services.Resolve<IDebugPanel>();
+        var debugPanel = Object.Instantiate(KBootSettings.DebugPanelPrefab, _container, false);
+        debugPanel.name = "Debug Panel";
         
         Tabs = new DebugTabsContainer(debugPanel);
         Tools = new DebugToolsContainer(debugPanel);

@@ -6,7 +6,6 @@
         <ui:Label text="Tabs" name="tabs" tooltip="Enabling and customizing tabs in the debug panel." class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
         <ui:Label text="UI" name="ui" tooltip="Settings for the entire user interface associated with KDebugger." class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
         <ui:Label text="Shortcuts" name="shortcuts" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 0;" />
-        <ui:Label text="Custom" name="custom" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; display: none;" />
     </ui:VisualElement>
     <ui:VisualElement name="tab-content" style="flex-grow: 1;">
         <ui:ScrollView name="project" horizontal-scroller-visibility="Hidden" style="padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px; display: none;">
@@ -113,8 +112,8 @@
                 <ui:VisualElement name="open-trigger" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
                     <uie:EnumFlagsField label="Trigger Type" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+SelectedTriggerTypes, KDebugger" name="trigger-type" binding-path="_ui._openTrigger._selectedTypes" style="margin-left: 0; margin-right: 0;" />
                     <uie:EnumFlagsField label="Override on Mobile" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+SelectedTriggerTypes, KDebugger" name="override-on-mobile-trigger-type" binding-path="_ui._openTrigger._overrideOnMobile" style="margin-left: 0; margin-right: 0;" />
-                    <ui:VisualElement name="__space--double" />
                     <ui:VisualElement name="group__trigger__screen-button" style="flex-shrink: 1;">
+                        <ui:VisualElement name="__space--double" />
                         <ui:VisualElement name="header">
                             <ui:Label text="Config - Screen Button" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
                         </ui:VisualElement>
@@ -127,8 +126,8 @@
                             <ui:Slider label="Alpha" high-value="1" name="alpha" show-input-field="true" binding-path="_ui._openTrigger._configs._screenButton._alpha" style="margin-left: 0; margin-right: 0;" />
                         </ui:VisualElement>
                     </ui:VisualElement>
-                    <ui:VisualElement name="__space--double" />
                     <ui:VisualElement name="group__trigger__tap-on-corner" style="flex-shrink: 1;">
+                        <ui:VisualElement name="__space--double" />
                         <ui:VisualElement name="header">
                             <ui:Label text="Config - Tap on Corner" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
                         </ui:VisualElement>
@@ -214,7 +213,7 @@
         </ui:ScrollView>
     </ui:VisualElement>
     <ui:VisualElement name="bottom-bar" class="border__border-color" style="flex-direction: row; border-top-width: 2px; align-items: center; padding-right: 6px; padding-left: 6px; padding-top: 6px; padding-bottom: 6px; flex-shrink: 0;">
-        <uie:ObjectField label="Selected for Editing" type="KDebugger.Services.Settings.KSettings, KDebugger" allow-scene-objects="false" name="selected-for-editing-settings" style="flex-shrink: 1; flex-grow: 1; height: 18px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
-        <ui:Button text="Select Target Platform Settings" name="select-target-platform-settings" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 6px; height: 18px; padding-left: 8px;" />
+        <uie:ObjectField label="Selected for Editing" type="KDebugger.Services.Settings.KSettings, KDebugger" allow-scene-objects="false" name="selected-for-editing-settings" tooltip="The selected profile that is being edited in this window." style="flex-shrink: 1; flex-grow: 1; height: 18px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+        <ui:Button text="Select Target Platform Settings" name="select-target-platform-settings" tooltip="Opens the settings profile used on the target platform for editing. (The editor profile is ignored)" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 6px; height: 18px; padding-left: 8px;" />
     </ui:VisualElement>
 </ui:UXML>

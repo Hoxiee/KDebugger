@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using JetBrains.Annotations;
+using KDebugger.Core;
 using KDebugger.Core.Providers;
 using KDebugger.Tabs.Settings;
 using KDebugger.Services.Panel.Tabs;
@@ -17,19 +18,19 @@ namespace KDebugger.Tabs.Settings
     {
         public TabAPI API { get; private set; }
         
-        [Header("Views")]
+        [Title("Views")]
         [SerializeField] private SettingsTabMainView _mainView;
-        
-        protected override void OnPreSetup(TabController controller)
+
+        protected override void OnSetup(TabController controller)
         {
             API = new TabAPI(this);
         }
 
-        protected override void OnSetup()
+        protected override void OnSetupViews()
         {
             _mainView.Setup(this);
         }
-        
+
         protected override void OnDispose()
         {
         }

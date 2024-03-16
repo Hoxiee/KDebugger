@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using KDebugger.Core.ServiceLocator;
 using KDebugger.Workflow;
 using TMPro;
 using UnityEngine;
@@ -38,8 +39,6 @@ namespace KDebugger.Services.Panel.Tabs
 
                 Add(tab);
             }
-            
-            Show(tabs.First().Tab.GetType());
         }
         
         public bool Has<T>() where T : DebugTab
@@ -81,16 +80,16 @@ namespace KDebugger.Services.Panel.Tabs
             return _tabs.FirstOrDefault(t => t.GetType() == tab);
         }
 
-        public void Add(DebugTab[] tabs, RectTransform container = null, bool instantiate = true, bool reload = false)
+        public void Add(DebugTab[] tabs, RectTransform container = null, bool instantiate = true, bool forceEnsureServices = false)
         {
             foreach (var tab in tabs)
             {
-                Add(tab, tabButton: null, container, instantiate, reload);
+                Add(tab, tabButton: null, container, instantiate, forceEnsureServices);
             }
         }
         
         public void Add(DebugTab tab, TabButton tabButton = null, RectTransform container = null, 
-            bool instantiate = true, bool reload = false)
+            bool instantiate = true, bool forceEnsureServices = false)
         {
             if (!tab) return;
             if (_tabs.Contains(tab)) return;
@@ -104,28 +103,27 @@ namespace KDebugger.Services.Panel.Tabs
                 tab.transform.SetParent(container ? container : _tabContainer, false);
             }
             
+            if (forceEnsureServices)
+            {
+                tab.EnsureServicesWithAttributes();
+            }
+            
             tab.Setup(this, tabButton);
 
             _tabs.Add(tab);
-
-            if (reload)
-            {
-                tab.gameObject.SetActive(false);
-                tab.gameObject.SetActive(true);
-            }
         }
         
         public void Add(DebugTabDefinition[] tabDefinitions, RectTransform container = null, bool instantiate = true, 
-            bool reload = false)
+            bool forceEnsureServices = false, bool forceSetupOnFirstPass = false)
         {
             foreach (var tabDefinition in tabDefinitions)
             {
-                Add(tabDefinition, tabButton: null, container, instantiate, reload);
+                Add(tabDefinition, tabButton: null, container, instantiate, forceEnsureServices);
             }
         }
         
         public void Add(DebugTabDefinition tabDefinition, TabButton tabButton = null, RectTransform container = null, 
-            bool instantiate = true, bool reload = false)
+            bool instantiate = true, bool forceEnsureServices = false)
         {
             var tab = tabDefinition.Tab;
 
@@ -141,15 +139,14 @@ namespace KDebugger.Services.Panel.Tabs
                 tab.transform.SetParent(container ? container : _tabContainer, false);
             }
             
+            if (forceEnsureServices)
+            {
+                tab.EnsureServicesWithAttributes();
+            }
+            
             tab.Setup(this, tabButton, tabDefinition.TabSettings);
             
             _tabs.Add(tab);
-            
-            if (reload)
-            {
-                tab.gameObject.SetActive(false);
-                tab.gameObject.SetActive(true);
-            }
         }
         
         public void Remove(DebugTab tab)
@@ -166,15 +163,6 @@ namespace KDebugger.Services.Panel.Tabs
         public void ReloadActiveTab()
         {
             ActiveTab.OnTabReload();
-        }
-
-        public void InitAllTabs()
-        {
-            foreach (var tab in _tabs)
-            {
-                tab.gameObject.SetActive(true);
-                tab.gameObject.SetActive(false);
-            }
         }
         
         public void Show<T>() where T : DebugTab

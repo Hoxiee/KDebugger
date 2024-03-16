@@ -70,13 +70,17 @@ MonoBehaviour:
     _event:
       rid: 13
   - _name: Actions / Pause
-    _alias: actions.pause
+    _alias: action.pause
     _event:
       rid: 14
   - _name: Actions / Quit
     _alias: action.quit
     _event:
       rid: 15
+  - _name: Actions / Restart
+    _alias: action.restart
+    _event:
+      rid: 9078946976969785566
   - _name: Actions / GC.Collect()
     _alias: action.gc_collect
     _event:
@@ -164,4 +168,7 @@ MonoBehaviour:
       data: 
     - rid: 18
       type: {class: FeatureShortcuts/ShowWireframes, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}
+      data: 
+    - rid: 9078946976969785566
+      type: {class: ActionShortcuts/Restart, ns: KDebugger.Workflow.Shortcuts, asm: KDebugger}
       data: 

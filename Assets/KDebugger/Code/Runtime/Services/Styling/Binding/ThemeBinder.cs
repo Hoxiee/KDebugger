@@ -97,7 +97,8 @@ namespace KDebugger.Services.Styling.Binding
         {
             if (!enabled) return;
 
-            if (!KBootSettings.ThemeDatabase.CurrentTheme || !KBootSettings.ThemeDatabase.CurrentTheme.TryGetEntryByGUID(_guid, out var entry))
+            if (!KBootSettings.ThemeDatabase.CurrentTheme || 
+                !KBootSettings.ThemeDatabase.CurrentTheme.TryGetEntryByGUID(_guid, out var entry))
             {
                 return;
             }

@@ -47,41 +47,73 @@ namespace KDebugger.Core
         }
     }
     
-    [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property | AttributeTargets.Class | AttributeTargets.Struct, Inherited = true)]
-    internal sealed class ConditionShowAttribute : PropertyAttribute
+    internal sealed class ShowIfAttribute : PropertyAttribute
     {
-        public readonly string Condition;
-        public readonly bool ShowInInspector = false;
-
-        public ConditionShowAttribute(string condition)
+        public ActionOnConditionFail Action { get; private set; }
+        public ConditionOperator Operator { get; private set; }
+        public string[] Conditions { get; private set; }
+        
+        public ShowIfAttribute(ActionOnConditionFail action, ConditionOperator conditionOperator, params string[] conditions)
         {
-            Condition = condition;
-            ShowInInspector = true;
+            Action  = action;
+            Operator = conditionOperator;
+            Conditions = conditions;
+        }
+        
+        public ShowIfAttribute(ConditionOperator conditionOperator, params string[] conditions)
+        {
+            Action  = ActionOnConditionFail.DontDraw;
+            Operator = conditionOperator;
+            Conditions = conditions;
+        }
+        
+        public ShowIfAttribute(ActionOnConditionFail action, string condition)
+        {
+            Action  = action;
+            Operator = ConditionOperator.And;
+            Conditions = new string[] { condition };
         }
 
-        public ConditionShowAttribute(string condition, bool showInInspector)
+        public ShowIfAttribute(string condition)
         {
-            Condition = condition;
-            ShowInInspector = !showInInspector;
+            Action  = ActionOnConditionFail.DontDraw;
+            Operator = ConditionOperator.And;
+            Conditions = new string[] { condition };
         }
     }
     
-    [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property | AttributeTargets.Class | AttributeTargets.Struct, Inherited = true)]
-    internal sealed class ConditionHideAttribute : PropertyAttribute
+    internal sealed class HideIfAttribute : PropertyAttribute
     {
-        public readonly string Condition;
-        public readonly bool ShowInInspector = false;
-
-        public ConditionHideAttribute(string condition)
+        public ActionOnConditionFail Action { get; private set; }
+        public ConditionOperator Operator { get; private set; }
+        public string[] Conditions { get; private set; }
+        
+        public HideIfAttribute(ActionOnConditionFail action, ConditionOperator conditionOperator, params string[] conditions)
         {
-            Condition = condition;
-            ShowInInspector = true;
+            Action  = action;
+            Operator = conditionOperator;
+            Conditions = conditions;
         }
         
-        public ConditionHideAttribute(string condition, bool showInInspector)
+        public HideIfAttribute(ConditionOperator conditionOperator, params string[] conditions)
         {
-            Condition = condition;
-            ShowInInspector = !showInInspector;
+            Action  = ActionOnConditionFail.DontDraw;
+            Operator = conditionOperator;
+            Conditions = conditions;
+        }
+        
+        public HideIfAttribute(ActionOnConditionFail action, string condition)
+        {
+            Action  = action;
+            Operator = ConditionOperator.And;
+            Conditions = new string[] { condition };
+        }
+
+        public HideIfAttribute(string condition)
+        {
+            Action  = ActionOnConditionFail.DontDraw;
+            Operator = ConditionOperator.And;
+            Conditions = new string[] { condition };
         }
     }
     
@@ -91,20 +123,17 @@ namespace KDebugger.Core
         public readonly string Header;
         public readonly string ColorHex;
         public readonly Color Color;
-        public readonly float TextHeightIncrease;
-        
-        public bool DrawLine { get; set; }
+
+        public bool DrawLine { get; set; } = true;
         public int LineHeight { get; set; } = 2;
-        public Color LineColor { get; set; }
+        public Color LineColor { get; set; } = Color.white;
         
-        public TitleAttribute(string header, float textHeightIncrease = 0.5f)
+        public TitleAttribute(string header)
         {
             Header = header;
-            TextHeightIncrease = Mathf.Max(1, textHeightIncrease);
-            
         }
         
-        public TitleAttribute(string header, Color color, float textHeightIncrease = 0.5f) : this(header, textHeightIncrease)
+        public TitleAttribute(string header, Color color) : this(header)
         {
             Color = color;
             
@@ -114,7 +143,7 @@ namespace KDebugger.Core
             }
         }
         
-        public TitleAttribute(string header, string color, float textHeightIncrease = 0.5f) : this(header, textHeightIncrease)
+        public TitleAttribute(string header, string color) : this(header)
         {
             ColorUtility.TryParseHtmlString(color, out Color);
             
@@ -138,6 +167,18 @@ namespace KDebugger.Core
     [Serializable]
     internal class DropdownList<T> : Dictionary<string, T>
     {
+    }
+    
+    public enum ActionOnConditionFail
+    {
+        DontDraw,
+        JustDisable,
+    }
+
+    public enum ConditionOperator
+    {
+        And,
+        Or,
     }
 }
 

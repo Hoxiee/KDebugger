@@ -15,7 +15,6 @@ using UnityEngine;
 
 #if UNITY_EDITOR
 using KDebugger.Plugins.ShizoGames.ShizoUtility;
-using System.Diagnostics;
 #endif
 
 namespace KDebugger.Core
@@ -25,22 +24,22 @@ namespace KDebugger.Core
 #endif
     internal sealed class KBootSettings : DebugScriptableObject
     {
-        public const string RESOURCES_PATH = "KDebugger/Internal/Boot Settings";
+        private const string RESOURCE_PATH = "KDebugger/Internal/Boot Settings";
         
         private static KBootSettings _instance;
-        
         internal static KBootSettings Instance
         {
             get
             {
                 if (_instance) return _instance;
                 
-                _instance = Resources.Load<KBootSettings>(RESOURCES_PATH);
+                _instance = Resources.Load<KBootSettings>(RESOURCE_PATH);
                 
                 return _instance ??= CreateInstance<KBootSettings>();
             }
         }
-
+        
+        [SerializeField, ReadOnly] private string _projectID = Guid.NewGuid().ToString();
         [SerializeField] private InitializationMode _initMode = InitializationMode.Automatic;
         [SerializeField] private bool _enableAuth;
         [SerializeField] private AuthSettings _auth;
@@ -52,11 +51,18 @@ namespace KDebugger.Core
         [SerializeField] private CommandHolder _commands;
         [SerializeField] private VisualParameterHolder _visualParameters;
         [SerializeField] private ThemeDatabase _themeDatabase;
-
-        private CustomServiceProvider[] _customServiceProviders;
+        
+#if KDEBUGGER_DEV
+        [ReadOnly]
+#endif
+        [Space]
+        [SerializeField] private CustomServiceProvider[] _customServiceProviders;
+        
         private KSettings _currentSettings;
         
         public static event Action OnAuthSuccess;
+        
+        public static string ProjectID => Instance._projectID;
         
         /// <remarks>Setter only for Editor!</remarks>
         public static InitializationMode InitMode
@@ -75,7 +81,7 @@ namespace KDebugger.Core
             internal set => Instance._enableAuth = value;
 #endif
         }
-
+        
         public static AuthSettings Auth => Instance._auth;
         
         public static IEventBus EventBusImpl => Instance._eventBus;
@@ -96,7 +102,7 @@ namespace KDebugger.Core
             : Instance._currentSettings = Instance.GetCurrentSettings();
         
 #if UNITY_EDITOR
-        [Conditional("UNITY_EDITOR")]
+        /// <remarks>Method only for Editor!</remarks>
         internal static void Editor_UpdateCustomServiceProviders()
         {
             Instance._customServiceProviders = AssetDatabaseUtility.LoadAllAssetsWithType<CustomServiceProvider>();

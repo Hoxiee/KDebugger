@@ -5,6 +5,7 @@ using KDebugger.Core;
 using KDebugger.Core.Components;
 using KDebugger.Plugins.ShizoGames.ShizoUtility;
 using KDebugger.Services.EventBus;
+using KDebugger.Services.Panel.Internal;
 using KDebugger.Services.Settings;
 using KDebugger.Services.Panel.Tabs;
 using KDebugger.Workflow;
@@ -35,7 +36,8 @@ namespace KDebugger.Services.Panel
         
         [Resolve] private IEventBus _eventBus;
         [Resolve] private KSettings _settings;
-        
+
+        private bool _firstShow;
         private bool? _cursorVisible;
         private CursorLockMode? _cursorLockMode;
         private UIUtility.Blocker _blocker;
@@ -56,20 +58,16 @@ namespace KDebugger.Services.Panel
 
         protected override void Awaked()
         {
+            KDebug.Services.RegisterInstance<IDebugPanel>(this);
+            
             _tabController.Setup(_settings.Tabs);
+            
+            GetComponentInChildren<ControlBar>().CreateTabs();
             
             if (_closeButton)
             {
                 _closeButton.onClick.AddListener(Hide);
             }
-        }
-
-        protected override void Started()
-        {
-            _tabController.InitAllTabs();
-            _tabController.ShowByIndex(0);
-            
-            _panelContainer.gameObject.SetActive(false);
         }
 
         protected override void Enabled()
@@ -112,34 +110,37 @@ namespace KDebugger.Services.Panel
 
         public void Show(Type tabType)
         {
-            Show();
+            ChangeVisibility(true);
             
             Tabs.Show(tabType);
         }
 
         public void Show(byte tabIndex)
         {
+            ChangeVisibility(true);
 
-            if (Tabs.ShowByIndex(tabIndex))
-            {
-                Show();
-            }
+            Tabs.ShowByIndex(tabIndex);
         }
 
         public void Show<TTab>() where TTab : DebugTab
         {
-            Show();
+            ChangeVisibility(true);
             
             Tabs.Show<TTab>();
         }
-
-        [MethodImpl(256)]
+        
         public void Show()
         {
+            if (!_firstShow)
+            {
+                Tabs.ShowByIndex(0);
+                
+                _firstShow = true;
+            }
+            
             ChangeVisibility(true);
         }
         
-        [MethodImpl(256)]
         public void Hide()
         {
             ChangeVisibility(false);
@@ -147,6 +148,13 @@ namespace KDebugger.Services.Panel
         
         public void ToggleVisibility()
         {
+            if (!_firstShow && !IsVisible)
+            {
+                Tabs.ShowByIndex(0);
+                
+                _firstShow = true;
+            }
+            
             ChangeVisibility(!IsVisible);
         }
         

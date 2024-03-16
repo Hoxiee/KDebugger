@@ -18,7 +18,6 @@ using KDebugger.Tabs.Settings;
 using KDebugger.Services.Settings;
 using KDebugger.Services.Panel.Tabs;
 #endif
-
 #endif
 
 namespace KDebugger.Editor.UI.Editors
@@ -165,7 +164,7 @@ namespace KDebugger.Editor.UI.Editors
                 var subCategoryConfigureTabs = categoryTabs.GetTab("configure-tabs");
 
                 var enableTabsContent = subCategoryEnableTabs.Q("group__enable-tabs").Q("content");
-
+                
                 var tabAssets = AssetDatabase.FindAssets("t:Prefab")
                     .Select(t => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(t)))
                     .Where(t => t.TryGetComponent(out DebugTab tab) && !(tab is AboutTab || tab is SettingsTab))
@@ -262,9 +261,9 @@ namespace KDebugger.Editor.UI.Editors
                             group.Content.Add(childProp);
                         }
 
-                        if (configureTabsContent.childCount > 0)
+                        if (configureTabsContent.childCount > 0 && group.Content.childCount > 0)
                         {
-                            configureTabsContent.Add(new VisualElement { name = "__space--double" });
+                            group.Root.Insert(0, new VisualElement { name = "__space--double" });
                         }
 
                         configureTabsContent.Add(group.Root);
@@ -536,7 +535,7 @@ namespace KDebugger.Editor.UI.Editors
                 gui.style.marginLeft = -15;
                 gui.style.marginRight = -6;
                 
-                gui.Q("bottom-bar").SetDisplay(false);
+                gui.Remove(gui.Q("bottom-bar"));
                 
                 return gui;
             }

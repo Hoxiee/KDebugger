@@ -26,15 +26,20 @@ namespace KDebugger.Services.VisualParameters.Parameters
             Components = GetComponent<VisualParameterComponents>();
         }
         
+        [PublicAPI]
         public void SetLabel(string text)
         {
             if (!Components) return;
             
-            Components.Label.gameObject.SetActive(!string.IsNullOrEmpty(text));
+            if (string.IsNullOrEmpty(text))
+            {
+                HideLabel();
+            }
             
             Components.Label.SetText(text);
         }
 
+        [PublicAPI]
         public void BindProperty(PropertyProvider property)
         {
             Property = property;
@@ -52,11 +57,19 @@ namespace KDebugger.Services.VisualParameters.Parameters
             BindProperty(property);
             SetLabel(label);
         }
+        
+        [PublicAPI]
+        public virtual void HideLabel()
+        {
+            if (!Components) return;
+            
+            Components.SetEnableLabel(false);
+        }
     }
     
     public abstract class VisualParameter<T> : VisualParameter
     {
-        [Title("Config", DrawLine = true)]
+        [Title("Config")]
         [SerializeField] private bool _readOnly;
         [SerializeField] private bool _responsiveRect = true;
         [SerializeField] private bool _hideLabel;
@@ -70,7 +83,7 @@ namespace KDebugger.Services.VisualParameters.Parameters
         
         protected bool IgnorePropertySetter { get; private set; }
         
-        [PublicAPI] public bool IsReadOnly => _readOnly;
+        public bool IsReadOnly => _readOnly;
         
         protected override void Awaked()
         {
@@ -103,7 +116,7 @@ namespace KDebugger.Services.VisualParameters.Parameters
             
             base.Setup(property, label);
             
-            DoneSetup(property.PropertyType, default);
+            DoneSetup(property.PropertyType, default, setDefaultValue: false);
         }
 
         public override void Setup(string label = null)
@@ -116,27 +129,27 @@ namespace KDebugger.Services.VisualParameters.Parameters
         }
         
         [PublicAPI]
-        public void Setup(T defaultValue, Type specificType = null, string label = null)
+        public void Setup(T defaultValue, Type specificType = null, string label = null, bool setDefaultValue = true)
         {
             if (IsSetup) return;
             
             base.Setup(label);
             
-            DoneSetup(typeof(T), defaultValue, specificType);
+            DoneSetup(typeof(T), defaultValue, specificType, setDefaultValue: setDefaultValue);
         }
         
         [PublicAPI]
-        public void Setup(Type specificType, string label = null)
+        public void Setup(Type specificType, string label = null, bool setDefaultValue = true)
         {
             if (IsSetup) return;
             
             base.Setup(label);
             
-            DoneSetup(typeof(T), default, specificType);
+            DoneSetup(typeof(T), default, specificType, setDefaultValue: setDefaultValue);
         }
 
         [PublicAPI]
-        public void Setup(PropertyProvider property, bool ignorePropertySetter = true, string label = null)
+        public void Setup(PropertyProvider property, bool ignorePropertySetter = true, string label = null, bool setDefaultValue = true)
         {
             if (IsSetup) return;
             
@@ -150,7 +163,9 @@ namespace KDebugger.Services.VisualParameters.Parameters
 
             DoneSetup(typeof(T), (T)(sameType
                 ? property.GetValue()
-                : Convert.ChangeType(property.GetValue(), typeof(T))), sameType ? null : property.PropertyType);
+                : Convert.ChangeType(property.GetValue(), typeof(T))), 
+                sameType ? null : property.PropertyType, 
+                setDefaultValue: setDefaultValue);
         }
 
         [PublicAPI]
@@ -214,15 +229,6 @@ namespace KDebugger.Services.VisualParameters.Parameters
             _readOnly = false;
         }
 
-        [PublicAPI]
-        public void HideLabel()
-        {
-            if (!Components) return;
-            
-            Components.SetEnableResponsiveRect(false);
-            Components.Content.SetAnchor(AnchorPresets.StretchAll);
-        }
-
         protected virtual void EnableContent()
         {
             if (!Components) return;
@@ -254,14 +260,21 @@ namespace KDebugger.Services.VisualParameters.Parameters
         protected virtual void OnReadOnly() {}
         protected virtual void OnEditable() {}
         
-        private void DoneSetup(Type type, T defaultValue, Type specificType = null)
+        private void DoneSetup(Type type, T defaultValue, Type specificType = null, bool setDefaultValue = true)
         {
             Type = type;
             DefaultValue = defaultValue;
             
             OnSetup(specificType ?? Type);
             
-            SetValueSilent(DefaultValue);
+            if (setDefaultValue)
+            {
+                SetValueSilent(DefaultValue);
+            }
+            else
+            {
+                OnVisualize(Value);
+            }
 
             if (IsReadOnly)
             {

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Profiling;
 
@@ -9,7 +10,7 @@ namespace KDebugger.Workflow
     {
         private static DebugBehaviourUpdater _instance;
         
-        private readonly List<DebugBehaviour> _behaviours = new List<DebugBehaviour>(128);
+        private readonly List<DebugBehaviour> _behaviours = new List<DebugBehaviour>(64);
         
         private void Awake()
         {
@@ -66,16 +67,19 @@ namespace KDebugger.Workflow
             Profiler.EndSample();
         }
         
+        [MethodImpl(256)]
         public static void AddToLoop(DebugBehaviour behaviour)
         {
             _instance._behaviours.Add(behaviour);
         }
         
+        [MethodImpl(256)]
         public static void RemoveFromLoop(DebugBehaviour behaviour)
         {
             _instance._behaviours.Remove(behaviour);
         }
-
+        
+        [MethodImpl(256)]
         public static bool CanUpdate(DebugBehaviour behaviour)
         {
             return behaviour.gameObject.activeSelf && behaviour.isActiveAndEnabled;

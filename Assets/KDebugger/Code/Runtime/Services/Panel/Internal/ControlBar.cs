@@ -20,15 +20,17 @@ namespace KDebugger.Services.Panel.Internal
         [Resolve] private KSettings _settings;
         
         private TabController _tabController;
-        
+
+        internal DebugTabWithButton[] Tabs => _tabs;
+
         protected override void Awaked()
         {
             _tabController = GetComponentInParent<IDebugPanel>().Tabs;
-            
+
             _shutdownButton.onClick.AddListener(Button_Shutdown);
         }
 
-        protected override void Started()
+        public void CreateTabs()
         {
             foreach (var tab in _tabs)
             {
@@ -40,20 +42,8 @@ namespace KDebugger.Services.Panel.Internal
                         continue;
                 }
                 
-                _tabController.Add(tab.Tab, tab.Button, reload: true);
-                
-                var t = _tabController.Get(tab.Tab.GetType());
-                t.gameObject.SetActive(true);
-                t.gameObject.SetActive(false);
+                _tabController.Add(tab.Tab, tab.Button, forceEnsureServices: true);
             }
-            
-            // foreach (var tab in _tabs)
-            // {
-            //     var t = _tabController.Get(tab.Tab.GetType());
-            //     
-            //     t.gameObject.SetActive(true);
-            //     t.gameObject.SetActive(false);
-            // }
         }
 
         private void Button_Shutdown()
@@ -66,7 +56,7 @@ namespace KDebugger.Services.Panel.Internal
         }
         
         [Serializable]
-        private class DebugTabWithButton
+        internal class DebugTabWithButton
         {
             [SerializeField] private DebugTab _tab;
             [SerializeField] private TabButton _button;

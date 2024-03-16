@@ -117,77 +117,83 @@
                 </ui:ScrollView>
                 <ui:Button text="Disable KDebugger" name="disable-kdebugger" style="padding-left: 0; padding-right: 0; margin-right: 0; margin-left: 0; margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px; height: 44px; font-size: 14px; -unity-font-style: bold; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;" />
             </ui:VisualElement>
-            <ui:ScrollView name="settings__boot" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px; display: none;">
-                <ui:VisualElement name="group__profile" style="flex-shrink: 1;">
-                    <ui:VisualElement name="header">
-                        <ui:Label text="KDebugger Settings Profile" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
-                    </ui:VisualElement>
-                    <ui:VisualElement name="content">
-                        <ui:VisualElement name="settings">
-                            <ui:VisualElement name="mbox-required" class="help-box__background-color help-box__border" style="padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px; font-size: 11px; flex-direction: row; border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; margin-bottom: 0; align-items: center; display: flex;">
-                                <ui:VisualElement class="icon_error" style="max-width: 24px; min-width: 24px; max-height: 24px; min-height: 24px;" />
-                                <ui:Label text="Field is required!" style="margin-top: 0; margin-right: 5px; margin-bottom: 0; margin-left: 5px; -unity-text-align: middle-left; flex-grow: 1; white-space: normal; flex-shrink: 1;" />
+            <ui:VisualElement name="settings__boot" style="flex-grow: 1;">
+                <ui:ScrollView name="content" horizontal-scroller-visibility="Hidden" style="padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px; display: flex; flex-grow: 1;">
+                    <ui:VisualElement name="group__profile" style="flex-shrink: 1;">
+                        <ui:VisualElement name="header">
+                            <ui:Label text="KDebugger Settings Profile" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="content">
+                            <ui:VisualElement name="settings">
+                                <ui:VisualElement name="mbox-required" class="help-box__background-color help-box__border" style="padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px; font-size: 11px; flex-direction: row; border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; margin-bottom: 0; align-items: center; display: flex;">
+                                    <ui:VisualElement class="icon_error" style="max-width: 24px; min-width: 24px; max-height: 24px; min-height: 24px;" />
+                                    <ui:Label text="Field is required!" style="margin-top: 0; margin-right: 5px; margin-bottom: 0; margin-left: 5px; -unity-text-align: middle-left; flex-grow: 1; white-space: normal; flex-shrink: 1;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+                                    <uie:ObjectField label="Main Settings" allow-scene-objects="false" type="KDebugger.Services.Settings.KSettings, KDebugger" name="field" binding-path="_settings" style="margin-right: 1px; margin-left: 0; flex-grow: 1;" />
+                                    <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
+                                </ui:VisualElement>
                             </ui:VisualElement>
-                            <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
-                                <uie:ObjectField label="Main Settings" allow-scene-objects="false" type="KDebugger.Services.Settings.KSettings, KDebugger" name="field" binding-path="_settings" style="margin-right: 1px; margin-left: 0; flex-grow: 1;" />
-                                <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
+                            <ui:VisualElement name="__space" />
+                            <ui:Label text="Override for Platforms" name="label" style="padding-bottom: 2px; padding-top: 2px; font-size: 14px;" />
+                            <ui:VisualElement name="platforms" style="flex-grow: 1;">
+                                <ui:VisualElement name="editor" style="flex-grow: 1; flex-direction: row;">
+                                    <uie:ObjectField label="Editor" allow-scene-objects="false" type="KDebugger.Services.Settings.KSettings, KDebugger" name="field" binding-path="_overrides._editorSettings" style="margin-right: 1px; margin-left: 0; flex-grow: 1;" />
+                                    <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="windows" style="flex-grow: 1; flex-direction: row;">
+                                    <uie:ObjectField label="Windows" allow-scene-objects="false" type="KDebugger.Services.Settings.KSettings, KDebugger" name="field" binding-path="_overrides._windowsSettings" style="margin-right: 0; margin-left: 0; flex-grow: 1;" />
+                                    <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="osx" style="flex-grow: 1; flex-direction: row;">
+                                    <uie:ObjectField label="Osx" allow-scene-objects="false" type="KDebugger.Services.Settings.KSettings, KDebugger" name="field" binding-path="_overrides._osxSettings" style="margin-right: 0; margin-left: 0; flex-grow: 1;" />
+                                    <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="linux" style="flex-grow: 1; flex-direction: row;">
+                                    <uie:ObjectField label="Linux" allow-scene-objects="false" type="KDebugger.Services.Settings.KSettings, KDebugger" name="field" binding-path="_overrides._linuxSettings" style="margin-right: 0; margin-left: 0; flex-grow: 1;" />
+                                    <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="webgl" style="flex-grow: 1; flex-direction: row;">
+                                    <uie:ObjectField label="WebGL" allow-scene-objects="false" type="KDebugger.Services.Settings.KSettings, KDebugger" name="field" binding-path="_overrides._webglSettings" style="margin-right: 0; margin-left: 0; flex-grow: 1;" />
+                                    <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="android" style="flex-grow: 1; flex-direction: row;">
+                                    <uie:ObjectField label="Android" allow-scene-objects="false" type="KDebugger.Services.Settings.KSettings, KDebugger" name="field" binding-path="_overrides._androidSettings" style="margin-right: 0; margin-left: 0; flex-grow: 1;" />
+                                    <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="ios" style="flex-grow: 1; flex-direction: row;">
+                                    <uie:ObjectField label="IOS" allow-scene-objects="false" type="KDebugger.Services.Settings.KSettings, KDebugger" name="field" binding-path="_overrides._iosSettings" style="margin-right: 1px; margin-left: 0; flex-grow: 1;" />
+                                    <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
+                                </ui:VisualElement>
                             </ui:VisualElement>
                         </ui:VisualElement>
-                        <ui:VisualElement name="__space" />
-                        <ui:Label text="Override for Platforms" name="label" style="padding-bottom: 2px; padding-top: 2px; font-size: 14px;" />
-                        <ui:VisualElement name="platforms" style="flex-grow: 1;">
-                            <ui:VisualElement name="editor" style="flex-grow: 1; flex-direction: row;">
-                                <uie:ObjectField label="Editor" allow-scene-objects="false" type="KDebugger.Services.Settings.KSettings, KDebugger" name="field" binding-path="_overrides._editorSettings" style="margin-right: 1px; margin-left: 0; flex-grow: 1;" />
-                                <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
-                            </ui:VisualElement>
-                            <ui:VisualElement name="windows" style="flex-grow: 1; flex-direction: row;">
-                                <uie:ObjectField label="Windows" allow-scene-objects="false" type="KDebugger.Services.Settings.KSettings, KDebugger" name="field" binding-path="_overrides._windowsSettings" style="margin-right: 0; margin-left: 0; flex-grow: 1;" />
-                                <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
-                            </ui:VisualElement>
-                            <ui:VisualElement name="osx" style="flex-grow: 1; flex-direction: row;">
-                                <uie:ObjectField label="Osx" allow-scene-objects="false" type="KDebugger.Services.Settings.KSettings, KDebugger" name="field" binding-path="_overrides._osxSettings" style="margin-right: 0; margin-left: 0; flex-grow: 1;" />
-                                <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
-                            </ui:VisualElement>
-                            <ui:VisualElement name="linux" style="flex-grow: 1; flex-direction: row;">
-                                <uie:ObjectField label="Linux" allow-scene-objects="false" type="KDebugger.Services.Settings.KSettings, KDebugger" name="field" binding-path="_overrides._linuxSettings" style="margin-right: 0; margin-left: 0; flex-grow: 1;" />
-                                <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
-                            </ui:VisualElement>
-                            <ui:VisualElement name="webgl" style="flex-grow: 1; flex-direction: row;">
-                                <uie:ObjectField label="WebGL" allow-scene-objects="false" type="KDebugger.Services.Settings.KSettings, KDebugger" name="field" binding-path="_overrides._webglSettings" style="margin-right: 0; margin-left: 0; flex-grow: 1;" />
-                                <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
-                            </ui:VisualElement>
-                            <ui:VisualElement name="android" style="flex-grow: 1; flex-direction: row;">
-                                <uie:ObjectField label="Android" allow-scene-objects="false" type="KDebugger.Services.Settings.KSettings, KDebugger" name="field" binding-path="_overrides._androidSettings" style="margin-right: 0; margin-left: 0; flex-grow: 1;" />
-                                <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
-                            </ui:VisualElement>
-                            <ui:VisualElement name="ios" style="flex-grow: 1; flex-direction: row;">
-                                <uie:ObjectField label="IOS" allow-scene-objects="false" type="KDebugger.Services.Settings.KSettings, KDebugger" name="field" binding-path="_overrides._iosSettings" style="margin-right: 1px; margin-left: 0; flex-grow: 1;" />
-                                <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
-                            </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="group__impl" class="advanced" style="flex-shrink: 1;">
+                        <ui:VisualElement name="__space--double" />
+                        <ui:VisualElement name="header">
+                            <ui:Label text="Implementations [Advanced]" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="content" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="group__references" class="advanced" style="flex-shrink: 1;">
+                        <ui:VisualElement name="__space--double" />
+                        <ui:VisualElement name="header">
+                            <ui:Label text="References [Advanced]" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="content">
+                            <uie:ObjectField label="Debug Panel" type="KDebugger.Services.Panel.DebugPanel, KDebugger" name="debug-panel" binding-path="_debugPanelPrefab" style="margin-left: 0; margin-right: 0;" />
+                            <uie:ObjectField label="On Screen Messages Controller  " type="KDebugger.Core.OnScreenMessages.DebugMessagesController, KDebugger" name="on-screen-messages-controller" binding-path="_onScreenMessagesControllerPrefab" style="margin-left: 0; margin-right: 0;" />
+                            <ui:VisualElement name="__space" style="flex-grow: 1;" />
+                            <uie:ObjectField label="Commands" type="KDebugger.Services.Commands.CommandHolder, KDebugger" allow-scene-objects="false" name="command-holder" binding-path="_commands" style="margin-left: 0; margin-right: 0;" />
+                            <uie:ObjectField label="Visual Parameters" type="KDebugger.Services.VisualParameters.VisualParameterHolder, KDebugger" allow-scene-objects="false" name="visual-parameters-holder" binding-path="_visualParameters" style="margin-left: 0; margin-right: 0;" />
+                            <uie:ObjectField label="Theme Database" type="KDebugger.Services.Styling.ThemeDatabase, KDebugger" allow-scene-objects="false" name="theme-database" binding-path="_themeDatabase" style="margin-left: 0; margin-right: 0;" />
                         </ui:VisualElement>
                     </ui:VisualElement>
+                </ui:ScrollView>
+                <ui:VisualElement name="bottom-bar" class="border__border-color" style="flex-direction: row; border-top-width: 2px; align-items: center; padding-right: 6px; padding-left: 6px; padding-top: 6px; padding-bottom: 6px; flex-shrink: 1;">
+                    <ui:TextField label="Project ID" name="project-id" hide-placeholder-on-focus="true" readonly="true" focusable="false" enabled="false" binding-path="_projectID" style="flex-shrink: 1; flex-grow: 1; height: 18px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
                 </ui:VisualElement>
-                <ui:VisualElement name="group__impl" class="advanced" style="flex-shrink: 1;">
-                    <ui:VisualElement name="__space--double" />
-                    <ui:VisualElement name="header">
-                        <ui:Label text="Implementations [Advanced]" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
-                    </ui:VisualElement>
-                    <ui:VisualElement name="content" />
-                </ui:VisualElement>
-                <ui:VisualElement name="group__references" class="advanced" style="flex-shrink: 1;">
-                    <ui:VisualElement name="__space--double" />
-                    <ui:VisualElement name="header">
-                        <ui:Label text="References [Advanced]" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
-                    </ui:VisualElement>
-                    <ui:VisualElement name="content">
-                        <uie:ObjectField label="Debug Panel" type="KDebugger.Services.Panel.DebugPanel, KDebugger" name="debug-panel" binding-path="_debugPanelPrefab" style="margin-left: 0; margin-right: 0;" />
-                        <ui:VisualElement name="__space" style="flex-grow: 1;" />
-                        <uie:ObjectField label="Commands" type="KDebugger.Services.Commands.CommandHolder, KDebugger" allow-scene-objects="false" name="command-holder" binding-path="_commands" style="margin-left: 0; margin-right: 0;" />
-                        <uie:ObjectField label="Visual Parameters" type="KDebugger.Services.VisualParameters.VisualParameterHolder, KDebugger" allow-scene-objects="false" name="visual-parameters-holder" binding-path="_visualParameters" style="margin-left: 0; margin-right: 0;" />
-                        <uie:ObjectField label="Theme Database" type="KDebugger.Services.Styling.ThemeDatabase, KDebugger" allow-scene-objects="false" name="theme-database" binding-path="_themeDatabase" style="margin-left: 0; margin-right: 0;" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-            </ui:ScrollView>
+            </ui:VisualElement>
             <ui:VisualElement name="settings__current" style="flex-grow: 1; display: none;" />
             <ui:VisualElement name="settings__editor" style="flex-grow: 1; display: none;">
                 <ui:VisualElement name="tab-buttons" class="border__border-color" style="flex-grow: 0; height: 24px; border-bottom-width: 1px; flex-direction: row; flex-wrap: wrap; flex-shrink: 0;">
@@ -202,9 +208,6 @@
                     </ui:VisualElement>
                     <ui:VisualElement name="references" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;" />
                 </ui:ScrollView>
-                <ui:VisualElement name="bottom-bar" class="border__border-color" style="flex-direction: row; border-top-width: 2px; align-items: center; padding-right: 6px; padding-left: 6px; padding-top: 6px; padding-bottom: 6px; flex-shrink: 0;">
-                    <ui:TextField label="Project ID" name="project-id" hide-placeholder-on-focus="true" readonly="true" focusable="false" enabled="false" binding-path="_projectID" style="flex-shrink: 1; flex-grow: 1; height: 18px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
-                </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="pm" style="flex-grow: 1; display: none;">
                 <ui:ScrollView name="module-list" />

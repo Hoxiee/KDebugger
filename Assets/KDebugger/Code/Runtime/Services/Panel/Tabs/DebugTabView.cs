@@ -1,4 +1,5 @@
-﻿using KDebugger.Workflow;
+﻿using KDebugger.Core.ServiceLocator;
+using KDebugger.Workflow;
 
 namespace KDebugger.Services.Panel.Tabs
 {
@@ -14,6 +15,7 @@ namespace KDebugger.Services.Panel.Tabs
             
             Tab = tab;
             
+            this.EnsureServicesWithAttributes();
             OnSetup();
 
             IsSetup = true;

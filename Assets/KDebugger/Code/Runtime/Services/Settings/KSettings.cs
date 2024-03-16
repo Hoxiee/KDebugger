@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Runtime.Serialization;
+using KDebugger.Core;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Styling;
 using KDebugger.Services.Panel.Tabs;
@@ -26,7 +27,7 @@ namespace KDebugger.Services.Settings
         [SerializeField] private UISettings _ui = new UISettings();
         
         internal DebugTabDefinition[] Tabs => _tabs;
-
+        
 #if UNITY_EDITOR && UNITY_2021_2_OR_NEWER
         /// <remarks>Property only for Editor!</remarks>
         internal ref DebugTabDefinition[] TabsRef => ref _tabs;
@@ -114,6 +115,7 @@ namespace KDebugger.Services.Settings
                 
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.Q, "action.quit"),
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.P, "action.pause"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.R, "action.restart"),
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Alt, KeyCode.C, "action.gc_collect"),
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.M, "action.hide_debug_ui"),
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.C, "action.clear_messages_without_key"),
@@ -259,7 +261,7 @@ namespace KDebugger.Services.Settings
             public sealed class StylingSettings
             {
                 [SerializeField] private bool _showDebuggerVersion = true;
-                [SerializeField] private Theme _theme;
+                [SerializeField, Find] private Theme _theme;
                 
                 [SerializeField] private AnimationSettings _animations;
                 

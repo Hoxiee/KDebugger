@@ -17,7 +17,7 @@ namespace KDebugger.Tabs.Commands.Cmd
     public sealed class DebugCmdContext : DebugBehaviourUI
     {
         [SerializeField] private RectTransform _content;
-
+        
         [Header("Config")]
         [SerializeField] private bool _autoBlocker = true;
         
@@ -28,7 +28,7 @@ namespace KDebugger.Tabs.Commands.Cmd
         [Space]
         [SerializeField] private float _contextYOffset = 2;
         [SerializeField] private float _contextStretchOffset = -96;
-
+        
         public event Action OnShow, OnHide;
         
         private UIUtility.Blocker _blocker;
@@ -42,10 +42,10 @@ namespace KDebugger.Tabs.Commands.Cmd
         private ScrollRect ContextScrollRect => _contextScrollRect
             ? _contextScrollRect
             : _contextScrollRect = GetComponentInParent<ScrollRect>();
-
+        
         protected override void Awaked()
         {
-            _canvasGroup = _content.GetComponent<CanvasGroup>();
+            _canvasGroup = GetComponent<CanvasGroup>();
 
             _content.gameObject.SetActive(false);
             
@@ -54,7 +54,7 @@ namespace KDebugger.Tabs.Commands.Cmd
                 RectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _staticSizeWidth);
             }
         }
-
+        
         protected override void Started()
         {
             this.RebuildLayout();

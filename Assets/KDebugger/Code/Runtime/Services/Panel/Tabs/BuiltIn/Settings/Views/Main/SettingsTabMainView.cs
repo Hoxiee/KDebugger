@@ -28,7 +28,6 @@ namespace KDebugger.Tabs.Settings.Views.Main
         
         protected override void OnSetup()
         {
-            Debug.Log("OnSetup");
             if (_settings.Features.Configs.EnabledSettingGroups != KSettings.FeatureSettings.Config.SettingGroups.None)
             {
                 InstallBuiltInParameterGroups();

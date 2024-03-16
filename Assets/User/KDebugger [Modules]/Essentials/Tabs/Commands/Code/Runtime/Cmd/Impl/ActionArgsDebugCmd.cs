@@ -10,7 +10,10 @@ namespace KDebugger.Tabs.Commands.Cmd.Impl
     {
         [SerializeField] private Button _button;
         [SerializeField] private Button _buttonExtra;
-
+        
+        [Space]
+        [SerializeField] private DebugCmdContext _context;
+        
         [Resolve] private VisualParameterHolder _parameters;
         
         private MethodProvider _method;

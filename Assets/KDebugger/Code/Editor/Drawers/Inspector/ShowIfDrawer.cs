@@ -94,8 +94,6 @@ namespace KDebugger.Editor.Drawers
                 return met;
             }
             
-            // Debug.LogError("Invalid bool condition fields or methods used!");
-            
             return true;
         }
 
@@ -125,14 +123,17 @@ namespace KDebugger.Editor.Drawers
                 
                 elem.BindProperty(prop);
 
-                elem.RegisterValueChangedCallback(evt =>
-                {
-                    // var meetsCondition = MeetsConditions(prop);
-                    var meetsCondition = evt.newValue;
-                    
-                    propField.SetDisplay(!(!meetsCondition && attr.Action == ActionOnConditionFail.DontDraw));
-                    propField.SetEnabled(meetsCondition);
-                });
+                // elem.RegisterValueChangedCallback(evt =>
+                // {
+                //     var meetsCondition = evt.newValue;
+                //     
+                //     propField.SetDisplay(!(!meetsCondition && attr.Action == ActionOnConditionFail.DontDraw));
+                //     propField.SetEnabled(meetsCondition);
+                // });
+                
+                Update(prop);
+                
+                elem.schedule.Execute(() => Update(prop)).Every(100);
                 
                 conditions.Add(elem);
             }
@@ -141,6 +142,14 @@ namespace KDebugger.Editor.Drawers
             field.Add(propField);
             
             return field;
+            
+            void Update(SerializedProperty prop)
+            {
+                var meetsCondition = MeetsConditions(prop);
+                    
+                propField.SetDisplay(!(!meetsCondition && attr.Action == ActionOnConditionFail.DontDraw));
+                propField.SetEnabled(meetsCondition);
+            }
         }
 
         public override float GetPropertyHeight(SerializedProperty property, GUIContent label)

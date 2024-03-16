@@ -15,17 +15,17 @@ namespace KDebugger.Tabs
         public TabAPI API { get; private set; }
         public DebugTabSettings Settings { get; set; } = new TabSettings();
 
-        [Title("Views", DrawLine = true)]
+        [Title("Views")]
         [SerializeField] private CommandsTabMainView _mainView;
 
         #region Tab Callbacks
 
-        protected override void OnPreSetup(TabController controller)
+        protected override void OnSetup(TabController controller)
         {
             API = new TabAPI(this, (TabSettings)Settings);
         }
 
-        protected override void OnSetup()
+        protected override void OnSetupViews()
         {
             _mainView.Setup(this);
         }

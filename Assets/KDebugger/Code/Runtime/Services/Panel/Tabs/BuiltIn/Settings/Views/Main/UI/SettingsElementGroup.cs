@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using KDebugger.Core;
 using KDebugger.Core.Components;
 using KDebugger.Core.Providers;
+using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Settings;
 using KDebugger.Services.VisualParameters;
 using KDebugger.Services.VisualParameters.Parameters;
@@ -31,6 +32,8 @@ namespace KDebugger.Tabs.Settings.Views.Main.UI
         
         public void Setup(string title, bool collapse = false)
         {
+            this.EnsureServicesWithAttributes();
+            
             name = string.Format("[Group] {0}", title);
             
             _titleText.SetText(title);

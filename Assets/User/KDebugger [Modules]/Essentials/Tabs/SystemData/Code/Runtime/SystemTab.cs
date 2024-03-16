@@ -17,10 +17,10 @@ namespace KDebugger.Tabs
         public TabAPI API { get; private set; }
         public DebugTabSettings Settings { get; set; } = new TabSettings();
         
-        [Title("Views", DrawLine = true)]
+        [Title("Views")]
         [SerializeField] private SystemTabMainView _mainView;
 
-        [Title("Prefabs", DrawLine = true)]
+        [Title("Prefabs")]
         [SerializeField] private LabelBlock _labelBlockPrefab;
         [SerializeField] private DebugDataBlock _dataBlockPrefab;
         [SerializeField] private DebugDataBlockOnScreen _dataBlockOnScreenPrefab;
@@ -30,18 +30,18 @@ namespace KDebugger.Tabs
         
         #region Tab Callbacks
         
-        protected override void OnPreSetup(TabController controller)
+        protected override void OnSetup(TabController controller)
         {
             API = new TabAPI(this, (TabSettings) Settings);
-        }
-        
-        protected override void OnSetup()
-        {
-            _mainView.Setup(this);
             
             PinArea = Instantiate(_pinAreaPrefab, KDebug.Services.Resolve<IDebugPanel>().InGameContainer.RectTransform);
         }
-        
+
+        protected override void OnSetupViews()
+        {
+            _mainView.Setup(this);
+        }
+
         protected override void OnDispose()
         {
             Destroy(PinArea.gameObject);

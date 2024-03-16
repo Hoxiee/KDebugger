@@ -20,7 +20,7 @@ namespace KDebugger.Tabs.Commands.Cmd
     [DisallowMultipleComponent]
     public abstract class DebugCmd : DebugBehaviour, IDebugCmd
     {
-        [Title("Cmd Config", DrawLine = true)]
+        [Title("Cmd Config")]
         [SerializeField] private TextMeshProUGUI _title;
 
         public string Title
@@ -50,7 +50,7 @@ namespace KDebugger.Tabs.Commands.Cmd
     [DisallowMultipleComponent]
     public abstract class DebugCmdWithDataBinding : VisualParameter<object>, IDebugCmd
     {
-        [Title("Cmd Config", DrawLine = true)]
+        [Title("Cmd Config")]
         [SerializeField] private TextMeshProUGUI _title;
 
         public string Title

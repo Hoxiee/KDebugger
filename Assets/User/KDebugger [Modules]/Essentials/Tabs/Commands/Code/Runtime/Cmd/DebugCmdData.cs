@@ -37,7 +37,22 @@ public readonly struct DebugCmdData
     {
         Property = property;
     }
-    
+
+    public override bool Equals(object obj)
+    {
+        return base.Equals(obj);
+    }
+
+    public bool Equals(DebugCmdData other)
+    {
+        return Title == other.Title && Group == other.Group && SortOrder == other.SortOrder && Equals(Method, other.Method) && Equals(Property, other.Property);
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(Title, Group, SortOrder, Method, Property);
+    }
+
     public static bool operator ==(DebugCmdData data1, DebugCmdData data2)
     {
         return data1.Equals(data2);

@@ -12,15 +12,20 @@ namespace KDebugger.Tabs.Commands.Cmd
 #endif
     public sealed class DebugCmdHolder : DebugScriptableObject, IDebugService
     {
+        [Header("Actions Cmd")]
         [SerializeField] private ActionDebugCmd _actionCmd;
         [SerializeField] private ActionArgsDebugCmd _actionArgsCmd;
-        [SerializeField] private VisualParameterDebugCmd _visualParameterCmd;
         
+        [Header("Visual Parameters Cmd")]
+        [SerializeField] private VisualParameterDebugCmd _visualParameterCmd;
+        [SerializeField] private VisualParameterDebugCmdIconOverrider _visualParameterIconOverrider;
+        
+        [Header("Specific Cmd")]
         [SerializeField] private DebugCmdWithDataBinding[] _cmdWithDataBinding;
         
         public IDebugCmd CreateCmd(DebugCmdData data, Transform parent)
         {
-            if (data.IsMethod)
+            if (data.IsMethod) 
             {
                 if (data.Method.HasParameters)
                 {
@@ -94,6 +99,7 @@ namespace KDebugger.Tabs.Commands.Cmd
                 cmdImpl.SetData(data);
                 
                 cmd.Setup(data.Title, data.Property);
+                cmd.ChangeIcon(_visualParameterIconOverrider.GetIcon(data.Property.PropertyType));
                 
                 return cmd;
             }

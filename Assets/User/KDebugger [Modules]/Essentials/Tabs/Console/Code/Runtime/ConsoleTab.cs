@@ -1,7 +1,6 @@
 ﻿using System;
 using JetBrains.Annotations;
 using KDebugger.Core;
-using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Panel.Tabs;
 using KDebugger.Tabs;
@@ -18,31 +17,29 @@ namespace KDebugger.Tabs
         public TabAPI API { get; private set; }
         public DebugTabSettings Settings { get; set; } = new TabSettings();
         
-        [Title("Views", DrawLine = true)]
+        [Title("Views")]
         [SerializeField] private ConsoleTabMainView _mainView;
         [SerializeField] private ConsoleTabStackTraceView _stackTraceView;
         
-        [Resolve(GetFrom.Parent)] private IDebugPanel _debugPanel;
+        [Resolve] private IDebugPanel _debugPanel;
         
         #region Tab Callbacks
         
-        protected override void OnPreSetup(TabController controller)
+        protected override void OnSetup(TabController controller)
         {
             API = new TabAPI(this, (TabSettings) Settings);
-
             
+            Debug.developerConsoleVisible = API.TabSettings.EnableUnityConsoleInBuild;
         }
-        
-        protected override void OnSetup()
+
+        protected override void OnSetupViews()
         {
             _mainView.Setup(this);
             _stackTraceView.Setup(this);
             
-            Debug.developerConsoleVisible = API.TabSettings.EnableUnityConsoleInBuild;
-            
             CloseStackTraceViewer();
         }
-        
+
         protected override void OnDispose()
         {
         }
@@ -136,13 +133,13 @@ namespace KDebugger.Tabs
             
             [Header("StackTrace - Icons")]
             [Tooltip("Leave empty if you want default icons.")]
-            [SerializeField] private Sprite _infoIcon;
+            [SerializeField, Find("console.infoicon")] private Sprite _infoIcon;
             
             [Tooltip("Leave empty if you want default icons.")]
-            [SerializeField] private Sprite _warnIcon;
+            [SerializeField, Find("console.warnicon")] private Sprite _warnIcon;
             
             [Tooltip("Leave empty if you want default icons.")]
-            [SerializeField] private Sprite _errorIcon;
+            [SerializeField, Find("console.erroricon")] private Sprite _errorIcon;
             
             public bool SyncWithUnityConsole => _syncWithUnityConsole;
             public bool EnableUnityConsoleInBuild => _enableUnityConsoleInBuild;

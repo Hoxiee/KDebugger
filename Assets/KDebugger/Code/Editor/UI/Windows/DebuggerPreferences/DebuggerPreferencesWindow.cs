@@ -1,5 +1,4 @@
 using KDebugger.Core;
-using KDebugger.Editor.Drawers;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -16,7 +15,6 @@ using KDebugger.Editor.UI.Editors;
 using KDebugger.Services.Settings;
 using UnityEditor.UIElements;
 #endif
-
 #endif
 
 namespace KDebugger.Editor.UI.Windows

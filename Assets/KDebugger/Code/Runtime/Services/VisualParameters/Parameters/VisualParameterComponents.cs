@@ -1,10 +1,12 @@
-﻿using KDebugger.Plugins.ShizoGames.UGUIExtended.Responsive;
+﻿using KDebugger.Plugins.ShizoGames.ShizoExtensions;
+using KDebugger.Plugins.ShizoGames.UGUIExtended.Responsive;
 using KDebugger.Workflow;
 using TMPro;
 using UnityEngine;
 
 namespace KDebugger.Services.VisualParameters.Parameters
 {
+    [DisallowMultipleComponent]
     public class VisualParameterComponents : DebugBehaviour
     {
         [SerializeField] private TextMeshProUGUI _label;
@@ -41,6 +43,19 @@ namespace KDebugger.Services.VisualParameters.Parameters
         public void SetEnableResponsiveRect(bool enable = true)
         {
             _responsiveRectTransform.enabled = enable;
+        }
+
+        public void SetEnableLabel(bool enable = true)
+        {
+            Label.gameObject.SetActive(enable);
+            
+            SetEnableResponsiveRect(enable);
+            
+            if (!enable)
+            {
+                Content.SetAnchor(AnchorPresets.StretchAll);
+                FallbackContent.SetAnchor(AnchorPresets.StretchAll);
+            }
         }
     }
 }

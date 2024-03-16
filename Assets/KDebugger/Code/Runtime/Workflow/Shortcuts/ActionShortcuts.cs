@@ -6,6 +6,11 @@ using KDebugger.Services.EventBus;
 using KDebugger.Services.Panel;
 using UnityEngine;
 
+#if UNITY_EDITOR
+using UnityEditor;
+using UnityEngine.SceneManagement;
+#endif
+
 namespace KDebugger.Workflow.Shortcuts
 {
     [UsedImplicitly(ImplicitUseTargetFlags.WithMembers)]
@@ -16,9 +21,26 @@ namespace KDebugger.Workflow.Shortcuts
             public void Execute()
             {
 #if UNITY_EDITOR
-                UnityEditor.EditorApplication.ExitPlaymode();
+                EditorApplication.ExitPlaymode();
 #else
                 Application.Quit();
+#endif
+            }
+        }
+        
+        public sealed class Restart : IDebugShortcutEvent
+        {
+            public void Execute()
+            {
+#if UNITY_EDITOR
+                EditorPrefs.SetBool($"{KBootSettings.ProjectID}", true);
+                
+                EditorApplication.ExitPlaymode();
+#else
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+                
+                KDebug.AddOnScreenDebugMessage(int.MinValue + 2, 1f,
+                    "<color=#C0C0C0>[Game]</color> Scene reloaded");
 #endif
             }
         }
