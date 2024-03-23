@@ -14,6 +14,8 @@ namespace KDebugger.Core.Providers
         private readonly Func<object> _getter;
         private readonly Action<object> _setter;
 
+        private readonly Attribute[] _attributes;
+        
         private readonly object _target;
         private readonly List<PropertyValueChangedHandler> _listeners = new List<PropertyValueChangedHandler>();
         
@@ -62,6 +64,8 @@ namespace KDebugger.Core.Providers
             {
                 _setter = value => setter.Invoke(target, new[] { value });
             }
+
+            var attributes = property.GetCustomAttributes();
         } 
 
         public void SetValue(object value)

@@ -181,22 +181,22 @@ namespace KDebugger.Tabs
                     return _mainView.RemoveCmd(_mainView.GetCmd(title, group).Data);
                 }
 
-                public bool ReplaceCmd(DebugCmdData cmd, DebugCmdData newCmd)
+                public bool Replace(DebugCmdData cmd, DebugCmdData newCmd)
                 {
                     return _mainView.ReplaceCmd(cmd, newCmd);
                 }
 
-                public bool ReplaceCmd(string title, string group, DebugCmdData newCmd)
+                public bool Replace(string title, string group, DebugCmdData newCmd)
                 {
                     return _mainView.ReplaceCmd(_mainView.GetCmd(title, group).Data, newCmd);
                 }
 
-                public bool RenameCmd(DebugCmdData cmd, string newName)
+                public bool Rename(DebugCmdData cmd, string newName)
                 {
                     return _mainView.RenameCmd(cmd, newName);
                 }
                 
-                public bool RenameCmd(string title, string group, string newName)
+                public bool Rename(string title, string group, string newName)
                 {
                     return _mainView.RenameCmd(_mainView.GetCmd(title, group).Data, newName);
                 }

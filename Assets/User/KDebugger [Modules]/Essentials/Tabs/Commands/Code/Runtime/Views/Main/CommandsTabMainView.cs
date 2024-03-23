@@ -127,7 +127,9 @@ namespace KDebugger.Tabs.Commands.Views.Main
         [MethodImpl(256)]
         public bool AddCmd(DebugCmdData cmd)
         {
-            return GetOrCreateGroup(cmd.Group).TryAddCmd(cmd);
+            var group = GetOrCreateGroup(cmd.Group);
+            
+            return group.TryAddCmd(cmd);
         }
 
         [MethodImpl(256)]

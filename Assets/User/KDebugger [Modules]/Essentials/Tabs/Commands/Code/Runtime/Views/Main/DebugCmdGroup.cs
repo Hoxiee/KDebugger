@@ -1,11 +1,10 @@
 ﻿using System.Collections.Generic;
-using KDebugger.Core;
 using KDebugger.Core.Components;
 using KDebugger.Tabs.Commands.Cmd;
 using KDebugger.Workflow;
 using TMPro;
 using UnityEngine;
-
+    
 namespace KDebugger.Tabs.Commands.Views.Main
 {
     [DisallowMultipleComponent]
@@ -21,7 +20,7 @@ namespace KDebugger.Tabs.Commands.Views.Main
         
         public IReadOnlyDictionary<string, IDebugCmd> Commands => _commands;
 
-        [Resolve] private DebugCmdHolder _cmdHolder;
+        private DebugCmdHolder _cmdHolder;
         
         public void Setup(string title, bool? collapse = null)
         {
@@ -34,15 +33,14 @@ namespace KDebugger.Tabs.Commands.Views.Main
 
         protected override void Awaked()
         {
-            if (!_cmdHolder)
-            {
-                Destroy(gameObject);
-            }
         }
 
         public void Refresh()
         {
-            
+            foreach (var cmd in _commands.Values)
+            {
+                cmd.Refresh();
+            }
         }
         
         public bool TryAddCmd(DebugCmdData data)
@@ -50,17 +48,19 @@ namespace KDebugger.Tabs.Commands.Views.Main
             if (data.Equals(default)) return false;
             if (string.IsNullOrEmpty(data.Title) || string.IsNullOrEmpty(data.Group)) return false;
             if (_commands.ContainsKey(data.Title.ToLower())) return false;
+
+            _cmdHolder ??= KDebug.Services.Resolve<DebugCmdHolder>();
             
             var cmd = _cmdHolder.CreateCmd(data, _content);
             
             if (cmd.Equals(default))
             {
-                Debug.LogError($"[KDebugger][Commands] Error when creating \"{data.Title}\" command in \"{data.Group}\" group");
+                KDebug.LogError($"Error when creating \"{data.Title}\" command in \"{data.Group}\" group", "Commands");
     
                 return false;
             }
             
-            _commands.Add(cmd.Title.ToLower(), cmd);
+            _commands.Add(data.Title.ToLower(), cmd);
             
             return true;
         }

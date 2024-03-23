@@ -34,7 +34,7 @@ namespace KDebugger.Services.VisualParameters
         public TitleVisualParameter TitleParameter => _titleParameter;
         
 #if !UNITY_EDITOR
-        private VisualParameterBase[] _allParametersCache;
+        private VisualParameter[] _allParametersCache;
 #endif
         
         public VisualParameter[] AllParameters
@@ -47,7 +47,7 @@ namespace KDebugger.Services.VisualParameters
                     return _allParametersCache;
                 }
                 
-                _allParametersCache = new VisualParameterBase[_parameters.Length + _providers.Sum(provider => provider.Parameters.Length)];
+                _allParametersCache = new VisualParameter[_parameters.Length + _providers.Sum(provider => provider.Parameters.Length)];
                 
                 var i = 0;
                 foreach (var param in _parameters)

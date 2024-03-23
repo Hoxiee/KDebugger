@@ -15,6 +15,8 @@ MonoBehaviour:
   _actionCmd: {fileID: 2412392867281194798, guid: e614b560a645d5a4d98ab5ac5bf23661, type: 3}
   _actionArgsCmd: {fileID: 3734486592134050300, guid: da043488423aa5c4f8a791154fbe047d, type: 3}
   _visualParameterCmd: {fileID: 5972130094150004539, guid: a046264c883c755409798f30b1943112, type: 3}
-  _visualParameterIconOverrider: {fileID: 11400000, guid: 362103732afa86f4dbb0c45c881c818c, type: 2}
+  _visualParameterElementOverrider: {fileID: 11400000, guid: 362103732afa86f4dbb0c45c881c818c, type: 2}
   _cmdWithDataBinding:
   - {fileID: 1259991018257276020, guid: eec62c0823622c84caaa8ce28c8e415d, type: 3}
+  - {fileID: 5503454571363065569, guid: eb813018d6c4d434eb0660bc5768cf99, type: 3}
+  - {fileID: 1096084572644368527, guid: c31b7adde054f48489b26fe580244dbb, type: 3}

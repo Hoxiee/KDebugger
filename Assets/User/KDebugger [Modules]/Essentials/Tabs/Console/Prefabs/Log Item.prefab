@@ -67,7 +67,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: 123
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b0d49e2cdc8249b4590e876de817907a, type: 2}
   m_sharedMaterial: {fileID: 934808336596622054, guid: b0d49e2cdc8249b4590e876de817907a, type: 2}
@@ -150,8 +150,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _guid: 139233d6253fb0d4e8aed5b3324e2540
   Entry:
     <GUID>k__BackingField: 
@@ -175,8 +173,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _guid: a1d7b56019bd18a45af9c13d6f6ecff2
   Entry:
     <GUID>k__BackingField: 
@@ -359,8 +355,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _guid: 139233d6253fb0d4e8aed5b3324e2540
   Entry:
     <GUID>k__BackingField: 
@@ -384,8 +378,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _guid: 38dbcc16896edfb4b8640ce48844488d
   Entry:
     <GUID>k__BackingField: 
@@ -642,8 +634,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _guid: ba590c34f8ae21a4f99ccfac847029c9
   Entry:
     <GUID>k__BackingField: 
@@ -667,8 +657,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _guid: 58f9aed5836eb5a44a5264a4d2eab681
   Entry:
     <GUID>k__BackingField: 
@@ -866,8 +854,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _guid: ba590c34f8ae21a4f99ccfac847029c9
   Entry:
     <GUID>k__BackingField: 
@@ -891,8 +877,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _overrideThemeDatabase: 0
-  _themeDatabase: {fileID: 11400000, guid: fb3c0c8b3c939bc438fd03b3a2664c21, type: 2}
   _guid: cc581e1745993454f81c74ed341780e0
   Entry:
     <GUID>k__BackingField: 

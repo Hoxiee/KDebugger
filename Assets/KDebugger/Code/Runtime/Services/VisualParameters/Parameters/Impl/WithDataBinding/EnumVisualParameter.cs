@@ -41,12 +41,19 @@ namespace KDebugger.Services.VisualParameters.Parameters.Impl.WithDataBinding
             
             _dropdown.onValueChanged.AddListener(index =>
             {
-                SetValue((Enum)Enum.Parse(Type, _enumNames[index]));
+                SetValue((Enum)Enum.Parse(Type, _enumNames[index]), true);
             });
         }
         
         protected override void OnVisualize(Enum value)
         {
+            if (value == null)
+            {
+                _dropdown.SetValueWithoutNotify(0);
+                
+                return;
+            }
+            
             _dropdown.SetValueWithoutNotify(GetIndex(value));
         }
 

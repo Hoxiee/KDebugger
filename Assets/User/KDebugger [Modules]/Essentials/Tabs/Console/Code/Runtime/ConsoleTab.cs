@@ -150,10 +150,15 @@ namespace KDebugger.Tabs
             public bool CollapseEntriesByDefault => _collapseEntriesByDefault;
             
             public int VisibleMessageLength => _visibleMessageLength;
+
+            public Sprite InfoIcon => _infoIcon ? _infoIcon : _infoIcon = 
+                Resources.Load<Sprite>("KDebugger/Modules/Essentials/Console/console.infoicon");
             
-            public Sprite InfoIcon => _infoIcon ??= Resources.Load<Sprite>("KDebugger/Modules/Essentials/Console/console.infoicon");
-            public Sprite WarnIcon => _warnIcon ??= Resources.Load<Sprite>("KDebugger/Modules/Essentials/Console/console.warnicon");
-            public Sprite ErrorIcon => _errorIcon ??= Resources.Load<Sprite>("KDebugger/Modules/Essentials/Console/console.erroricon");
+            public Sprite WarnIcon => _warnIcon ? _warnIcon : _warnIcon = 
+                Resources.Load<Sprite>("KDebugger/Modules/Essentials/Console/console.warnicon");
+            
+            public Sprite ErrorIcon => _errorIcon ? _errorIcon : _errorIcon = 
+                Resources.Load<Sprite>("KDebugger/Modules/Essentials/Console/console.erroricon");
         }
     }
 }

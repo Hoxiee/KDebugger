@@ -28,7 +28,7 @@ namespace KDebugger.Workflow.Shortcuts
                 _parameter.SetValue(!value);
                 
                 KDebug.AddOnScreenDebugMessage(_parameterNameHash, 1f,
-                    $"<color=#C0C0C0>[FEATURE]</color> {PARAMETER_NAME} is <color={(value ? "red>disabled" : "green>enabled")}</color>");
+                    $"<color=#C0C0C0>[Feature]</color> {PARAMETER_NAME} is <color={(value ? "red>disabled" : "green>enabled")}</color>");
             }
         }
     }

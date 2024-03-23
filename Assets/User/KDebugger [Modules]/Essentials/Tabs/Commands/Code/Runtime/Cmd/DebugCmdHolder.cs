@@ -4,6 +4,7 @@ using KDebugger.Core.ServiceLocator;
 using KDebugger.Tabs.Commands.Cmd.Impl;
 using KDebugger.Workflow;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace KDebugger.Tabs.Commands.Cmd
 {
@@ -18,7 +19,7 @@ namespace KDebugger.Tabs.Commands.Cmd
         
         [Header("Visual Parameters Cmd")]
         [SerializeField] private VisualParameterDebugCmd _visualParameterCmd;
-        [SerializeField] private VisualParameterDebugCmdIconOverrider _visualParameterIconOverrider;
+        [FormerlySerializedAs("_visualParameterIconOverrider")] [SerializeField] private VisualParameterDebugCmdElementOverrider _visualParameterElementOverrider;
         
         [Header("Specific Cmd")]
         [SerializeField] private DebugCmdWithDataBinding[] _cmdWithDataBinding;
@@ -84,8 +85,8 @@ namespace KDebugger.Tabs.Commands.Cmd
                 
                 cmdImpl.SetData(data);
                 
-                cmd.Setup(data.Property);
-                    
+                cmd.Setup(data.Property, false, null, false);
+                
                 return cmd;
             }
 
@@ -99,8 +100,19 @@ namespace KDebugger.Tabs.Commands.Cmd
                 cmdImpl.SetData(data);
                 
                 cmd.Setup(data.Title, data.Property);
-                cmd.ChangeIcon(_visualParameterIconOverrider.GetIcon(data.Property.PropertyType));
-                
+
+                var @override = _visualParameterElementOverrider.GetOverride(data.Property.PropertyType);
+
+                if (@override.Icon)
+                {
+                    cmd.ChangeIcon(@override.Icon);
+                }
+
+                if (@override.Vertical)
+                {
+                    cmd.ChangeToVertical();
+                }
+
                 return cmd;
             }
 

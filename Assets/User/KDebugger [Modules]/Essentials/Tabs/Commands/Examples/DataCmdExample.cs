@@ -1,5 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using KDebugger.Core;
+﻿using KDebugger.Core;
 using UnityEngine;
 
 // ReSharper disable once CheckNamespace
@@ -126,29 +125,122 @@ namespace KDebugger.Tabs.Examples
         }
 
         #endregion
+
+        #region Cmd Props
+
+        private DebugCmdData _cmdPrefsTest;
+        private DebugCmdData _cmdBool;
+        private DebugCmdData _cmdByte;
+        private DebugCmdData _cmdInt;
+        private DebugCmdData _cmdUlong;
+        private DebugCmdData _cmdShowUlongValue;
+        private DebugCmdData _cmdFloat;
+        private DebugCmdData _cmdString;
+        private DebugCmdData _cmdVector2;
+        private DebugCmdData _cmdVector3;
+        private DebugCmdData _cmdVector4;
+        private DebugCmdData _cmdQuaternion;
+        private DebugCmdData _cmdColor;
+        private DebugCmdData _cmdEnumFullScreen;
+        private DebugCmdData _cmdWithLongTitle;
+        
+        #endregion
         
         public override void Setup()
         {
-            var cmdBool = 
-                DebugCmdData.FromProperty("Bool", () => KBool, v => KBool = v, DATA_GROUP, DATA_SORT_ORDER);
+            if (KDebug.Tabs.PlayerPrefs.Available)
+            {
+                _cmdPrefsTest = DebugCmdData.FromProperty("PlayerPrefs Test", 
+                    () => UnityEngine.PlayerPrefs.GetInt("prefstest") == 0 ? false : true,
+                    v => UnityEngine.PlayerPrefs.SetInt("prefstest", v ? 1 : 0), 
+                    DATA_GROUP, DATA_SORT_ORDER);
+            }
             
-            var cmdByte = 
-                DebugCmdData.FromProperty("Byte", this, nameof(KByte), DATA_GROUP, DATA_SORT_ORDER);
+            _cmdBool = 
+                DebugCmdData.FromProperty("Bool", () => KBool, v => KBool = v, DATA_GROUP, 
+                    DATA_SORT_ORDER);
             
-            var cmdInt = 
-                DebugCmdData.FromProperty("Int", this, nameof(KInt), DATA_GROUP, DATA_SORT_ORDER);
+            _cmdByte = 
+                DebugCmdData.FromProperty("Byte", this, nameof(KByte), DATA_GROUP, 
+                    DATA_SORT_ORDER);
             
-            KDebug.Tabs.Commands.Cmd.Add(cmdBool);
-            KDebug.Tabs.Commands.Cmd.Add(cmdByte);
-            KDebug.Tabs.Commands.Cmd.Add(cmdInt);
-        }
+            _cmdInt = 
+                DebugCmdData.FromProperty("Int", this, nameof(KInt), DATA_GROUP, 
+                    DATA_SORT_ORDER);
+            
+            _cmdUlong =
+                DebugCmdData.FromProperty("ULong", this, nameof(_ulong), DATA_GROUP, 
+                    DATA_SORT_ORDER);
+            
+            _cmdShowUlongValue =
+                DebugCmdData.FromMethod("Show ULong Value", () => LogValueChanged("ULong", _ulong), DATA_GROUP, 
+                    DATA_SORT_ORDER);
+            
+            _cmdFloat = 
+                DebugCmdData.FromProperty("Float", () => KFloat, v => KFloat = v, DATA_GROUP, 
+                    DATA_SORT_ORDER);
+            
+            _cmdString = 
+                DebugCmdData.FromProperty("String", () => KString, v => KString = v, DATA_GROUP, 
+                    DATA_SORT_ORDER);
+            
+            _cmdVector2 = 
+                DebugCmdData.FromProperty("Vector 2", () => KVector2, v => KVector2 = v, DATA_GROUP, 
+                    DATA_SORT_ORDER);
+            
+            _cmdVector3 = 
+                DebugCmdData.FromProperty("Vector 3", () => KVector3, v => KVector3 = v, DATA_GROUP, 
+                    DATA_SORT_ORDER);
+            
+            _cmdVector4 = 
+                DebugCmdData.FromProperty("Vector 4", () => KVector4, v => KVector4 = v, DATA_GROUP, 
+                    DATA_SORT_ORDER);
+            
+            _cmdQuaternion = 
+                DebugCmdData.FromProperty("Quaternion", () => _quaternion, v =>
+                {
+                    _quaternion = v; LogValueChanged("Quaternion", _quaternion);
+                }, DATA_GROUP, DATA_SORT_ORDER);
+            
+            _cmdColor = 
+                DebugCmdData.FromProperty("Color", () => KColor, v => KColor = v, DATA_GROUP, 
+                    DATA_SORT_ORDER);
+            
+            _cmdEnumFullScreen = 
+                DebugCmdData.FromProperty("Enum", () => KEnumFullScreen, v => KEnumFullScreen = v, 
+                    DATA_GROUP, DATA_SORT_ORDER);
+            
+            _cmdWithLongTitle =
+                DebugCmdData.FromProperty(
+                    "Action with very very very very very very very very very very very very very long title", 
+                    () => KVector4, v => KVector4 = v, DATA_GROUP, DATA_SORT_ORDER);
 
-        public override void Dispose()
-        {
+            if (KDebug.Tabs.PlayerPrefs.Available)
+            {
+                KDebug.Tabs.Commands.Cmd.Add(_cmdPrefsTest);
+            }
             
+            KDebug.Tabs.Commands.Cmd.Add(_cmdBool);
+            KDebug.Tabs.Commands.Cmd.Add(_cmdByte);
+            KDebug.Tabs.Commands.Cmd.Add(_cmdInt);
+            KDebug.Tabs.Commands.Cmd.Add(_cmdUlong);
+            KDebug.Tabs.Commands.Cmd.Add(_cmdShowUlongValue);
+            KDebug.Tabs.Commands.Cmd.Add(_cmdFloat);
+            KDebug.Tabs.Commands.Cmd.Add(_cmdString);
+            KDebug.Tabs.Commands.Cmd.Add(_cmdVector2);
+            KDebug.Tabs.Commands.Cmd.Add(_cmdVector3);
+            KDebug.Tabs.Commands.Cmd.Add(_cmdVector4);
+            KDebug.Tabs.Commands.Cmd.Add(_cmdQuaternion);
+            KDebug.Tabs.Commands.Cmd.Add(_cmdColor);
+            KDebug.Tabs.Commands.Cmd.Add(_cmdEnumFullScreen);
+            KDebug.Tabs.Commands.Cmd.Add(_cmdWithLongTitle);
         }
         
-        [MethodImpl(256)]
+        public override void Dispose()
+        {
+            KDebug.Tabs.Commands.Groups.Remove(DATA_GROUP);
+        }
+        
         private static void LogValueChanged(string title, object value)
         {
             KDebug.Log($"\"{title}\" value changed: {value}", "Example", "Commands");

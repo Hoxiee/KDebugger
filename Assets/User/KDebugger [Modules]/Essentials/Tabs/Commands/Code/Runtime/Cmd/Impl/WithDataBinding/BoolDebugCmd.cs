@@ -13,14 +13,21 @@ namespace KDebugger.Tabs.Commands.Cmd.Impl.WithDataBinding
             return type == typeof(bool);
         }
         
-        protected override void OnSetup(Type specificType)
+        protected override void OnBind(Type type)
         {
-            _switch.OnValueChanged += v => SetValue(v);
+            _switch.OnValueChanged += v => Property.SetValue(v);
         }
         
         protected override void OnVisualize(object value)
         {
-            _switch.SetValue((bool)value, true);
+            _switch.SetValue((bool)value, true, !_switch.gameObject.activeInHierarchy);
+        }
+        
+        public override void Refresh()
+        {
+            base.Refresh();
+            
+            _switch.SetValue((bool)Value, true, true);
         }
     }
 }

@@ -13,6 +13,7 @@ using Button = UnityEngine.UIElements.Button;
 using Toggle = UnityEngine.UIElements.Toggle;
 
 #if KDEBUGGER
+using System;
 using KDebugger.Tabs.About;
 using KDebugger.Tabs.Settings;
 using KDebugger.Services.Settings;
@@ -164,6 +165,14 @@ namespace KDebugger.Editor.UI.Editors
                 var subCategoryConfigureTabs = categoryTabs.GetTab("configure-tabs");
 
                 var enableTabsContent = subCategoryEnableTabs.Q("group__enable-tabs").Q("content");
+
+                for (var i = 0; i < settings.Tabs.Length; i++)
+                {
+                    if (!settings.Tabs[i].Tab)
+                    {
+                        ArrayUtility.RemoveAt(ref settings.TabsRef, i);
+                    }
+                }
                 
                 var tabAssets = AssetDatabase.FindAssets("t:Prefab")
                     .Select(t => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(t)))
@@ -175,7 +184,7 @@ namespace KDebugger.Editor.UI.Editors
                     .Select(t => t.Tab)
                     .Concat(tabAssets.Except(settings.Tabs.Select(t => t.Tab)))
                     .ToArray();
-
+                
                 var tabList = enableTabsContent.Q<ListView>("tab-list");
                 {
                     tabList.itemsSource = sortedTabAssets;
@@ -183,6 +192,7 @@ namespace KDebugger.Editor.UI.Editors
                     tabList.bindItem = (element, i) =>
                     {
                         var tabAsset = sortedTabAssets[i];
+                        
                         var toggle = new Toggle();
                         {
                             toggle.userData = tabAsset;
@@ -247,6 +257,7 @@ namespace KDebugger.Editor.UI.Editors
                             .FindPropertyRelative("_tabSettings");
                         
                         if (!tabSettings.hasVisibleChildren) continue;
+                        if (!tab.Tab) continue;
                         
                         var groupName = $"settings__{tab.Tab.name}";
 

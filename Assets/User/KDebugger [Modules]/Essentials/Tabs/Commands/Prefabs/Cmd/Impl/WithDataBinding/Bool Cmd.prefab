@@ -212,11 +212,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 917a47d896f24dd8a47ee555ed4d5fce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _components: {fileID: 0}
+  _hideLabel: 0
   _readOnly: 0
   _responsiveRect: 1
-  _hideLabel: 0
-  _switch: {fileID: 1172108965406985307}
   _title: {fileID: 8592532667101587771}
+  _switch: {fileID: 1172108965406985307}
 --- !u!224 &4853270865493252891 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6863181052915478999, guid: d4209f42b13645d44a8a1130adc3aac9, type: 3}
@@ -242,7 +243,15 @@ PrefabInstance:
     m_TransformParent: {fileID: 8708980366103066215}
     m_Modifications:
     - target: {fileID: 270213399670315569, guid: bf57e0813b6fa874f86319e4814c395b, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 270213399670315569, guid: bf57e0813b6fa874f86319e4814c395b, type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 270213399670315569, guid: bf57e0813b6fa874f86319e4814c395b, type: 3}
+      propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2224828703936764672, guid: bf57e0813b6fa874f86319e4814c395b, type: 3}
@@ -330,9 +339,21 @@ PrefabInstance:
       value: Switch
       objectReference: {fileID: 0}
     - target: {fileID: 7550838990979976990, guid: bf57e0813b6fa874f86319e4814c395b, type: 3}
+      propertyPath: _isOn
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7550838990979976990, guid: bf57e0813b6fa874f86319e4814c395b, type: 3}
       propertyPath: _button
       value: 
       objectReference: {fileID: 435067031054853958}
+    - target: {fileID: 7550838990979976990, guid: bf57e0813b6fa874f86319e4814c395b, type: 3}
+      propertyPath: _onValueChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7550838990979976990, guid: bf57e0813b6fa874f86319e4814c395b, type: 3}
+      propertyPath: _onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2035631201027380906, guid: bf57e0813b6fa874f86319e4814c395b, type: 3}
     - {fileID: 8971805500799091875, guid: bf57e0813b6fa874f86319e4814c395b, type: 3}

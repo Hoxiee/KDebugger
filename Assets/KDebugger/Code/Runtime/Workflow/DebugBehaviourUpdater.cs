@@ -3,6 +3,11 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Profiling;
 
+#if UNITY_EDITOR
+using KDebugger.Core;
+using UnityEditor;
+#endif
+
 namespace KDebugger.Workflow
 {
     [DisallowMultipleComponent]
@@ -66,6 +71,18 @@ namespace KDebugger.Workflow
             
             Profiler.EndSample();
         }
+        
+#if UNITY_EDITOR
+        private void OnApplicationQuit()
+        {
+            if (EditorPrefs.HasKey($"{KBootSettings.ProjectID}_RestartRequest"))
+            {
+                EditorPrefs.DeleteKey($"{KBootSettings.ProjectID}_RestartRequest");
+                
+                EditorApplication.EnterPlaymode();
+            }
+        }
+#endif
         
         [MethodImpl(256)]
         public static void AddToLoop(DebugBehaviour behaviour)

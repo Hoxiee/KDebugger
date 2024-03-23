@@ -16,6 +16,9 @@ MonoImporter:
   - _packageManagerBuiltInModulesIcon: {fileID: 2800000, guid: cd646a4bef71ec249bce68aa09db25b0, type: 3}
   - _docsIcon: {fileID: 2800000, guid: 39a9d41b25072c147b5e8f178178c6f0, type: 3}
   - _linkIcon: {fileID: 2800000, guid: 38e60cebd8945804a926e2a0325436f9, type: 3}
+  - _unityIcon: {fileID: 2800000, guid: 5b2fe8d97274b054994d2d08f77dd7a9, type: 3}
+  - _websiteIcon: {fileID: 2800000, guid: 9e76f3a6e53b76a4eb808b7e025853d7, type: 3}
+  - _supportIcon: {fileID: 2800000, guid: 7febd4a7060c3cd4c805b8102262d43f, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

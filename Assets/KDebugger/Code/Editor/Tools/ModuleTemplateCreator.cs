@@ -20,7 +20,7 @@ namespace KDebugger.Editor.Tools
         private const string SCRIPT_CONTENT_TAB = @"using System;
 using JetBrains.Annotations;
 using KDebugger.Core;
-using KDebugger.Services.Tabs;
+using KDebugger.Services.Panel.Tabs;
 using KDebugger.Tabs;
 using KDebugger.Tabs.{Tab}.Views;
 using UnityEngine;
@@ -127,7 +127,7 @@ public sealed partial class DebugTabsContainer
         : {TabField};
 }";
 
-        private const string SCRIPT_CONTENT_TAB_MAIN_VIEW = @"using KDebugger.Services.Tabs;
+        private const string SCRIPT_CONTENT_TAB_MAIN_VIEW = @"using KDebugger.Services.Panel.Tabs;
 
 // ReSharper disable once CheckNamespace
 namespace KDebugger.Tabs.{Tab}.Views
@@ -170,32 +170,33 @@ namespace KDebugger.Tabs.{Tab}.Examples
     }
 }";
         
-        [MenuItem("KDebugger/Create mod")]
-        public static void Test()
-        {
-            var mod = new KDebuggerModule("Test", "Test Module", "1.0.0", "TESTMOD")
-            {
-                author = new KDebuggerModule.AuthorInfo("HoSHIZA")
-                {
-                    email = "GayMail@gay.cum",
-                    url = "penetration.com",
-                },
-                description = "Хачю питсы",
-            };
-            
-            var module = Create_Module("Example Module", mod, new Type[]
-            {
-#if KDEBUGGER
-                typeof(CommandProvider),
-                typeof(VisualParameterProvider),
-#endif
-            });
-            
-            Create_Tab(module, "OneTest", "One", true);
-            
-            AssetDatabase.Refresh();
-        }
+// #if KDEBUGGER
+//         [MenuItem("KDebugger/Create mod")]
+//         public static void Test()
+//         {
+//             var mod = new KDebuggerModule("Test", "Test Module", "1.0.0", "TESTMOD")
+//             {
+//                 author = new KDebuggerModule.AuthorInfo("TestAuthor")
+//                 {
+//                     email = "example@example.com",
+//                     url = "example.com",
+//                 },
+//                 description = "Example description",
+//             };
+//             
+//             var module = Create_Module("Example Module", mod, new Type[]
+//             {
+//                 typeof(CommandProvider),
+//                 typeof(VisualParameterProvider),
+//             });
+//             
+//             Create_Tab(module, "TestTab", "Test Tab", true);
+//             
+//             AssetDatabase.Refresh();
+//         }
+// #endif
         
+        [PublicAPI]
         public static string Create_Module([NotNull] string path, [NotNull] KDebuggerModule module, 
             Type[] providers = null)
         {
@@ -248,7 +249,8 @@ namespace KDebugger.Tabs.{Tab}.Examples
             
             return path;
         }
-
+        
+        [PublicAPI]
         public static void Create_Tab([NotNull] string modulePath, [NotNull] string moduleName, [NotNull] string title, 
             bool example = false)
         {

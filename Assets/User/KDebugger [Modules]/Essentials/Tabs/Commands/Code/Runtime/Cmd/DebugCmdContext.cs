@@ -16,8 +16,6 @@ namespace KDebugger.Tabs.Commands.Cmd
 {
     public sealed class DebugCmdContext : DebugBehaviourUI
     {
-        [SerializeField] private RectTransform _content;
-        
         [Header("Config")]
         [SerializeField] private bool _autoBlocker = true;
         
@@ -34,6 +32,8 @@ namespace KDebugger.Tabs.Commands.Cmd
         private UIUtility.Blocker _blocker;
         private CanvasGroup _canvasGroup;
         private Button _button;
+
+        public Stack<Object> Objects { get; private set; } = new Stack<Object>();
         
         [Resolve] private KSettings _settings;
         [Resolve] private IDebugPanel _debugPanel;
@@ -47,7 +47,7 @@ namespace KDebugger.Tabs.Commands.Cmd
         {
             _canvasGroup = GetComponent<CanvasGroup>();
 
-            _content.gameObject.SetActive(false);
+            gameObject.SetActive(false);
             
             if (_staticSize)
             {
@@ -80,11 +80,8 @@ namespace KDebugger.Tabs.Commands.Cmd
         protected override void Disabled()
         {
             Hide(true);
-            
-            if (_autoBlocker)
-            {
-                UIUtility.DestroyBlocker(_blocker);
-            }
+
+            DestroyBlocker();
 
             if (_button)
             {
@@ -99,16 +96,20 @@ namespace KDebugger.Tabs.Commands.Cmd
         [MethodImpl(256)]
         public T Create<T>(T prefab) where T : Object
         {
-            return Instantiate(prefab, _content);
+            var instance = Instantiate(prefab, transform);
+            
+            Objects.Push(instance);
+
+            return instance;
         }
         
         public void Show(bool ignoreAnimation = false)
         {
             ReadjustPositionAndSize();
             
-            _content.gameObject.SetActive(true);
+            gameObject.SetActive(true);
             
-            _debugPanel.AddEscapeLocker(_content.gameObject, () => Hide());
+            _debugPanel.AddEscapeLocker(gameObject, () => Hide());
             
             if (!ignoreAnimation && _settings.UI.Styling.Animations.Enabled)
             {
@@ -126,21 +127,21 @@ namespace KDebugger.Tabs.Commands.Cmd
         
         public void Hide(bool ignoreAnimation = false)
         {
-            if (!_content.gameObject.activeSelf)
+            if (!gameObject.activeSelf)
             {
-                _content.gameObject.SetActive(false);
+                gameObject.SetActive(false);
                 
                 return;
             }
 
-            _debugPanel.TryRemoveEscapeLocker(_content.gameObject);
+            _debugPanel.TryRemoveEscapeLocker(gameObject);
             
             if (!ignoreAnimation && _settings.UI.Styling.Animations.Enabled)
             {
                 _canvasGroup.TweenCanvasGroupAlpha(0f, _settings.UI.Styling.Animations.AnimationDuration)
                     .SetOnComplete(() =>
                     {
-                        _content.gameObject.SetActive(false);
+                        gameObject.SetActive(false);
 
                         OnHide?.Invoke();
                     })
@@ -148,7 +149,7 @@ namespace KDebugger.Tabs.Commands.Cmd
             }
             else
             {
-                _content.gameObject.SetActive(false);
+                gameObject.SetActive(false);
                 
                 OnHide?.Invoke();
             }
@@ -156,7 +157,7 @@ namespace KDebugger.Tabs.Commands.Cmd
         
         public void ToggleVisibility()
         {
-            if (_content.gameObject.activeSelf)
+            if (gameObject.activeSelf)
             {
                 Hide();
             }
@@ -174,6 +175,8 @@ namespace KDebugger.Tabs.Commands.Cmd
         public void DestroyBlocker()
         {
             UIUtility.DestroyBlocker(_blocker);
+            
+            _blocker = null;
         }
         
         private void ReadjustPositionAndSize(Resolution obj) => ReadjustPositionAndSize();

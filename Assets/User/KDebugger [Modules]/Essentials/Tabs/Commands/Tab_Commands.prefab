@@ -102,6 +102,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Toolbar
       objectReference: {fileID: 0}
+    - target: {fileID: 5509386852645034404, guid: 8e47ba0194a8eb04188d683a32c145b3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5989315046414314678, guid: 8e47ba0194a8eb04188d683a32c145b3, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -116,7 +120,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5989315046414314678, guid: 8e47ba0194a8eb04188d683a32c145b3, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5989315046414314678, guid: 8e47ba0194a8eb04188d683a32c145b3, type: 3}
       propertyPath: m_AnchorMin.x
@@ -124,15 +128,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5989315046414314678, guid: 8e47ba0194a8eb04188d683a32c145b3, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5989315046414314678, guid: 8e47ba0194a8eb04188d683a32c145b3, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 1920
       objectReference: {fileID: 0}
     - target: {fileID: 5989315046414314678, guid: 8e47ba0194a8eb04188d683a32c145b3, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 48
       objectReference: {fileID: 0}
     - target: {fileID: 5989315046414314678, guid: 8e47ba0194a8eb04188d683a32c145b3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -164,7 +168,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5989315046414314678, guid: 8e47ba0194a8eb04188d683a32c145b3, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 960
       objectReference: {fileID: 0}
     - target: {fileID: 5989315046414314678, guid: 8e47ba0194a8eb04188d683a32c145b3, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -202,7 +206,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 334464204966349214, guid: c73517287431e5d48a7f07626c91c9a8, type: 3}
       propertyPath: m_ScrollSensitivity
-      value: 50
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 354605695979093673, guid: c73517287431e5d48a7f07626c91c9a8, type: 3}
       propertyPath: m_SizeDelta.y
@@ -312,9 +316,13 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3217501752075187612, guid: c73517287431e5d48a7f07626c91c9a8, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7421625448566415730, guid: c73517287431e5d48a7f07626c91c9a8, type: 3}
       propertyPath: m_Size
-      value: 1
+      value: 0.9694657
       objectReference: {fileID: 0}
     - target: {fileID: 7505932185512105714, guid: c73517287431e5d48a7f07626c91c9a8, type: 3}
       propertyPath: m_AnchorMax.x
@@ -331,6 +339,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2382545754118767599, guid: c73517287431e5d48a7f07626c91c9a8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7811950629556641682}
+    - targetCorrespondingSourceObject: {fileID: 2382545754118767599, guid: c73517287431e5d48a7f07626c91c9a8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8647848802424865962}
   m_SourcePrefab: {fileID: 100100000, guid: c73517287431e5d48a7f07626c91c9a8, type: 3}
 --- !u!224 &5088376826155606638 stripped
 RectTransform:
@@ -373,6 +384,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &8647848802424865962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7709768642800685584}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HorizontalFit: 0
+  m_VerticalFit: 2
 --- !u!1001 &7479811234407556023
 PrefabInstance:
   m_ObjectHideFlags: 0

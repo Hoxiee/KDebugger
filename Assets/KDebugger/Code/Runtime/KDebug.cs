@@ -33,7 +33,8 @@ public static class KDebug
     public static DebugServices Services { get; private set; }
     public static DebugTabsContainer Tabs { get; private set; }
     public static DebugToolsContainer Tools { get; private set; }
-    
+
+    private static IDebugPanel _debugPanel;
     private static Transform _container;
     private static DebugMessagesController _screenMessagesController;
     
@@ -124,11 +125,11 @@ public static class KDebug
         
         Ensure_EventSystem();
         Ensure_MonoTools();
-        Ensure_Examples();
         
         if (KBootSettings.CurrentSettings.Project.CollectGarbageAfterStartup)
         {
             new GameObject("Garbage Collector").AddComponent<GarbageCollector>();
+            new GameObject("Examples Creator").AddComponent<ExamplesCreator>();
         }
     }
     
@@ -478,6 +479,8 @@ public static class KDebug
         
         Tabs = new DebugTabsContainer(debugPanel);
         Tools = new DebugToolsContainer(debugPanel);
+        
+        _debugPanel = debugPanel;
     }
 
     [MethodImpl(256)]
@@ -513,6 +516,7 @@ public static class KDebug
         }
     }
 
+    [MethodImpl(256)]
     private static void Register_DebugCamera()
     {
         if (KBootSettings.CurrentSettings.UI.Setup.Canvas.RenderMode == RenderMode.ScreenSpaceCamera &&
@@ -531,6 +535,7 @@ public static class KDebug
         }
     }
     
+    [MethodImpl(256)]
     private static void Register_DebugStatistics()
     {
         var instance = new GameObject("Debug Statistics").AddComponent<DebugStatistics>();
@@ -540,6 +545,16 @@ public static class KDebug
     }
 
     #endregion
+    
+    private sealed class ExamplesCreator : MonoBehaviour
+    {
+        private void Start()
+        {
+            Ensure_Examples();
+            
+            Destroy(gameObject);
+        }
+    }
 }
 
 // ReSharper disable once CheckNamespace

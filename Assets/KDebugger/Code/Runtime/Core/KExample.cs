@@ -14,14 +14,16 @@ namespace KDebugger.Core
         
         protected override void Awaked()
         {
-            try
-            {
-                Setup();
-            }
-            catch (Exception)
-            {
-                Destroy(this);
-            }
+            Setup();
+            
+            // try
+            // {
+            //     Setup();
+            // }
+            // catch (Exception)
+            // {
+            //     Destroy(this);
+            // }
             
             Initialized = true;
         }

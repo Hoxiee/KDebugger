@@ -16,7 +16,7 @@ namespace KDebugger.Services.VisualParameters.Parameters.Impl.WithDataBinding
 
         protected override void OnSetup(Type specificType)
         {
-            _switch.OnValueChanged += SetValue;
+            _switch.OnValueChanged += v => SetValue(v, true);
         }
 
         protected override void OnVisualize(bool value)

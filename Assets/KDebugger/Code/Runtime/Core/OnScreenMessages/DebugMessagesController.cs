@@ -232,7 +232,14 @@ namespace KDebugger.Core.OnScreenMessages
 
         public void ToggleVisibility()
         {
-            _canvasGroup.alpha = _canvasGroup.alpha == 0 ? 1 : 0;
+            // _canvasGroup.alpha = _canvasGroup.alpha == 0 ? 1 : 0;
+            
+            ChangeVisibility(_canvasGroup.alpha == 0);
+        }
+
+        public void ChangeVisibility(bool enable)
+        {
+            _canvasGroup.alpha = enable ? 1 : 0;
         }
         
         private void SortMessages()

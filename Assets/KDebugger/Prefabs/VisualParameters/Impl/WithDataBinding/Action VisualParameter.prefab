@@ -460,6 +460,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 9170876888380045203}
   m_SourcePrefab: {fileID: 100100000, guid: bb5e684ba9da9c04b8a3f0f4667f4d49, type: 3}
+--- !u!114 &3471805379627395952 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3991939772554324623, guid: bb5e684ba9da9c04b8a3f0f4667f4d49, type: 3}
+  m_PrefabInstance: {fileID: 524788703095259647}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3639135689321964399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f2017ed879e4341b909c84619d48132, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3639135689321964399 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3875525786620060304, guid: bb5e684ba9da9c04b8a3f0f4667f4d49, type: 3}
@@ -477,9 +488,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41c2c43dfabd473099210cd7e4476a47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _components: {fileID: 3471805379627395952}
+  _hideLabel: 0
   _readOnly: 0
   _responsiveRect: 1
-  _hideLabel: 0
   _invokeButton: {fileID: 7275206814936359329}
 --- !u!224 &3878047928876564440 stripped
 RectTransform:

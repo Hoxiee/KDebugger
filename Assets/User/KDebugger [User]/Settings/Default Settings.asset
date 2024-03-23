@@ -169,9 +169,9 @@ MonoBehaviour:
         _richTextEnabled: 1
         _collapseEntriesByDefault: 1
         _visibleMessageLength: 200
-        _infoIcon: {fileID: 0}
-        _warnIcon: {fileID: 0}
-        _errorIcon: {fileID: 0}
+        _infoIcon: {fileID: 21300000, guid: 1e38199f2f5770e459578489fa1eed81, type: 3}
+        _warnIcon: {fileID: 21300000, guid: f45011885fe6089449a43cdfd6684a38, type: 3}
+        _errorIcon: {fileID: 21300000, guid: f6918172694a22b4db3709a01de23141, type: 3}
     - rid: 9078947114184343566
       type: {class: CommandsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
       data:
@@ -180,7 +180,7 @@ MonoBehaviour:
       type: {class: PlayerPrefsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
       data:
         _disableTabIfNotAvailable: 1
-        _readOnly: 0
+        _readOnly: 1
         _hideUnnecessaryPrefs: 1
         _hiddenPlayerPrefs:
         - '[Uu]nity*'

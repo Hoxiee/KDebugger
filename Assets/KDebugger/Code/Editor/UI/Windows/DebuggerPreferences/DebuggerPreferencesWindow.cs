@@ -34,6 +34,9 @@ namespace KDebugger.Editor.UI.Windows
         [SerializeField] private Texture2D _packageManagerBuiltInModulesIcon;
         [SerializeField] private Texture2D _docsIcon;
         [SerializeField] private Texture2D _linkIcon;
+        [SerializeField] private Texture2D _unityIcon;
+        [SerializeField] private Texture2D _websiteIcon;
+        [SerializeField] private Texture2D _supportIcon;
         
 #if UNITY_2021_2_OR_NEWER
         
@@ -85,7 +88,7 @@ namespace KDebugger.Editor.UI.Windows
             #endregion
 
             Create_SideBar_Tabs();
-            Create_SideBar_Docs();
+            Create_SideBar_Links();
 
             _contentContainer.SetEnabled(!EditorApplication.isPlaying);
 
@@ -145,26 +148,32 @@ namespace KDebugger.Editor.UI.Windows
             }
         }
         
-        private void Create_SideBar_Docs()
+        private void Create_SideBar_Links()
         {
             _categoryContainer.Query(className: "tab__link-button").ForEach(btn =>
             {
                 var link = btn.Q<Label>("link");
                 var icon = btn.Q("icon");
-                
+
                 if (link == null || string.IsNullOrEmpty(link.text))
                 {
-                    rootVisualElement.Remove(btn);
+                    btn.RemoveFromClassList("tab__link-button");
                     
                     return;
                 }
-
+                
                 icon.style.backgroundImage = new StyleBackground(_linkIcon);
                 
                 btn.RegisterCallback<ClickEvent>(_ => Application.OpenURL(link.text));
             });
             
             _categoryContainer.Q("docs").Q("icon").style.backgroundImage = new StyleBackground(_docsIcon);
+            
+            _categoryContainer.Q("links").Q("icon").style.backgroundImage = new StyleBackground(_linkIcon);
+            
+            _categoryContainer.Q("links__website").Q("icon").style.backgroundImage = new StyleBackground(_websiteIcon);
+            _categoryContainer.Q("links__support").Q("icon").style.backgroundImage = new StyleBackground(_supportIcon);
+            _categoryContainer.Q("links__asset-store").Q("icon").style.backgroundImage = new StyleBackground(_unityIcon);
         }
         
         #endregion

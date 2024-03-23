@@ -18,7 +18,9 @@ namespace KDebugger.Services.VisualParameters.Parameters.Impl.WithDataBinding
         
         protected override void OnSetup(Type specificType)
         {
-            _inputField.onDeselect.AddListener(SetValue);
+            _inputField.onDeselect.AddListener(v => SetValue(v));
+            _inputField.onEndEdit.AddListener(v => SetValue(v));
+            _inputField.onSubmit.AddListener(v => SetValue(v));
         }
         
         protected override void OnVisualize(string value)

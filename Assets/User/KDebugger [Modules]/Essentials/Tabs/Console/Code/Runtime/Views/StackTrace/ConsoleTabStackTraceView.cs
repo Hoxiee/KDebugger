@@ -33,7 +33,7 @@ namespace KDebugger.Tabs.Console.Views.StackTrace
         private string _stackTraceEntryHex = "4C7EFF";
         
         private readonly Regex _stackTraceRegex = 
-            new Regex(@"\(at ([/\\\w-[_]][:\w@#$~\/\\\-=\[\]{},. ]+:[0-9]+)\)", RegexOptions.Multiline);
+            new Regex(@"\(at ([\./\\\w-[_]][:\w@#$~\/\\\-=\[\]{},. ]+:[0-9]+)\)", RegexOptions.Multiline);
         
         protected override void Awaked()
         {
@@ -93,6 +93,9 @@ namespace KDebugger.Tabs.Console.Views.StackTrace
             {
                 _stackTraceText.SetText(logEntry.StackTrace);
             }
+            
+            _scrollRect.verticalNormalizedPosition = 0;
+            _scrollRect.horizontalNormalizedPosition = 0;
         }
 
         internal void Reset()

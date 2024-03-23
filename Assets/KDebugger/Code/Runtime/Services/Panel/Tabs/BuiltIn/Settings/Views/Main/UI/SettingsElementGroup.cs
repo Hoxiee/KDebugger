@@ -86,7 +86,7 @@ namespace KDebugger.Tabs.Settings.Views.Main.UI
             paramObj.name = $"{title} [{typeof(T).Name}]";
             
             _entries.Add(title.ToLower(), paramObj);
-            _refreshEntries.Add(() => paramObj.RefreshFromSetter());
+            _refreshEntries.Add(() => paramObj.RefreshFromGetter());
             
             return (true, paramObj);
         }

@@ -8,6 +8,7 @@ using UnityEngine;
 
 #if UNITY_EDITOR
 using UnityEditor;
+#else
 using UnityEngine.SceneManagement;
 #endif
 
@@ -33,7 +34,7 @@ namespace KDebugger.Workflow.Shortcuts
             public void Execute()
             {
 #if UNITY_EDITOR
-                EditorPrefs.SetBool($"{KBootSettings.ProjectID}", true);
+                EditorPrefs.SetBool($"{KBootSettings.ProjectID}_RestartRequest", true);
                 
                 EditorApplication.ExitPlaymode();
 #else
@@ -103,7 +104,10 @@ namespace KDebugger.Workflow.Shortcuts
             {
                 this.EnsureServicesWithAttributes();
                 
-                KDebug.ScreenMessagesController.ToggleVisibility();
+                var isActive = !_debugPanel.InGameCanvas.gameObject.activeSelf;
+                
+                _debugPanel.InGameCanvas.gameObject.SetActive(isActive);
+                KDebug.ScreenMessagesController.ChangeVisibility(isActive);
             }
         }
     }

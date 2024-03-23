@@ -140,6 +140,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8028152362809741347, guid: 561790b9363cdc843a76107fe1f98d36, type: 3}
+      propertyPath: m_Padding.m_Left
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 8028152362809741347, guid: 561790b9363cdc843a76107fe1f98d36, type: 3}
+      propertyPath: m_Padding.m_Right
+      value: 16
+      objectReference: {fileID: 0}
     - target: {fileID: 8717657908141910023, guid: 561790b9363cdc843a76107fe1f98d36, type: 3}
       propertyPath: m_Name
       value: VisualParameter Cmd

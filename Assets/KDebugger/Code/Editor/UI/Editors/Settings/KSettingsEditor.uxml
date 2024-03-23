@@ -198,7 +198,7 @@
                 </ui:VisualElement>
             </ui:ScrollView>
         </ui:VisualElement>
-        <ui:ScrollView name="shortcuts" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px; display: none;">
+        <ui:ScrollView name="shortcuts" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px; display: flex;">
             <ui:Toggle label="Enabled" name="enabled" binding-path="_shortcuts._enable" style="margin-left: 0; margin-right: 0;" />
             <ui:Toggle label="Close Panel on Esc" name="close-panel-on-esc" binding-path="_shortcuts._closePanelOnEscape" style="margin-left: 0; margin-right: 0;" />
             <ui:VisualElement name="__space" style="flex-grow: 1;" />
@@ -207,7 +207,7 @@
                     <ui:Label text="Shortcuts" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
                 </ui:VisualElement>
                 <ui:VisualElement name="content">
-                    <ui:ListView name="shortcut-list" binding-path="_shortcuts._allShortcuts" show-border="true" reorderable="true" show-add-remove-footer="true" fixed-item-height="26" />
+                    <ui:ListView name="shortcut-list" binding-path="_shortcuts._allShortcuts" show-border="true" reorderable="true" show-add-remove-footer="true" fixed-item-height="26" show-bound-collection-size="false" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:ScrollView>

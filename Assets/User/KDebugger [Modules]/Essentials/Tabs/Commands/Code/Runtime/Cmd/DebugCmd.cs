@@ -1,5 +1,7 @@
 ﻿using System;
 using KDebugger.Core;
+using KDebugger.Core.Providers;
+using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.VisualParameters.Parameters;
 using KDebugger.Workflow;
 using TMPro;
@@ -63,97 +65,60 @@ namespace KDebugger.Tabs.Commands.Cmd
 
         public virtual void Refresh()
         {
+            if (Property == null) return;
+            
+            RefreshFromGetter();
         }
 
         public virtual void Dispose()
         {
         }
-        
+
+        protected sealed override void OnSetup(Type specificType)
+        {
+        }
+
         void IDebugCmd.SetData(DebugCmdData data)
         {
             if (!Data.Equals(default)) return;
             
             Data = data;
+            
+            BindProperty(Data.Property);
+            
+            this.EnsureServicesWithAttributes();
+            
+            OnBind(Data.Property.PropertyType);
+            
+            Property.ValueChanged += Refresh;
         }
-        
-        // protected VisualParameter<T> Parameter;
-        
-        // private object _prevValue;
-        // private bool _didStart;
-        //
-        // protected PropertyProvider Property { get; private set; }
-        //
-        // protected override void Started()
-        // {
-        //     Refresh();
-        //     
-        //     _didStart = true;
-        // }
-        //
-        // protected override void Enabled()
-        // {
-        //     if (!_didStart) return;
-        //     if (Property == null) return;
-        //     
-        //     Property.ValueChanged += Refresh;
-        //     
-        //     Refresh();
-        //     
-        //     Parameter.RefreshFromSetter();
-        // }
-        //
-        // protected override void Disabled()
-        // {
-        //     if (Property == null) return;
-        //     
-        //     Property.ValueChanged -= Refresh;
-        // }
-        //
-        // public void Bind(string title, PropertyProvider property)
-        // {
-        //     Title.SetText(title);
-        //     Property = property;
-        //
-        //     Property.ValueChanged += Refresh;
-        //
-        //     OnBind(Property.PropertyType);
-        //     
-        //     _prevValue = Property.GetValue();
-        // }
-        //
-        // protected void SetValue(object value)
-        // {
-        //     if (value == _prevValue) return;
-        //     
-        //     Property.SetValue(value);
-        //     
-        //     _prevValue = value;
-        // }
-        //
-        // protected override void Refresh()
-        // {
-        //     if (Property == null) return;
-        //
-        //     var value = Property.GetValue();
-        //
-        //     if (value != _prevValue)
-        //     {
-        //         try
-        //         {
-        //             OnVisualize(value);
-        //         }
-        //         catch (Exception e)
-        //         {
-        //             Debug.LogException(e);
-        //         }
-        //     }
-        //
-        //     _prevValue = value;
-        // }
-        //
-        // private void Refresh(PropertyProvider property) => Refresh();
-        //
-        // protected abstract void OnBind(Type type);
-        // protected abstract void OnVisualize(object value);
+
+        protected override void Enabled()
+        {
+            if (!DidStart) return;
+            
+            base.Enabled();
+            
+            if (!Data.IsProperty) return;
+            
+            Property.ValueChanged += Refresh;
+        }
+
+        protected override void Disabled()
+        {
+            base.Disabled();
+            
+            if (!Data.IsProperty) return;
+            
+            Property.ValueChanged -= Refresh;
+        }
+
+        private void Refresh(PropertyProvider arg)
+        {
+            Refresh();
+        }
+
+        protected abstract void OnBind(Type type);
+        protected abstract override void OnVisualize(object value);
     }
 }

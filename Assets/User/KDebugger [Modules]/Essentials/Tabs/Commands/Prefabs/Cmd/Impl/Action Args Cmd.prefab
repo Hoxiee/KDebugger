@@ -169,9 +169,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53c76ad21dc043c099572c2eab8ab230, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _title: {fileID: 0}
+  _title: {fileID: 7419363618532716713}
   _button: {fileID: 1711853986121580244}
-  _buttonExtra: {fileID: 1869827367012663457}
+  _extraButton: {fileID: 1869827367012663457}
   _context: {fileID: 4012308827965689396}
 --- !u!114 &1711853986121580244 stripped
 MonoBehaviour:
@@ -204,5 +204,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 88a882d601f7452d85d4082a4a643f1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &7419363618532716713 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1194283757557930306, guid: 561790b9363cdc843a76107fe1f98d36, type: 3}
+  m_PrefabInstance: {fileID: 8530993455300291051}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
