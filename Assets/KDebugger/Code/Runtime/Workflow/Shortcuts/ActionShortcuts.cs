@@ -9,6 +9,7 @@ using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
 #else
+using System.Collections;
 using UnityEngine.SceneManagement;
 #endif
 
@@ -24,9 +25,24 @@ namespace KDebugger.Workflow.Shortcuts
 #if UNITY_EDITOR
                 EditorApplication.ExitPlaymode();
 #else
-                Application.Quit();
+                DebugBehaviourUpdater.CoroutineRunner.Run(Routine());
 #endif
             }
+
+#if !UNITY_EDITOR
+            IEnumerator Routine()
+            {
+                for (var i = 3; i > 0; i--)
+                {
+                    KDebug.AddOnScreenDebugMessage(int.MinValue + 740, -1,
+                        $"<color=#C0C0C0>[Game]</color> Qutting in {i}...");
+                    
+                    yield return new WaitForSeconds(1);
+                }
+                
+                Application.Quit();
+            }
+#endif
         }
         
         public sealed class Restart : IDebugShortcutEvent

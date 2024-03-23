@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.Profiling;
 
@@ -100,6 +102,30 @@ namespace KDebugger.Workflow
         public static bool CanUpdate(DebugBehaviour behaviour)
         {
             return behaviour.gameObject.activeSelf && behaviour.isActiveAndEnabled;
+        }
+        
+        [PublicAPI]
+        public static class CoroutineRunner
+        {
+            public static Coroutine Run(IEnumerator routine)
+            {
+                return _instance.StartCoroutine(routine);
+            }
+            
+            public static Coroutine Run(string methodName)
+            {
+                return _instance.StartCoroutine(methodName);
+            }
+            
+            public static Coroutine Run(string methodName, object value)
+            {
+                return _instance.StartCoroutine(methodName, value);
+            }
+            
+            public static void Stop(Coroutine routine)
+            {
+                _instance.StopCoroutine(routine);
+            }
         }
     }
 }
