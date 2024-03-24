@@ -1,4 +1,5 @@
 ﻿#if UNITY_2021_2_OR_NEWER && !KDEBUGGER_DEV
+using KDebugger.Core;
 using UnityEditor;
 
 namespace KDebugger.Editor.UI.Editors

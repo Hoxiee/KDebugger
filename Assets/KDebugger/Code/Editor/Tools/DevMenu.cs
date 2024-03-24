@@ -14,6 +14,7 @@ namespace KDebugger.Editor.Tools
             
             KBootSettings.Commands?.Editor_UpdateProviders();
             KBootSettings.VisualParameters?.Editor_UpdateProviders();
+            KBootSettings.ThemeDatabase?.Editor_RefreshAllThemes();
         }
     }
 }

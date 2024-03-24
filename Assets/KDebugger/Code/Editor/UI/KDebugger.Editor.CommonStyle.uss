@@ -108,5 +108,17 @@
     border-color: var(--unity-colors-helpbox-border);
 }
 
+.icon__info {
+    background-image: var(--unity-icons-console_entry_info);
+}
+
+.icon__warn {
+    background-image: var(--unity-icons-console_entry_warn);
+}
+
+.icon__error {
+    background-image: var(--unity-icons-console_entry_error);
+}
+
 .advanced {
 }

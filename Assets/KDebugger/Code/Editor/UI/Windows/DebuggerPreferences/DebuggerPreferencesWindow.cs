@@ -24,7 +24,6 @@ namespace KDebugger.Editor.UI.Windows
         [SerializeField] private VisualTreeAsset _visualTree;
         
         [SerializeField] private StyleSheet _commonStyleSheet;
-        [SerializeField] private StyleSheet _styleSheet;
         
         [SerializeField] private Texture2D _kdebuggerIcon;
         [SerializeField] private Texture2D _settingsBootIcon;
@@ -79,7 +78,6 @@ namespace KDebugger.Editor.UI.Windows
 #endif
                 
                 root.styleSheets.Add(_commonStyleSheet);
-                root.styleSheets.Add(_styleSheet);
             }
 
             _categoryContainer = root.Q("root-tab-buttons");
