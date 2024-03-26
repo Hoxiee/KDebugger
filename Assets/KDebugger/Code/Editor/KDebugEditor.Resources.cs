@@ -68,6 +68,8 @@ namespace KDebugger.Editor
                         
                         if (pattern.StartsWith("all:"))
                         {
+                            pattern = pattern.Remove(0, 4);
+                            
                             var patternElements = pattern.Split(new[] { '/', '\\' }, StringSplitOptions.RemoveEmptyEntries);
                             
                             if (patternElements.Length == 1)

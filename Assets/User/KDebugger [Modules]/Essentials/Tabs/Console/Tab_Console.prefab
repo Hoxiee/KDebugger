@@ -239,6 +239,7 @@ MonoBehaviour:
   _title: Console
   _mainView: {fileID: 6475739604244410481}
   _stackTraceView: {fileID: 6654653806225325166}
+  _tabButtonIndicator: {fileID: 137228633873937439, guid: bd72b6ef1dc5f854e9e424f6e2c4258e, type: 3}
 --- !u!1 &5402642386334765580
 GameObject:
   m_ObjectHideFlags: 0

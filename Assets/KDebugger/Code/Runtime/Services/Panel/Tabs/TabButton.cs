@@ -15,6 +15,7 @@ namespace KDebugger.Services.Panel.Tabs
         
         [NotNull]
         [SerializeField] private Button _button;
+        [SerializeField] private RectTransform _customContent;
         
         public DebugTab AttachedTab { get; private set; }
         
@@ -54,6 +55,11 @@ namespace KDebugger.Services.Panel.Tabs
         public void SetInteractable(bool interactable)
         {
             _button.interactable = interactable;
+        }
+        
+        public GameObject CreateContent(RectTransform content)
+        {
+            return Instantiate(content, _customContent).gameObject;
         }
     }
 }

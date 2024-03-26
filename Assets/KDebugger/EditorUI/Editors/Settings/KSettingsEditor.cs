@@ -437,11 +437,12 @@ namespace KDebugger.Editor.UI.Editors
             {
                 var category = tabs.GetTab("shortcuts");
 
-                var group = category.Q("group__shortcuts").Q("content");
+                var group = category.Q("group__shortcuts");
 
                 var choices = KBootSettings.Commands.AllCommands
                     .ToDictionary(k => k.Name, v => v.Alias);
 
+                var shortcutValidationMessage = group.Q("shortcut-validation-message");
                 var shortcutList = group.Q<ListView>("shortcut-list");
 
                 shortcutList.makeItem = () => Instance._shortcutTemplate.Instantiate();
@@ -462,8 +463,19 @@ namespace KDebugger.Editor.UI.Editors
                     ctrl.clicked += () => SetModifierButtonState(ctrl, KSettings.ShortcutSettings.KeyboardShortcut.Modifiers.Ctrl);
                     shift.clicked += () => SetModifierButtonState(shift, KSettings.ShortcutSettings.KeyboardShortcut.Modifiers.Shift);
 
-                    key.RegisterValueChangedCallback(evt => shortcut.Key = (KeyCode)evt.newValue);
-                    action.RegisterValueChangedCallback(evt => shortcut.Action = choices[evt.newValue]);
+                    key.RegisterValueChangedCallback(evt =>
+                    {
+                        shortcut.Key = (KeyCode)evt.newValue;
+                        
+                        ValidateConflicts();
+                    });
+                    
+                    action.RegisterValueChangedCallback(evt =>
+                    {
+                        shortcut.Action = choices[evt.newValue];
+                        
+                        ValidateConflicts();
+                    });
 
                     SetModButtonVisual(alt, shortcut.Alt);
                     SetModButtonVisual(ctrl, shortcut.Ctrl);
@@ -471,7 +483,9 @@ namespace KDebugger.Editor.UI.Editors
 
                     key.SetValueWithoutNotify(shortcut.Key);
                     action.SetValueWithoutNotify(choices.FirstOrDefault(t => t.Value == shortcut.Action).Key);
-
+                    
+                    ValidateConflicts();
+                    
                     return;
 
                     void SetModifierButtonState(Button btn, KSettings.ShortcutSettings.KeyboardShortcut.Modifiers modifier)
@@ -481,6 +495,8 @@ namespace KDebugger.Editor.UI.Editors
                             : shortcut.Modifier ^ modifier;
 
                         SetModButtonVisual(btn, (shortcut.Modifier & modifier) != 0);
+
+                        ValidateConflicts();
                     }
 
                     [MethodImpl(256)]
@@ -489,6 +505,7 @@ namespace KDebugger.Editor.UI.Editors
                         btn.EnableInClassList("button__clicked", enable);
                     }
                 };
+                shortcutList.unbindItem += (element, i) => ValidateConflicts();
                 
                 {
                     var scrollView = shortcutList.Q<ScrollView>();
@@ -497,6 +514,21 @@ namespace KDebugger.Editor.UI.Editors
                 }
                 
                 group.Add(shortcutList);
+
+                ValidateConflicts();
+                
+                shortcutList.itemsSourceChanged += ValidateConflicts;
+                
+                return;
+                
+                void ValidateConflicts()
+                {
+                    var hasConflict = settings.Shortcuts.AllShortcuts
+                        .GroupBy(x => new { x.Alt, x.Ctrl, x.Shift, x.Key })
+                        .Any(g => g.Count() > 1);
+                    
+                    shortcutValidationMessage.SetDisplay(hasConflict);
+                }
             }
         }
         

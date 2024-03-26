@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b7d27e45e59429b92724c259d1963e2, type: 3}
   m_Name: Editor Data
   m_EditorClassIdentifier: 
-  _projectID: b6e3777d-e1af-4b42-8b54-95bc633e8c11
   _switchResourcesWhenDisable: 1
-  _directoriesToDisable: []
+  _directoriesToDisable:
+  - StompyRobot
   _refs:
     _cscRsp: {fileID: 102900000, guid: 96606359f8ac4d149d7c019d3fdbe2c3, type: 3}
     _rootAsmdef: {fileID: 5897886265953266890, guid: 6aaa4aeeee8fc104eb473050a4755249, type: 3}

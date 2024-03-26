@@ -1,8 +1,7 @@
 ﻿using System;
-using KDebugger.Core;
-using KDebugger.Workflow;
 using UnityEditor;
 using UnityEngine;
+using KDebugger;
 using Object = UnityEngine.Object;
 
 namespace KDebugger.Editor
@@ -10,7 +9,7 @@ namespace KDebugger.Editor
 #if KDEBUGGER_DEV
     [CreateAssetMenu(menuName = "KDebugger/_Internal/Editor Data", fileName = "Editor Data", order = 51)]
 #endif
-    public sealed class KDebugEditorData : DebugScriptableObject
+    public sealed class KDebugEditorData : ScriptableObject
     {
         internal const string RESOURCE_PATH = "KDebugger/Internal/Editor Data";
         
@@ -36,8 +35,10 @@ namespace KDebugger.Editor
         [SerializeField] private string _debuggerSite = "https://hoshiza.github.io/kdebugger.github.io/";
         [SerializeField] private string _debuggerDocs = "https://hoshiza.github.io/kdebugger.github.io/docs/";
         
-        public static string ProjectID => KBootSettings.ProjectID;
+        [SerializeField, HideInInspector] private string _projectID = Guid.NewGuid().ToString();
         
+        public static string ProjectID => Instance._projectID;
+
         internal static bool SwitchResourcesWhenDisable => Instance._switchResourcesWhenDisable;
         internal static string[] DirectoriesToDisable => Instance._directoriesToDisable;
         

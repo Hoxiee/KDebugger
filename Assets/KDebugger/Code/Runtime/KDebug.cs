@@ -16,7 +16,9 @@ using KDebugger.Utilities;
 using KDebugger.Workflow;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Scripting;
 using Debug = UnityEngine.Debug;
+using GarbageCollector = KDebugger.Core.GarbageCollector;
 using Object = UnityEngine.Object;
 
 #if UNITY_EDITOR && !KDEBUGGER_DEV
@@ -24,6 +26,7 @@ using UnityEditor;
 #endif
 
 // ReSharper disable once CheckNamespace
+[Preserve]
 [PublicAPI]
 [DefaultExecutionOrder(-31999)]
 public static class KDebug

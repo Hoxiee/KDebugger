@@ -7,9 +7,6 @@ using UnityEngine;
 // ReSharper disable once CheckNamespace
 namespace KDebugger.Core
 {
-    internal sealed class ReadOnlyAttribute : PropertyAttribute { }
-    internal sealed class NotNullAttribute : PropertyAttribute { }
-    
     [AttributeUsage(AttributeTargets.Field, AllowMultiple = false)]
     internal sealed class RefAttribute : PropertyAttribute { }
     
@@ -25,21 +22,15 @@ namespace KDebugger.Core
             Order = order;
         }
 
-        static readonly char[] _separators = new char[] { '/' };
-
-        /// <summary>
-        /// Returns the menu name split by the '/' separator.
-        /// </summary>
+        private static readonly char[] _separators = new char[] { '/' };
+        
         public string[] GetSplittedMenuName()
         {
             return !string.IsNullOrWhiteSpace(MenuName)
                 ? MenuName.Split(_separators, StringSplitOptions.RemoveEmptyEntries)
                 : Array.Empty<string>();
         }
-
-        /// <summary>
-        /// Returns the display name without the path.
-        /// </summary>
+        
         public string GetTypeNameWithoutPath()
         {
             var splittedDisplayName = GetSplittedMenuName();
@@ -47,38 +38,27 @@ namespace KDebugger.Core
         }
     }
     
-    internal sealed class ShowIfAttribute : PropertyAttribute
+    internal sealed class DropdownAttribute : PropertyAttribute
     {
-        public ActionOnConditionFail Action { get; private set; }
-        public ConditionOperator Operator { get; private set; }
-        public string[] Conditions { get; private set; }
+        public readonly string CollectionName;
         
-        public ShowIfAttribute(ActionOnConditionFail action, ConditionOperator conditionOperator, params string[] conditions)
+        public DropdownAttribute(string collectionName)
         {
-            Action  = action;
-            Operator = conditionOperator;
-            Conditions = conditions;
+            CollectionName = collectionName;
         }
-        
-        public ShowIfAttribute(ConditionOperator conditionOperator, params string[] conditions)
-        {
-            Action  = ActionOnConditionFail.DontDraw;
-            Operator = conditionOperator;
-            Conditions = conditions;
-        }
-        
-        public ShowIfAttribute(ActionOnConditionFail action, string condition)
-        {
-            Action  = action;
-            Operator = ConditionOperator.And;
-            Conditions = new string[] { condition };
-        }
+    }
+    
+    internal sealed class FindAttribute : PropertyAttribute
+    {
+        public readonly string Name;
 
-        public ShowIfAttribute(string condition)
+        public FindAttribute()
         {
-            Action  = ActionOnConditionFail.DontDraw;
-            Operator = ConditionOperator.And;
-            Conditions = new string[] { condition };
+        }
+        
+        public FindAttribute(string name)
+        {
+            Name = name;
         }
     }
     
@@ -110,6 +90,59 @@ namespace KDebugger.Core
         }
 
         public HideIfAttribute(string condition)
+        {
+            Action  = ActionOnConditionFail.DontDraw;
+            Operator = ConditionOperator.And;
+            Conditions = new string[] { condition };
+        }
+    }
+
+    internal sealed class NotNullAttribute : PropertyAttribute
+    {
+    }
+    
+    internal sealed class PropertyTypeAttribute : PropertyAttribute
+    {
+        public readonly Type Type;
+        
+        public PropertyTypeAttribute(Type type)
+        {
+            Type = type;
+        }
+    }
+
+    internal sealed class ReadOnlyAttribute : PropertyAttribute
+    {
+    }
+    
+    internal sealed class ShowIfAttribute : PropertyAttribute
+    {
+        public ActionOnConditionFail Action { get; private set; }
+        public ConditionOperator Operator { get; private set; }
+        public string[] Conditions { get; private set; }
+        
+        public ShowIfAttribute(ActionOnConditionFail action, ConditionOperator conditionOperator, params string[] conditions)
+        {
+            Action  = action;
+            Operator = conditionOperator;
+            Conditions = conditions;
+        }
+        
+        public ShowIfAttribute(ConditionOperator conditionOperator, params string[] conditions)
+        {
+            Action  = ActionOnConditionFail.DontDraw;
+            Operator = conditionOperator;
+            Conditions = conditions;
+        }
+        
+        public ShowIfAttribute(ActionOnConditionFail action, string condition)
+        {
+            Action  = action;
+            Operator = ConditionOperator.And;
+            Conditions = new string[] { condition };
+        }
+
+        public ShowIfAttribute(string condition)
         {
             Action  = ActionOnConditionFail.DontDraw;
             Operator = ConditionOperator.And;
@@ -151,16 +184,6 @@ namespace KDebugger.Core
             {
                 Color = Color.white;
             }
-        }
-    }
-    
-    internal sealed class DropdownAttribute : PropertyAttribute
-    {
-        public readonly string CollectionName;
-        
-        public DropdownAttribute(string collectionName)
-        {
-            CollectionName = collectionName;
         }
     }
     

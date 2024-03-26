@@ -38,8 +38,11 @@ namespace KDebugger.Core
                 return _instance ??= CreateInstance<KBootSettings>();
             }
         }
+
+#if UNITY_EDITOR
+        [SerializeField, HideInInspector] private string _projectID;
+#endif
         
-        [SerializeField, ReadOnly] private string _projectID = Guid.NewGuid().ToString();
         [SerializeField] private InitializationMode _initMode = InitializationMode.Automatic;
         [SerializeField] private bool _enableAuth;
         [SerializeField] private AuthSettings _auth;
@@ -62,7 +65,27 @@ namespace KDebugger.Core
         
         public static event Action OnAuthSuccess;
         
-        public static string ProjectID => Instance._projectID;
+#if UNITY_EDITOR
+        /// <remarks>Property only for Editor!</remarks>
+        internal static string ProjectID
+        {
+            get => Instance._projectID;
+            set
+            {
+                if (!string.IsNullOrEmpty(Instance._projectID))
+                {
+                    if (!string.Equals(Instance._projectID, value, StringComparison.Ordinal))
+                    {
+                        Instance._projectID = value;
+                    }
+                    
+                    return;
+                }
+                
+                Instance._projectID = value;
+            }
+        }
+#endif
         
         /// <remarks>Setter only for Editor!</remarks>
         public static InitializationMode InitMode

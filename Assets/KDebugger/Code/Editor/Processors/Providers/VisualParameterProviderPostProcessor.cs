@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿#if KDEBUGGER
+using System.Linq;
 using KDebugger.Core;
 using UnityEditor;
 
@@ -19,3 +20,4 @@ namespace KDebugger.Editor.Processors
         }
     }
 }
+#endif

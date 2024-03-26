@@ -13,13 +13,16 @@ namespace KDebugger.Editor
             false;
 #endif
         
-        public static bool IsAssetsInstall => KDebugEditorData.Refs.RootFolder.Path.StartsWith("Packages");
-        public static bool IsPackagesInstall => KDebugEditorData.Refs.RootFolder.Path.StartsWith("Assets");
+        [PublicAPI]
+        public static bool IsAssetsInstall => KDebugEditorData.Refs.RootFolder.Path.StartsWith("Assets");
         
-#if !!KDEBUGGER
+        [PublicAPI]
+        public static bool IsPackagesInstall => KDebugEditorData.Refs.RootFolder.Path.StartsWith("Packages");
+        
         [InitializeOnLoadMethod]
         public static void Init()
         {
+#if !KDEBUGGER
             var playerPrefsKey = $"KDebugger.Init_{KDebugEditorData.ProjectID}";
             var initialized = EditorPrefs.GetBool(playerPrefsKey, false);
             
@@ -32,8 +35,10 @@ namespace KDebugger.Editor
             SetEnable(true);
             
             EditorPrefs.SetBool(playerPrefsKey, true);
-        }
+#else
+            Core.KBootSettings.ProjectID = KDebugEditorData.ProjectID;
 #endif
+        }
         
 #if KDEBUGGER && !UNITY_2021_2_OR_NEWER
         [MenuItem("KDebugger/Disable", priority = 999)]

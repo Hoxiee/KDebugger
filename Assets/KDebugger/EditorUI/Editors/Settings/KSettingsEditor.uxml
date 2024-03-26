@@ -1,6 +1,4 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
-    <Style src="project://database/Assets/KDebugger/Code/Editor/UI/KDebugger.Editor.CommonStyle.uss?fileID=7433441132597879392&amp;guid=a05cd937271eb6c4280bdf9204d15bb4&amp;type=3#KDebugger.Editor.CommonStyle" />
-    <Style src="project://database/Assets/KDebugger/Code/Editor/UI/Editors/Settings/KSettingsEditor.uss?fileID=7433441132597879392&amp;guid=31d2745bfd387a148810322ffb0733dd&amp;type=3#KSettingsEditor" />
     <ui:VisualElement name="tab-buttons" class="border__border-color" style="flex-grow: 0; height: 24px; border-bottom-width: 1px; flex-direction: row; flex-wrap: wrap; flex-shrink: 0;">
         <ui:Label text="Project" name="project" tooltip="Basic settings for the project." class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
         <ui:Label text="Tabs" name="tabs" tooltip="Enabling and customizing tabs in the debug panel." class="border__border-color tab__clickable" style="border-left-width: 0; border-right-width: 1px; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
@@ -205,6 +203,10 @@
             <ui:VisualElement name="group__shortcuts" style="flex-shrink: 1;">
                 <ui:VisualElement name="header" style="flex-direction: row;">
                     <ui:Label text="Shortcuts" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="shortcut-validation-message" class="help-box__background-color help-box__border" style="padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px; font-size: 11px; flex-direction: row; border-top-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; border-bottom-left-radius: 3px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; margin-bottom: 2px; align-items: center; margin-top: 0; margin-right: 0; margin-left: 0; display: none;">
+                    <ui:VisualElement class="icon__error" style="max-width: 24px; min-width: 24px; max-height: 24px; min-height: 24px;" />
+                    <ui:Label text="The list contains conflicting shortcuts." style="margin-top: 0; margin-right: 5px; margin-bottom: 0; margin-left: 5px; -unity-text-align: middle-center; flex-grow: 1; white-space: normal; flex-shrink: 1;" />
                 </ui:VisualElement>
                 <ui:VisualElement name="content">
                     <ui:ListView name="shortcut-list" binding-path="_shortcuts._allShortcuts" show-border="true" reorderable="true" show-add-remove-footer="true" fixed-item-height="26" show-bound-collection-size="false" />

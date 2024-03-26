@@ -1,4 +1,8 @@
 ﻿using System;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Linq;
+using System.Reflection;
 using JetBrains.Annotations;
 using KDebugger.Core;
 using KDebugger.Services.Panel.Tabs;
@@ -83,7 +87,7 @@ namespace KDebugger.Tabs
             }
 
             // API methods here.
-
+            
             public readonly GroupsAPI Groups;
             public readonly CmdAPI Cmd;
 
@@ -201,6 +205,34 @@ namespace KDebugger.Tabs
                     return _mainView.RenameCmd(_mainView.GetCmd(title, group).Data, newName);
                 }
             }
+            
+            // public void FetchAllCommandAttribute(object obj)
+            // {
+            //     var attributes = obj.GetType().GetCustomAttributes().ToArray();
+            //
+            //     foreach (var attr in attributes)
+            //     {
+            //         if (attr is DebugCmdAttribute debugCmdAttr)
+            //         {
+            //             // var cmd = DebugCmdData.FromMethod()
+            //         }
+            //     }
+            //     
+            //     if (attributes.FirstOrDefault(t => t is DebugCmdAttribute) is DebugCmdAttribute debugCommand)
+            //     {
+            //         
+            //         
+            //         return;
+            //     }
+            //     
+            //     var displayName = attributes.FirstOrDefault(t => t is DisplayNameAttribute) as DisplayNameAttribute;
+            //     var category = attributes.FirstOrDefault(t => t is CategoryAttribute) as CategoryAttribute;
+            // }
+            //
+            // public void RemoveAllCommandAttribute(object obj)
+            // {
+            //     var attributes = obj.GetType().GetCustomAttributes();
+            // }
         }
 
         [Serializable]

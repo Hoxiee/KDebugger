@@ -1,11 +1,17 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿#if KDEBUGGER
+using System.Diagnostics.CodeAnalysis;
 using KDebugger.Core;
 using UnityEditor;
+#endif
 
 namespace KDebugger.Editor.Tools
 {
+#if !KDEBUGGER
+    [JetBrains.Annotations.UsedImplicitly]
+#endif
     public static class DevMenu
     {
+#if KDEBUGGER
         [MenuItem("KDebugger/Dev/Update All Providers")]
         [SuppressMessage("ReSharper", "Unity.NoNullPropagation")]
         internal static void UpdateAllProviders()
@@ -16,5 +22,6 @@ namespace KDebugger.Editor.Tools
             KBootSettings.VisualParameters?.Editor_UpdateProviders();
             KBootSettings.ThemeDatabase?.Editor_RefreshAllThemes();
         }
+#endif
     }
 }

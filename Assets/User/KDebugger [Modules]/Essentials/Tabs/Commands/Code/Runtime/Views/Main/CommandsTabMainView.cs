@@ -151,8 +151,9 @@ namespace KDebugger.Tabs.Commands.Views.Main
             if (cmdObj == null) return false;
             if (string.IsNullOrEmpty(newName)) return false;
             if (_groups.TryGetValue(cmd.Group, out var group) && group.TryGetCmd(newName, out _)) return false;
-            
+
             cmdObj.Title = newName;
+            Debug.Log(cmdObj.Title);
             
             return true;
         }

@@ -135,41 +135,13 @@ namespace KDebugger.Services.Settings
 #endif
             }
 
-            #region EDITOR - TRI INSPECTOR
-            
-// #if UNITY_EDITOR
-//             [UsedImplicitly]
-//             private TriValidationResult Editor_Validation_AllShortcuts()
-//             {
-//                 if (!KBootSettings.Commands)
-//                 {
-//                     return TriValidationResult.Error("CommandHolder is not set in BootSettings.");
-//                 }
-//                 
-//                 if (_allShortcuts == null || _allShortcuts.Length == 0)
-//                 {
-//                     return TriValidationResult.Info("The list contains no shortcuts.");
-//                 }
-//                 
-//                 var hasDuplicates = _allShortcuts
-//                     .GroupBy(x => new { x.Alt, x.Ctrl, x.Shift, x.Key })
-//                     .Any(g => g.Count() > 1);
-//                 
-//                 return hasDuplicates 
-//                     ? TriValidationResult.Warning("The list contains conflicting shortcuts.") 
-//                     : TriValidationResult.Valid;
-//             }
-// #endif
-            
-            #endregion
-            
             [Serializable]
             public sealed class KeyboardShortcut
             {
                 [SerializeField] private Modifiers _modifiers;
                 [SerializeField] private KeyCode _key;
                 [SerializeField] private string _action;
-                
+
                 /// <remarks>Setter only for Editor!</remarks>
                 public string Action
                 {
@@ -191,7 +163,7 @@ namespace KDebugger.Services.Settings
                     set => _modifiers = value;
                 }
 #endif
-                
+
                 /// <remarks>Setter only for Editor!</remarks>
                 public KeyCode Key
                 {
@@ -218,6 +190,11 @@ namespace KDebugger.Services.Settings
                     _modifiers = modifiers;
                     _key = key;
                     _action = action;
+                }
+
+                public bool Equals(bool alt, bool shift, bool ctrl, KeyCode key)
+                {
+                    return Alt == alt && Shift == shift && Ctrl == ctrl && Key == key;
                 }
                 
                 [Flags]

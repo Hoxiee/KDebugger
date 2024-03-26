@@ -165,9 +165,15 @@ namespace KDebugger.Tabs.Console.Views.Main
 
         private void RefreshLogCounters()
         {
-            _logInfoToggleText.SetText(InfoCount.ToString());
-            _logWarnToggleText.SetText(WarnCount.ToString());
-            _logErrorToggleText.SetText(ErrorCount.ToString());
+            var info = InfoCount.ToString();
+            var warn = WarnCount.ToString();
+            var error = ErrorCount.ToString();
+            
+            _logInfoToggleText.SetText(info);
+            _logWarnToggleText.SetText(warn);
+            _logErrorToggleText.SetText(error);
+            
+            Tab.Indicator.SetData(info, warn, error);
         }
 
         private void Clear()

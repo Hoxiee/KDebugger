@@ -4,6 +4,7 @@ using KDebugger.Core;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Panel.Tabs;
 using KDebugger.Tabs;
+using KDebugger.Tabs.Console.Components;
 using KDebugger.Tabs.Console.Views.Main;
 using KDebugger.Tabs.Console.Views.Main.Log;
 using KDebugger.Tabs.Console.Views.StackTrace;
@@ -20,8 +21,13 @@ namespace KDebugger.Tabs
         [Title("Views")]
         [SerializeField] private ConsoleTabMainView _mainView;
         [SerializeField] private ConsoleTabStackTraceView _stackTraceView;
+
+        [Title("Prefabs")]
+        [SerializeField] private RectTransform _tabButtonIndicator;
         
         [Resolve] private IDebugPanel _debugPanel;
+
+        private TabButtonIndicator _indicator;
         
         #region Tab Callbacks
         
@@ -30,6 +36,8 @@ namespace KDebugger.Tabs
             API = new TabAPI(this, (TabSettings) Settings);
             
             Debug.developerConsoleVisible = API.TabSettings.EnableUnityConsoleInBuild;
+            
+            _indicator = AttachedButton.CreateContent(_tabButtonIndicator).GetComponent<TabButtonIndicator>();
         }
 
         protected override void OnSetupViews()
@@ -73,6 +81,8 @@ namespace KDebugger.Tabs
         
         // API used inside the module by other elements of this module,
         // it is recommended to mark all methods in this block with the access modifier internal.
+
+        internal TabButtonIndicator Indicator => _indicator;
         
         internal void OpenStackTraceViewer(LogEntry entry)
         {

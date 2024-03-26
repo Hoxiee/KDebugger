@@ -34,7 +34,12 @@ namespace KDebugger.Tabs.SystemData.Block
         {
             _layoutElement = GetComponent<LayoutElement>();
         }
-        
+
+        internal override void OnTick()
+        {
+            
+        }
+
         public void Reset()
         {
             _pin.onClick.RemoveListener(ToggleIgnoreLayout);
