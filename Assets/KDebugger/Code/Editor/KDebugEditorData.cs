@@ -98,6 +98,7 @@ namespace KDebugger.Editor
         
         public string Guid => AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(Obj));
         public string Path => AssetDatabase.GetAssetPath(Obj);
+        public string AssetsPath => AssetDatabase.GetAssetPath(Obj).Remove(0, "Assets/".Length);
         
         public string AbsPath
         {

@@ -15,7 +15,7 @@ namespace KDebugger.Editor.PackageManager
         public string description;
         public Dictionary<string, string> dependencies;
         public AuthorInfo author;
-        public Dictionary<string, string> links;
+        public Dictionary<string, string> links = new Dictionary<string, string>();
 
         public override string ToString() => $"{displayName} ({package}@{version}" + (!string.IsNullOrEmpty(author.name)
             ? $" by {author.name}"

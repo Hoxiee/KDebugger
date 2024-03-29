@@ -74,7 +74,7 @@ namespace KDebugger.Core
             {
                 if (!string.IsNullOrEmpty(Instance._projectID))
                 {
-                    if (!string.Equals(Instance._projectID, value, StringComparison.Ordinal))
+                    if (!string.Equals(Instance._projectID, value, StringComparison.OrdinalIgnoreCase))
                     {
                         Instance._projectID = value;
                     }

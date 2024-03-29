@@ -45,7 +45,7 @@ namespace KDebugger.Tabs.Console.Views.Main
             _allLogEntries = new KCircularBuffer<LogEntry>(Tab.API.TabSettings.ConsoleEntries);
             _visibleLogEntries = new KCircularBuffer<LogEntry>(Tab.API.TabSettings.ConsoleEntries);
 
-            _collapseToggle.isOn = Tab.API.TabSettings.CollapseEntriesByDefault;
+            _collapseToggle.isOn = Tab.API.TabSettings.CollapseEntries;
             
             _clearButton.onClick.AddListener(Clear);
             _collapseToggle.onValueChanged.AddListener(Refresh);
@@ -172,8 +172,11 @@ namespace KDebugger.Tabs.Console.Views.Main
             _logInfoToggleText.SetText(info);
             _logWarnToggleText.SetText(warn);
             _logErrorToggleText.SetText(error);
-            
-            Tab.Indicator.SetData(info, warn, error);
+
+            if (Tab.Indicator)
+            {
+                Tab.Indicator.SetData(info, warn, error);
+            }
         }
 
         private void Clear()
@@ -187,7 +190,7 @@ namespace KDebugger.Tabs.Console.Views.Main
             Refresh();
             RefreshLogCounters();
             
-            if (Tab.API.TabSettings.SyncWithUnityConsole)
+            if (Tab.API.TabSettings.SyncCleanupWithUnityConsole)
             {
                 Debug.ClearDeveloperConsole();
             }

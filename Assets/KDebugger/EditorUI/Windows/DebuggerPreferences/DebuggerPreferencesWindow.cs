@@ -1,3 +1,4 @@
+using System.Security.AccessControl;
 using KDebugger.Core;
 using UnityEditor;
 using UnityEngine;
@@ -8,11 +9,14 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
 #if KDEBUGGER
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using KDebugger.Editor.Helpers.Extensions;
+using KDebugger.Editor.PackageManager;
 using KDebugger.Editor.UI.Editors;
 using KDebugger.Services.Settings;
+using UnityEditor.PackageManager;
 using UnityEditor.UIElements;
 #endif
 #endif
@@ -24,6 +28,8 @@ namespace KDebugger.Editor.UI.Windows
         [SerializeField] private VisualTreeAsset _visualTree;
         
         [SerializeField] private StyleSheet _commonStyleSheet;
+
+        [SerializeField] private VisualTreeAsset _moduleTemplate;
         
         [SerializeField] private Texture2D _kdebuggerIcon;
         [SerializeField] private Texture2D _settingsBootIcon;
@@ -104,8 +110,8 @@ namespace KDebugger.Editor.UI.Windows
             Create_Tab_Settings_Current();
             Create_Tab_Settings_Editor();
 
-            // Create_Tab_PackageManager();
-            // Create_Tab_PackageManager_BuiltIn();
+            Create_Tab_PackageManager();
+            Create_Tab_PackageManager_BuiltIn();
             // Create_Tab_PackageManager_Registry();
 
             if (!EditorGUIUtility.isProSkin)
@@ -538,6 +544,147 @@ namespace KDebugger.Editor.UI.Windows
                     
                     subCategory.Content.Add(childProp);
                 }
+            }
+#else
+            tab.Button.SetEnabled(false);
+            tab.Content.Clear();
+#endif
+        }
+
+        private void Create_Tab_PackageManager()
+        {
+            var tab = _tabs.GetTab("pm");
+            
+#if KDEBUGGER
+            
+#else
+            tab.Button.SetEnabled(false);
+            tab.Content.Clear();
+#endif
+        }
+        
+        private void Create_Tab_PackageManager_BuiltIn()
+        {
+            var tab = _tabs.GetTab("pm__built-in");
+            
+#if KDEBUGGER
+            var moduleList = tab.Q<ScrollView>("module-list");
+            
+            tab.Button.RegisterCallbackOnce<ClickEvent>(evt => RefreshModuleList());
+            
+            return;
+            
+            void RefreshModuleList()
+            {
+                moduleList.Clear();
+                
+                var modules = KPackageManager.GetCachedBuiltInModules();
+
+                foreach (var mod in modules)
+                {
+                    var element = _moduleTemplate.Instantiate().contentContainer;
+
+                    BindModuleItem(element, mod.Value.Module);
+                    
+                    moduleList.Add(element);
+                }
+            }
+
+            void BindModuleItem(VisualElement moduleItem, KDebuggerModule module)
+            {
+                var header = moduleItem.Q("header");
+                {
+                    var modName = header.Q<Label>("mod-name");
+                    var modVersion = header.Q<Label>("mod-version");
+                    
+                    var modImportButton = header.Q<Button>("mod-import");
+                    var modRemoveButton = header.Q<Button>("mod-remove");
+
+                    modName.text = module.displayName;
+                    modVersion.text = module.version;
+
+                    modImportButton.clicked += () => KPackageManager.Import(module.package);
+                    modRemoveButton.clicked += () => KPackageManager.Remove(module.package);
+                }
+                
+                var content = moduleItem.Q("content");
+                {
+                    var modAuthor = content.Q<Label>("mod-author");
+                    var modPackage = content.Q<Label>("mod-package");
+                    var modDefine = content.Q<Label>("mod-define");
+                    var modDescription = content.Q<Label>("mod-description");
+
+                    var hasAuthorLink = !string.IsNullOrEmpty(module.author.url);
+                    modAuthor.EnableInClassList("link", hasAuthorLink);
+                    if (hasAuthorLink)
+                    {
+                        modAuthor.RegisterCallback<ClickEvent>(evt => Application.OpenURL(module.author.url));
+                    }
+                    
+                    modAuthor.text = module.author.name;
+                    modPackage.text = module.package;
+                    modDefine.text = module.define.ToUpper();
+                    modDescription.text = module.description;
+
+                    Debug.Log(module.links);
+                    
+                    header.RegisterCallback<FocusOutEvent>(evt =>
+                    {
+                        evt.StopPropagation();
+                    });
+
+                    if (module.links != null)
+                    {
+                        var links = content.Q("links");
+
+                        var counter = 0;
+                        foreach (var linkDef in module.links)
+                        {
+                            if (counter++ > 0)
+                            {
+                                links.Add(new Label(" | ")
+                                {
+                                    style =
+                                    {
+                                        fontSize = 10,
+                                        paddingRight = 6,
+                                        paddingLeft = 6,
+                                    }
+                                });
+                            }
+
+                            var link = new Label(linkDef.Key)
+                            {
+                                style =
+                                {
+                                    fontSize = 10,
+                                    paddingLeft = 0,
+                                    paddingRight = 0,
+                                    paddingTop = 0,
+                                    paddingBottom = 0,
+                                }
+                            };
+
+                            link.AddToClassList("link");
+
+                            link.RegisterCallback<ClickEvent>(evt => Application.OpenURL(linkDef.Value));
+
+                            links.Add(link);
+                        }
+                    }
+                }
+                header.style.borderBottomLeftRadius = 6;
+                header.style.borderBottomRightRadius = 6;
+                content.SetDisplay(false);
+                
+                header.RegisterCallback<ClickEvent>(evt =>
+                {
+                    var isShowContent = content.style.display.value == DisplayStyle.None;
+
+                    header.style.borderBottomLeftRadius = isShowContent ? 0 : 6;
+                    header.style.borderBottomRightRadius = isShowContent ? 0 : 6;
+                    content.SetDisplay(isShowContent);
+                });
             }
 #else
             tab.Button.SetEnabled(false);

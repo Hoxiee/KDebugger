@@ -42,6 +42,11 @@ namespace KDebugger.Editor
                 "all:KDebuggerModule",
             };
 
+            public static DirectoryInfo CacheDirectory => Directory
+                .GetParent(Application.dataPath)!
+                .CreateSubdirectory("Library")
+                .CreateSubdirectory("KDebuggerCache");
+
             internal static List<ResourceDefinition> GetResourceDefinitions()
             {
                 var resources = new List<ResourceDefinition>();

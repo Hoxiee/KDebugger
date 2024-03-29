@@ -9,6 +9,7 @@ using KDebugger.Tabs.Console.Views.Main;
 using KDebugger.Tabs.Console.Views.Main.Log;
 using KDebugger.Tabs.Console.Views.StackTrace;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 // ReSharper disable once CheckNamespace
 namespace KDebugger.Tabs
@@ -36,8 +37,11 @@ namespace KDebugger.Tabs
             API = new TabAPI(this, (TabSettings) Settings);
             
             Debug.developerConsoleVisible = API.TabSettings.EnableUnityConsoleInBuild;
-            
-            _indicator = AttachedButton.CreateContent(_tabButtonIndicator).GetComponent<TabButtonIndicator>();
+
+            if (API.TabSettings.ShowLogIndicatorOnTabButton)
+            {
+                _indicator = AttachedButton.CreateContent(_tabButtonIndicator).GetComponent<TabButtonIndicator>();
+            }
         }
 
         protected override void OnSetupViews()
@@ -126,8 +130,8 @@ namespace KDebugger.Tabs
         [Serializable]
         public sealed class TabSettings : DebugTabSettings 
         {
-            [Tooltip("Sync control with the unity console (console cleanup)")]
-            [SerializeField] private bool _syncWithUnityConsole;
+            [Tooltip("If active, clearing the console in KDebugger clears the console in Unity Editor")]
+            [SerializeField] private bool _syncCleanupWithUnityConsole;
             
             [Tooltip("Enables or disables the built-in unity console in the build.")]
             [SerializeField] private bool _enableUnityConsoleInBuild;
@@ -136,7 +140,8 @@ namespace KDebugger.Tabs
             
             [Header("Visual")]
             [SerializeField] private bool _richTextEnabled = true;
-            [SerializeField] private bool _collapseEntriesByDefault = true;
+            [SerializeField] private bool _collapseEntries = true;
+            [SerializeField] private bool _showLogIndicatorOnTabButton = true;
             
             [Header("StackTrace")]
             [SerializeField, Range(100, 500)] private int _visibleMessageLength = 200;
@@ -151,13 +156,14 @@ namespace KDebugger.Tabs
             [Tooltip("Leave empty if you want default icons.")]
             [SerializeField, Find("console.erroricon")] private Sprite _errorIcon;
             
-            public bool SyncWithUnityConsole => _syncWithUnityConsole;
+            public bool SyncCleanupWithUnityConsole => _syncCleanupWithUnityConsole;
             public bool EnableUnityConsoleInBuild => _enableUnityConsoleInBuild;
+            public bool ShowLogIndicatorOnTabButton => _showLogIndicatorOnTabButton;
             
             public int ConsoleEntries => _consoleEntries;
             
             public bool RichTextEnabled => _richTextEnabled;
-            public bool CollapseEntriesByDefault => _collapseEntriesByDefault;
+            public bool CollapseEntries => _collapseEntries;
             
             public int VisibleMessageLength => _visibleMessageLength;
 

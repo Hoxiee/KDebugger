@@ -128,7 +128,10 @@ namespace KDebugger.Tabs.Examples
 
         #region Cmd Props
 
+#if KDBG__PLAYERPREFS_EDITOR
         private DebugCmdData _cmdPrefsTest;
+#endif
+        
         private DebugCmdData _cmdBool;
         private DebugCmdData _cmdByte;
         private DebugCmdData _cmdInt;
@@ -148,6 +151,7 @@ namespace KDebugger.Tabs.Examples
         
         public override void Setup()
         {
+#if KDBG__PLAYERPREFS_EDITOR
             if (KDebug.Tabs.PlayerPrefs.Available)
             {
                 _cmdPrefsTest = DebugCmdData.FromProperty("PlayerPrefs Test", 
@@ -155,6 +159,7 @@ namespace KDebugger.Tabs.Examples
                     v => UnityEngine.PlayerPrefs.SetInt("prefstest", v ? 1 : 0), 
                     DATA_GROUP, DATA_SORT_ORDER);
             }
+#endif
             
             _cmdBool = 
                 DebugCmdData.FromProperty("Bool", () => KBool, v => KBool = v, DATA_GROUP, 
@@ -212,13 +217,15 @@ namespace KDebugger.Tabs.Examples
             
             _cmdWithLongTitle =
                 DebugCmdData.FromProperty(
-                    "Action with very very very very very very very very very very very very very long title", 
+                    "Action with a very very very very very very very very very very very very very very very very very very very long title", 
                     () => KVector4, v => KVector4 = v, DATA_GROUP, DATA_SORT_ORDER);
 
+#if KDBG__PLAYERPREFS_EDITOR
             if (KDebug.Tabs.PlayerPrefs.Available)
             {
                 KDebug.Tabs.Commands.Cmd.Add(_cmdPrefsTest);
             }
+#endif
             
             KDebug.Tabs.Commands.Cmd.Add(_cmdBool);
             KDebug.Tabs.Commands.Cmd.Add(_cmdByte);

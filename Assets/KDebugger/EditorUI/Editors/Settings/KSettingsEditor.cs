@@ -35,8 +35,7 @@ namespace KDebugger.Editor.UI.Editors
 
         [SerializeField] private StyleSheet _commonStyleSheet;
         [SerializeField] private StyleSheet _styleSheet;
-
-        [Space]
+        
         [SerializeField] private VisualTreeAsset _shortcutTemplate;
 
 #if UNITY_2021_2_OR_NEWER && KDEBUGGER

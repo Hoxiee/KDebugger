@@ -127,7 +127,7 @@ MonoBehaviour:
     _infoPanel:
       _enabled: 1
       _refreshRate: 0.25
-      _elements: 0
+      _elements: -1
     _setup:
       _liveUpdateInEditor: 1
       _layer:
@@ -167,7 +167,8 @@ MonoBehaviour:
         _enableUnityConsoleInBuild: 0
         _consoleEntries: 1000
         _richTextEnabled: 1
-        _collapseEntriesByDefault: 1
+        _collapseEntries: 1
+        _showLogIndicatorOnTabButton: 1
         _visibleMessageLength: 200
         _infoIcon: {fileID: 21300000, guid: 1e38199f2f5770e459578489fa1eed81, type: 3}
         _warnIcon: {fileID: 21300000, guid: f45011885fe6089449a43cdfd6684a38, type: 3}

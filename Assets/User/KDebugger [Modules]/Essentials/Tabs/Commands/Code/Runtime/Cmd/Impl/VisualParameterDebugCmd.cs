@@ -1,6 +1,5 @@
 ﻿using KDebugger.Core;
 using KDebugger.Core.Providers;
-using KDebugger.Plugins.ShizoGames.ShizoExtensions;
 using KDebugger.Plugins.ShizoGames.UGUIExtended.Layout;
 using KDebugger.Services.VisualParameters.Parameters;
 using UnityEngine;
@@ -24,8 +23,6 @@ namespace KDebugger.Tabs.Commands.Cmd.Impl
         protected override void Started()
         {
             _button.onClick.AddListener(Button_OnClick);
-            
-            // _context.RebuildLayout();
         }
         
         public void Setup(string cmdName, PropertyProvider property)

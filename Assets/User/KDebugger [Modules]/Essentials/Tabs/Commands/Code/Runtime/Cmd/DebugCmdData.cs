@@ -45,7 +45,11 @@ public readonly struct DebugCmdData
 
     public bool Equals(DebugCmdData other)
     {
-        return Title == other.Title && Group == other.Group && SortOrder == other.SortOrder && Equals(Method, other.Method) && Equals(Property, other.Property);
+        return Title == other.Title && 
+               Group == other.Group && 
+               SortOrder == other.SortOrder && 
+               Equals(Method, other.Method) && 
+               Equals(Property, other.Property);
     }
 
     public override int GetHashCode()

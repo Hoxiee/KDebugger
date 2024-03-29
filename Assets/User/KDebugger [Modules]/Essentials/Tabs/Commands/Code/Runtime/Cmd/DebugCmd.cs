@@ -83,6 +83,7 @@ namespace KDebugger.Tabs.Commands.Cmd
             if (!Data.Equals(default)) return;
             
             Data = data;
+            Title = data.Title;
             
             BindProperty(Data.Property);
             

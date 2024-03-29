@@ -96,12 +96,12 @@ namespace KDebugger.Tabs.Commands.Views.Main
 
         public IDebugCmd GetCmd(DebugCmdData cmd)
         {
-            if (!TryGetGroup(cmd.Group, out var group))
+            if (!TryGetGroup(cmd.Group, out var g))
             {
                 return null;
             }
 
-            if (!group.Commands.TryGetValue(cmd.Title, out var cmdObj))
+            if (!g.Commands.TryGetValue(cmd.Title.ToLower(), out var cmdObj))
             {
                 return null;
             }
@@ -147,13 +147,12 @@ namespace KDebugger.Tabs.Commands.Views.Main
         public bool RenameCmd(DebugCmdData cmd, string newName)
         {
             var cmdObj = GetCmd(cmd);
-            
+
             if (cmdObj == null) return false;
             if (string.IsNullOrEmpty(newName)) return false;
-            if (_groups.TryGetValue(cmd.Group, out var group) && group.TryGetCmd(newName, out _)) return false;
+            // if (_groups.TryGetValue(cmd.Group, out var group) && group.TryGetCmd(newName, out _)) return false;
 
             cmdObj.Title = newName;
-            Debug.Log(cmdObj.Title);
             
             return true;
         }

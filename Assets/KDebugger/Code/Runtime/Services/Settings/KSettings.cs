@@ -14,6 +14,11 @@ using KDebugger.Plugins.ShizoGames.ShizoExtensions;
 using UnityEngine.InputSystem;
 #endif
 
+#if UNITY_EDITOR
+using UnityEditor;
+using System.Linq;
+#endif
+
 namespace KDebugger.Services.Settings
 {
     [CreateAssetMenu(menuName = MenuPaths.ROOT + "Settings Profile", fileName = "New Settings", order = MenuPaths.ITEM_ORDER_SETTINGS)]
@@ -37,6 +42,29 @@ namespace KDebugger.Services.Settings
         public FeatureSettings Features => _features;
         public ShortcutSettings Shortcuts => _shortcuts;
         public UISettings UI => _ui;
+        
+#if UNITY_EDITOR
+        /// <remarks>Method only for Editor!</remarks>
+        internal void FixMissingTabs()
+        {
+            foreach (var tab in _tabs)
+            {
+                if (tab.Tab) continue; 
+                
+                ArrayUtility.Remove(ref _tabs, tab);
+            }
+
+            foreach (var shortcut in _shortcuts.AllShortcuts)
+            {
+                var sh = KBootSettings.Commands.AllCommands
+                    .FirstOrDefault(t => string.Equals(t.Alias, shortcut.Action));
+
+                if (sh == null) continue;
+                
+                _shortcuts.RemoveShortcut(shortcut);
+            }
+        }
+#endif
         
         [Serializable]
         public sealed class ProjectSettings
@@ -131,9 +159,17 @@ namespace KDebugger.Services.Settings
             {
                 get => _allShortcuts;
 #if UNITY_EDITOR
-                set => _allShortcuts = value;
+                internal set => _allShortcuts = value;
 #endif
             }
+
+#if UNITY_EDITOR
+            /// <remarks>Method only for Editor!</remarks>
+            internal void RemoveShortcut(KeyboardShortcut shortcut)
+            {
+                ArrayUtility.Remove(ref _allShortcuts, shortcut);
+            }
+#endif
 
             [Serializable]
             public sealed class KeyboardShortcut
@@ -367,7 +403,7 @@ namespace KDebugger.Services.Settings
                 [SerializeField] private bool _enabled = true;
                 [SerializeField] private float _refreshRate = 0.25f;
                 
-                [SerializeField] private InfoBarElements _elements;
+                [SerializeField] private InfoBarElements _elements = (InfoBarElements)int.MaxValue;
                 
                 public bool Enabled => _enabled;
                 public float RefreshRate => _refreshRate;

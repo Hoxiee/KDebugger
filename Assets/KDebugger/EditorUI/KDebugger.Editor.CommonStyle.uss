@@ -126,3 +126,14 @@
 .error {
     background-color: rgb(255, 0, 0);
 }
+
+.foreground__background-color {
+    background-color: var(--unity-colors-highlight-background-hover);
+}
+
+.module__clickable:hover {
+    background-color: var(--unity-colors-highlight-background-hover-lighter);
+}
+
+.tab__link-button {
+}

@@ -55,7 +55,7 @@ public static class KDebug
 #endif
     }
     
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void AutoInit()
     {
         _container = new GameObject("[KDebugger]").AddComponent<DebugBehaviourUpdater>().transform;

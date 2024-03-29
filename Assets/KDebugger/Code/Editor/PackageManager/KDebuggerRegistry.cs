@@ -22,7 +22,7 @@ namespace KDebugger.Editor.PackageManager
         public readonly Dictionary<string, string> args;
         
         public string Url => FormatTemplate(urlTemplate);
-                
+        
         public string FormatTemplate(string input)
         {
             return args.Aggregate(input, (current, arg) 
