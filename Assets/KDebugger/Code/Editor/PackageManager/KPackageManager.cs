@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
@@ -11,77 +12,117 @@ namespace KDebugger.Editor.PackageManager
     {
         public const string PACKAGE_DEFINITION_FILE_NAME = "kdbg_package.json";
 
-        public static void Import(string package)
+        public static string[] BuiltInModules { get; private set; }
+        public static Dictionary<string, KDebuggerModule> Installed { get; private set; } = 
+            new Dictionary<string, KDebuggerModule>();
+        
+        public static void Import(string package, bool forceUpdateCache = false)
         {
-            var builtInModules = GetCachedBuiltInModules();
-
-            if (!builtInModules.TryGetValue(package, out var result)) return;
-
-            var modDir = Path.Combine(KDebugEditorData.Refs.UserModulesFolder.AbsPath, package);
+            var cachedModules = GetCachedModules(forceUpdateCache);
             
-            if (Directory.Exists(modDir))
-            {
-                Directory.Delete(modDir);
-            }
+            if (!cachedModules.TryGetValue(package, out var cache)) return;
             
             AssetDatabase.StartAssetEditing();
             
-            CopyDirectory(result.Path, modDir, true);
+            foreach (var dependency in cache.Module.Dependencies)
+            {
+                LoadModule(dependency.Key);
+                
+                // TODO: Make it possible to select the module version.
+            }
             
-            // Install(result.Module);
+            LoadModule(package);
+            
+            AssetDatabase.StopAssetEditing();
+            AssetDatabase.Refresh();
+            
+            KDebugEditor.Compiler.Recompile();
+            
+            return;
+            
+            void LoadModule(string pack)
+            {
+                if (!cachedModules.TryGetValue(pack, out var cacheTuple)) return;
+                
+                var modDir = Path.Combine(KDebugEditorData.Refs.UserModulesFolder.AbsPath, pack);
+                
+                if (Directory.Exists(modDir))
+                {
+                    Directory.Delete(modDir);
+                }
+                
+                CopyDirectory(cacheTuple.Path, modDir, true);
+                
+                Install(cacheTuple.Module, false);
+            }
+        }
+
+        public static void Remove(string package)
+        {
+            var cachedModules = GetCachedModules();
+            
+            if (!cachedModules.TryGetValue(package, out var cache)) return;
+            
+            var modDir = Path.Combine(KDebugEditorData.Refs.UserModulesFolder.Path, package);
+            
+            if (!Directory.Exists(modDir)) return;
+            
+            AssetDatabase.StartAssetEditing();
+
+            AssetDatabase.DeleteAsset(modDir);
+            
+            Uninstall(cache.Module, false);
             
             AssetDatabase.StopAssetEditing();
             AssetDatabase.Refresh();
             
             KDebugEditor.Compiler.Recompile();
         }
+        
+        internal static void Install(string moduleInfoPath, bool assetDatabaseRefresh = true)
+        {
+            var module = GetModuleFromPackageInfo(moduleInfoPath);
+            
+            Install(module, assetDatabaseRefresh);
+        }
+        
+        internal static void Install(KDebuggerModule module, bool assetDatabaseRefresh = true)
+        {
+            if (!module.IsValid) return;
+            if (!Installed.TryAdd(module.Package, module)) return;
 
-        public static void Remove(string package)
-        {
-            
+            KDebugEditor.Compiler.AddDefineToCscRsp(module.Define, assetDatabaseRefresh);
         }
         
-        internal static void Install(string moduleInfoPath)
+        internal static void Uninstall(string moduleInfoPath, bool assetDatabaseRefresh = true)
         {
             var module = GetModuleFromPackageInfo(moduleInfoPath);
             
-            Install(module);
+            if (!module.IsValid) return;
+            
+            Uninstall(module, assetDatabaseRefresh);
         }
         
-        internal static void Install(KDebuggerModule module)
+        internal static void Uninstall(KDebuggerModule module, bool assetDatabaseRefresh = true)
         {
-            if (module == null) return;
+            Installed.Remove(module.Package);
             
-            KDebugEditor.Compiler.AddDefineToCscRsp(GetFormattedDefine(module));
-        }
-        
-        internal static void Uninstall(string moduleInfoPath)
-        {
-            var module = GetModuleFromPackageInfo(moduleInfoPath);
-            
-            if (module == null) return;
-            
-            Uninstall(module);
-        }
-        
-        internal static void Uninstall(KDebuggerModule module)
-        {
-            KDebugEditor.Compiler.RemoveDefineFromCscRsp(GetFormattedDefine(module));
+            KDebugEditor.Compiler.RemoveDefineFromCscRsp(module.Define, assetDatabaseRefresh);
         }
         
         [InitializeOnLoadMethod]
-        [MenuItem("KDebugger/Validate Defines")]
         public static void ValidateInstalls()
         {
-            var defines = AssetDatabase
+            var modules = AssetDatabase
                 .FindAssets("kdbg_package")
                 .Select(AssetDatabase.GUIDToAssetPath)
                 .Where(t => t.EndsWith(PACKAGE_DEFINITION_FILE_NAME))
                 .Select(GetModuleFromPackageInfo)
-                .Select(GetFormattedDefine)
                 .ToArray();
+
+            Installed = modules.ToDictionary(k => k.Package, v => v);
             
-            KDebugEditor.Compiler.WriteDefinesToCscRsp(defines);
+            KDebugEditor.Compiler.WriteDefinesToCscRsp(modules.Select(t => t.Define).ToArray());
         }
         
         public static KDebuggerModule GetModuleFromPackageInfo(string assetPath)
@@ -90,107 +131,142 @@ namespace KDebugger.Editor.PackageManager
             path = path == null ? assetPath : Path.Combine(path, assetPath);
             
             var rawModuleInfo = File.ReadAllText(path);
-            var moduleInfo = JsonUtility.FromJson<KDebuggerModule>(rawModuleInfo);
+            var module = KDebuggerModule.Deserialize(rawModuleInfo);
             
-            return moduleInfo == null || moduleInfo.Equals(default) ? null : moduleInfo;
+            return module;
+        }
+        
+        [SuppressMessage("ReSharper", "UnusedVariable")]
+        [SuppressMessage("ReSharper", "CollectionNeverQueried.Local")]
+        internal static Dictionary<string, (string Path, KDebuggerModule Module)> GetCachedModules(
+            bool forceUpdateCache = false, ModuleSource loadedModulesType = ModuleSource.All)
+        {
+            var allModules = new Dictionary<string, (string Path, KDebuggerModule Module)>();
+            var builtInModules = new Dictionary<string, (string Path, KDebuggerModule Module)>();
+            var externalModules = new Dictionary<string, (string Path, KDebuggerModule Module)>();
+
+            switch (loadedModulesType)
+            {
+                case ModuleSource.BuiltInOnly:
+                    LoadBuiltIn();
+                    break;
+                case ModuleSource.ExternalOnly:
+                    LoadExternal();
+                    break;
+                case ModuleSource.All:
+                default:
+                    LoadBuiltIn();
+                    LoadExternal();
+                    break;
+            }
+            
+            return allModules;
+
+            void LoadBuiltIn()
+            {
+                var builtInModuleArchives = Directory
+                    .GetFiles(Path.Combine(KDebugEditorData.Refs.RootFolder.Path, "Packages", "Built In Modules"))
+                    .Where(t => t.EndsWith("zip"))
+                    .ToArray();
+                
+                foreach (var moduleArchivePath in builtInModuleArchives)
+                {
+                    var mod = GenerateModuleCache(moduleArchivePath, forceUpdateCache);
+                    
+                    if (!builtInModules.TryAdd(mod.PackageId, (mod.Path, mod.Module))) return;
+                    
+                    allModules.Add(mod.PackageId, (mod.Path, mod.Module));
+                }
+                
+                BuiltInModules = builtInModules.Keys.ToArray();
+            }
+
+            void LoadExternal()
+            {
+                // TODO: Make getting and loading external modules
+            }
         }
 
-        internal static Dictionary<string, (string Path, KDebuggerModule Module)> GetCachedBuiltInModules(bool updateCache = true)
+        internal static (string PackageId, string Path, KDebuggerModule Module) GenerateModuleCache(
+            string archivePath, bool forceUpdateCache = false)
         {
             var cacheDir = KDebugEditor.Resources.CacheDirectory.CreateSubdirectory("Modules");
             
-            var builtInModuleArchives = Directory
-                .GetFiles(Path.Combine(
-                    KDebugEditorData.Refs.RootFolder.Path,
-                    "Packages",
-                    "Built In Modules"))
-                .Where(t => t.EndsWith("zip"))
-                .ToArray();
+            using var zip = ZipFile.OpenRead(archivePath);
 
-            var modules = new Dictionary<string, (string Path, KDebuggerModule Module)>();
+            var entry = zip.GetEntry(PACKAGE_DEFINITION_FILE_NAME);
 
-            if (updateCache)
+            if (entry == null)
             {
-                foreach (var archivePath in builtInModuleArchives)
+                foreach (var ent in zip.Entries)
                 {
-                    using (var zip = ZipFile.OpenRead(archivePath))
+                    if (ent.Name == PACKAGE_DEFINITION_FILE_NAME)
                     {
-                        var entry = zip.GetEntry(PACKAGE_DEFINITION_FILE_NAME);
-
-                        if (entry == null) continue;
-
-                        var temp = Path.GetTempFileName();
-
-                        if (File.Exists(temp))
-                        {
-                            File.Delete(temp);
-                        }
-
-                        entry.ExtractToFile(temp);
-
-                        var mod = JsonUtility.FromJson<KDebuggerModule>(File.ReadAllText(temp));
-                        
-                        if (mod == null) continue;
-
-                        var destPath = Path.Combine(cacheDir.FullName, $@"{mod.package}@{mod.version}");
-
-                        if (Directory.Exists(destPath))
-                        {
-                            // continue;
-                            Directory.Delete(destPath, true); // Only for test
-                        }
-
-                        // if (KDebugEditor.Compiler.ReadDefinesFromCscRsp().Contains($"KDBG__{mod.define.ToUpper()}"))
-                        // {
-                        //     KDebug.LogError("Module already in project", "Package Manager");
-                        //     
-                        //     continue;
-                        // }
-                        
-                        
-                        zip.ExtractToDirectory(destPath);
-                        
-                        modules.Add(mod.package, (destPath, mod));
+                        entry = ent;
                     }
+                }
+            }
+
+            if (entry == null) return default;
+
+            var temp = Path.GetTempFileName();
+
+            if (File.Exists(temp))
+            {
+                File.Delete(temp);
+            }
+
+            entry.ExtractToFile(temp);
+
+            var mod = KDebuggerModule.Deserialize(File.ReadAllText(temp));
+
+            if (!mod.IsValid) return default;
+
+            var destPath = Path.Combine(cacheDir.FullName, $"{mod.Package}@{mod.Version}");
+
+            var existCachePath = Directory
+                .GetDirectories(cacheDir.FullName, $"{mod.Package}@*")
+                .FirstOrDefault();
+
+            if (forceUpdateCache)
+            {
+                if (!string.IsNullOrEmpty(existCachePath))
+                {
+                    Directory.Delete(existCachePath, true);
+
+                    zip.ExtractToDirectory(destPath);
                 }
             }
             else
             {
-                // foreach (var path in Directory.GetDirectories(cacheDir.FullName))
-                // {
-                //     var packageInfo = Path.Combine(path, PACKAGE_DEFINITION_FILE_NAME);
-                //     
-                //     if (!File.Exists(packageInfo)) continue;
-                //     
-                //     var mod = JsonUtility.FromJson<KDebuggerModule>(File.ReadAllText(packageInfo));
-                //     
-                //     if (mod == null) continue;
-                //     
-                //     var destPath = Path.Combine(cacheDir.FullName, $@"{mod.package}@{mod.version}");
-                //
-                //     foreach (var archive in builtInModuleArchives)
-                //     {
-                //         
-                //     }
-                //     
-                //     if (builtInModuleArchives.Any(t => ))
-                //     {
-                //         modules.Add();
-                //         modulePaths.Add(path);
-                //     }
-                // }
-                
-                // TODO: Not implemented
+                var existCacheValues = existCachePath?
+                    .Split('@');
+
+                if (existCacheValues != null && existCacheValues.Length > 0)
+                {
+                    if (existCacheValues[1] != mod.Version)
+                    {
+                        Directory.Delete(existCachePath, true);
+
+                        zip.ExtractToDirectory(destPath);
+                    }
+                }
+                else
+                {
+                    zip.ExtractToDirectory(destPath);
+                }
             }
 
-            return modules;
-        }
-
-        private static string GetFormattedDefine(KDebuggerModule module)
-        {
-            return module.define.ToLower().StartsWith("kdbg__") ? module.define : $"kdbg__{module.define}";
+            return (mod.Package, destPath, mod);
         }
         
+        internal enum ModuleSource
+        {
+            All,
+            BuiltInOnly,
+            ExternalOnly,
+        }
+
         private static void CopyDirectory(string sourceDir, string destDir, bool recursive)
         {
             var dir = new DirectoryInfo(sourceDir);

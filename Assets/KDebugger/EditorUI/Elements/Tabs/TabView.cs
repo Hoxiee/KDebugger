@@ -1,7 +1,9 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using KDebugger.Editor.Helpers.Extensions;
+using UnityEditor;
 using UnityEngine.UIElements;
 
 namespace KDebugger.Editor.UI
@@ -14,11 +16,32 @@ namespace KDebugger.Editor.UI
         
         public VisualElement TabButtonsContainer { get; private set; }
         public VisualElement TabContentContainer { get; private set; }
+
+        public string SelectedTab => Tabs
+            .FirstOrDefault(t => t.Value.Content.style.display.value == DisplayStyle.Flex).Key;
+
+        private readonly string _saveStateKey;
+        private string _savedStateInPrefs;
         
-        public TabView(VisualElement buttonsContainer, VisualElement contentContainer)
+        private string SavedStateInPrefs
+        {
+            get => _savedStateInPrefs ??= EditorPrefs.GetString(_saveStateKey, null);
+            set
+            {
+                if (string.IsNullOrEmpty(_saveStateKey)) return;
+                
+                EditorPrefs.SetString(_saveStateKey, value);
+
+                _savedStateInPrefs = value;
+            }
+        }
+
+        public TabView(VisualElement buttonsContainer, VisualElement contentContainer, string saveStateKey = null)
         {
             TabButtonsContainer = buttonsContainer;
             TabContentContainer = contentContainer;
+            
+            _saveStateKey = saveStateKey;
         }
 
         public TabView Init()
@@ -43,9 +66,11 @@ namespace KDebugger.Editor.UI
 
                 Tabs.Add(tabButton.name, new TabPair(tabButton.name, tabButton, content));
             });
-            
-            SelectTab(Tabs.Keys.FirstOrDefault());
 
+            SelectTab(string.IsNullOrEmpty(_saveStateKey) || string.IsNullOrEmpty(SavedStateInPrefs) || !Tabs.ContainsKey(SavedStateInPrefs)
+                ? Tabs.Keys.FirstOrDefault()
+                : SavedStateInPrefs);
+            
             return this;
         }
         
@@ -73,6 +98,12 @@ namespace KDebugger.Editor.UI
         {
             SelectTab(tab.name);
         }
+
+        [MethodImpl(256)]
+        public void SelectTab(TabPair tab)
+        {
+            SelectTab(tab.Content.name);
+        }
         
         public void SelectTab(string tabName)
         {
@@ -94,22 +125,30 @@ namespace KDebugger.Editor.UI
                 }
                 
                 pair.Content.SetDisplay(isThisTab);
+                pair.InvokeOnSelect();
             }
+
+            SavedStateInPrefs = tabName;
         }
         
         public class TabPair
         {
+            public readonly string Name;
             public readonly VisualElement Button;
             public VisualElement Content;
+
+            public event Action OnSelect;
             
             public TabPair(string name)
             {
+                Name = name;
                 Button = new VisualElement { name = name };
                 Content = new VisualElement { name = name };
             }
             
             public TabPair(string name, VisualElement tab, VisualElement content)
             {
+                Name = name;
                 Button = tab;
                 Content = content;
                 
@@ -125,6 +164,11 @@ namespace KDebugger.Editor.UI
             public T Q<T>(string name = null, string className = null) where T : VisualElement
             {
                 return Content.Q<T>(name, className);
+            }
+
+            protected internal void InvokeOnSelect()
+            {
+                OnSelect?.Invoke();
             }
         }
     }

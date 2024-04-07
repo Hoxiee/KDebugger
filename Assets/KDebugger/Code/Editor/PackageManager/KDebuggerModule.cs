@@ -1,45 +1,101 @@
 ﻿using System;
 using System.Collections.Generic;
+using KDebugger.Plugins.Artees.UnitySemVer;
+using UnityEngine;
+using KDebugger.Plugins.UnityJSON;
 
 // ReSharper disable UnassignedReadonlyField
 // ReSharper disable InconsistentNaming
 namespace KDebugger.Editor.PackageManager
 {
     [Serializable]
-    public class KDebuggerModule
+    [JSONObject(ObjectOptions.IgnoreUnknownKey)]
+    public struct KDebuggerModule
     {
-        public string package;
-        public string displayName;
-        public string version;
-        public string define;
-        public string description;
-        public Dictionary<string, string> dependencies;
-        public AuthorInfo author;
-        public Dictionary<string, string> links = new Dictionary<string, string>();
+        private string _define;
 
-        public override string ToString() => $"{displayName} ({package}@{version}" + (!string.IsNullOrEmpty(author.name)
-            ? $" by {author.name}"
-            : string.Empty) + ")";
+        public string Package { get; }
+        public string DisplayName { get; }
+        public string Unity { get; }
+        public string Version { get; }
+        public string Define => GetFormattedDefine();
+        public string Description { get; }
+        public Dictionary<string, string> Dependencies { get; }
+        public Dictionary<string, string> OptionalDependencies { get; }
+        public AuthorInfo Author { get; }
+        public Dictionary<string, string> Links { get; }
+        
+        public SemVer SemVer => SemVer.Parse(Version);
+        public string RawDefine => _define;
 
-        [Serializable]
-        public class AuthorInfo
+        public bool IsCompatibleWithCurrentUnityVersion => 
+            SemVer.Parse(Application.unityVersion) >= SemVer.Parse(Unity);
+
+        public bool IsValid =>
+            !Equals(default) &&
+            !string.IsNullOrEmpty(Package) &&
+            !string.IsNullOrEmpty(Unity) &&
+            !string.IsNullOrEmpty(Version);
+
+        [JSONConstructor]
+        public KDebuggerModule(string package, string displayName, string unity, string version, string define, 
+            string description, Dictionary<string, string> dependencies, Dictionary<string, string> optionalDependencies, 
+            AuthorInfo author, Dictionary<string, string> links) 
+            : this()
         {
-            public string name;
-            public string email;
-            public string url;
-            
-            internal AuthorInfo(string name)
-            {
-                this.name = name;
-            }
+            Package = package;
+            DisplayName = displayName;
+            Unity = string.IsNullOrEmpty(unity) ? Application.unityVersion : unity;
+            Version = version;
+            _define = define;
+            Description = description;
+            Dependencies = dependencies ?? new Dictionary<string, string>();
+            OptionalDependencies = optionalDependencies ?? new Dictionary<string, string>();
+            Author = author;
+            Links = links ?? new Dictionary<string, string>();
         }
 
-        internal KDebuggerModule(string package, string displayName, string version, string define)
+        public static KDebuggerModule Deserialize(string json)
         {
-            this.package = package;
-            this.displayName = displayName;
-            this.version = version;
-            this.define = define;
+            return JSON.Deserialize<KDebuggerModule>(json);
+        }
+
+        public override string ToString() => $"{DisplayName} ({Package}@{Version}" + (!string.IsNullOrEmpty(Author.Name)
+            ? $" by {Author.Name}"
+            : string.Empty) + ")";
+
+        private string GetFormattedDefine()
+        {
+            if (string.IsNullOrEmpty(_define))
+            {
+                _define = Package.Replace('.', '_');
+            }
+            
+            _define = _define.ToUpper();
+            
+            if (!_define.StartsWith("KDBG__"))
+            {
+                _define = $"KDBG__{_define}";
+            }
+            
+            return _define;
+        }
+
+        [Serializable]
+        [JSONObject(ObjectOptions.IgnoreUnknownKey)]
+        public readonly struct AuthorInfo
+        {
+            public string Name { get; }
+            public string Email { get; }
+            public string Url { get; }
+            
+            [JSONConstructor]
+            public AuthorInfo(string name, string email, string url)
+            {
+                Name = name;
+                Email = email;
+                Url = url;
+            }
         }
     }
 

@@ -1,4 +1,4 @@
-﻿namespace UnityJSON
+﻿namespace KDebugger.Plugins.UnityJSON
 {
 	/// <summary>
 	/// Serialization/deserialization options for a single

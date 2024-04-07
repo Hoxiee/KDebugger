@@ -52,6 +52,7 @@ namespace KDebugger.Services.Panel
         public UIContainer InGameContainer => _inGameContainer;
         
         public UIContainer ToolContainer => _toolContainer;
+        public List<OpenPanelTrigger> ActiveTriggers { get; } = new List<OpenPanelTrigger>();
         
         public TabController Tabs => _tabController;
         public bool IsVisible => _panelContainer.IsVisible;

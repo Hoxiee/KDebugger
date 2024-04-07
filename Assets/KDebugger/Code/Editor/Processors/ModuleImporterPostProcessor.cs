@@ -28,12 +28,13 @@ namespace KDebugger.Editor.Processors
                     if (Path.GetFileName(assetPath).ToLower() == "kdbg_package.json")
                     {
                         KPackageManager.ValidateInstalls();
-                        
-                        foreach (var settings in AssetDatabaseUtility.LoadAllAssetsWithType<KSettings>())
-                        {
-                            settings.FixMissingTabs();
-                        }
                     }
+                }
+                
+                foreach (var settings in AssetDatabaseUtility.LoadAllAssetsWithType<KSettings>())
+                {
+                    settings.FixMissingTabs();
+                    settings.FixMissingShortcuts();
                 }
             }
         }

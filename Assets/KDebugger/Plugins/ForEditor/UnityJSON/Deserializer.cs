@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
-namespace UnityJSON
+namespace KDebugger.Plugins.UnityJSON
 {
 	/// <summary>
 	/// An exception during the deserialization process.

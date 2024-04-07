@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 using KDebugger.Core.Components;
 using KDebugger.Core.ServiceLocator;
+using KDebugger.Services.Panel.Internal;
 using KDebugger.Services.Panel.Tabs;
 using UnityEngine;
 
@@ -15,6 +17,7 @@ namespace KDebugger.Services.Panel
         public UIContainer InGameContainer { get; }
         
         public UIContainer ToolContainer { get; }
+        public List<OpenPanelTrigger> ActiveTriggers { get; }
         
         public event Action<bool> PanelVisibilityChanged;
         

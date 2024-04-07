@@ -124,17 +124,21 @@
                             <ui:Slider label="Alpha" high-value="1" name="alpha" show-input-field="true" binding-path="_ui._openTrigger._configs._screenButton._alpha" style="margin-left: 0; margin-right: 0;" />
                         </ui:VisualElement>
                     </ui:VisualElement>
-                    <ui:VisualElement name="group__trigger__tap-on-corner" style="flex-shrink: 1;">
+                    <ui:VisualElement name="group__trigger__invisible-trigger" style="flex-shrink: 1;">
                         <ui:VisualElement name="__space--double" />
                         <ui:VisualElement name="header">
-                            <ui:Label text="Config - Tap on Corner" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                            <ui:Label text="Config - Invisible Trigger" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
                         </ui:VisualElement>
                         <ui:VisualElement name="content">
-                            <uie:EnumField label="Mode" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+Config+TapOnCornerConfig+TapMode, KDebugger" name="mode" binding-path="_ui._openTrigger._configs._tapOnCorner._mode" style="margin-left: 0; margin-right: 0;" />
-                            <uie:EnumField label="Alignment" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+TriggerPosition, KDebugger" name="alignment" binding-path="_ui._openTrigger._configs._tapOnCorner._alignment" style="margin-left: 0; margin-right: 0;" />
+                            <uie:EnumField label="Mode" type="KDebugger.Core.Components.AdvancedButton+ClickMode, KDebugger" name="mode" binding-path="_ui._openTrigger._configs._invisibleTrigger._mode" style="margin-left: 0; margin-right: 0;" />
+                            <uie:EnumField label="Alignment" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+TriggerPosition, KDebugger" name="alignment" binding-path="_ui._openTrigger._configs._invisibleTrigger._alignment" style="margin-left: 0; margin-right: 0;" />
                             <ui:VisualElement name="__space" style="flex-grow: 1;" />
-                            <ui:Slider label="Alpha" high-value="1" name="alpha" show-input-field="true" binding-path="_ui._openTrigger._configs._tapOnCorner._alpha" style="margin-left: 0; margin-right: 0;" />
-                            <ui:Slider label="Size" high-value="1" name="size" show-input-field="true" binding-path="_ui._openTrigger._configs._tapOnCorner._size" style="margin-left: 0; margin-right: 0;" />
+                            <ui:Slider label="Alpha" high-value="1" name="alpha" show-input-field="true" binding-path="_ui._openTrigger._configs._invisibleTrigger._alpha" style="margin-left: 0; margin-right: 0;" />
+                            <ui:Slider label="Size" high-value="128" name="size" show-input-field="true" binding-path="_ui._openTrigger._configs._invisibleTrigger._size" low-value="8" style="margin-left: 0; margin-right: 0;" />
+                            <ui:VisualElement name="__space" style="flex-grow: 1;" />
+                            <ui:SliderInt label="Click Count" value="42" high-value="10" name="click-count" low-value="1" binding-path="_ui._openTrigger._configs._invisibleTrigger._clickCount" show-input-field="true" tooltip="Required number of clicks to open the panel" style="margin-right: 0; margin-left: 0;" />
+                            <ui:Slider label="Press Duration" high-value="10" low-value="0.5" show-input-field="true" binding-path="_ui._openTrigger._configs._invisibleTrigger._pressDuration" name="press-duration" value="0" style="margin-right: 0; margin-left: 0;" />
+                            <ui:Slider label="Swipe Threshold&#x9;" high-value="300" low-value="10" show-input-field="true" binding-path="_ui._openTrigger._configs._invisibleTrigger._swipeThreshold" name="swipe-threshold" value="0" style="margin-right: 0; margin-left: 0;" />
                         </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
@@ -196,13 +200,14 @@
                 </ui:VisualElement>
             </ui:ScrollView>
         </ui:VisualElement>
-        <ui:ScrollView name="shortcuts" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px; display: flex;">
+        <ui:ScrollView name="shortcuts" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px; display: none;">
             <ui:Toggle label="Enabled" name="enabled" binding-path="_shortcuts._enable" style="margin-left: 0; margin-right: 0;" />
             <ui:Toggle label="Close Panel on Esc" name="close-panel-on-esc" binding-path="_shortcuts._closePanelOnEscape" style="margin-left: 0; margin-right: 0;" />
             <ui:VisualElement name="__space" style="flex-grow: 1;" />
             <ui:VisualElement name="group__shortcuts" style="flex-shrink: 1;">
                 <ui:VisualElement name="header" style="flex-direction: row;">
-                    <ui:Label text="Shortcuts" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                    <ui:Label text="Shortcuts" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px; flex-grow: 1;" />
+                    <ui:Button text="Restore default" name="restore-default" style="margin-top: 2px; margin-bottom: 2px;" />
                 </ui:VisualElement>
                 <ui:VisualElement name="shortcut-validation-message" class="help-box__background-color help-box__border" style="padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px; font-size: 11px; flex-direction: row; border-top-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; border-bottom-left-radius: 3px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; margin-bottom: 2px; align-items: center; margin-top: 0; margin-right: 0; margin-left: 0; display: none;">
                     <ui:VisualElement class="icon__error" style="max-width: 24px; min-width: 24px; max-height: 24px; min-height: 24px;" />

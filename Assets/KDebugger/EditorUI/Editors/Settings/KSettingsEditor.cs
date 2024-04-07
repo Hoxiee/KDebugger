@@ -1,5 +1,4 @@
-﻿using KDebugger.Core;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UIElements;
 
 #if UNITY_2021_2_OR_NEWER
@@ -13,7 +12,7 @@ using Button = UnityEngine.UIElements.Button;
 using Toggle = UnityEngine.UIElements.Toggle;
 
 #if KDEBUGGER
-using System;
+using KDebugger.Core;
 using KDebugger.Tabs.About;
 using KDebugger.Tabs.Settings;
 using KDebugger.Services.Settings;
@@ -52,9 +51,10 @@ namespace KDebugger.Editor.UI.Editors
             ShowWindow(settings);
         }
         
-        [MethodImpl(256)]
         public static VisualElement CreateGUI(KSettings settings)
         {
+            if (!settings) return null;
+            
             return CreateGUI(new SerializedObject(settings));
         }
         
@@ -63,6 +63,8 @@ namespace KDebugger.Editor.UI.Editors
             if (!(settingsObj.targetObject as KSettings)) return null;
 
             var settings = (KSettings)settingsObj.targetObject;
+
+            if (!settings) return null;
             
             #region Root
 
@@ -87,7 +89,8 @@ namespace KDebugger.Editor.UI.Editors
             
             var tabs = new TabView(
                 buttonsContainer: root.Q("tab-buttons"),
-                contentContainer: root.Q("tab-content")).Init();
+                contentContainer: root.Q("tab-content"),
+                $"KDebugger.Settings_{settings.GetInstanceID()}.SelectedTab").Init();
 
             ConfigureSelectedForEditing();
             
@@ -117,6 +120,23 @@ namespace KDebugger.Editor.UI.Editors
 
                 selectedForEditingSettings.RegisterValueChangedCallback(evt =>
                 {
+                    if (evt.newValue == null)
+                    {
+                        selectedForEditingSettings.SetValueWithoutNotify(evt.previousValue);
+                        
+                        return;
+                    }
+                    
+                    if (!evt.newValue)
+                    {
+                        var g = CreateGUI(evt.newValue as KSettings);
+                    
+                        root.Clear();
+                        root.Add(g);
+                        
+                        return;
+                    }
+                    
                     var gui = CreateGUI(evt.newValue as KSettings);
                     
                     root.Clear();
@@ -158,7 +178,8 @@ namespace KDebugger.Editor.UI.Editors
 
                 var categoryTabs = new TabView(
                     category.Q("tab-buttons"), 
-                    category.Q("tab-content")).Init();
+                    category.Q("tab-content"),
+                    $"KDebugger.Settings_{settings.GetInstanceID()}.Tabs.SelectedTab").Init();
 
                 var subCategoryEnableTabs = categoryTabs.GetTab("enable-tabs");
                 var subCategoryConfigureTabs = categoryTabs.GetTab("configure-tabs");
@@ -288,7 +309,8 @@ namespace KDebugger.Editor.UI.Editors
                 
                 var categoryTabs = new TabView(
                     buttonsContainer: category.Q("tab-buttons"),
-                    contentContainer: category.Q("tab-content")).Init();
+                    contentContainer: category.Q("tab-content"),
+                    $"KDebugger.Settings_{settings.GetInstanceID()}.UI.SelectedTab").Init();
                 
                 SubCategory_Main();
                 SubCategory_Styling();
@@ -333,7 +355,7 @@ namespace KDebugger.Editor.UI.Editors
                     var overrideOnMobileTriggerType = subCategory.Q<EnumFlagsField>("override-on-mobile-trigger-type");
                     
                     var configScreenButtonGroup = subCategory.Q("group__trigger__screen-button");
-                    var configTapOnCornerGroup = subCategory.Q("group__trigger__tap-on-corner");
+                    var configInvisibleTrigger = subCategory.Q("group__trigger__invisible-trigger");
 
                     triggerType.RegisterValueChangedCallback(evt =>
                     {
@@ -343,7 +365,7 @@ namespace KDebugger.Editor.UI.Editors
                     {
                         ShowRequiredCategories();
                     });
-                    
+
                     ShowRequiredCategories();
                     
                     return;
@@ -354,9 +376,9 @@ namespace KDebugger.Editor.UI.Editors
                             (settings.UI.OpenTrigger.SelectedTypes & 
                              KSettings.UISettings.OpenTriggerSettings.SelectedTriggerTypes.ScreenButton) != 0);
                         
-                        configTapOnCornerGroup.SetDisplay(
+                        configInvisibleTrigger.SetDisplay(
                             (settings.UI.OpenTrigger.SelectedTypes & 
-                             KSettings.UISettings.OpenTriggerSettings.SelectedTriggerTypes.TapOnCorner) != 0);
+                             KSettings.UISettings.OpenTriggerSettings.SelectedTriggerTypes.InvisibleTrigger) != 0);
                     }
                 }
                 
@@ -373,7 +395,8 @@ namespace KDebugger.Editor.UI.Editors
                     
                     var subCategoryTabs = new TabView(
                         buttonsContainer: subCategory.Q("tab-buttons"),
-                        contentContainer: subCategory.Q("tab-content")).Init();
+                        contentContainer: subCategory.Q("tab-content"),
+                        $"KDebugger.Settings_{settings.GetInstanceID()}.UI.Setup.SelectedTab").Init();
                     
                     SubSubCategory_Behaviour();
                     SubSubCategory_Graphic();
@@ -438,6 +461,13 @@ namespace KDebugger.Editor.UI.Editors
 
                 var group = category.Q("group__shortcuts");
 
+                var restoreDefaultButton = category.Q<Button>("restore-default");
+
+                restoreDefaultButton.clicked += () =>
+                {
+                    settings.Shortcuts.RestoreDefaultShortcuts();
+                };
+                
                 var choices = KBootSettings.Commands.AllCommands
                     .ToDictionary(k => k.Name, v => v.Alias);
 

@@ -1,7 +1,6 @@
 ﻿using System;
 using UnityEditor;
 using UnityEngine;
-using KDebugger;
 using Object = UnityEngine.Object;
 
 namespace KDebugger.Editor

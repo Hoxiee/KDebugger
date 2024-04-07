@@ -1,5 +1,4 @@
-using System.Security.AccessControl;
-using KDebugger.Core;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -9,14 +8,14 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
 #if KDEBUGGER
-using System.IO;
 using System.Linq;
 using System.Reflection;
+using KDebugger.Core;
+using KDebugger.Editor.Helpers;
 using KDebugger.Editor.Helpers.Extensions;
 using KDebugger.Editor.PackageManager;
 using KDebugger.Editor.UI.Editors;
 using KDebugger.Services.Settings;
-using UnityEditor.PackageManager;
 using UnityEditor.UIElements;
 #endif
 #endif
@@ -42,10 +41,10 @@ namespace KDebugger.Editor.UI.Windows
         [SerializeField] private Texture2D _unityIcon;
         [SerializeField] private Texture2D _websiteIcon;
         [SerializeField] private Texture2D _supportIcon;
-        
+
 #if UNITY_2021_2_OR_NEWER
         
-        [MenuItem("KDebugger/Preferences")]
+        [MenuItem("KDebugger/Preferences %&K")]
         public static void ShowWindow()
         {
             var window = GetWindow<DebuggerPreferencesWindow>();
@@ -128,8 +127,9 @@ namespace KDebugger.Editor.UI.Windows
         
         private void Create_SideBar_Tabs()
         {
-            _tabs = new TabView(_categoryContainer, _contentContainer).Init();
-                
+            _tabs = new TabView(_categoryContainer, _contentContainer, "KDebugger.Preferences.SelectedTab")
+                .Init();
+            
             foreach (var tab in _tabs.Tabs)
             {
                 switch (tab.Key)
@@ -142,7 +142,7 @@ namespace KDebugger.Editor.UI.Windows
                     case "pm__built-in":            SetIconToTab(tab, _packageManagerBuiltInModulesIcon); break;
                 }
             }
-            
+
             return;
             
             [MethodImpl(256)]
@@ -397,6 +397,7 @@ namespace KDebugger.Editor.UI.Windows
         private void Create_Tab_Settings_Boot()
         {
             var tab = _tabs.GetTab("settings__boot");
+            var currentSettingsTab = _tabs.GetTab("settings__current");
             
 #if KDEBUGGER
             tab.Content.Bind(_bootSettingsObj);
@@ -418,6 +419,14 @@ namespace KDebugger.Editor.UI.Windows
                 ConfigureSettingProfiles();
                 
                 ConfigureCurrentSettingProfileTab(KBootSettings.CurrentSettings);
+
+                currentSettingsTab.OnSelect += () =>
+                {
+                    if (currentSettingsTab.Content.childCount <= 1)
+                    {
+                        ConfigureCurrentSettingProfileTab(KBootSettings.CurrentSettings);
+                    }
+                };
                 
                 return;
                 
@@ -453,7 +462,7 @@ namespace KDebugger.Editor.UI.Windows
                         {
                             ConfigureCurrentSettingProfileTab(field.value as KSettings);
                             
-                            _tabs.SelectTab("settings__current");
+                            _tabs.SelectTab(currentSettingsTab.Name);
                         });
                         edit.RegisterCallback<ContextClickEvent>(evt =>
                         {
@@ -467,13 +476,12 @@ namespace KDebugger.Editor.UI.Windows
                 [MethodImpl(256)]
                 void ConfigureCurrentSettingProfileTab(KSettings profile)
                 {
-                    var settingsTab = _tabs.GetTab("settings__current");
                     var gui = KSettingsEditor.CreateGUI(profile);
                     
-                    settingsTab.Content.Clear();
-                    settingsTab.Content.Add(gui);
+                    currentSettingsTab.Content.Clear();
+                    currentSettingsTab.Content.Add(gui);
 
-                    settingsTab.Button.tooltip = $"Editing: {profile.name}";
+                    currentSettingsTab.Button.tooltip = $"Editing: {profile.name}";
                 }
             }
 
@@ -570,41 +578,84 @@ namespace KDebugger.Editor.UI.Windows
 #if KDEBUGGER
             var moduleList = tab.Q<ScrollView>("module-list");
             
-            tab.Button.RegisterCallbackOnce<ClickEvent>(evt => RefreshModuleList());
+            if (_tabs.SelectedTab == tab.Name)
+            {
+                RefreshModuleList();
+            }
+            else
+            {
+                tab.OnSelect += RefreshOnce;
+            }
+            
+            tab.Button.RegisterCallback<ContextClickEvent>(evt =>
+            {
+                if (tab.Content.enabledSelf)
+                {
+                    RefreshModuleList(true);
+                }
+            });
             
             return;
             
-            void RefreshModuleList()
+            void RefreshOnce()
+            {
+                RefreshModuleList();
+                
+                tab.OnSelect -= RefreshOnce;
+            }
+
+            void RefreshModuleList(bool forceUpdateCache = false)
             {
                 moduleList.Clear();
-                
-                var modules = KPackageManager.GetCachedBuiltInModules();
+
+                var modules = KPackageManager.GetCachedModules(forceUpdateCache);
 
                 foreach (var mod in modules)
                 {
                     var element = _moduleTemplate.Instantiate().contentContainer;
 
                     BindModuleItem(element, mod.Value.Module);
-                    
-                    moduleList.Add(element);
+
+                    if (mod.Key == "kdebugger.essentials")
+                    {
+                        moduleList.Insert(0, element);
+                    }
+                    else
+                    {
+                        moduleList.Add(element);
+                    }
                 }
             }
 
             void BindModuleItem(VisualElement moduleItem, KDebuggerModule module)
             {
-                var header = moduleItem.Q("header");
+                var header = moduleItem.Q<Button>("header");
                 {
                     var modName = header.Q<Label>("mod-name");
                     var modVersion = header.Q<Label>("mod-version");
                     
-                    var modImportButton = header.Q<Button>("mod-import");
                     var modRemoveButton = header.Q<Button>("mod-remove");
-
-                    modName.text = module.displayName;
-                    modVersion.text = module.version;
-
-                    modImportButton.clicked += () => KPackageManager.Import(module.package);
-                    modRemoveButton.clicked += () => KPackageManager.Remove(module.package);
+                    var modImportButton = header.Q<Button>("mod-import");
+                    
+                    modName.text = module.DisplayName;
+                    modVersion.text = module.Version;
+                    
+                    modRemoveButton.clicked += () =>
+                    {
+                        tab.Content.SetEnabled(false);
+                        KPackageManager.Remove(module.Package);
+                    };
+                    modImportButton.clicked += () =>
+                    {
+                        tab.Content.SetEnabled(false);
+                        KPackageManager.Import(module.Package);
+                    };
+                    
+                    modRemoveButton.SetDisplay(
+                        module.IsCompatibleWithCurrentUnityVersion && KPackageManager.Installed.ContainsKey(module.Package));
+                    
+                    modImportButton.SetDisplay(
+                        module.IsCompatibleWithCurrentUnityVersion && !KPackageManager.Installed.ContainsKey(module.Package));
                 }
                 
                 var content = moduleItem.Q("content");
@@ -613,78 +664,85 @@ namespace KDebugger.Editor.UI.Windows
                     var modPackage = content.Q<Label>("mod-package");
                     var modDefine = content.Q<Label>("mod-define");
                     var modDescription = content.Q<Label>("mod-description");
-
-                    var hasAuthorLink = !string.IsNullOrEmpty(module.author.url);
-                    modAuthor.EnableInClassList("link", hasAuthorLink);
-                    if (hasAuthorLink)
+                    
+                    if (!string.IsNullOrEmpty(module.Author.Url))
                     {
-                        modAuthor.RegisterCallback<ClickEvent>(evt => Application.OpenURL(module.author.url));
+                        modAuthor.AddToClassList("link");
+                        modAuthor.AddToClassList("link__cursor");
+                        
+                        modAuthor.RegisterCallback<ClickEvent>(evt => Application.OpenURL(module.Author.Url));
                     }
                     
-                    modAuthor.text = module.author.name;
-                    modPackage.text = module.package;
-                    modDefine.text = module.define.ToUpper();
-                    modDescription.text = module.description;
-
-                    Debug.Log(module.links);
+                    modAuthor.text = module.Author.Name;
+                    modAuthor.tooltip = module.Author.Url ?? string.Empty;
                     
-                    header.RegisterCallback<FocusOutEvent>(evt =>
+                    modPackage.text = module.Package;
+                    
+                    modDefine.text = module.RawDefine;
+                    modDefine.tooltip = $"Click to copy define `{module.Define}`";
+                    modDefine.RegisterCallback<ClickEvent>(evt => GUIUtility.systemCopyBuffer = module.Define);
+                    
                     {
-                        evt.StopPropagation();
-                    });
+                        var linkRegex = new Regex(
+                            @"(?<link>(?:http(?:s)?:\/\/)?[\w.-]+(?:\.[\w\.-]+)+[\w\-\._~:/?#[\]@!\$&'\(\)\*\+,;=.]+\b/?)\)?", 
+                            RegexOptions.Multiline);
+                        
+                        modDescription.text = linkRegex.Replace(module.Description, m => 
+                            $"<a href={m.Value}>{m.Value}</a>");
+                    }
+                    
+                    var links = content.Q("links");
 
-                    if (module.links != null)
+                    var linkCounter = 0;
+                    foreach (var linkDef in module.Links)
                     {
-                        var links = content.Q("links");
-
-                        var counter = 0;
-                        foreach (var linkDef in module.links)
+                        if (linkCounter++ > 0)
                         {
-                            if (counter++ > 0)
-                            {
-                                links.Add(new Label(" | ")
-                                {
-                                    style =
-                                    {
-                                        fontSize = 10,
-                                        paddingRight = 6,
-                                        paddingLeft = 6,
-                                    }
-                                });
-                            }
-
-                            var link = new Label(linkDef.Key)
+                            links.Add(new Label(" | ")
                             {
                                 style =
                                 {
-                                    fontSize = 10,
-                                    paddingLeft = 0,
-                                    paddingRight = 0,
-                                    paddingTop = 0,
-                                    paddingBottom = 0,
+                                    paddingRight = 6,
+                                    paddingLeft = 6,
                                 }
-                            };
-
-                            link.AddToClassList("link");
-
-                            link.RegisterCallback<ClickEvent>(evt => Application.OpenURL(linkDef.Value));
-
-                            links.Add(link);
+                            });
                         }
+
+                        var link = new Label(linkDef.Key.ToPascalCase())
+                        {
+                            style =
+                            {
+                                paddingLeft = 0,
+                                paddingRight = 0,
+                                paddingTop = 0,
+                                paddingBottom = 0,
+                            },
+                            tooltip = linkDef.Value ?? string.Empty,
+                        };
+
+                        link.AddToClassList("link");
+                        link.AddToClassList("link__cursor");
+
+                        link.RegisterCallback<ClickEvent>(evt => Application.OpenURL(linkDef.Value));
+
+                        links.Add(link);
                     }
+                    
+                    links.SetDisplay(linkCounter > 0);
                 }
+                
                 header.style.borderBottomLeftRadius = 6;
                 header.style.borderBottomRightRadius = 6;
                 content.SetDisplay(false);
                 
-                header.RegisterCallback<ClickEvent>(evt =>
+                header.clicked += () =>
                 {
                     var isShowContent = content.style.display.value == DisplayStyle.None;
 
                     header.style.borderBottomLeftRadius = isShowContent ? 0 : 6;
                     header.style.borderBottomRightRadius = isShowContent ? 0 : 6;
                     content.SetDisplay(isShowContent);
-                });
+                };
             }
 #else
             tab.Button.SetEnabled(false);

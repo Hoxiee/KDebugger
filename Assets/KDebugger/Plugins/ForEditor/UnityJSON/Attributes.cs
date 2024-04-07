@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace UnityJSON
+namespace KDebugger.Plugins.UnityJSON
 {
 	/// <summary>
 	/// Defines the JSON serialization and deserialization options for a 

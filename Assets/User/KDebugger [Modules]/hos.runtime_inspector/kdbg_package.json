@@ -1,0 +1,24 @@
+﻿{
+    "package": "hos.runtime_inspector",
+    "displayName": "Runtime Inspector",
+    "version": "0.0.1",
+    "define": "RUNTIME_INSPECTOR",
+    "description": "Module that adds inspector and hierarchy to runtime. \n\nUses a third party plugin with some modifications. \n\nPlugin: https://github.com/yasirkula/UnityRuntimeInspector/",
+    "dependencies": {
+        
+    },
+    "optionalDependencies": {
+        "essentials": "*"
+    },
+    "author": {
+        "name": "HoSHIZA",
+        "email": "hoshiza78@gmail.com",
+        "url": "https://github.com/HoSHIZA"
+    },
+    "links": {
+        "documentation": "https://k-debugger.github.io/docs/modules/runtime-inspector/",
+        "changelog": "https://k-debugger.github.io/docs/modules/runtime-inspector/changelog/",
+        "thirdParty": "https://github.com/yasirkula/UnityRuntimeInspector/",
+        "thirdPartyLicense": "https://github.com/yasirkula/UnityRuntimeInspector/blob/master/LICENSE.txt"
+    }
+}

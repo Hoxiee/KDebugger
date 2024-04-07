@@ -1,0 +1,22 @@
+﻿{
+    "package": "kdebugger.essentials",
+    "displayName": "Essentials",
+    "version": "1.0.0",
+    "define": "ESSENTIALS",
+    "description": "Essential content for KDebugger, containing basic debugging tools. Required for many modules.",
+    "dependencies": {
+        
+    },
+    "optionalDependencies": {
+
+    },
+    "author": {
+        "name": "S::GΔMES",
+        "email": "hoshiza78@gmail.com",
+        "url": "https://github.com/HoSHIZA"
+    },
+    "links": {
+        "documentation": "https://k-debugger.github.io/docs/modules/essentials/",
+        "changelog": "https://k-debugger.github.io/docs/modules/essentials/changelog/"
+    }
+}

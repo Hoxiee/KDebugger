@@ -197,7 +197,7 @@ namespace KDebugger.Tabs.{Tab}.Examples
 // #endif
         
         [PublicAPI]
-        public static string Create_Module([NotNull] string path, [NotNull] KDebuggerModule module, 
+        public static string Create_Module([NotNull] string path, KDebuggerModule module, 
             Type[] providers = null)
         {
             DirectoryInfo modDir;

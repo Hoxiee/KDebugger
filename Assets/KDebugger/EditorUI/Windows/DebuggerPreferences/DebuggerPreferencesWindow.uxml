@@ -1,5 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
-    <Style src="project://database/Assets/KDebugger/EditorUI/KDebugger.Editor.CommonStyle.uss?fileID=7433441132597879392&amp;guid=a05cd937271eb6c4280bdf9204d15bb4&amp;type=3#KDebugger.Editor.CommonStyle[UNSUPPORTED_IN_UI_BUILDER]" />
+    <Style src="project://database/Assets/KDebugger/EditorUI/KDebugger.Editor.CommonStyle.uss?fileID=7433441132597879392&amp;guid=a05cd937271eb6c4280bdf9204d15bb4&amp;type=3#KDebugger.Editor.CommonStyle" />
     <ui:VisualElement name="mainContainer" style="flex-grow: 1; flex-direction: row;">
         <ui:ScrollView name="root-tab-buttons" horizontal-scroller-visibility="Hidden" class="border__border-color common__background-color" style="padding-top: 12px; border-right-width: 2px; width: 225px;">
             <ui:VisualElement name="kdebugger" class="tab__clickable" style="flex-direction: row; align-items: center;">
@@ -30,32 +30,32 @@
             </ui:VisualElement>
             <ui:VisualElement name="__space" />
             <ui:VisualElement name="docs" class="tab__link-button" style="flex-direction: row; align-items: center;">
-                <ui:Label text="https://hoshiza.github.io/kdebugger.github.io/docs/" name="link" enable-rich-text="false" style="display: none;" />
+                <ui:Label text="https://k-debugger.github.io/docs/" name="link" enable-rich-text="false" style="display: none;" />
                 <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
                 <ui:Label text="Documentation" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
             </ui:VisualElement>
             <ui:VisualElement name="docs__overview" class="tab__nested tab__link-button" style="flex-direction: row; align-items: center;">
-                <ui:Label text="https://hoshiza.github.io/kdebugger.github.io/docs/overview/" name="link" enable-rich-text="false" style="display: none;" />
+                <ui:Label text="https://k-debugger.github.io/docs/overview/" name="link" enable-rich-text="false" style="display: none;" />
                 <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
                 <ui:Label text="Overview" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
             </ui:VisualElement>
             <ui:VisualElement name="docs__quick-start" class="tab__nested tab__link-button" style="flex-direction: row; align-items: center;">
-                <ui:Label text="https://hoshiza.github.io/kdebugger.github.io/docs/quick-start/" name="link" enable-rich-text="false" style="display: none;" />
+                <ui:Label text="https://k-debugger.github.io/docs/quick-start/" name="link" enable-rich-text="false" style="display: none;" />
                 <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
                 <ui:Label text="Quick Start" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
             </ui:VisualElement>
             <ui:VisualElement name="docs__modules" class="tab__nested tab__link-button" style="flex-direction: row; align-items: center;">
-                <ui:Label text="https://hoshiza.github.io/kdebugger.github.io/docs/modules/" name="link" enable-rich-text="false" style="display: none;" />
+                <ui:Label text="https://k-debugger.github.io/docs/modules/" name="link" enable-rich-text="false" style="display: none;" />
                 <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
                 <ui:Label text="Modules" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
             </ui:VisualElement>
             <ui:VisualElement name="docs__dev-manual" class="tab__nested tab__link-button" style="flex-direction: row; align-items: center;">
-                <ui:Label text="https://hoshiza.github.io/kdebugger.github.io/docs/dev-manual/" name="link" enable-rich-text="false" style="display: none;" />
+                <ui:Label text="https://k-debugger.github.io/docs/dev-manual/" name="link" enable-rich-text="false" style="display: none;" />
                 <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
                 <ui:Label text="Dev Manual" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
             </ui:VisualElement>
             <ui:VisualElement name="docs__themes" class="tab__nested tab__link-button" style="flex-direction: row; align-items: center;">
-                <ui:Label text="https://hoshiza.github.io/kdebugger.github.io/docs/themes/" name="link" enable-rich-text="false" style="display: none;" />
+                <ui:Label text="https://k-debugger.github.io/docs/themes/" name="link" enable-rich-text="false" style="display: none;" />
                 <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
                 <ui:Label text="Themes" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
             </ui:VisualElement>
@@ -66,12 +66,12 @@
                 <ui:Label text="Links" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
             </ui:VisualElement>
             <ui:VisualElement name="links__website" class="tab__nested tab__link-button" style="flex-direction: row; align-items: center;">
-                <ui:Label text="https://hoshiza.github.io/kdebugger.github.io/" name="link" enable-rich-text="false" style="display: none;" />
+                <ui:Label text="https://hoshiza.https://k-debugger.github.io/" name="link" enable-rich-text="false" style="display: none;" />
                 <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
                 <ui:Label text="Website" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
             </ui:VisualElement>
             <ui:VisualElement name="links__support" class="tab__nested tab__link-button" style="flex-direction: row; align-items: center;">
-                <ui:Label name="link" enable-rich-text="false" style="display: none;" />
+                <ui:Label name="link" enable-rich-text="false" text="https://k-debugger.github.io/support/" style="display: none;" />
                 <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
                 <ui:Label text="Support" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
             </ui:VisualElement>
@@ -95,7 +95,7 @@
                                 <ui:Button text="Manual" name="manual" tooltip="KDebugger will load when KDebugger.Init() is manually called." style="margin-top: 0; margin-right: 8px; margin-bottom: 0; margin-left: 0; padding-top: 4px; padding-right: 8px; padding-bottom: 4px; padding-left: 8px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;" />
                                 <ui:Button text="Automatic" name="auto" tooltip="KDebugger is automatically loads when you start the game." style="margin-top: 0; margin-right: 8px; margin-bottom: 0; margin-left: 0; padding-top: 4px; padding-right: 8px; padding-bottom: 4px; padding-left: 8px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;" />
                                 <ui:VisualElement name="__space" style="flex-grow: 1;" />
-                                <ui:Button text="Enable Auth" name="enable-auth" enabled="false" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 4px; padding-right: 8px; padding-bottom: 4px; padding-left: 8px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;" />
+                                <ui:Button text="Enable Auth [WIP]" name="enable-auth" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 4px; padding-right: 8px; padding-bottom: 4px; padding-left: 8px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;" />
                             </ui:VisualElement>
                         </ui:VisualElement>
                     </ui:VisualElement>

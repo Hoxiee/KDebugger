@@ -1,35 +1,33 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
     <Style src="project://database/Assets/KDebugger/EditorUI/KDebugger.Editor.CommonStyle.uss?fileID=7433441132597879392&amp;guid=a05cd937271eb6c4280bdf9204d15bb4&amp;type=3#KDebugger.Editor.CommonStyle" />
     <ui:VisualElement name="module" style="border-top-left-radius: 6px; border-top-right-radius: 6px; border-bottom-right-radius: 6px; border-bottom-left-radius: 6px; padding-bottom: 8px;">
-        <ui:VisualElement name="header" class="module__clickable help-box__background-color" style="padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px; flex-direction: row; flex-wrap: wrap; min-height: 36px; border-top-left-radius: 6px; border-top-right-radius: 6px;">
-            <ui:Label text="Module" name="mod-name" style="-unity-text-align: middle-left; font-size: 16px; padding-left: 8px; padding-right: 8px; margin-top: 2px; margin-bottom: 2px; flex-grow: 1; -unity-font-style: bold;" />
-            <ui:Label text="1.0.0" name="mod-version" style="-unity-text-align: middle-left; font-size: 12px; padding-left: 4px; padding-right: 4px; margin-top: 2px; margin-bottom: 2px; padding-top: 0; padding-bottom: 0;" />
+        <ui:Button name="header" enable-rich-text="false" emoji-fallback-support="false" select-word-by-double-click="false" select-line-by-triple-click="false" display-tooltip-when-elided="false" class="module__clickable" style="border-top-left-radius: 6px; border-top-right-radius: 6px; border-bottom-right-radius: 0; border-bottom-left-radius: 0; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; min-height: 36px; flex-shrink: 1; flex-direction: row; flex-wrap: wrap;">
+            <ui:Label text="Module" name="mod-name" style="-unity-text-align: middle-left; font-size: 14px; padding-left: 8px; padding-right: 8px; margin-top: 2px; margin-bottom: 2px; flex-grow: 1; -unity-font-style: bold;" />
+            <ui:Label text="1.0.0" name="mod-version" style="-unity-text-align: middle-left; padding-left: 4px; padding-right: 4px; margin-top: 2px; margin-bottom: 2px; padding-top: 0; padding-bottom: 0;" />
             <ui:VisualElement style="flex-grow: 0; flex-direction: row; flex-shrink: 0;">
-                <ui:Button text="Remove" name="mod-remove" style="border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; padding-right: 12px; padding-left: 12px; font-size: 14px; margin-top: 3px; margin-right: 2px; margin-bottom: 3px; margin-left: 6px;" />
-                <ui:Button text="Import" name="mod-import" style="border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; padding-right: 12px; padding-left: 12px; font-size: 14px; margin-top: 3px; margin-right: 1px; margin-bottom: 3px; margin-left: 6px;" />
+                <ui:Button text="Remove" name="mod-remove" style="border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; padding-right: 12px; padding-left: 12px; margin-top: 3px; margin-right: 2px; margin-bottom: 3px; margin-left: 6px; border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px;" />
+                <ui:Button text="Import" name="mod-import" style="border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; padding-right: 12px; padding-left: 12px; margin-top: 3px; margin-right: 1px; margin-bottom: 3px; margin-left: 6px; border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px;" />
             </ui:VisualElement>
-        </ui:VisualElement>
+        </ui:Button>
         <ui:VisualElement name="content" class="foreground__background-color" style="flex-grow: 1; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 6px; border-bottom-left-radius: 6px; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px;">
             <ui:VisualElement style="flex-grow: 0; margin-bottom: 12px; flex-direction: column; justify-content: flex-start; flex-wrap: wrap; flex-shrink: 0;">
-                <ui:VisualElement name="info" style="flex-grow: 1; flex-direction: row; flex-shrink: 0; align-items: stretch; padding-bottom: 6px; flex-wrap: wrap; justify-content: flex-start;">
-                    <ui:Label text="Author" name="mod-author" class="link" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; font-size: 10px; -unity-font-style: normal;" />
-                    <ui:Label text=" · " style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; font-size: 10px; -unity-font-style: bold-and-italic;" />
-                    <ui:Label text="package" name="mod-package" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; font-size: 10px; -unity-font-style: normal;" />
-                    <ui:Label text=" · " style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; font-size: 10px; -unity-font-style: bold-and-italic;" />
-                    <ui:Label text="1.0.0" name="mod-version" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; font-size: 10px; -unity-font-style: normal;" />
-                    <ui:VisualElement style="flex-grow: 1;" />
-                    <ui:VisualElement style="flex-grow: 0; flex-direction: row;">
-                        <ui:Label text="Define: " style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; font-size: 10px;" />
-                        <ui:Label text="DEFINE" name="mod-define" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; font-size: 10px; -unity-font-style: bold;" />
+                <ui:VisualElement name="info" style="flex-grow: 1; flex-direction: column; flex-shrink: 0; align-items: stretch; flex-wrap: wrap; justify-content: flex-start;">
+                    <ui:VisualElement style="flex-grow: 1; flex-direction: row; flex-wrap: wrap;">
+                        <ui:Label text="package" name="mod-package" selectable="true" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-font-style: italic;" />
+                        <ui:Label text=" · " style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;" />
+                        <ui:Label text="1.0.0" name="mod-version" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;" />
+                        <ui:Label text=" by " style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;" />
+                        <ui:Label text="Author" name="mod-author" class="link" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;" />
+                        <ui:VisualElement style="flex-grow: 1;" />
+                        <ui:VisualElement name="define-container" style="flex-grow: 0; flex-direction: row;">
+                            <ui:Label text="Define: " style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;" />
+                            <ui:Label text="DEFINE" name="mod-define" class="link__cursor" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-font-style: bold;" />
+                        </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement name="links" style="flex-direction: row; flex-grow: 1; flex-shrink: 0;">
-                    <ui:Label text="Documentation" name="mod-documentation" class="link" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; font-size: 10px; -unity-font-style: normal;" />
-                    <ui:Label text="|" name="sep" style="font-size: 10px; padding-top: 0; padding-right: 6px; padding-bottom: 0; padding-left: 6px;" />
-                    <ui:Label text="Changelog" name="mod-changelog" class="link" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; font-size: 10px; -unity-font-style: normal;" />
-                </ui:VisualElement>
+                <ui:VisualElement name="links" style="flex-direction: row; flex-grow: 1; flex-shrink: 0; padding-top: 4px; display: none;" />
             </ui:VisualElement>
-            <ui:Label text="Description" name="mod-description" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; flex-wrap: wrap; white-space: normal;" />
+            <ui:Label text="Description" name="mod-description" selectable="true" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; flex-wrap: wrap; white-space: normal;" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

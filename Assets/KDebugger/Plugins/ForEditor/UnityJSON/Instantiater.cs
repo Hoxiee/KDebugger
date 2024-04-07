@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 
-namespace UnityJSON
+namespace KDebugger.Plugins.UnityJSON
 {
 	/// <summary>
 	/// An exception during the instantiation process.

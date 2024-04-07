@@ -1,6 +1,6 @@
 ﻿using System;
-using System.Runtime.Serialization;
 using KDebugger.Core;
+using KDebugger.Core.Components;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Styling;
 using KDebugger.Services.Panel.Tabs;
@@ -53,13 +53,17 @@ namespace KDebugger.Services.Settings
                 
                 ArrayUtility.Remove(ref _tabs, tab);
             }
+        }
 
+        /// <remarks>Method only for Editor!</remarks>
+        internal void FixMissingShortcuts()
+        {
             foreach (var shortcut in _shortcuts.AllShortcuts)
             {
                 var sh = KBootSettings.Commands.AllCommands
                     .FirstOrDefault(t => string.Equals(t.Alias, shortcut.Action));
-
-                if (sh == null) continue;
+                
+                if (sh != null) continue;
                 
                 _shortcuts.RemoveShortcut(shortcut);
             }
@@ -124,12 +128,14 @@ namespace KDebugger.Services.Settings
         {
             [SerializeField] private bool _enable = true;
             [SerializeField] private bool _closePanelOnEscape = true;
+
+            [SerializeField] private KeyboardShortcut[] _allShortcuts = _default;
             
-            [SerializeField] private KeyboardShortcut[] _allShortcuts = new KeyboardShortcut[]
+            private static KeyboardShortcut[] _default = new KeyboardShortcut[]
             {
                 new KeyboardShortcut(0, KeyCode.BackQuote, "debug_panel.toggle"),
                 new KeyboardShortcut(0, KeyCode.F5, "debug_panel.reload_active_tab"),
-                
+
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha1, "debug_panel.open_tab.0"),
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha2, "debug_panel.open_tab.1"),
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha3, "debug_panel.open_tab.2"),
@@ -140,15 +146,22 @@ namespace KDebugger.Services.Settings
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha8, "debug_panel.open_tab.7"),
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha9, "debug_panel.open_tab.8"),
                 new KeyboardShortcut(KeyboardShortcut.Modifiers.Alt, KeyCode.Alpha0, "debug_panel.open_tab.settings"),
-                
-                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.Q, "action.quit"),
-                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.P, "action.pause"),
-                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.R, "action.restart"),
-                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Alt, KeyCode.C, "action.gc_collect"),
-                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.M, "action.hide_debug_ui"),
-                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.C, "action.clear_messages_without_key"),
-                
-                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.W, "feature.show_wireframes"),
+
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.Q, 
+                    "action.quit"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.P,
+                    "action.pause"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.R,
+                    "action.restart"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Alt, KeyCode.C,
+                    "action.gc_collect"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.M,
+                    "action.hide_debug_ui"),
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.C,
+                    "action.clear_messages_without_key"),
+
+                new KeyboardShortcut(KeyboardShortcut.Modifiers.Ctrl | KeyboardShortcut.Modifiers.Shift, KeyCode.W,
+                    "feature.show_wireframes"),
             };
             
             public bool Enable => _enable;
@@ -168,6 +181,12 @@ namespace KDebugger.Services.Settings
             internal void RemoveShortcut(KeyboardShortcut shortcut)
             {
                 ArrayUtility.Remove(ref _allShortcuts, shortcut);
+            }
+            
+            /// <remarks>Method only for Editor!</remarks>
+            internal void RestoreDefaultShortcuts()
+            {
+                _allShortcuts = _default;
             }
 #endif
 
@@ -320,10 +339,10 @@ namespace KDebugger.Services.Settings
                 public sealed class Config
                 {
                     [SerializeField] private ScreenButtonConfig _screenButton;
-                    [SerializeField] private TapOnCornerConfig _tapOnCorner;
+                    [SerializeField] private InvisibleTriggerConfig _invisibleTrigger;
 
                     public ScreenButtonConfig ScreenButton => _screenButton;
-                    public TapOnCornerConfig TapOnCorner => _tapOnCorner;
+                    public InvisibleTriggerConfig InvisibleTrigger => _invisibleTrigger;
 
                     [Serializable]
                     public sealed class ScreenButtonConfig
@@ -344,33 +363,27 @@ namespace KDebugger.Services.Settings
                     }
                     
                     [Serializable]
-                    public sealed class TapOnCornerConfig
+                    public sealed class InvisibleTriggerConfig
                     {
-                        [SerializeField] private TapMode _mode;
+                        [SerializeField] private AdvancedButton.ClickMode _mode;
                         
                         [SerializeField] private TriggerPosition _alignment = TriggerPosition.TopLeft;
-                        [SerializeField] private float _alpha = 1f;
-                        [SerializeField] private float _size = 64f;
+                        [SerializeField] private float _alpha = 1f; // 0f - 1f
+                        [SerializeField] private float _size = 64f; // 8f - 128f
+
+                        [SerializeField] private byte _clickCount = 1;
+                        [SerializeField] private float _pressDuration = 0.9f;
+                        [SerializeField] private float _swipeThreshold = 50f;
                         
-                        public TapMode Mode => _mode;
+                        public AdvancedButton.ClickMode Mode => _mode;
                         
                         public TriggerPosition Alignment => _alignment;
                         public float Alpha => _alpha;
                         public float Size => _size;
-                        
-                        [Serializable]
-                        public enum TapMode
-                        {
-                            Tap,
-                            [EnumMember(Value = "Hold [WIP]")] 
-                            Hold,
-                            [EnumMember(Value = "Tap & Hold [WIP]")]
-                            TapAndHold,
-                            [EnumMember(Value = "Swipe [WIP]")] 
-                            Swipe,
-                            [EnumMember(Value = "Hold & Swipe [WIP]")]
-                            HoldAndSwipe,
-                        }
+
+                        public byte ClickCount => _clickCount;
+                        public float PressDuration => _pressDuration;
+                        public float SwipeThreshold => _swipeThreshold;
                     }
                 }
 
@@ -393,7 +406,7 @@ namespace KDebugger.Services.Settings
                 public enum SelectedTriggerTypes
                 {
                     ScreenButton = 1 << 0,
-                    TapOnCorner = 1 << 1,
+                    InvisibleTrigger = 1 << 1,
                 }
             }
             

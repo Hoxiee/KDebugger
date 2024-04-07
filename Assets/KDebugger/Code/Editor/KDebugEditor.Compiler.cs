@@ -124,8 +124,10 @@ namespace KDebugger.Editor
             
             #region Csc.rsp defines
 
-            public static bool AddDefineToCscRsp(string define)
+            public static bool AddDefineToCscRsp(string define, bool assetDatabaseRefresh = true)
             {
+                define = define.ToUpper();
+                
                 var defines = ReadDefinesFromCscRsp();
 
                 if (defines.Contains(define))
@@ -137,13 +139,15 @@ namespace KDebugger.Editor
 
                 defines[defines.Length - 1] = define;
 
-                WriteDefinesToCscRsp(defines);
+                WriteDefinesToCscRsp(defines, assetDatabaseRefresh);
 
                 return true;
             }
 
-            public static bool RemoveDefineFromCscRsp(string define)
+            public static bool RemoveDefineFromCscRsp(string define, bool assetDatabaseRefresh = true)
             {
+                define = define.ToUpper();
+                
                 var defines = ReadDefinesFromCscRsp();
 
                 if (defines.Contains(define))
@@ -155,7 +159,7 @@ namespace KDebugger.Editor
 
                 Array.Clear(defines, index, 1);
 
-                WriteDefinesToCscRsp(defines);
+                WriteDefinesToCscRsp(defines, assetDatabaseRefresh);
 
                 return true;
             }
@@ -169,7 +173,7 @@ namespace KDebugger.Editor
                 var result = new string[matches.Count];
                 for (var i = 0; i < matches.Count; i++)
                 {
-                    result[i] = matches[i].Groups[1].Value;
+                    result[i] = matches[i].Groups[1].Value.ToUpper();
                 }
 
                 return result;

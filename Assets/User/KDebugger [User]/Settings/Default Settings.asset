@@ -15,16 +15,13 @@ MonoBehaviour:
   _tabs:
   - _tab: {fileID: 4288062166311992902, guid: cb524020439aa3345943d2fa2070e001, type: 3}
     _tabSettings:
-      rid: 9078947114184343564
+      rid: 6703934765638091390
   - _tab: {fileID: 7666586112949167399, guid: af899038eb4e3e44a85fb5d1edd4122a, type: 3}
     _tabSettings:
-      rid: 9078947114184343565
+      rid: 6703934765638091389
   - _tab: {fileID: 7244886813803743201, guid: 35534e9b503148a40b2820b0c7472791, type: 3}
     _tabSettings:
-      rid: 9078947114184343566
-  - _tab: {fileID: 7854925519936807, guid: 2c0c6be16cd65fc419bd299c54fd5c96, type: 3}
-    _tabSettings:
-      rid: 9078947114184343567
+      rid: 6703934765638091392
   _project:
     _logLevel: 2147483647
     _collectGarbageAfterStartup: 1
@@ -110,7 +107,7 @@ MonoBehaviour:
         _openPanelAnimation: 1
         _animationDuration: 0.15
     _openTrigger:
-      _selectedTypes: 1
+      _selectedTypes: -1
       _overrideOnMobile: 0
       _configs:
         _screenButton:
@@ -119,15 +116,18 @@ MonoBehaviour:
           _alignment: 2
           _indent: 16
           _alpha: 1
-        _tapOnCorner:
-          _mode: 0
-          _alignment: 0
-          _alpha: 1
-          _size: 1
+        _invisibleTrigger:
+          _mode: 2
+          _alignment: 2
+          _alpha: 0.03
+          _size: 48
+          _clickCount: 3
+          _pressDuration: 0.9
+          _swipeThreshold: 100
     _infoPanel:
       _enabled: 1
       _refreshRate: 0.25
-      _elements: -1
+      _elements: 2147483647
     _setup:
       _liveUpdateInEditor: 1
       _layer:
@@ -151,19 +151,10 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 9078947114184343564
-      type: {class: SystemTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
-      data:
-        _defaultSortIndex: 1000
-        _infoBlocks: 2147483647
-        _strictWithinScreen: 1
-        _changeAlpha: 1
-        _unlockedAlpha: 255
-        _lockedAlpha: 100
-    - rid: 9078947114184343565
+    - rid: 6703934765638091389
       type: {class: ConsoleTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
       data:
-        _syncWithUnityConsole: 0
+        _syncCleanupWithUnityConsole: 0
         _enableUnityConsoleInBuild: 0
         _consoleEntries: 1000
         _richTextEnabled: 1
@@ -173,19 +164,16 @@ MonoBehaviour:
         _infoIcon: {fileID: 21300000, guid: 1e38199f2f5770e459578489fa1eed81, type: 3}
         _warnIcon: {fileID: 21300000, guid: f45011885fe6089449a43cdfd6684a38, type: 3}
         _errorIcon: {fileID: 21300000, guid: f6918172694a22b4db3709a01de23141, type: 3}
-    - rid: 9078947114184343566
+    - rid: 6703934765638091390
+      type: {class: SystemTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
+      data:
+        _defaultSortIndex: 1000
+        _infoBlocks: 2147483647
+        _strictWithinScreen: 1
+        _changeAlpha: 1
+        _unlockedAlpha: 255
+        _lockedAlpha: 100
+    - rid: 6703934765638091392
       type: {class: CommandsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
       data:
         _collapseGroupsByDefault: 0
-    - rid: 9078947114184343567
-      type: {class: PlayerPrefsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
-      data:
-        _disableTabIfNotAvailable: 1
-        _readOnly: 1
-        _hideUnnecessaryPrefs: 1
-        _hiddenPlayerPrefs:
-        - '[Uu]nity*'
-        - Screenmanager*
-        - Addressables*
-        - ToolchainAutomaticallyInstallPackage
-        - __UNITY_PLAYERPREFS_VERSION__
