@@ -4,8 +4,8 @@ using UnityEditor.UI;
 
 namespace KDebugger.EditorUI.Editors
 {
-    [CustomEditor(typeof(AdvancedButton), true)]
-    internal sealed class AdvancedButtonEditor : ButtonEditor
+    [CustomEditor(typeof(MixedConditionButton), true)]
+    internal sealed class MixedConditionButtonEditor : ButtonEditor
     {
         private SerializedProperty _mode;
         private SerializedProperty _clickCount;

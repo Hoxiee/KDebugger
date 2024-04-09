@@ -13,10 +13,6 @@ namespace KDebugger.Tabs.Console.Views.StackTrace
 {
     internal sealed class ConsoleTabStackTraceView : DebugTabView<ConsoleTab>
     {
-        [ThemeEntrySelector("KDebugger")]
-        [SerializeField] private string _stackTraceEntryKey = "Colors / Text / Clickable";
-        
-        [Space]
         [SerializeField] private TextMeshProUGUI _messageText;
         [SerializeField] private TextMeshProUGUI _stackTraceText;
 
@@ -26,6 +22,10 @@ namespace KDebugger.Tabs.Console.Views.StackTrace
 
         [Space]
         [SerializeField] private ScrollRect _scrollRect;
+        
+        [Space]
+        [ThemeEntrySelector]
+        [SerializeField] private string _stackTraceEntryKey = "Colors / Text / Clickable";
 
         [Resolve] private IDebugPanel _debugPanel;
         

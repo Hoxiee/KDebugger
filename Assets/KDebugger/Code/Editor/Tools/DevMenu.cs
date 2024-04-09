@@ -1,6 +1,4 @@
-﻿
-using System.Collections.Generic;
-#if KDEBUGGER
+﻿#if KDEBUGGER
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.IO.Compression;

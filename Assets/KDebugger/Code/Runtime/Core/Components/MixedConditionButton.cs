@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace KDebugger.Core.Components
 {
-    public class AdvancedButton : Button
+    public class MixedConditionButton : Button
     {
         public ClickMode mode;
         public UnityEvent onSuccess;

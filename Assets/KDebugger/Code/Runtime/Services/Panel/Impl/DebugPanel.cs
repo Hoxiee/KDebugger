@@ -6,6 +6,7 @@ using KDebugger.Core.Components;
 using KDebugger.Plugins.ShizoGames.ShizoUtility;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Panel.Internal;
+using KDebugger.Services.Panel.Internal.Triggers;
 using KDebugger.Services.Settings;
 using KDebugger.Services.Panel.Tabs;
 using KDebugger.Workflow;
@@ -27,7 +28,9 @@ namespace KDebugger.Services.Panel
         [Header("Components - In Game")]
         [SerializeField] private Canvas _inGameCanvas;
         [SerializeField] private UIContainer _inGameContainer;
+        
         [SerializeField] private UIContainer _toolContainer;
+        [SerializeField] private UIContainer _openTriggersContainer;
         
         [Header("Components - Other")]
         [SerializeField] private Button _closeButton;
@@ -52,7 +55,7 @@ namespace KDebugger.Services.Panel
         public UIContainer InGameContainer => _inGameContainer;
         
         public UIContainer ToolContainer => _toolContainer;
-        public List<OpenPanelTrigger> ActiveTriggers { get; } = new List<OpenPanelTrigger>();
+        public List<OpenPanelTrigger> ActiveOpenTriggers { get; } = new List<OpenPanelTrigger>();
         
         public TabController Tabs => _tabController;
         public bool IsVisible => _panelContainer.IsVisible;
@@ -64,6 +67,18 @@ namespace KDebugger.Services.Panel
             _tabController.Setup(_settings.Tabs);
             
             GetComponentInChildren<ControlBar>().CreateTabs();
+            
+            // TODO: Add possibility to adding external triggers
+            if ((_settings.UI.OpenTrigger.SelectedTypes & 
+                 KSettings.UISettings.OpenTriggerSettings.SelectedTriggerTypes.ScreenButton) != 0)
+            {
+                AddOpenTrigger(Resources.Load<InvisibleTrigger>("KDebugger/Internal/Triggers/Invisible"));
+            }
+            if ((_settings.UI.OpenTrigger.SelectedTypes & 
+                 KSettings.UISettings.OpenTriggerSettings.SelectedTriggerTypes.InvisibleTrigger) != 0)
+            {
+                AddOpenTrigger(Resources.Load<ScreenButtonTrigger>("KDebugger/Internal/Triggers/Screen Button"));
+            }
             
             if (_closeButton)
             {
@@ -107,6 +122,15 @@ namespace KDebugger.Services.Panel
             }
 
             return false;
+        }
+
+        public void AddOpenTrigger(OpenPanelTrigger trigger)
+        {
+            if (!trigger) return;
+            
+            var instance = Instantiate(trigger, _openTriggersContainer);
+            
+            ActiveOpenTriggers.Add(instance);
         }
 
         public void Show(Type tabType)

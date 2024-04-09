@@ -167,6 +167,8 @@ namespace KDebugger.Editor.UI.Windows
                 }
                 
                 icon.style.backgroundImage = new StyleBackground(_linkIcon);
+
+                btn.tooltip = link.text;
                 
                 btn.RegisterCallback<ClickEvent>(_ => Application.OpenURL(link.text));
             });

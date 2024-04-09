@@ -7,6 +7,7 @@ using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Settings;
 using KDebugger.Services.VisualParameters;
 using KDebugger.Services.VisualParameters.Parameters;
+using KDebugger.Services.VisualParameters.Parameters.Impl.WithDataBinding;
 using KDebugger.Workflow;
 using TMPro;
 using UnityEngine;
@@ -138,6 +139,17 @@ namespace KDebugger.Tabs.Settings.Views.Main.UI
             return (true, paramObj);
         }
 
+        public (bool IsSuccess, ActionVisualParameter Parameter) AddActionVisualParameter(string title, Action action)
+        {
+            if (!_visualParameters.TryGetSpecificParameter<ActionVisualParameter>(out var paramPrefab)) return (false, null);
+
+            var paramObj = Instantiate(paramPrefab, _content);
+            
+            paramObj.Setup(action, null, title);
+
+            return (true, paramObj);
+        }
+        
         public TitleVisualParameter AddTitleVisualParameter(string text, TextAlignmentOptions? alignment = null, 
             FontStyles? fontStyle = null)
         {

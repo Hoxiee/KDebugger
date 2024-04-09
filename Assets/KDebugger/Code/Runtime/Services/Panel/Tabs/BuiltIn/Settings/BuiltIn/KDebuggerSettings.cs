@@ -12,6 +12,8 @@ namespace KDebugger.Tabs.Settings.BuiltIn
         
         public static void Install(SettingsTab.TabAPI tabAPI, KSettings settings, ThemeDatabase themeDatabase)
         {
+            tabAPI.Parameters.AddAction(KDEBUGGER_GROUP, "Dispose Panel", KDebug.Dispose);
+            
             tabAPI.Parameters.AddDropdown(KDEBUGGER_GROUP, "Theme",
                 () => themeDatabase.CurrentTheme.Name,
                 value => themeDatabase.TrySetTheme(value),

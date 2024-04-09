@@ -9,7 +9,6 @@ using KDebugger.Tabs.Console.Views.Main;
 using KDebugger.Tabs.Console.Views.Main.Log;
 using KDebugger.Tabs.Console.Views.StackTrace;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 // ReSharper disable once CheckNamespace
 namespace KDebugger.Tabs

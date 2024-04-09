@@ -227,6 +227,11 @@ namespace KDebugger.Tabs.Settings
                         }
                     }, null, property);
                 }
+
+                public (bool IsSuccess, ActionVisualParameter Parameter) AddAction(string group, string title, Action action)
+                {
+                    return _mainView.AddAction(group, title, action);
+                }
             }
         }
     }

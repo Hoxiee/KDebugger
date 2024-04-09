@@ -1,7 +1,10 @@
 ﻿using System.Linq;
+using KDebugger.Core;
 using KDebugger.Plugins.VirtualList;
+using KDebugger.Services.Panel;
 using KDebugger.Services.Panel.Tabs;
 using KDebugger.Tabs.Console.Views.Main.Log;
+using KDebugger.Tabs.Utilities;
 using KDebugger.Utilities;
 using TMPro;
 using UnityEngine;
@@ -35,6 +38,8 @@ namespace KDebugger.Tabs.Console.Views.Main
         private KCircularBuffer<LogEntry> _visibleLogEntries;
         
         private LogEntry _prevEntry;
+
+        [Resolve] private IDebugPanel _debugPanel;
         
         internal int InfoCount { get; private set; } = 0;
         internal int WarnCount { get; private set; } = 0;
@@ -106,6 +111,18 @@ namespace KDebugger.Tabs.Console.Views.Main
             if (Mathf.Abs(_virtualLayout.EndIndex - source.Count) <= 1)
             {
                 AdjustScrollRect();
+            }
+            
+            if (!_debugPanel.IsVisible)
+            {
+                var icon = ConsoleTabUtility.GetLogIcon(type);
+                
+                foreach (var trigger in _debugPanel.ActiveOpenTriggers)
+                {
+                    trigger.SetIcon(icon);
+                }
+
+                _debugPanel.PanelVisibilityChanged += SetDefaultIconWhenPanelIsVisible;
             }
         }
 
@@ -214,6 +231,16 @@ namespace KDebugger.Tabs.Console.Views.Main
         private void Refresh(string arg)
         {
             Refresh();
+        }
+        
+        private void SetDefaultIconWhenPanelIsVisible(bool visible)
+        {
+            foreach (var trigger in _debugPanel.ActiveOpenTriggers)
+            {
+                trigger.SetDefaultIcon();
+            }
+            
+            _debugPanel.PanelVisibilityChanged -= SetDefaultIconWhenPanelIsVisible;
         }
     }
 }

@@ -1,24 +1,64 @@
-﻿using KDebugger.Core;
+﻿using JetBrains.Annotations;
+using KDebugger.Core;
 using KDebugger.Core.Components;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Settings;
+using KDebugger.Services.Styling;
+using KDebugger.Services.Styling.Binding;
 using KDebugger.Workflow;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace KDebugger.Services.Panel.Internal
 {
     public abstract class OpenPanelTrigger : DebugBehaviourUI
     {
+        [Tooltip("If not using an icon, leave the field empty.")]
+        [SerializeField] private Image _icon;
+        
+        [ThemeEntrySelector]
+        [SerializeField] private string _iconThemeKey = "Panel / Open Button / Icon";
+        
+        [Space]
         [SerializeField] private UIContainer _container;
         
         [Resolve] private KSettings _settings;
         [Resolve] private IEventBus _eventBus;
 
         private IDebugPanel _debugPanel;
-
+        
+        [PublicAPI]
+        public Image Icon => _icon;
+        
         protected UIContainer Container => _container;
         protected KSettings Settings => _settings;
         protected IEventBus EventBus => _eventBus;
+        
+        private bool _iconOverriden;
+        
+        [PublicAPI]
+        public void SetIcon(Sprite icon)
+        {
+            if (!_icon) return;
+            
+            _icon.sprite = icon;
+
+            _iconOverriden = true;
+        }
+        
+        [PublicAPI]
+        public void SetDefaultIcon()
+        {
+            if (!_icon) return;
+            
+            if (KBootSettings.ThemeDatabase.CurrentTheme.TryGetBinder<Image_ColorWithSpriteBinder>(
+                    _iconThemeKey, out var binder))
+            {
+                _icon.sprite = binder.Sprite;
+            }
+            
+            _iconOverriden = false;
+        }
         
         protected override void Awaked()
         {
@@ -34,15 +74,9 @@ namespace KDebugger.Services.Panel.Internal
             _settings = KDebug.Services.Resolve<KSettings>();
             _eventBus = KDebug.Services.Resolve<IEventBus>();
             
-            var isEnable = IsEnable();
-
-            _container.ChangeVisibility(isEnable);
-            
-            if (!isEnable) return;
-            
             Configure();
             
-            _debugPanel.ActiveTriggers.Add(this);
+            _debugPanel.ActiveOpenTriggers.Add(this);
         }
         
         protected override void Started()
@@ -53,6 +87,15 @@ namespace KDebugger.Services.Panel.Internal
             Bind();
 
             _debugPanel.PanelVisibilityChanged += OnPanelVisibilityChanged;
+            
+            KBootSettings.ThemeDatabase.ThemeChanged += OnThemeChanged;
+        }
+
+        private void OnThemeChanged(Theme theme)
+        {
+            if (_iconOverriden) return;
+            
+            SetDefaultIcon();
         }
         
         protected override void Destroyed()
@@ -63,11 +106,8 @@ namespace KDebugger.Services.Panel.Internal
             Dispose();
             
             _debugPanel.PanelVisibilityChanged -= OnPanelVisibilityChanged;
-        }
-        
-        private void OnPanelVisibilityChanged(bool visible)
-        {
-            _container.ChangeVisibility(!visible);
+            
+            KBootSettings.ThemeDatabase.ThemeChanged -= OnThemeChanged;
         }
 
         protected void OnShowPanel()
@@ -75,7 +115,10 @@ namespace KDebugger.Services.Panel.Internal
             _debugPanel.Show();
         }
 
-        public abstract bool IsEnable();
+        private void OnPanelVisibilityChanged(bool visible)
+        {
+            _container.ChangeVisibility(!visible);
+        }
         
         protected abstract void Configure();
         protected abstract void Bind();

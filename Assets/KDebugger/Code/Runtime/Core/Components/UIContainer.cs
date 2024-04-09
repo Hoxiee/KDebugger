@@ -11,8 +11,9 @@ namespace KDebugger.Core.Components
         public bool IsVisible => gameObject.activeSelf;
         public bool IsInvisible => !gameObject.activeSelf;
         
-        public CanvasGroup CanvasGroup { get; private set; }
+        public CanvasGroup CanvasGroup => _canvasGroup ? _canvasGroup : _canvasGroup = GetComponent<CanvasGroup>();
         
+        private CanvasGroup _canvasGroup;
         private KSettings _settings;
         
         protected override void Awaked()
@@ -70,8 +71,6 @@ namespace KDebugger.Core.Components
             if (_settings && CanvasGroup) return;
             
             _settings = KDebug.Services.Resolve<KSettings>();
-            
-            CanvasGroup = GetComponent<CanvasGroup>();
         }
         
         public static implicit operator Transform(UIContainer container) => container.transform;

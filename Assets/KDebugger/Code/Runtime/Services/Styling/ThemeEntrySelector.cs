@@ -10,6 +10,10 @@ namespace KDebugger.Services.Styling
     public sealed class ThemeEntrySelectorAttribute : Attribute
     {
         public string ThemeDatabaseName { get; }
+
+        public ThemeEntrySelectorAttribute()
+        {
+        }
         
         public ThemeEntrySelectorAttribute(string themeDatabaseName)
         {

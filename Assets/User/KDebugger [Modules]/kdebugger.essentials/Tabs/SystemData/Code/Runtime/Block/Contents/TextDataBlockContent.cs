@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text;
 using JetBrains.Annotations;
 using KDebugger.Core;
-using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Styling;
 using KDebugger.Services.Styling.Binding;
 using KDebugger.Tabs;
@@ -17,10 +16,11 @@ namespace KDebugger.Tabs.SystemData.Block.Contents
 {
     public sealed class TextDataBlockContent : DataBlockContentBase
     {
-        [SerializeField] private string _labelColorKey = "Colors / Text / Label";
-
-        [Space]
         [SerializeField] private TextMeshProUGUI _text;
+        
+        [Space]
+        [ThemeEntrySelector]
+        [SerializeField] private string _labelColorThemeKey = "Colors / Text / Label";
         
         private string _labelColorHex = "BCBCBC";
         
@@ -99,7 +99,7 @@ namespace KDebugger.Tabs.SystemData.Block.Contents
         
         private void OnThemeChanged(Theme theme)
         {
-            _labelColorHex = KBootSettings.ThemeDatabase.CurrentTheme.TryGetBinder<Graphic_ColorBinder>(_labelColorKey, out var binder) 
+            _labelColorHex = KBootSettings.ThemeDatabase.CurrentTheme.TryGetBinder<Graphic_ColorBinder>(_labelColorThemeKey, out var binder) 
                 ? ColorUtility.ToHtmlStringRGBA(binder.Color) 
                 : "BCBCBC";
         }

@@ -17,7 +17,7 @@ namespace KDebugger.Services.Panel
         public UIContainer InGameContainer { get; }
         
         public UIContainer ToolContainer { get; }
-        public List<OpenPanelTrigger> ActiveTriggers { get; }
+        public List<OpenPanelTrigger> ActiveOpenTriggers { get; }
         
         public event Action<bool> PanelVisibilityChanged;
         
@@ -27,6 +27,8 @@ namespace KDebugger.Services.Panel
         public void AddEscapeLocker(UnityEngine.Object @object, Action onInputBackEvent);
         public void AddEscapeLocker(UnityEngine.Object @object, Func<bool> expression, Action onInputBackEvent);
         public bool TryRemoveEscapeLocker(UnityEngine.Object @object);
+
+        public void AddOpenTrigger(OpenPanelTrigger trigger);
         
         public void Show(Type tabType);
         public void Show(byte tabIndex);

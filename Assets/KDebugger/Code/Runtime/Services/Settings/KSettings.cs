@@ -365,7 +365,7 @@ namespace KDebugger.Services.Settings
                     [Serializable]
                     public sealed class InvisibleTriggerConfig
                     {
-                        [SerializeField] private AdvancedButton.ClickMode _mode;
+                        [SerializeField] private MixedConditionButton.ClickMode _mode;
                         
                         [SerializeField] private TriggerPosition _alignment = TriggerPosition.TopLeft;
                         [SerializeField] private float _alpha = 1f; // 0f - 1f
@@ -375,7 +375,7 @@ namespace KDebugger.Services.Settings
                         [SerializeField] private float _pressDuration = 0.9f;
                         [SerializeField] private float _swipeThreshold = 50f;
                         
-                        public AdvancedButton.ClickMode Mode => _mode;
+                        public MixedConditionButton.ClickMode Mode => _mode;
                         
                         public TriggerPosition Alignment => _alignment;
                         public float Alpha => _alpha;

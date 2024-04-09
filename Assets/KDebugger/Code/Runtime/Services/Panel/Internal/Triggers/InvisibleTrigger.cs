@@ -3,30 +3,17 @@ using KDebugger.Plugins.ShizoGames.ShizoExtensions;
 using KDebugger.Plugins.ShizoGames.ShizoExtensions.Base;
 using KDebugger.Services.Settings;
 using UnityEngine;
-using UnityEngine.UI;
 
-namespace KDebugger.Services.Panel.Internal
+namespace KDebugger.Services.Panel.Internal.Triggers
 {
     [DisallowMultipleComponent]
     public sealed class InvisibleTrigger : OpenPanelTrigger
     {
-        [SerializeField] private AdvancedButton _button;
-        [SerializeField] private Image _icon;
-
-        public Sprite Icon
-        {
-            set => _icon.sprite = value;
-        }
-        
-        public override bool IsEnable()
-        {
-            return (Settings.UI.OpenTrigger.SelectedTypes & 
-                    KSettings.UISettings.OpenTriggerSettings.SelectedTriggerTypes.InvisibleTrigger) != 0;
-        }
+        [SerializeField] private MixedConditionButton _button;
 
         protected override void Configure()
         {
-            _icon.color = _icon.color.WithA(Settings.UI.OpenTrigger.Configs.InvisibleTrigger.Alpha);
+            Icon.color = Icon.color.WithA(Settings.UI.OpenTrigger.Configs.InvisibleTrigger.Alpha);
             
             _button.mode = Settings.UI.OpenTrigger.Configs.InvisibleTrigger.Mode;
             _button.clickCount = Settings.UI.OpenTrigger.Configs.InvisibleTrigger.ClickCount;

@@ -5,6 +5,7 @@ using KDebugger.Core.Providers;
 using KDebugger.Services.Settings;
 using KDebugger.Services.Panel.Tabs;
 using KDebugger.Services.VisualParameters.Parameters;
+using KDebugger.Services.VisualParameters.Parameters.Impl.WithDataBinding;
 using KDebugger.Tabs.Settings.BuiltIn;
 using KDebugger.Tabs.Settings.Views.Main.UI;
 using TMPro;
@@ -63,14 +64,21 @@ namespace KDebugger.Tabs.Settings.Views.Main
 
             return group.AddSpecificVisualParameter<TParam, TParamValue>(title, preInitializer, postInitializer, property);
         }
-        
+
+        public (bool IsSuccess, ActionVisualParameter Parameter) AddAction(string groupName, string text, Action action)
+        {
+            var group = GetOrCreateGroup(groupName.ToLower());
+            
+            return group.AddActionVisualParameter(text, action);
+        }
+
         public TitleVisualParameter AddTitle(string groupName, string text, TextAlignmentOptions? alignment = null, FontStyles? fontStyle = null)
         {
             var group = GetOrCreateGroup(groupName.ToLower());
             
             return group.AddTitleVisualParameter(text, alignment, fontStyle);
         }
-        
+
         public SettingsElementGroup GetOrCreateGroup(string groupName, bool collapse = false)
         {
             var groupNameLower = groupName.ToLower();

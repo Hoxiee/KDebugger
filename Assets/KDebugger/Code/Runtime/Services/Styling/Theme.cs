@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using JetBrains.Annotations;
 using KDebugger.Core;
@@ -127,6 +128,7 @@ namespace KDebugger.Services.Styling
 #endif
         
         [Serializable]
+        [SuppressMessage("ReSharper", "InconsistentNaming")]
         public sealed class Entry
         {
             [field: SerializeField, HideInInspector] public string GUID { get; private set; }

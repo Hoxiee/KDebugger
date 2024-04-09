@@ -10,6 +10,9 @@ namespace KDebugger.Services.Styling.Binding
         [SerializeField] private Sprite _sprite;
         [SerializeField] private Color _color = Color.white;
 
+        public Sprite Sprite => _sprite;
+        public Color Color => _color;
+
         protected override void OnInit()
         {
         }

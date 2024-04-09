@@ -11,13 +11,7 @@ namespace KDebugger.Services.Panel.Internal.Triggers
     {
         [SerializeField] private Button _button;
         [SerializeField] private DraggableRect _draggable;
-
-        public override bool IsEnable()
-        {
-            return (Settings.UI.OpenTrigger.SelectedTypes & 
-                    KSettings.UISettings.OpenTriggerSettings.SelectedTriggerTypes.ScreenButton) != 0;
-        }
-
+        
         protected override void Configure()
         {
             Container.CanvasGroup.alpha = Settings.UI.OpenTrigger.Configs.ScreenButton.Alpha;
