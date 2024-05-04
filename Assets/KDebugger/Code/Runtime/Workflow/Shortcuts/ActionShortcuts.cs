@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using JetBrains.Annotations;
 using KDebugger.Core;
 using KDebugger.Core.ServiceLocator;
@@ -79,7 +80,7 @@ namespace KDebugger.Workflow.Shortcuts
                     Time.timeScale = 0;
                     
                     KDebug.AddOnScreenDebugMessage(int.MinValue + 1,
-                        "<color=#C0C0C0>[Game]</color> On pause",
+                        $"<color=#C0C0C0>[Game]</color> On pause (Time.timeScale = {Time.timeScale.ToString(CultureInfo.CurrentCulture)})",
                         () =>
                         {
                             var isPause = Time.timeScale == 0;
@@ -87,7 +88,7 @@ namespace KDebugger.Workflow.Shortcuts
                             if (!isPause)
                             {
                                 KDebug.AddOnScreenDebugMessage(int.MinValue + 1, 1f, 
-                                    "<color=#C0C0C0>[Game]</color> Unpaused", 
+                                    $"<color=#C0C0C0>[Game]</color> Unpaused (Time.timeScale = {Time.timeScale.ToString(CultureInfo.CurrentCulture)})", 
                                     displayColor: new Color32(81, 255, 58, 255));
                             }
                             

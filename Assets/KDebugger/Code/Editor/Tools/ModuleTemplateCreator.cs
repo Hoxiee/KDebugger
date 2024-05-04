@@ -195,46 +195,52 @@ namespace KDebugger.Tabs.{Tab}.Examples
 //             AssetDatabase.Refresh();
 //         }
 // #endif
+
+        [PublicAPI]
+        public static string Create_Module([NotNull] string relativePath, ModuleTemplate template)
+        {
+            return Create_Module(relativePath, template.Module, template.Providers);
+        }
         
         [PublicAPI]
-        public static string Create_Module([NotNull] string path, KDebuggerModule module, 
+        public static string Create_Module([NotNull] string relativePath, KDebuggerModule module, 
             Type[] providers = null)
         {
-            DirectoryInfo modDir;
+            DirectoryInfo moduleDir;
 
-            path = Path.Combine(KDebugEditorData.Refs.UserModulesFolder.Path, path);
+            relativePath = Path.Combine(KDebugEditorData.Refs.UserModulesFolder.Path, relativePath);
             
             // Create Root Directory
             {
-                if (Directory.Exists(path))
+                if (Directory.Exists(relativePath))
                 {
                     Debug.LogError("The module already exists in such a directory");
     
                     return null;
                 }
                 
-                modDir = Directory.CreateDirectory(path);
+                moduleDir = Directory.CreateDirectory(relativePath);
             }
             
-            // Package.json
+            // kdbg_package.json
             {
                 var moduleJson = JsonUtility.ToJson(module, true);
-                var moduleJsonPath = Path.Combine(modDir.FullName, "kdbg_package.json");
+                var moduleJsonPath = Path.Combine(moduleDir.FullName, "kdbg_package.json");
                 
                 using (var stream = File.CreateText(moduleJsonPath))
                 {
                     stream.Write(moduleJson);
                 }
                 
-                AsmdefRefsCreator.Create_Debugger_Reference(GetRelativeToAssets(modDir.FullName));
+                AsmdefRefsCreator.Create_Debugger_Reference(GetRelativeToAssets(moduleDir.FullName));
             }
             
             // SubFolders
             {
                 if (providers != null && providers.Length > 0)
                 {
-                    var providersDir = modDir.CreateSubdirectory("Providers");
-                    var providersPath = Path.Combine(path, "Providers");
+                    var providersDir = moduleDir.CreateSubdirectory("Providers");
+                    var providersPath = Path.Combine(relativePath, "Providers");
                     
                     foreach (var provider in providers)
                     {
@@ -247,12 +253,18 @@ namespace KDebugger.Tabs.{Tab}.Examples
                 }
             }
             
-            return path;
+            return relativePath;
+        }
+
+        [PublicAPI]
+        public static void Create_Tab([NotNull] string modulePath, TabTemplate template)
+        {
+            Create_Tab(modulePath, template.Name, template.Title, template.CreateExamples, template.Icon);
         }
         
         [PublicAPI]
         public static void Create_Tab([NotNull] string modulePath, [NotNull] string moduleName, [NotNull] string title, 
-            bool example = false)
+            bool example = false, Texture2D icon = null)
         {
             if (string.IsNullOrEmpty(modulePath)) return;
             
@@ -281,8 +293,17 @@ namespace KDebugger.Tabs.{Tab}.Examples
                 // Resources
                 {
                     var iconsDir = tabDir.CreateSubdirectory("Art").CreateSubdirectory("Icons");
-                    
-                    using (File.Create(Path.Combine(iconsDir.FullName, $"tab_icon-{moduleName.ToSnakeCase()} (replace with your icon).stub"))) {}
+
+                    if (icon == null)
+                    {
+                        using (File.Create(Path.Combine(iconsDir.FullName, $"tab_icon-{moduleName.ToSnakeCase()} (replace with your icon).png.stub"))) {}
+                    }
+                    else
+                    {
+                        using var stream = File.Create(Path.Combine(iconsDir.FullName, $"tab_icon-{moduleName.ToSnakeCase()}.png"));
+                        
+                        stream.Write(icon.EncodeToPNG());
+                    }
                     
                     tabDir.CreateSubdirectory("Prefabs");
                     
@@ -325,6 +346,7 @@ namespace KDebugger.Tabs.{Tab}.Examples
                     }
                 }
                 
+                // Examples
                 if (example)
                 {
                     var examplesDir = tabDir.CreateSubdirectory("Examples");
@@ -345,6 +367,22 @@ namespace KDebugger.Tabs.{Tab}.Examples
         private static string GetRelativeToAssets(string absPath)
         {
             return Path.GetRelativePath(Application.dataPath, absPath);
+        }
+        
+        [Serializable]
+        internal struct ModuleTemplate
+        {
+            public KDebuggerModule Module;
+            public Type[] Providers;
+        }
+        
+        [Serializable]
+        internal struct TabTemplate
+        {
+            public string Name;
+            public string Title;
+            public Texture2D Icon;
+            public bool CreateExamples;
         }
     }
 }

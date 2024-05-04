@@ -1,4 +1,5 @@
 using System;
+using System.Text.RegularExpressions;
 using UnityEngine;
 
 namespace KDebugger.Plugins.Artees.UnitySemVer
@@ -9,9 +10,14 @@ namespace KDebugger.Plugins.Artees.UnitySemVer
     [Serializable]
     public class SemVer : IComparable<SemVer>, IEquatable<SemVer>
     {
-        public const char IdentifiersSeparator = '.';
-        public const char PreReleasePrefix = '-';
-        public const char BuildPrefix = '+';
+        public const char IDENTIFIERS_SEPARATOR = '.';
+        public const char PRE_RELEASE_PREFIX = '-';
+        public const char BUILD_PREFIX = '+';
+        
+        public const string REGEX_PATTERN =
+            @"^(?<major>0|[1-9]\d*)\.(?<minor>0|[1-9]\d*)\.(?<patch>0|[1-9]\d*)(?:-(?<prerelease>(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+(?<buildmetadata>[0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$";
+        
+        public static Regex Regex = new Regex(REGEX_PATTERN, RegexOptions.Compiled);
 
         public static bool operator ==(SemVer left, SemVer right)
         {

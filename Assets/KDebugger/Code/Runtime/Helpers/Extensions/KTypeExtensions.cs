@@ -8,11 +8,14 @@ namespace KDebugger.Extensions
     {
         public static T To<T>(this object obj)
         {
-            var type = obj.GetType();
-            
-            if (type == typeof(T))
+            if (obj == null)
             {
-                return (T)obj;
+                return default;
+            }
+
+            if (obj is T objT)
+            {
+                return objT;
             }
 
             if (obj is IConvertible)
@@ -20,7 +23,9 @@ namespace KDebugger.Extensions
                 return (T)Convert.ChangeType(obj, typeof(T));
             }
             
-            var method = type
+            var objType = obj.GetType();
+            
+            var method = objType
                 .GetMethods(BindingFlags.Public | BindingFlags.Static)
                 .FirstOrDefault(t => (t.Name == "op_Implicit" || t.Name == "op_Explicit") && t.ReturnType == typeof(T));
             

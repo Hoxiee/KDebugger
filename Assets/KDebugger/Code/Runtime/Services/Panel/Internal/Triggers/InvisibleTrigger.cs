@@ -65,12 +65,12 @@ namespace KDebugger.Services.Panel.Internal.Triggers
 
         protected override void Bind()
         {
-            _button.onSuccess.AddListener(OnShowPanel);
+            _button.onSuccess.AddListener(ShowPanel);
         }
 
         protected override void Dispose()
         {
-            _button.onSuccess.RemoveListener(OnShowPanel);
+            _button.onSuccess.RemoveListener(ShowPanel);
         }
     }
 }

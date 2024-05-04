@@ -22,6 +22,9 @@ MonoBehaviour:
   - _tab: {fileID: 7244886813803743201, guid: 35534e9b503148a40b2820b0c7472791, type: 3}
     _tabSettings:
       rid: 6703934765638091392
+  - _tab: {fileID: 7854925519936807, guid: 2c0c6be16cd65fc419bd299c54fd5c96, type: 3}
+    _tabSettings:
+      rid: 6703934823309508969
   _project:
     _logLevel: 2147483647
     _collectGarbageAfterStartup: 1
@@ -101,6 +104,7 @@ MonoBehaviour:
     _genEventSystemType: 0
     _styling:
       _showDebuggerVersion: 1
+      _backgroundAlpha: 0.8
       _theme: {fileID: 11400000, guid: 8dcdb76718a1c6540a74a9bf24534048, type: 2}
       _animations:
         _enabled: 1
@@ -108,7 +112,7 @@ MonoBehaviour:
         _animationDuration: 0.15
     _openTrigger:
       _selectedTypes: -1
-      _overrideOnMobile: 0
+      _overrideOnMobile: 1
       _configs:
         _screenButton:
           _draggable: 1
@@ -117,7 +121,7 @@ MonoBehaviour:
           _indent: 16
           _alpha: 1
         _invisibleTrigger:
-          _mode: 2
+          _mode: 3
           _alignment: 2
           _alpha: 0.03
           _size: 48
@@ -156,6 +160,7 @@ MonoBehaviour:
       data:
         _syncCleanupWithUnityConsole: 0
         _enableUnityConsoleInBuild: 0
+        _enableTwoLogLines: 1
         _consoleEntries: 1000
         _richTextEnabled: 1
         _collapseEntries: 1
@@ -177,3 +182,15 @@ MonoBehaviour:
       type: {class: CommandsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
       data:
         _collapseGroupsByDefault: 0
+    - rid: 6703934823309508969
+      type: {class: PlayerPrefsTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
+      data:
+        _disableTabIfNotAvailable: 1
+        _readOnly: 0
+        _hideUnnecessaryPrefs: 1
+        _hiddenPlayerPrefs:
+        - '[Uu]nity*'
+        - Screenmanager*
+        - Addressables*
+        - ToolchainAutomaticallyInstallPackage
+        - __UNITY_PLAYERPREFS_VERSION__

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5331199654083339763}
   - component: {fileID: 8855268162942572742}
   - component: {fileID: 4007134698016949592}
+  - component: {fileID: 1595377694419958338}
   m_Layer: 0
   m_Name: Icon
   m_TagString: Untagged
@@ -35,7 +36,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -24, y: -8}
+  m_SizeDelta: {x: -28, y: -8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8855268162942572742
 CanvasRenderer:
@@ -75,6 +76,29 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1595377694419958338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 14287117866762395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _guid: d0912c6fa267e3b41ab0c59a9534c4a7
+  Entry:
+    <GUID>k__BackingField: 
+    _id: 
+    _binderDefinition:
+      rid: -2
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &2679966489732710948
 GameObject:
   m_ObjectHideFlags: 0

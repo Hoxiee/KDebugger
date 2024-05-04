@@ -77,7 +77,7 @@ namespace KDebugger.Editor.Tools
                     return;
                 }
                 
-                var mod = KDebuggerModule.Deserialize(File.ReadAllText(modInfoPath));
+                var mod = KDebuggerModule.FromJson(File.ReadAllText(modInfoPath));
                 
                 if (!mod.IsValid)
                 {

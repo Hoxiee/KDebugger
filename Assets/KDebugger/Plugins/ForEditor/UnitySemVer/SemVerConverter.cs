@@ -4,9 +4,9 @@ namespace KDebugger.Plugins.Artees.UnitySemVer
     {
         public static SemVer FromString(string semVerString)
         {
-            var strings = semVerString.Split(SemVer.IdentifiersSeparator, SemVer.PreReleasePrefix, SemVer.BuildPrefix);
-            var preReleaseStart = semVerString.IndexOf(SemVer.PreReleasePrefix);
-            var buildIndex = semVerString.IndexOf(SemVer.BuildPrefix);
+            var strings = semVerString.Split(SemVer.IDENTIFIERS_SEPARATOR, SemVer.PRE_RELEASE_PREFIX, SemVer.BUILD_PREFIX);
+            var preReleaseStart = semVerString.IndexOf(SemVer.PRE_RELEASE_PREFIX);
+            var buildIndex = semVerString.IndexOf(SemVer.BUILD_PREFIX);
             var preReleaseEnd = buildIndex >= 0 ? buildIndex : semVerString.Length;
             var preRelease = preReleaseStart >= 0
                 ? semVerString.Substring(preReleaseStart + 1, preReleaseEnd - preReleaseStart - 1)
@@ -34,13 +34,13 @@ namespace KDebugger.Plugins.Artees.UnitySemVer
             var preRelease =
                 string.IsNullOrEmpty(semVer.preRelease)
                     ? string.Empty
-                    : $"{SemVer.PreReleasePrefix}{semVer.preRelease}";
+                    : $"{SemVer.PRE_RELEASE_PREFIX}{semVer.preRelease}";
             var build =
                 string.IsNullOrEmpty(semVer.Build)
                     ? string.Empty
-                    : $"{SemVer.BuildPrefix}{semVer.Build}";
+                    : $"{SemVer.BUILD_PREFIX}{semVer.Build}";
             return string.Format("{1}{0}{2}{0}{3}{4}{5}",
-                SemVer.IdentifiersSeparator,
+                SemVer.IDENTIFIERS_SEPARATOR,
                 semVer.major,
                 semVer.minor,
                 semVer.patch,

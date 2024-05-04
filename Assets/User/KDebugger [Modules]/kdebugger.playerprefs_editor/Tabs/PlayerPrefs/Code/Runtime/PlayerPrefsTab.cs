@@ -1,7 +1,7 @@
 ﻿using System;
+using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
 using KDebugger.Core;
-using KDebugger.Core.ServiceLocator;
 using KDebugger.Plugins.ShizoGames.PlayerPrefsAccessor;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Panel.Tabs;
@@ -39,25 +39,34 @@ namespace KDebugger.Tabs
 
         protected override void OnSetupViews()
         {
-            _mainView.Setup(this);
-            
             if (PPrefsAccessor.IsSupportedOnCurrentPlatform)
             {
+                _mainView.Setup(this);
+
                 Show_MainView();
             }
             else
             {
                 if (API.TabSettings.DisableTabIfNotAvailable)
                 {
-                    _debugPanel.Tabs.Remove(_debugPanel.Tabs.Get<PlayerPrefsTab>());
+                    _debugPanel.PanelVisibilityChanged += OnPanelVisibilityChangedOnce;
                     
                     return;
                 }
                 
                 Show_NotAvailableMessage();
             }
-        }
-
+            
+            return;
+            
+            void OnPanelVisibilityChangedOnce(bool enable)
+            {
+                _debugPanel.Tabs.Remove(typeof(PlayerPrefsTab));
+                
+                _debugPanel.PanelVisibilityChanged -= OnPanelVisibilityChangedOnce;
+            }
+    }
+        
         protected override void OnDispose()
         {
         }
@@ -115,7 +124,8 @@ namespace KDebugger.Tabs
         
         internal void Show_NotAvailableMessage()
         {
-            _mainView.gameObject.SetActive(false);
+            Destroy(_mainView.gameObject);
+            
             _notAvailableMessage.gameObject.SetActive(true);
         }
 
@@ -163,7 +173,7 @@ namespace KDebugger.Tabs
             internal readonly PlayerPrefsTab TabInstance;
             internal readonly TabSettings TabSettings;
             
-            public bool Available => (bool) TabInstance;
+            public bool Available => (bool) TabInstance && IsSupportedOnCurrentPlatform();
             
             public TabAPI(PlayerPrefsTab tab, TabSettings settings)
             {
@@ -171,6 +181,7 @@ namespace KDebugger.Tabs
                 TabSettings = settings;
             }
             
+            [MethodImpl(256)]
             public bool IsSupportedOnCurrentPlatform()
             {
                 return PPrefsAccessor.IsSupportedOnCurrentPlatform;

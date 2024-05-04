@@ -1,4 +1,4 @@
-using System.Text.RegularExpressions;
+using KDebugger.EditorUI;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -10,6 +10,7 @@ using System.Runtime.CompilerServices;
 #if KDEBUGGER
 using System.Linq;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using KDebugger.Core;
 using KDebugger.Editor.Helpers;
 using KDebugger.Editor.Helpers.Extensions;
@@ -111,12 +112,11 @@ namespace KDebugger.Editor.UI.Windows
 
             Create_Tab_PackageManager();
             Create_Tab_PackageManager_BuiltIn();
-            // Create_Tab_PackageManager_Registry();
 
             if (!EditorGUIUtility.isProSkin)
             {
                 Color bgColor = new Color32(203, 203, 203, 255);
-                root.Query(className: "common__background-color").ForEach(element =>
+                root.Query(className: KDebuggerCommonStyleConst.COMMON_BACKGROUND_COLOR).ForEach(element =>
                 {
                     element.style.backgroundColor = new StyleColor(bgColor);
                 });
@@ -154,14 +154,14 @@ namespace KDebugger.Editor.UI.Windows
         
         private void Create_SideBar_Links()
         {
-            _categoryContainer.Query(className: "tab__link-button").ForEach(btn =>
+            _categoryContainer.Query(className: KDebuggerCommonStyleConst.TAB_LINK_BUTTON).ForEach(btn =>
             {
                 var link = btn.Q<Label>("link");
                 var icon = btn.Q("icon");
 
                 if (link == null || string.IsNullOrEmpty(link.text))
                 {
-                    btn.RemoveFromClassList("tab__link-button");
+                    btn.RemoveFromClassList(KDebuggerCommonStyleConst.TAB_LINK_BUTTON);
                     
                     return;
                 }
@@ -206,10 +206,6 @@ namespace KDebugger.Editor.UI.Windows
             [MethodImpl(256)]
             void Group_KDebuggerLoading()
             {
-#if KDEBUGGER
-                const string buttonClickedClass = "button__clicked";
-#endif
-
                 var group = tab.Q("group__loading");
                 var groupAuth = tab.Q("group__auth");
                 
@@ -242,7 +238,7 @@ namespace KDebugger.Editor.UI.Windows
                 {
                     KBootSettings.EnableAuth = !KBootSettings.EnableAuth;
                     
-                    enableAuthButton.EnableInClassList(buttonClickedClass, KBootSettings.EnableAuth);
+                    enableAuthButton.EnableInClassList(KDebuggerCommonStyleConst.BUTTON_CLICKED, KBootSettings.EnableAuth);
                     groupAuth.SetDisplay(KBootSettings.EnableAuth);
                 };
 
@@ -260,21 +256,21 @@ namespace KDebugger.Editor.UI.Windows
                         break;
                 }
                 
-                enableAuthButton.EnableInClassList(buttonClickedClass, KBootSettings.EnableAuth);
+                enableAuthButton.EnableInClassList(KDebuggerCommonStyleConst.BUTTON_CLICKED, KBootSettings.EnableAuth);
                 groupAuth.SetDisplay(KBootSettings.EnableAuth);
                 
                 return;
                 
                 void ClickButton(Button clicked)
                 {
-                    if (clicked.ClassListContains(buttonClickedClass)) return;
+                    if (clicked.ClassListContains(KDebuggerCommonStyleConst.BUTTON_CLICKED)) return;
 
                     foreach (var btn in buttons)
                     {
                         var isThisButton = btn == clicked;
 
                         btn.SetEnabled(!isThisButton);
-                        btn.EnableInClassList(buttonClickedClass, isThisButton);
+                        btn.EnableInClassList(KDebuggerCommonStyleConst.BUTTON_CLICKED, isThisButton);
 
                         btn.style.opacity = 1;
                     }
@@ -669,8 +665,8 @@ namespace KDebugger.Editor.UI.Windows
                     
                     if (!string.IsNullOrEmpty(module.Author.Url))
                     {
-                        modAuthor.AddToClassList("link");
-                        modAuthor.AddToClassList("link__cursor");
+                        modAuthor.AddToClassList(KDebuggerCommonStyleConst.LINK);
+                        modAuthor.AddToClassList(KDebuggerCommonStyleConst.LINK_CURSOR);
                         
                         modAuthor.RegisterCallback<ClickEvent>(evt => Application.OpenURL(module.Author.Url));
                     }
@@ -722,8 +718,8 @@ namespace KDebugger.Editor.UI.Windows
                             tooltip = linkDef.Value ?? string.Empty,
                         };
 
-                        link.AddToClassList("link");
-                        link.AddToClassList("link__cursor");
+                        link.AddToClassList(KDebuggerCommonStyleConst.LINK);
+                        link.AddToClassList(KDebuggerCommonStyleConst.LINK_CURSOR);
 
                         link.RegisterCallback<ClickEvent>(evt => Application.OpenURL(linkDef.Value));
 

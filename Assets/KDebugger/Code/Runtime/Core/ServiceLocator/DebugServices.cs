@@ -91,7 +91,7 @@ namespace KDebugger.Core.ServiceLocator
 
             if (!suspendError)
             {
-                Debug.LogError($"[KDEBUGGER][SERVICES] Service {typeof(TService).Name} is not registered");
+                KDebug.LogError($"Service {typeof(TService).Name} is not registered", "Services");
             }
             
             return default;
@@ -112,7 +112,7 @@ namespace KDebugger.Core.ServiceLocator
 
             if (!suspendError)
             {
-                Debug.LogError($"[KDEBUGGER][SERVICES] Service {service.Name} is not registered");
+                KDebug.LogError($"Service {service.Name} is not registered", "Services");
             }
             
             return default;

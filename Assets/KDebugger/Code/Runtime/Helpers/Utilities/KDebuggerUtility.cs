@@ -1,4 +1,5 @@
-﻿using KDebugger.Services.Settings;
+﻿using JetBrains.Annotations;
+using KDebugger.Services.Settings;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using Object = UnityEngine.Object;
@@ -11,11 +12,10 @@ namespace KDebugger.Utilities
         {
             var settings = KDebug.Services.Resolve<KSettings>();
             
-            if (!settings.UI.AutoGenEventSystem) return;
             if (EventSystem.current) return;
 
             var eventSystem = Object.FindAnyObjectByType<EventSystem>();
-            
+
             if (eventSystem != null && eventSystem.gameObject.activeSelf && eventSystem.enabled) return;
             
             KDebug.LogWarning("Event system not found in current scene. Event System was generated automatically", 
@@ -29,7 +29,7 @@ namespace KDebugger.Utilities
             eventSystem.gameObject.SetActive(true);
         }
 
-        private static void AddSuitableInputModule(KSettings settings, EventSystem eventSystem)
+        private static void AddSuitableInputModule([UsedImplicitly] KSettings settings, EventSystem eventSystem)
         {
 #if ENABLE_INPUT_SYSTEM && ENABLE_LEGACY_INPUT_MANAGER
             switch (settings.UI.GeneratedInputSystemType)

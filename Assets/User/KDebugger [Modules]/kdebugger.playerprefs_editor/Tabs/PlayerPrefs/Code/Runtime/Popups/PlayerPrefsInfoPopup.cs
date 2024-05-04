@@ -46,7 +46,7 @@ namespace KDebugger.Tabs.PlayerPrefs.Popups
             _intParameter.Setup(typeof(int), "Value");
             _floatParameter.Setup(typeof(float), "Value");
             _stringParameter.Setup("Value");
-            
+
             if (KDebug.Tabs.PlayerPrefs.TabSettings.ReadOnly)
             {
                 _intParameter.MakeReadOnly();

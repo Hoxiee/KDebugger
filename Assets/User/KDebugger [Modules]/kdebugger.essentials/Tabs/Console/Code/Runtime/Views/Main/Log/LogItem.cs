@@ -1,4 +1,5 @@
-﻿using KDebugger.Plugins.VirtualList;
+﻿using System.Linq;
+using KDebugger.Plugins.VirtualList;
 using KDebugger.Workflow;
 using TMPro;
 using UnityEngine;
@@ -6,12 +7,15 @@ using UnityEngine.UI;
 
 namespace KDebugger.Tabs.Console.Views.Main.Log
 {
-    public sealed class LogItem : DebugBehaviour, IViewFor<LogEntry>
+    public sealed class LogItem : DebugBehaviourUI, IViewFor<LogEntry>
     {
         [SerializeField] private Button _button;
         [SerializeField] private Image _typeIcon;
         [SerializeField] private TextMeshProUGUI _messageText;
         [SerializeField] private TextMeshProUGUI _countText;
+
+        [Header("`Two Lines`")]
+        [SerializeField] private TextMeshProUGUI _stackTraceText;
         
         private LogEntry _logEntry;
         
@@ -48,6 +52,21 @@ namespace KDebugger.Tabs.Console.Views.Main.Log
             {
                 _button.interactable = true;
                 _button.onClick.AddListener(OpenStackTraceViewer);
+
+                if (KDebug.Tabs.Console.TabSettings.EnableTwoLogLines)
+                {
+                    RectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 60);
+                    
+                    var text = value.StackTrace.Split("\n").FirstOrDefault();
+                    
+                    _stackTraceText.SetText(text);
+                    
+                    _stackTraceText.gameObject.SetActive(!string.IsNullOrEmpty(text));
+                }
+            }
+            else
+            {
+                _stackTraceText.gameObject.SetActive(false);
             }
         }
         

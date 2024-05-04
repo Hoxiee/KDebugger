@@ -9,7 +9,7 @@ using KDebugger.Workflow;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace KDebugger.Services.Panel.Internal
+namespace KDebugger.Services.Panel
 {
     public abstract class OpenPanelTrigger : DebugBehaviourUI
     {
@@ -75,8 +75,6 @@ namespace KDebugger.Services.Panel.Internal
             _eventBus = KDebug.Services.Resolve<IEventBus>();
             
             Configure();
-            
-            _debugPanel.ActiveOpenTriggers.Add(this);
         }
         
         protected override void Started()
@@ -91,13 +89,6 @@ namespace KDebugger.Services.Panel.Internal
             KBootSettings.ThemeDatabase.ThemeChanged += OnThemeChanged;
         }
 
-        private void OnThemeChanged(Theme theme)
-        {
-            if (_iconOverriden) return;
-            
-            SetDefaultIcon();
-        }
-        
         protected override void Destroyed()
         {
             if (_debugPanel == null) return;
@@ -110,7 +101,14 @@ namespace KDebugger.Services.Panel.Internal
             KBootSettings.ThemeDatabase.ThemeChanged -= OnThemeChanged;
         }
 
-        protected void OnShowPanel()
+        private void OnThemeChanged(Theme theme)
+        {
+            if (_iconOverriden) return;
+            
+            SetDefaultIcon();
+        }
+
+        protected void ShowPanel()
         {
             _debugPanel.Show();
         }

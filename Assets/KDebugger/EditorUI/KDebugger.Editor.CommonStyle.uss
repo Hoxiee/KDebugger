@@ -92,6 +92,13 @@
     background-color: var(--unity-colors-input_field-background);
 }
 
+.input-field__invalid-input #unity-text-input {
+    border-top-color: var(--unity-colors-error-text);
+    border-right-color: var(--unity-colors-error-text);
+    border-bottom-color: var(--unity-colors-error-text);
+    border-left-color: var(--unity-colors-error-text);
+}
+
 .object_field__background-color {
     background-color: var(--unity-colors-object_field-background);
 }

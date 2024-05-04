@@ -15,11 +15,13 @@ namespace KDebugger.Services.Styling.Binding
         
         protected override void Awaked()
         {
+            if (!this) return;
+            
             ChangeTheme(KBootSettings.ThemeDatabase.CurrentTheme);
             
             KBootSettings.ThemeDatabase.ThemeChanged += ChangeTheme;
         }
-        
+
         protected override void Destroyed()
         {
             Entry?.Binder?.Dispose();
@@ -43,7 +45,7 @@ namespace KDebugger.Services.Styling.Binding
             }
 
             Entry = entry;
-
+            
             Entry.Binder.Init();
             Entry.Binder.Bind(this);
             
@@ -52,6 +54,13 @@ namespace KDebugger.Services.Styling.Binding
         
         protected virtual void OnBind()
         {
+        }
+
+        public void Refresh()
+        {
+            if (Entry == null) return;
+            
+            Entry.Binder.Bind(this);
         }
         
         #region EDITOR

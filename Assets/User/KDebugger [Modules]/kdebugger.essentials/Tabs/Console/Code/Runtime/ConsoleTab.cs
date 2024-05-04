@@ -134,6 +134,9 @@ namespace KDebugger.Tabs
             
             [Tooltip("Enables or disables the built-in unity console in the build.")]
             [SerializeField] private bool _enableUnityConsoleInBuild;
+
+            [Tooltip("Enabled or disables additional line for the stacktrace log.")]
+            [SerializeField] private bool _enableTwoLogLines;
             
             [SerializeField, Range(10, 9999)] private int _consoleEntries = 1000;
             
@@ -156,9 +159,10 @@ namespace KDebugger.Tabs
             [SerializeField, Find("console.erroricon")] private Sprite _errorIcon;
             
             public bool SyncCleanupWithUnityConsole => _syncCleanupWithUnityConsole;
+            public bool EnableTwoLogLines => _enableTwoLogLines;
             public bool EnableUnityConsoleInBuild => _enableUnityConsoleInBuild;
             public bool ShowLogIndicatorOnTabButton => _showLogIndicatorOnTabButton;
-            
+
             public int ConsoleEntries => _consoleEntries;
             
             public bool RichTextEnabled => _richTextEnabled;

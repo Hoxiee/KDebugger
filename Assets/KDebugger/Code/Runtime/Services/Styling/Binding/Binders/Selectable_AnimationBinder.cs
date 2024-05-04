@@ -31,7 +31,7 @@ namespace KDebugger.Services.Styling.Binding
             }
         }
 
-        protected override void OnUnbind(Selectable component)
+        protected override void OnUnbind()
         {
         }
     }

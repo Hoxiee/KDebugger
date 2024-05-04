@@ -27,7 +27,7 @@ namespace KDebugger.Services.Styling.Binding
             component.color = new Color(_color.r, _color.g, _color.b, component.color.a);
         }
         
-        protected override void OnUnbind(Graphic component)
+        protected override void OnUnbind()
         {
         }
     }

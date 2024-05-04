@@ -156,6 +156,7 @@ GameObject:
   - component: {fileID: 2728982460181738866}
   - component: {fileID: 8461224502793538530}
   - component: {fileID: 5206862114427589907}
+  - component: {fileID: 4900247726968184764}
   m_Layer: 0
   m_Name: Icon
   m_TagString: Untagged
@@ -220,6 +221,29 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4900247726968184764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2894904841329778486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1b3388fc914e5d90a51e6f8b5e46dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _guid: d0912c6fa267e3b41ab0c59a9534c4a7
+  Entry:
+    <GUID>k__BackingField: 
+    _id: 
+    _binderDefinition:
+      rid: -2
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &5128925830895332433
 GameObject:
   m_ObjectHideFlags: 0

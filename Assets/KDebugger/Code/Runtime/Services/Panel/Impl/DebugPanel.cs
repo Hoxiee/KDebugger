@@ -70,15 +70,17 @@ namespace KDebugger.Services.Panel
             
             // TODO: Add possibility to adding external triggers
             if ((_settings.UI.OpenTrigger.SelectedTypes & 
-                 KSettings.UISettings.OpenTriggerSettings.SelectedTriggerTypes.ScreenButton) != 0)
+                 KSettings.UISettings.OpenTriggerSettings.SelectedTriggerTypes.InvisibleTrigger) != 0)
             {
                 AddOpenTrigger(Resources.Load<InvisibleTrigger>("KDebugger/Internal/Triggers/Invisible"));
             }
             if ((_settings.UI.OpenTrigger.SelectedTypes & 
-                 KSettings.UISettings.OpenTriggerSettings.SelectedTriggerTypes.InvisibleTrigger) != 0)
+                 KSettings.UISettings.OpenTriggerSettings.SelectedTriggerTypes.ScreenButton) != 0)
             {
                 AddOpenTrigger(Resources.Load<ScreenButtonTrigger>("KDebugger/Internal/Triggers/Screen Button"));
             }
+
+            _panelContainer.CanvasGroup.alpha = _settings.UI.Styling.BackgroundAlpha;
             
             if (_closeButton)
             {
@@ -95,7 +97,7 @@ namespace KDebugger.Services.Panel
         {
             _eventBus.Unsubscribe<InputBackEvent>(OnInputBack);
         }
-        
+
         [MethodImpl(256)]
         public void AddEscapeLocker(Object @object, Action onInputBackEvent)
         {
@@ -127,6 +129,7 @@ namespace KDebugger.Services.Panel
         public void AddOpenTrigger(OpenPanelTrigger trigger)
         {
             if (!trigger) return;
+            if (ActiveOpenTriggers.Contains(trigger)) return;
             
             var instance = Instantiate(trigger, _openTriggersContainer);
             
@@ -212,8 +215,6 @@ namespace KDebugger.Services.Panel
                     Cursor.visible = true;
                     Cursor.lockState = CursorLockMode.None;
                 }
-                
-                PanelVisibilityChanged?.Invoke(true);
             }
             else
             {
@@ -233,9 +234,9 @@ namespace KDebugger.Services.Panel
                         _cursorLockMode = null;
                     }
                 }
-                
-                PanelVisibilityChanged?.Invoke(false);
             }
+            
+            PanelVisibilityChanged?.Invoke(visible);
         }
 
         private void OnInputBack()

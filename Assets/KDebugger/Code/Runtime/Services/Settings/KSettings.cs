@@ -293,11 +293,15 @@ namespace KDebugger.Services.Settings
             public sealed class StylingSettings
             {
                 [SerializeField] private bool _showDebuggerVersion = true;
+                [SerializeField] private float _backgroundAlpha = 1f;
+                
                 [SerializeField, Find] private Theme _theme;
                 
                 [SerializeField] private AnimationSettings _animations;
                 
                 public bool ShowDebuggerVersion => _showDebuggerVersion;
+                public float BackgroundAlpha => _backgroundAlpha;
+                
                 public Theme Theme => _theme;
                 
                 public AnimationSettings Animations => _animations;
@@ -327,9 +331,12 @@ namespace KDebugger.Services.Settings
                 {
                     get
                     {
-                        if (!Application.isMobilePlatform || _overrideOnMobile == 0) return _selectedTypes;
-
-                        return _overrideOnMobile;
+                        if (Application.isMobilePlatform && _overrideOnMobile > 0)
+                        {
+                            return _overrideOnMobile;
+                        }
+                        
+                        return _selectedTypes;
                     }
                 }
                 

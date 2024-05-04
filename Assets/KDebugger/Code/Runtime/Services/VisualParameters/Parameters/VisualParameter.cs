@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
 using KDebugger.Core;
 using KDebugger.Core.Providers;
@@ -30,7 +29,7 @@ namespace KDebugger.Services.VisualParameters.Parameters
             
             _components.SetLabelText(text);
         }
-        
+
         [PublicAPI]
         public void BindProperty(PropertyProvider property)
         {
@@ -49,7 +48,19 @@ namespace KDebugger.Services.VisualParameters.Parameters
             BindProperty(property);
             SetLabel(label);
         }
-        
+
+        [PublicAPI]
+        public virtual void SetValue(object value)
+        {
+            Property?.SetValue(value);
+        }
+
+        [PublicAPI]
+        public virtual object GetValue()
+        {
+            return Property?.GetValue();
+        }
+
         [PublicAPI]
         public virtual void HideLabel()
         {
@@ -72,7 +83,7 @@ namespace KDebugger.Services.VisualParameters.Parameters
         public event Action<T> ValueChanged;
         
         protected bool IgnorePropertySetter { get; private set; }
-        
+
         public bool IsReadOnly => _readOnly;
         
         protected override void Awaked()
@@ -106,7 +117,9 @@ namespace KDebugger.Services.VisualParameters.Parameters
             
             base.Setup(property, label);
             
-            DoneSetup(property.PropertyType, default, setDefaultValue: false);
+            var value = property.GetValue().To<T>() ?? (T)property.GetValue();
+            
+            DoneSetup(property.PropertyType, value, setDefaultValue: false);
         }
         
         public override void Setup(string label = null)
@@ -129,13 +142,13 @@ namespace KDebugger.Services.VisualParameters.Parameters
         }
         
         [PublicAPI]
-        public void Setup(Type specificType, string label = null, bool setDefaultValue = true)
+        public void Setup(Type specificType, string label = null)
         {
             if (IsSetup) return;
             
             base.Setup(label);
             
-            DoneSetup(typeof(T), default, specificType, setDefaultValue: setDefaultValue);
+            DoneSetup(typeof(T), default, specificType, setDefaultValue: false);
         }
 
         [PublicAPI]
@@ -156,6 +169,16 @@ namespace KDebugger.Services.VisualParameters.Parameters
                 value,
                 property.PropertyType == typeof(T) ? null : property.PropertyType, 
                 setDefaultValue: setDefaultValue);
+        }
+
+        public override void SetValue(object value)
+        {
+            SetValue(value.To<T>());
+        }
+
+        public override object GetValue()
+        {
+            return Value;
         }
 
         [PublicAPI]

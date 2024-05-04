@@ -1,8 +1,13 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using KDebugger.Core;
+using KDebugger.Plugins.ShizoGames.ShizoExtensions.Base;
+using KDebugger.Plugins.UnityTweens2;
+using KDebugger.Plugins.UnityTweens2.Core;
 using KDebugger.Plugins.VirtualList;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Panel.Tabs;
+using KDebugger.Services.Styling.Binding;
 using KDebugger.Tabs.Console.Views.Main.Log;
 using KDebugger.Tabs.Utilities;
 using KDebugger.Utilities;
@@ -16,6 +21,7 @@ namespace KDebugger.Tabs.Console.Views.Main
     {
         [SerializeField] private VirtualVerticalList _virtualLayout;
         [SerializeField] private ScrollRect _scrollRect;
+        [SerializeField] private Button _adjustButton;
         
         [Header("Toolbar")]
         [SerializeField] private Button _clearButton;
@@ -34,6 +40,9 @@ namespace KDebugger.Tabs.Console.Views.Main
         [SerializeField] private Toggle _logErrorToggle;
         [SerializeField] private TextMeshProUGUI _logErrorToggleText;
         
+        private readonly Dictionary<OpenPanelTrigger, Color> _cachedTriggersColor = new Dictionary<OpenPanelTrigger, Color>();
+        private readonly object _threadLock = new object();
+        
         private KCircularBuffer<LogEntry> _allLogEntries;
         private KCircularBuffer<LogEntry> _visibleLogEntries;
         
@@ -44,6 +53,11 @@ namespace KDebugger.Tabs.Console.Views.Main
         internal int InfoCount { get; private set; } = 0;
         internal int WarnCount { get; private set; } = 0;
         internal int ErrorCount { get; private set; } = 0;
+
+        protected override void Disabled()
+        {
+            this.TweenCancelAll();
+        }
 
         protected override void OnSetup()
         {
@@ -60,14 +74,42 @@ namespace KDebugger.Tabs.Console.Views.Main
             _logWarnToggle.onValueChanged.AddListener(Refresh);
             _logErrorToggle.onValueChanged.AddListener(Refresh);
 
-            Application.logMessageReceived += AddLog;
+            Application.logMessageReceivedThreaded += AddLog;
+
+            if (Tab.API.TabSettings.EnableTwoLogLines)
+            {
+                _virtualLayout.cellSize = 60;
+            }
+
+            foreach (var trigger in _debugPanel.ActiveOpenTriggers)
+            {
+                _cachedTriggersColor.Add(trigger, trigger.Icon.color);
+            }
+            
+            _scrollRect.onValueChanged.AddListener(ShowAdjustButtonIfNeeded);
+            
+            _adjustButton.onClick.AddListener(() =>
+            {
+                this
+                    .TweenValueFloat(0, 0.33f, v => _scrollRect.verticalNormalizedPosition = v)
+                    .SetFrom(_scrollRect.verticalNormalizedPosition)
+                    .SetUseUnscaledTime(true)
+                    .SetEase(EaseType.CubicOut);
+                
+                _virtualLayout.Invalidate();
+            });
         }
 
         protected override void Dispose()
         {
             Clear();
+        }
+
+        protected override void Destroyed()
+        {
+            base.Destroyed();
             
-            Application.logMessageReceived -= AddLog;
+            Application.logMessageReceivedThreaded -= AddLog;
         }
 
         public override void Refresh()
@@ -97,32 +139,71 @@ namespace KDebugger.Tabs.Console.Views.Main
 
         private void AddLog(string condition, string stacktrace, LogType type)
         {
-            var log = new LogEntry(type, condition, stacktrace);
+            if (this == null) return;
             
-            _allLogEntries.PushBack(log);
-            
-            AddLogIfCategoryEnabled(log);
-            
-            var source = new SimpleSource<LogEntry, LogItem>(_visibleLogEntries.ToArray());
-            _virtualLayout.SetSource(source);
-            
-            RefreshLogCounters();
-            
-            if (Mathf.Abs(_virtualLayout.EndIndex - source.Count) <= 1)
+            lock (_threadLock)
             {
-                AdjustScrollRect();
-            }
-            
-            if (!_debugPanel.IsVisible)
-            {
-                var icon = ConsoleTabUtility.GetLogIcon(type);
-                
-                foreach (var trigger in _debugPanel.ActiveOpenTriggers)
+                var log = new LogEntry(type, condition, stacktrace);
+
+                _allLogEntries.PushBack(log);
+
+                AddLogIfCategoryEnabled(log);
+
+                var source = new SimpleSource<LogEntry, LogItem>(_visibleLogEntries.ToArray());
+                _virtualLayout.SetSource(source);
+
+                RefreshLogCounters();
+
+                if (Mathf.Abs(_virtualLayout.EndIndex - source.Count) <= 1)
                 {
-                    trigger.SetIcon(icon);
+                    AdjustScrollRect();
                 }
 
-                _debugPanel.PanelVisibilityChanged += SetDefaultIconWhenPanelIsVisible;
+                if (!_debugPanel.IsVisible)
+                {
+                    var icon = ConsoleTabUtility.GetLogIcon(type);
+
+                    foreach (var trigger in _debugPanel.ActiveOpenTriggers)
+                    {
+                        trigger.SetIcon(icon);
+                        
+                        trigger.Icon.TweenCancelAll();
+                        
+                        if (trigger.TryGetComponent(out ThemeBinder themeBinder))
+                        {
+                            themeBinder.enabled = false;
+                            
+                            trigger.Icon.color = Color.white;
+                        }
+                        
+                        trigger.Icon.color = trigger.Icon.color.WithA(0.175f);
+                        trigger.Icon.TweenGraphicAlpha(1, 0.33f)
+                            .SetOnComplete(() =>
+                            {
+                                trigger.Icon.TweenGraphicColor(_cachedTriggersColor[trigger], 0.33f);
+
+                                if (themeBinder != null)
+                                {
+                                    themeBinder.enabled = true;
+                                    themeBinder.Refresh();
+                                }
+                            })
+                            .SetOnCancel(() =>
+                            {
+                                trigger.Icon.color = _cachedTriggersColor[trigger];
+                                
+                                if (themeBinder != null)
+                                {
+                                    themeBinder.enabled = true;
+                                    themeBinder.Refresh();
+                                }
+                            })
+                            .SetLoopCount(5)
+                            .SetPingPong();
+                    }
+
+                    _debugPanel.PanelVisibilityChanged += SetDefaultIconWhenPanelIsVisible;
+                }
             }
         }
 
@@ -222,7 +303,25 @@ namespace KDebugger.Tabs.Console.Views.Main
             _visibleLogEntries.Clear(); 
             _virtualLayout.Clear();
         }
+        
+        private void ShowAdjustButtonIfNeeded(Vector2 arg)
+        {
+            var show = _scrollRect.verticalNormalizedPosition > 0.01f;
+            
+            if (show)
+            {
+                _adjustButton.gameObject.SetActive(true);
 
+                _adjustButton.TweenCanvasGroupAlpha(1, 0.11f);
+            }
+            else
+            {
+                _adjustButton.TweenCanvasGroupAlpha(0, 0.11f)
+                    .SetUseUnscaledTime(true)
+                    .SetOnComplete(() => _adjustButton.gameObject.SetActive(false));
+            }
+        }
+        
         private void Refresh(bool arg)
         {
             Refresh();

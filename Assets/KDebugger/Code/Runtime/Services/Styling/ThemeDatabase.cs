@@ -30,16 +30,19 @@ namespace KDebugger.Services.Styling
         public IReadOnlyList<Theme> Themes => _themes;
         
         [PublicAPI]
-        public bool TrySetTheme(string theme)
+        public bool TrySetTheme(string theme, bool silent = false)
         {
             var result = _themes.FirstOrDefault(t => t.Name == theme);
 
             if (result)
             {
                 _currentTheme = result;
-                
-                ThemeChanged?.Invoke(_currentTheme);
-                
+
+                if (!silent)
+                {
+                    ThemeChanged?.Invoke(_currentTheme);
+                }
+
                 return true;
             }
             
@@ -47,16 +50,19 @@ namespace KDebugger.Services.Styling
         }
         
         [PublicAPI]
-        public bool TrySetTheme(Theme theme)
+        public bool TrySetTheme(Theme theme, bool silent = false)
         {
             if (ThemeBelongsThisDatabase(theme))
             {
                 var index = _themes.IndexOf(theme);
                 
                 _currentTheme = _themes[index];
-                
-                ThemeChanged?.Invoke(_currentTheme);
-                
+
+                if (!silent)
+                {
+                    ThemeChanged?.Invoke(_currentTheme);
+                }
+
                 return true;
             }
             

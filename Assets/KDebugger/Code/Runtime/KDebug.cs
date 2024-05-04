@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
@@ -21,10 +20,6 @@ using Debug = UnityEngine.Debug;
 using GarbageCollector = KDebugger.Core.GarbageCollector;
 using Object = UnityEngine.Object;
 
-#if UNITY_EDITOR && !KDEBUGGER_DEV
-using UnityEditor;
-#endif
-
 // ReSharper disable once CheckNamespace
 [Preserve]
 [PublicAPI]
@@ -43,18 +38,7 @@ public static class KDebug
     
     internal static Transform Container => _container;
     internal static DebugMessagesController ScreenMessagesController => _screenMessagesController;
-    
-    /// <remarks>Method only for Editor!</remarks>
-    [Conditional("UNITY_EDITOR")]
-    internal static void ImportUserData()
-    {
-#if UNITY_EDITOR && !KDEBUGGER_DEV
-        AssetDatabase.ImportAsset(AssetDatabase.GetAssetPath(Resources.Load("KDebugger/Internal/UserDataPackage")));
-        
-        AssetDatabase.Refresh();
-#endif
-    }
-    
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void AutoInit()
     {
@@ -68,6 +52,15 @@ public static class KDebug
         if (KBootSettings.InitMode != KBootSettings.InitializationMode.Automatic) return;
         
         Init();
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void PostAutoInit()
+    {
+        if (KBootSettings.InitMode != KBootSettings.InitializationMode.Automatic) return;
+        if (!KBootSettings.CurrentSettings.UI.AutoGenEventSystem) return;
+        
+        KDebuggerUtility.EnsureEventSystem();
     }
     
     /// <summary>
@@ -89,7 +82,12 @@ public static class KDebug
         
         Initialized = true;
         
-        KBootSettings.ThemeDatabase.TrySetTheme(KBootSettings.CurrentSettings.UI.Styling.Theme);
+        KBootSettings.ThemeDatabase.TrySetTheme(KBootSettings.CurrentSettings.UI.Styling.Theme, true);
+        
+        if (KBootSettings.CurrentSettings.UI.AutoGenEventSystem)
+        {
+            SceneManager.sceneLoaded += Ensure_EventSystem;
+        }
         
         if (KBootSettings.EnableAuth)
         {
@@ -126,7 +124,6 @@ public static class KDebug
         Register_CustomServices();
         Register_DebugPanel();
         
-        Ensure_EventSystem();
         Ensure_MonoTools();
         
         if (KBootSettings.CurrentSettings.Project.CollectGarbageAfterStartup)
@@ -139,11 +136,26 @@ public static class KDebug
     public static void Dispose()
     {
         if (!Initialized) return;
+        
+        for (var i = 0; i < _container.childCount; i++)
+        {
+            var child = _container.GetChild(i);
+            
+            if (child.gameObject.name == "OnScreen Messages Controller") continue;
+            
+            Object.Destroy(child.gameObject);
+        }
 
-        Object.Destroy(_container.gameObject);
+        DebugBehaviourUpdater.Dispose();
 
-        _container = null;
+        Object.Destroy(_container.GetComponent<SetupLayer>());
+        _container.hideFlags = HideFlags.None;
 
+        if (KBootSettings.CurrentSettings.UI.AutoGenEventSystem)
+        {
+            SceneManager.sceneLoaded -= Ensure_EventSystem;
+        }
+        
         Services = null;
 
         Initialized = false;
@@ -349,25 +361,6 @@ public static class KDebug
 
     #endregion
     
-    #region Public Methods
-
-    /// <summary>
-    /// Check for KDebugger initialization, if not, it will return false
-    /// </summary>
-    /// <param name="logIfNot">Whether to output to text in the console if not initialized</param>
-    /// <returns></returns>
-    public static bool CheckInitialization(bool logIfNot = true)
-    {
-        if (!Initialized && logIfNot)
-        {
-            Debug.LogError("[KDEBUGGER] KDebug is not initialized. You can manually initialize KDebug using the KDebug.Init()");
-        }
-
-        return !Initialized;
-    }
-    
-    #endregion
-    
     #region Private Methods
     
     [HideInCallstack]
@@ -404,16 +397,12 @@ public static class KDebug
                 throw new ArgumentOutOfRangeException(nameof(logType), logType, null);
         }
     }
-    
-    private static void Ensure_EventSystem()
+
+    private static void Ensure_EventSystem(Scene scene, LoadSceneMode mode)
     {
-        if (!KBootSettings.CurrentSettings.UI.AutoGenEventSystem) return;
-
         KDebuggerUtility.EnsureEventSystem();
-
-        SceneManager.sceneLoaded += (scene, mode) => KDebuggerUtility.EnsureEventSystem();
     }
-
+    
     private static void Ensure_MonoTools()
     {
         var examplesContainer = new GameObject("Tools");

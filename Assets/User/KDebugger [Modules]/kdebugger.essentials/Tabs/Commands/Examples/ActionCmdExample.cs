@@ -25,7 +25,7 @@ namespace KDebugger.Tabs.Examples
         private DebugCmdData _cmdMethodAcceptParams;
         private DebugCmdData _cmdStartStopCoroutine;
 
-        public override void Setup()
+                public override void Setup()
         {
             _cmdAction = DebugCmdData.FromMethod("Action", 
                 () => KDebug.LogWarning("Action", "Example", "Commands"), 
@@ -71,7 +71,7 @@ namespace KDebugger.Tabs.Examples
         {
             KDebug.LogWarning("Private Method", _logCategories);
         }
-
+        
         private static void Cmd_PrivateStaticMethod()
         {
             KDebug.LogWarning($"Private Static Method", _logCategories);

@@ -38,7 +38,7 @@ namespace KDebugger.Services.Styling.Binding
             component.color = _color;
         }
         
-        protected override void OnUnbind(TextMeshProUGUI component)
+        protected override void OnUnbind()
         {
         }
     }

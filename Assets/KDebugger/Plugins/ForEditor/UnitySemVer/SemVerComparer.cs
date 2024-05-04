@@ -30,8 +30,8 @@ namespace KDebugger.Plugins.Artees.UnitySemVer
                 return IsPreRelease(y) ? 1 : 0;
             }
 
-            var xIdentifiers = x.preRelease.Split(SemVer.IdentifiersSeparator);
-            var yIdentifiers = y.preRelease.Split(SemVer.IdentifiersSeparator);
+            var xIdentifiers = x.preRelease.Split(SemVer.IDENTIFIERS_SEPARATOR);
+            var yIdentifiers = y.preRelease.Split(SemVer.IDENTIFIERS_SEPARATOR);
             var length = Mathf.Min(xIdentifiers.Length, yIdentifiers.Length);
             for (var i = 0; i < length; i++)
             {

@@ -34,7 +34,7 @@ namespace KDebugger.Services.Styling.Binding
             component.fontStyle = (FontStyles) fontStyles;
         }
         
-        protected override void OnUnbind(TextMeshProUGUI component)
+        protected override void OnUnbind()
         {
         }
         

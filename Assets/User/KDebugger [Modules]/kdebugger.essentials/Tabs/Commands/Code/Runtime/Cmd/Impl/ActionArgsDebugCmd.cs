@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using KDebugger.Core.Providers;
 using KDebugger.Plugins.ShizoGames.UGUIExtended.Responsive;
 using KDebugger.Plugins.ShizoGames.UGUIExtended.Responsive.Base;
@@ -40,19 +41,29 @@ namespace KDebugger.Tabs.Commands.Cmd.Impl
 
             _parameters = new VisualParameter[method.Parameters.Length];
 
-            foreach (var param in method.Parameters)
+            for (var i = 0; i < method.Parameters.Length; i++)
             {
-                var parameter = _context.Create(_parameterHolder.GetParameter(param.ParameterType));
-                var parameterResponsive = parameter.GetComponent<ResponsiveRectTransform>();
+                var parameterInfo = method.Parameters[i];
                 
-                parameterResponsive.SetRefreshMode(KResponsive.RefreshMode.Default);
-                parameterResponsive.SetProfile("Default");
-                parameterResponsive.enabled = false;
+                var parameter = _context.Create(_parameterHolder.GetParameter(parameterInfo.ParameterType));
+                var responsive = parameter.GetComponent<ResponsiveRectTransform>();
+                
+                responsive.SetRefreshMode(KResponsive.RefreshMode.Default);
+                responsive.SetProfile("Default");
+                responsive.enabled = false;
                 
                 parameter.RectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 36);
-
-                parameter.name = param.Name;
-                parameter.Setup(new PropertyProvider(param.ParameterType), param.Name);
+                
+                parameter.name = parameterInfo.Name;
+                
+                parameter.Setup(new PropertyProvider(parameterInfo.ParameterType), parameterInfo.Name);
+                
+                if (parameterInfo.HasDefaultValue)
+                {
+                    parameter.SetValue(parameterInfo.DefaultValue);
+                }
+                
+                _parameters[i] = parameter;
             }
         }
         
@@ -60,9 +71,14 @@ namespace KDebugger.Tabs.Commands.Cmd.Impl
         {
             var args = _parameters.Select(parameter =>
             {
-                var value = parameter.Property.GetValue();
-                
-                return value;
+                var val = parameter.GetValue();
+
+                if (val is IConvertible)
+                {
+                    val = Convert.ChangeType(val, parameter.Property.PropertyType);
+                }
+
+                return val;
             });
             
             try
@@ -74,9 +90,9 @@ namespace KDebugger.Tabs.Commands.Cmd.Impl
                     KDebug.Log($"Method return value: \"{value}\"", "Commands");
                 }
             }
-            catch
+            catch (Exception e)
             {
-                KDebug.LogError($"Method called with error", "Commands");
+                KDebug.LogError($"Method called with error:\n\n{e.Message}", "Commands");
             }
         }
     }

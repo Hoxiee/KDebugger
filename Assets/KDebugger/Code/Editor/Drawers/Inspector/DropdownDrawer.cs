@@ -8,7 +8,7 @@ using UnityEngine.UIElements;
 namespace KDebugger.Editor.Drawers
 {
     [CustomPropertyDrawer(typeof(DropdownAttribute))]
-    public class DictionaryDrawer : PropertyDrawer
+    public class DropdownDrawer : PropertyDrawer
     {
         private DropdownList<object> _values;
 

@@ -1,53 +1,70 @@
 ﻿using System;
 using System.Collections.Generic;
-using KDebugger.Plugins.Artees.UnitySemVer;
+using KDebugger.Editor.Helpers;
 using UnityEngine;
 using KDebugger.Plugins.UnityJSON;
+using TinyJson;
+using SemVer = KDebugger.Plugins.Artees.UnitySemVer.SemVer;
 
 // ReSharper disable UnassignedReadonlyField
 // ReSharper disable InconsistentNaming
 namespace KDebugger.Editor.PackageManager
 {
+    [JSONObject]
     [Serializable]
-    [JSONObject(ObjectOptions.IgnoreUnknownKey)]
-    public struct KDebuggerModule
+    public class KDebuggerModule
     {
-        private string _define;
-
-        public string Package { get; }
-        public string DisplayName { get; }
-        public string Unity { get; }
-        public string Version { get; }
-        public string Define => GetFormattedDefine();
-        public string Description { get; }
-        public Dictionary<string, string> Dependencies { get; }
-        public Dictionary<string, string> OptionalDependencies { get; }
-        public AuthorInfo Author { get; }
-        public Dictionary<string, string> Links { get; }
+        [JSONNode(key = "package")]
+        public string Package;
         
+        [JSONNode(key = "displayName")]
+        public string DisplayName;
+        
+        [JSONNode(key = "define")]
+        public string RawDefine;
+        
+        [JSONNode(key = "version")] 
+        public string Version;
+        
+        [JSONNode(key = "unity")] 
+        public string Unity;
+        
+        [JSONNode(key = "description")]
+        public string Description;
+        
+        [JSONNode(key = "dependencies")]
+        public Dictionary<string, string> Dependencies;
+        
+        [JSONNode(key = "optionalDependencies")]
+        public Dictionary<string, string> OptionalDependencies;
+        
+        [JSONNode(key = "author")] 
+        public AuthorInfo Author;
+        
+        [JSONNode(key = "links")] 
+        public Dictionary<string, string> Links;
+        
+        public string Define => FormatDefine(RawDefine, Package);
         public SemVer SemVer => SemVer.Parse(Version);
-        public string RawDefine => _define;
-
-        public bool IsCompatibleWithCurrentUnityVersion => 
-            SemVer.Parse(Application.unityVersion) >= SemVer.Parse(Unity);
-
+        public UnityVer UnityVer => UnityVer.Parse(Unity);
+        public bool IsCompatibleWithCurrentUnityVersion => UnityVer.Parse(Application.unityVersion) >= UnityVer;
+        
         public bool IsValid =>
             !Equals(default) &&
             !string.IsNullOrEmpty(Package) &&
-            !string.IsNullOrEmpty(Unity) &&
             !string.IsNullOrEmpty(Version);
-
+        
         [JSONConstructor]
         public KDebuggerModule(string package, string displayName, string unity, string version, string define, 
             string description, Dictionary<string, string> dependencies, Dictionary<string, string> optionalDependencies, 
             AuthorInfo author, Dictionary<string, string> links) 
-            : this()
+            // : this()
         {
             Package = package;
             DisplayName = displayName;
-            Unity = string.IsNullOrEmpty(unity) ? Application.unityVersion : unity;
+            RawDefine = define;
             Version = version;
-            _define = define;
+            Unity = UnityVer.Parse(unity) == null ? null : unity;
             Description = description;
             Dependencies = dependencies ?? new Dictionary<string, string>();
             OptionalDependencies = optionalDependencies ?? new Dictionary<string, string>();
@@ -55,7 +72,12 @@ namespace KDebugger.Editor.PackageManager
             Links = links ?? new Dictionary<string, string>();
         }
 
-        public static KDebuggerModule Deserialize(string json)
+        public string ToJson()
+        {
+            return JSON.Serialize(this);
+        }
+
+        public static KDebuggerModule FromJson(string json)
         {
             return JSON.Deserialize<KDebuggerModule>(json);
         }
@@ -64,30 +86,37 @@ namespace KDebugger.Editor.PackageManager
             ? $" by {Author.Name}"
             : string.Empty) + ")";
 
-        private string GetFormattedDefine()
+        public static string FormatDefine(string define, string package)
         {
-            if (string.IsNullOrEmpty(_define))
+            if (string.IsNullOrEmpty(define))
             {
-                _define = Package.Replace('.', '_');
+                define = package;
             }
             
-            _define = _define.ToUpper();
+            define = define.Replace('.', '_');
             
-            if (!_define.StartsWith("KDBG__"))
+            define = define.ToUpper();
+            
+            if (!define.StartsWith("KDBG__"))
             {
-                _define = $"KDBG__{_define}";
+                define = $"KDBG__{define}";
             }
             
-            return _define;
+            return define;
         }
 
+        [JSONObject]
         [Serializable]
-        [JSONObject(ObjectOptions.IgnoreUnknownKey)]
-        public readonly struct AuthorInfo
+        public class AuthorInfo
         {
-            public string Name { get; }
-            public string Email { get; }
-            public string Url { get; }
+            [JSONNode(key = "name")]
+            public string Name;
+            
+            [JSONNode(key = "email")]
+            public string Email;
+            
+            [JSONNode(key = "url")]
+            public string Url;
             
             [JSONConstructor]
             public AuthorInfo(string name, string email, string url)

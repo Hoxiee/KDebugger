@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
 using UnityEngine;
@@ -16,12 +17,11 @@ namespace KDebugger.Workflow
     internal sealed class DebugBehaviourUpdater : MonoBehaviour
     {
         private static DebugBehaviourUpdater _instance;
-        
+
         private readonly List<DebugBehaviour> _behaviours = new List<DebugBehaviour>(64);
         
         private void Awake()
         {
-            // gameObject.hideFlags = HideFlags.HideInHierarchy;
             if (_instance)
             {
                 Destroy(this);
@@ -85,25 +85,30 @@ namespace KDebugger.Workflow
             }
         }
 #endif
-        
+
+        internal static void Dispose()
+        {
+            _instance._behaviours.Clear();
+        }
+
         [MethodImpl(256)]
-        public static void AddToLoop(DebugBehaviour behaviour)
+        internal static void AddToLoop(DebugBehaviour behaviour)
         {
             _instance._behaviours.Add(behaviour);
         }
-        
+
         [MethodImpl(256)]
-        public static void RemoveFromLoop(DebugBehaviour behaviour)
+        internal static void RemoveFromLoop(DebugBehaviour behaviour)
         {
             _instance._behaviours.Remove(behaviour);
         }
-        
+
         [MethodImpl(256)]
-        public static bool CanUpdate(DebugBehaviour behaviour)
+        internal static bool CanUpdate(DebugBehaviour behaviour)
         {
             return behaviour.gameObject.activeSelf && behaviour.isActiveAndEnabled;
         }
-        
+
         [PublicAPI]
         public static class CoroutineRunner
         {

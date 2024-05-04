@@ -1,2 +1,23 @@
 fileFormatVersion: 2
 guid: c8739dff07ccc2f4cb9512033c3dcc91
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - m_ViewDataDictionary: {instanceID: 0}
+  - _visualTree: {fileID: 9197481963319205126, guid: 9be7da3fc3db98640873b8bd73d037e2, type: 3}
+  - _commonStyleSheet: {fileID: 7433441132597879392, guid: a05cd937271eb6c4280bdf9204d15bb4, type: 3}
+  - _depListItemTemplate: {fileID: 9197481963319205126, guid: 9e416bf051c132c48b4ee534622491e5, type: 3}
+  - _linkListItemTemplate: {fileID: 9197481963319205126, guid: 79668af1c23d4664a9d78415e805bf52, type: 3}
+  - _moduleInfoIcon: {fileID: 2800000, guid: 856f67d51a87d94488a4486c872e1d19, type: 3}
+  - _moduleElementsIcon: {fileID: 2800000, guid: 98b92cf149a3b084c8ae22fc2d76bf32, type: 3}
+  - _providersIcon: {fileID: 2800000, guid: 32f46c2c4370bfd4d8778ce7e3fb7def, type: 3}
+  - _tabsIcon: {fileID: 2800000, guid: d31016eb0e31a2b419aed4aba86b8a27, type: 3}
+  - _docsIcon: {fileID: 2800000, guid: 39a9d41b25072c147b5e8f178178c6f0, type: 3}
+  - _linkIcon: {fileID: 2800000, guid: 38e60cebd8945804a926e2a0325436f9, type: 3}
+  - _closeIcon: {fileID: 2800000, guid: 2b4c4a2db707e6544b0435a0cd15c618, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

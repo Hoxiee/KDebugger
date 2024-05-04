@@ -118,7 +118,7 @@ namespace KDebugger.Tabs.Settings.Views.Main.UI
             {
                 preInitializer?.Invoke(paramObj);
             
-                paramObj.Setup(property, false, title);
+                paramObj.Setup(property, false, title, false);
             
                 postInitializer?.Invoke(paramObj);
             }

@@ -38,9 +38,9 @@ namespace KDebugger.Plugins.Artees.UnitySemVer
         private string[] ValidateIdentifiers(string identifiers)
         {
             if (string.IsNullOrEmpty(identifiers)) return new string[0];
-            var separators = new[] {SemVer.IdentifiersSeparator};
+            var separators = new[] {SemVer.IDENTIFIERS_SEPARATOR};
             var strings = identifiers.Split(separators, StringSplitOptions.RemoveEmptyEntries);
-            if (strings.Length < identifiers.Count(c => c == SemVer.IdentifiersSeparator) + 1)
+            if (strings.Length < identifiers.Count(c => c == SemVer.IDENTIFIERS_SEPARATOR) + 1)
             {
                 _errors.Add(SemVerErrorMessage.Empty);
             }
@@ -81,7 +81,7 @@ namespace KDebugger.Plugins.Artees.UnitySemVer
 
         private static string JoinIdentifiers(string[] identifiers)
         {
-            return string.Join(SemVer.IdentifiersSeparator.ToString(), identifiers);
+            return string.Join(SemVer.IDENTIFIERS_SEPARATOR.ToString(), identifiers);
         }
     }
 }

@@ -26,7 +26,7 @@ namespace KDebugger.Services.Styling.Binding
             component.SetText(_text);
         }
         
-        protected override void OnUnbind(TextMeshProUGUI component)
+        protected override void OnUnbind()
         {
         }
     }

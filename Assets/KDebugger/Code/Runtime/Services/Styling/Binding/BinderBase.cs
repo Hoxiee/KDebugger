@@ -12,11 +12,11 @@ namespace KDebugger.Services.Styling.Binding
         
         protected override void OnUnbind(ThemeBinder themeBinder)
         {
-            OnUnbind(themeBinder.GetComponent<T>());
+            OnUnbind();
         }
 
         protected abstract void OnBind(T component);
-        protected abstract void OnUnbind(T component);
+        protected abstract void OnUnbind();
     }
     
     [Serializable]

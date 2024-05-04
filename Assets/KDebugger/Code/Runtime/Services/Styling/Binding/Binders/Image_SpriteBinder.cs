@@ -24,7 +24,7 @@ namespace KDebugger.Services.Styling.Binding
             component.sprite = _sprite;
         }
 
-        protected override void OnUnbind(Image component)
+        protected override void OnUnbind()
         {
         }
     }

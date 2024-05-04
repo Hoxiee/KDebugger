@@ -110,7 +110,6 @@ namespace KDebugger.Editor.PackageManager
             KDebugEditor.Compiler.RemoveDefineFromCscRsp(module.Define, assetDatabaseRefresh);
         }
         
-        [InitializeOnLoadMethod]
         public static void ValidateInstalls()
         {
             var modules = AssetDatabase
@@ -131,7 +130,7 @@ namespace KDebugger.Editor.PackageManager
             path = path == null ? assetPath : Path.Combine(path, assetPath);
             
             var rawModuleInfo = File.ReadAllText(path);
-            var module = KDebuggerModule.Deserialize(rawModuleInfo);
+            var module = KDebuggerModule.FromJson(rawModuleInfo);
             
             return module;
         }
@@ -172,6 +171,8 @@ namespace KDebugger.Editor.PackageManager
                 foreach (var moduleArchivePath in builtInModuleArchives)
                 {
                     var mod = GenerateModuleCache(moduleArchivePath, forceUpdateCache);
+
+                    Debug.Log(mod.Module);
                     
                     if (!builtInModules.TryAdd(mod.PackageId, (mod.Path, mod.Module))) return;
                     
@@ -218,7 +219,7 @@ namespace KDebugger.Editor.PackageManager
 
             entry.ExtractToFile(temp);
 
-            var mod = KDebuggerModule.Deserialize(File.ReadAllText(temp));
+            var mod = KDebuggerModule.FromJson(File.ReadAllText(temp));
 
             if (!mod.IsValid) return default;
 

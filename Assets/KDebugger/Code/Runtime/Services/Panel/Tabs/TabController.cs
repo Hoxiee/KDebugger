@@ -148,16 +148,30 @@ namespace KDebugger.Services.Panel.Tabs
             
             _tabs.Add(tab);
         }
+
+        public void Remove(Type type)
+        {
+            var tab = Get(type);
+
+            if (!tab) return;
+            
+            Remove(tab);
+        }
         
         public void Remove(DebugTab tab)
         {
             if (!_tabs.Contains(tab)) return;
 
+            _tabs.Remove(tab);
+            
             tab.Dispose();
             
             Destroy(tab.gameObject);
             
-            _tabs.Remove(tab);
+            if (tab.AttachedButton)
+            {
+                Destroy(tab.AttachedButton.gameObject);
+            }
         }
         
         public void ReloadActiveTab()

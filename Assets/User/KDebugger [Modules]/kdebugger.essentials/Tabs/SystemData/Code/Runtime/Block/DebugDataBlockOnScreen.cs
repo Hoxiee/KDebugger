@@ -21,9 +21,10 @@ namespace KDebugger.Tabs.SystemData.Block
         [SerializeField] private TextMeshProUGUI _title;
         [SerializeField] private DraggableRect _draggableRect;
         [SerializeField] private GraphicRaycaster _raycaster;
+        [SerializeField] private NonDrawingGraphic _nonDrawingGraphic;
         [SerializeField] private Image _background;
         [SerializeField] private RectTransform _contentPlaceholder;
-        
+
         private bool _isBlockSetup;
         private bool _isLocked;
         private LayoutElement _layoutElement;
@@ -131,10 +132,11 @@ namespace KDebugger.Tabs.SystemData.Block
             }
             
             _draggableRect.Interactable = !isLock;
+            _nonDrawingGraphic.enabled = !isLock;
             _raycaster.blockingObjects = isLock
                 ? GraphicRaycaster.BlockingObjects.All 
                 : GraphicRaycaster.BlockingObjects.None;
-
+            
             if (KDebug.Tabs.System.TabSettings.PinnedChangeAlpha)
             {
                 _background.CrossFadeAlpha(isLock

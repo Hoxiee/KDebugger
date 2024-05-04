@@ -26,7 +26,7 @@ namespace KDebugger.Services.Styling.Binding
             component.selectionColor = _color;
         }
 
-        protected override void OnUnbind(TMP_InputField component)
+        protected override void OnUnbind()
         {
         }
     }

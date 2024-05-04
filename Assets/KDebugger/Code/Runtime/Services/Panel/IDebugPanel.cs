@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using KDebugger.Core.Components;
 using KDebugger.Core.ServiceLocator;
-using KDebugger.Services.Panel.Internal;
 using KDebugger.Services.Panel.Tabs;
 using UnityEngine;
 

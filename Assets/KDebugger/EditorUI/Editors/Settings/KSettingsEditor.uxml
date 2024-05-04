@@ -91,6 +91,7 @@
                             <ui:Label text="Visual Style" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
                         </ui:VisualElement>
                         <ui:VisualElement name="content">
+                            <ui:Slider label="Background Alpha" value="42" high-value="1" name="background-alpha" binding-path="_ui._styling._backgroundAlpha" show-input-field="true" style="margin-right: 0; margin-left: 0;" />
                             <uie:ObjectField label="Theme" name="theme" type="KDebugger.Services.Styling.Theme, KDebugger" allow-scene-objects="false" binding-path="_ui._styling._theme" style="margin-left: 0; margin-right: 0;" />
                         </ui:VisualElement>
                     </ui:VisualElement>
@@ -130,7 +131,7 @@
                             <ui:Label text="Config - Invisible Trigger" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
                         </ui:VisualElement>
                         <ui:VisualElement name="content">
-                            <uie:EnumField label="Mode" type="KDebugger.Core.Components.AdvancedButton+ClickMode, KDebugger" name="mode" binding-path="_ui._openTrigger._configs._invisibleTrigger._mode" style="margin-left: 0; margin-right: 0;" />
+                            <uie:EnumField label="Mode" type="KDebugger.Core.Components.MixedConditionButton+ClickMode, KDebugger" name="mode" binding-path="_ui._openTrigger._configs._invisibleTrigger._mode" style="margin-left: 0; margin-right: 0;" />
                             <uie:EnumField label="Alignment" type="KDebugger.Services.Settings.KSettings+UISettings+OpenTriggerSettings+TriggerPosition, KDebugger" name="alignment" binding-path="_ui._openTrigger._configs._invisibleTrigger._alignment" style="margin-left: 0; margin-right: 0;" />
                             <ui:VisualElement name="__space" style="flex-grow: 1;" />
                             <ui:Slider label="Alpha" high-value="1" name="alpha" show-input-field="true" binding-path="_ui._openTrigger._configs._invisibleTrigger._alpha" style="margin-left: 0; margin-right: 0;" />
