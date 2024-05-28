@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
@@ -29,6 +28,7 @@ namespace KDebugger.Editor.PackageManager
                 LoadModule(dependency.Key);
                 
                 // TODO: Make it possible to select the module version.
+                // TODO: Add the ability to download the desired version of the Built-in module from the server.
             }
             
             LoadModule(package);
@@ -56,7 +56,7 @@ namespace KDebugger.Editor.PackageManager
                 Install(cacheTuple.Module, false);
             }
         }
-
+        
         public static void Remove(string package)
         {
             var cachedModules = GetCachedModules();
@@ -110,6 +110,7 @@ namespace KDebugger.Editor.PackageManager
             KDebugEditor.Compiler.RemoveDefineFromCscRsp(module.Define, assetDatabaseRefresh);
         }
         
+        [InitializeOnLoadMethod]
         public static void ValidateInstalls()
         {
             var modules = AssetDatabase
@@ -118,10 +119,18 @@ namespace KDebugger.Editor.PackageManager
                 .Where(t => t.EndsWith(PACKAGE_DEFINITION_FILE_NAME))
                 .Select(GetModuleFromPackageInfo)
                 .ToArray();
-
+            
             Installed = modules.ToDictionary(k => k.Package, v => v);
             
-            KDebugEditor.Compiler.WriteDefinesToCscRsp(modules.Select(t => t.Define).ToArray());
+            var oldDefines = KDebugEditor.Compiler.ReadDefinesFromCscRsp();
+            var newDefines = modules.Select(t => t.Define).ToArray();
+            
+            if (newDefines.Equals(oldDefines)) return;
+            
+            if (!newDefines.Equals(oldDefines))
+            {
+                KDebugEditor.Compiler.WriteDefinesToCscRsp(newDefines);
+            }
         }
         
         public static KDebuggerModule GetModuleFromPackageInfo(string assetPath)
@@ -135,8 +144,16 @@ namespace KDebugger.Editor.PackageManager
             return module;
         }
         
-        [SuppressMessage("ReSharper", "UnusedVariable")]
-        [SuppressMessage("ReSharper", "CollectionNeverQueried.Local")]
+        public static string PackFolderToModule(DirectoryInfo dir)
+        {
+            return null;
+        }
+        
+        public static string UnpackModuleToFolder(FileInfo file)
+        {
+            return null;
+        }
+        
         internal static Dictionary<string, (string Path, KDebuggerModule Module)> GetCachedModules(
             bool forceUpdateCache = false, ModuleSource loadedModulesType = ModuleSource.All)
         {
@@ -160,7 +177,7 @@ namespace KDebugger.Editor.PackageManager
             }
             
             return allModules;
-
+            
             void LoadBuiltIn()
             {
                 var builtInModuleArchives = Directory
@@ -171,8 +188,6 @@ namespace KDebugger.Editor.PackageManager
                 foreach (var moduleArchivePath in builtInModuleArchives)
                 {
                     var mod = GenerateModuleCache(moduleArchivePath, forceUpdateCache);
-
-                    Debug.Log(mod.Module);
                     
                     if (!builtInModules.TryAdd(mod.PackageId, (mod.Path, mod.Module))) return;
                     
@@ -223,7 +238,7 @@ namespace KDebugger.Editor.PackageManager
 
             if (!mod.IsValid) return default;
 
-            var destPath = Path.Combine(cacheDir.FullName, $"{mod.Package}@{mod.Version}");
+            var destPath = Path.Combine(cacheDir.FullName, $"{mod.Package}@{mod.RawVersion}");
 
             var existCachePath = Directory
                 .GetDirectories(cacheDir.FullName, $"{mod.Package}@*")
@@ -245,7 +260,7 @@ namespace KDebugger.Editor.PackageManager
 
                 if (existCacheValues != null && existCacheValues.Length > 0)
                 {
-                    if (existCacheValues[1] != mod.Version)
+                    if (existCacheValues[1] != mod.RawVersion)
                     {
                         Directory.Delete(existCachePath, true);
 
@@ -259,13 +274,6 @@ namespace KDebugger.Editor.PackageManager
             }
 
             return (mod.Package, destPath, mod);
-        }
-        
-        internal enum ModuleSource
-        {
-            All,
-            BuiltInOnly,
-            ExternalOnly,
         }
 
         private static void CopyDirectory(string sourceDir, string destDir, bool recursive)
@@ -294,6 +302,13 @@ namespace KDebugger.Editor.PackageManager
                     CopyDirectory(subDir.FullName, newDestinationDir, true);
                 }
             }
+        }
+
+        internal enum ModuleSource
+        {
+            All,
+            BuiltInOnly,
+            ExternalOnly,
         }
     }
 }

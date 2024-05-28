@@ -117,6 +117,8 @@ namespace KDebugger.Services.Panel.Tabs
             InvokeTabEnterOnStarted = true;
         }
 
+        public abstract string ModuleName { get; }
+        
         protected abstract void OnSetup(TabController controller);
         protected abstract void OnSetupViews();
         protected abstract void OnDispose();

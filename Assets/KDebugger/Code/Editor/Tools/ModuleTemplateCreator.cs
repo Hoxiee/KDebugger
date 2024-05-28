@@ -1,201 +1,35 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
 using KDebugger.Editor.Helpers;
 using KDebugger.Editor.PackageManager;
 using UnityEditor;
 using UnityEngine;
-
-#if KDEBUGGER
-using KDebugger.Services.Commands;
-using KDebugger.Services.VisualParameters;
-#endif
+using Object = UnityEngine.Object;
 
 namespace KDebugger.Editor.Tools
 {
     internal static class ModuleTemplateCreator
     {
-        private const string SCRIPT_CONTENT_TAB = @"using System;
-using JetBrains.Annotations;
-using KDebugger.Core;
-using KDebugger.Services.Panel.Tabs;
-using KDebugger.Tabs;
-using KDebugger.Tabs.{Tab}.Views;
-using UnityEngine;
-
-// ReSharper disable once CheckNamespace
-namespace KDebugger.Tabs
-{
-    public sealed class {Tab}Tab : DebugTab, IDebugTabSettings
-    {
-        public TabAPI API { get; private set; }
-        public DebugTabSettings Settings { get; set; } = new TabSettings();
-        
-        [Title(""Views"")]
-        [SerializeField] private {Tab}TabMainView _mainView;
-        
-        #region Tab Callbacks
-        
-        // Callback for initial installation when not all components have been loaded yet.
-        protected override void OnSetup(TabController controller)
-        {
-            API = new TabAPI(this, (TabSettings) Settings);
-        }
-        
-        // Callback to initialize all views. Most components are already loaded by this time.
-        protected override void OnSetupViews()
-        {
-            _mainView.Setup(this);
-        }
-        
-        protected override void OnDispose()
-        {
-        }
-        
-        internal override void OnTabEnter()
-        {
-        }
-        
-        internal override void OnTabExit()
-        {
-        }
-        
-        internal override void OnTabReload()
-        {
-            _mainView.Refresh();
-        }
-        
-        #endregion
-
-        #region Private API
-
-        // API for use within this class.
-        
-        
-
-        #endregion
-        
-        #region Internal API
-        
-        // API used inside the module by other elements of this module,
-        // it is recommended to mark all methods in this block with the access modifier internal.
-        
-        
-        
-        #endregion
+        private static Texture2D DefaultIcon => Resources.Load<Texture2D>("KDebugger/Internal/Templates/DefaultIcon");
+        private static Object PrefabTabTemplate => Resources.Load("KDebugger/Internal/Templates/TabTemplate");
         
         [PublicAPI]
-        public readonly struct TabAPI
+        public static string Create_Module([NotNull] string relativePath, ModuleTemplate template, TabTemplate[] tabTemplates)
         {
-            internal readonly {Tab}Tab TabInstance;
-            internal readonly TabSettings TabSettings;
-            
-            public bool Available => (bool) TabInstance;
-            
-            public TabAPI({Tab}Tab tab, TabSettings settings)
+            var mod = Create_Module(relativePath, template.Module, template.Providers);
+
+            foreach (var tabTemplate in tabTemplates)
             {
-                TabInstance = tab;
-                TabSettings = settings;
+                Create_Tab(template.Module.Package, tabTemplate);
             }
             
-            // API methods here.
-            
-            
+            return mod;
         }
         
-        [Serializable]
-        public sealed class TabSettings : DebugTabSettings 
-        {
-            // Settings here.
-            
-            
-        }
-    }
-}
-
-// Adds a tab to a shared container for access via `KDebug.Tabs`
-public sealed partial class DebugTabsContainer
-{
-    private {Tab}Tab.TabAPI {TabField};
-    
-    public {Tab}Tab.TabAPI {Tab} => !{TabField}.Available
-        ? {TabField} = Tabs.Has<{Tab}Tab>()
-            ? Tabs.Get<{Tab}Tab>().API
-            : default
-        : {TabField};
-}";
-
-        private const string SCRIPT_CONTENT_TAB_MAIN_VIEW = @"using KDebugger.Services.Panel.Tabs;
-
-// ReSharper disable once CheckNamespace
-namespace KDebugger.Tabs.{Tab}.Views
-{
-    internal sealed class {Tab}TabMainView : DebugTabView<{Tab}Tab>
-    {
-        protected override void OnSetup()
-        {
-            
-        }
-
-        protected override void Dispose()
-        {
-            
-        }
-
-        public override void Refresh()
-        {
-            
-        }
-    }
-}";
-            
-        private const string SCRIPT_CONTENT_EXAMPLE = @"using KDebugger.Core;
-
-// ReSharper disable once CheckNamespace
-namespace KDebugger.Tabs.{Tab}.Examples
-{
-    internal sealed class {Module}Example : KExample
-    {
-        public override void Setup()
-        {
-            
-        }
-        
-        public override void Dispose()
-        {
-            
-        }
-    }
-}";
-        
-// #if KDEBUGGER
-//         [MenuItem("KDebugger/Create mod")]
-//         public static void Test()
-//         {
-//             var mod = new KDebuggerModule("Test", "Test Module", "1.0.0", "TESTMOD")
-//             {
-//                 author = new KDebuggerModule.AuthorInfo("TestAuthor")
-//                 {
-//                     email = "example@example.com",
-//                     url = "example.com",
-//                 },
-//                 description = "Example description",
-//             };
-//             
-//             var module = Create_Module("Example Module", mod, new Type[]
-//             {
-//                 typeof(CommandProvider),
-//                 typeof(VisualParameterProvider),
-//             });
-//             
-//             Create_Tab(module, "TestTab", "Test Tab", true);
-//             
-//             AssetDatabase.Refresh();
-//         }
-// #endif
-
         [PublicAPI]
         public static string Create_Module([NotNull] string relativePath, ModuleTemplate template)
         {
@@ -224,7 +58,7 @@ namespace KDebugger.Tabs.{Tab}.Examples
             
             // kdbg_package.json
             {
-                var moduleJson = JsonUtility.ToJson(module, true);
+                var moduleJson = module.ToJson();
                 var moduleJsonPath = Path.Combine(moduleDir.FullName, "kdbg_package.json");
                 
                 using (var stream = File.CreateText(moduleJsonPath))
@@ -244,9 +78,14 @@ namespace KDebugger.Tabs.{Tab}.Examples
                     
                     foreach (var provider in providers)
                     {
+                        var attr = provider.GetCustomAttribute<CreateAssetMenuAttribute>();
+                        var providerName = attr == null || string.IsNullOrEmpty(attr.fileName) 
+                            ? ObjectNames.NicifyVariableName(provider.Name)
+                            : attr.fileName;
+                        
                         var instance = ScriptableObject.CreateInstance(provider);
-                        var instancePath = Path.Combine(providersPath, $"{ObjectNames.NicifyVariableName(provider.Name)}.asset");
-
+                        var instancePath = Path.Combine(providersPath, $"{providerName}.asset");
+                        
                         AssetDatabase.CreateAsset(instance, instancePath);
                         AssetDatabase.SaveAssets();
                     }
@@ -259,12 +98,12 @@ namespace KDebugger.Tabs.{Tab}.Examples
         [PublicAPI]
         public static void Create_Tab([NotNull] string modulePath, TabTemplate template)
         {
-            Create_Tab(modulePath, template.Name, template.Title, template.CreateExamples, template.Icon);
+            Create_Tab(modulePath, template.Name, template.Title, template.CreateExamples, template.IconPath);
         }
         
         [PublicAPI]
-        public static void Create_Tab([NotNull] string modulePath, [NotNull] string moduleName, [NotNull] string title, 
-            bool example = false, Texture2D icon = null)
+        public static void Create_Tab([NotNull] string modulePath, [NotNull] string tabName, [NotNull] string title, 
+            bool example = false, string iconPath = null)
         {
             if (string.IsNullOrEmpty(modulePath)) return;
             
@@ -277,42 +116,50 @@ namespace KDebugger.Tabs.{Tab}.Examples
                 return;
             }
 
-            if (moduleDir.GetDirectories().Any(t => t.Name == moduleName))
+            if (moduleDir.GetDirectories().Any(t => t.Name == tabName))
             {
                 Debug.LogError("The tab already exists in such a module");
                 
                 return;
             }
             
-            var tabName = moduleName.ToPascalCase();
+            var tabNamePascal = tabName.ToPascalCase();
+            var tabNameSnake = tabName.ToSnakeCase();
+            var tabNameCamel = tabName.ToCamelCase();
+            var iconAssetPath = string.Empty;
             
             // Folder structure
             {
-                var tabDir = moduleDir.CreateSubdirectory("Tabs").CreateSubdirectory(moduleName);
+                var tabDir = moduleDir.CreateSubdirectory("Tabs").CreateSubdirectory(tabNamePascal);
                 
                 // Resources
                 {
                     var iconsDir = tabDir.CreateSubdirectory("Art").CreateSubdirectory("Icons");
-
-                    if (icon == null)
+                    
+                    if (string.IsNullOrEmpty(iconPath) || !File.Exists(iconPath) || !iconPath.EndsWith(".png"))
                     {
-                        using (File.Create(Path.Combine(iconsDir.FullName, $"tab_icon-{moduleName.ToSnakeCase()} (replace with your icon).png.stub"))) {}
+                        var icon = DefaultIcon;
+                        iconAssetPath = Path.Combine(GetRelativeToAssets(iconsDir.FullName), $"tab_icon-{tabNameSnake}.png");
+                        
+                        AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(icon), iconAssetPath);
                     }
                     else
                     {
-                        using var stream = File.Create(Path.Combine(iconsDir.FullName, $"tab_icon-{moduleName.ToSnakeCase()}.png"));
+                        iconAssetPath = Path.Combine(iconsDir.FullName, $"tab_icon-{tabNameSnake}.png");
+                        using var stream = File.Create(iconAssetPath);
                         
-                        stream.Write(icon.EncodeToPNG());
+                        stream.Write(File.ReadAllBytes(iconPath));
                     }
                     
                     tabDir.CreateSubdirectory("Prefabs");
+                    tabDir.CreateSubdirectory("ScriptableObjects");
                     
                     tabDir.CreateSubdirectory("Resources")
                         .CreateSubdirectory("KDebugger")
                         .CreateSubdirectory("Modules")
-                        .CreateSubdirectory(moduleName)
+                        .CreateSubdirectory(moduleDir.Name)
                         .CreateSubdirectory("Tabs")
-                        .CreateSubdirectory(tabName);
+                        .CreateSubdirectory(tabNamePascal);
                 }
                 
                 // Code
@@ -321,12 +168,14 @@ namespace KDebugger.Tabs.{Tab}.Examples
                     
                     // Tab
                     {
-                        var tabFilePath = Path.Combine(codeDir.FullName, $"{tabName}Tab.cs");
+                        var tabFilePath = Path.Combine(codeDir.FullName, $"{tabNamePascal}Tab.cs");
                         using (var stream = File.CreateText(tabFilePath))
                         {
-                            stream.Write(SCRIPT_CONTENT_TAB
-                                .Replace("{Tab}", tabName)
-                                .Replace("{TabField}", $"_{moduleName.ToCamelCase()}")
+                            stream.Write(ModuleTemplateCreatorTemplates.TAB_CONTENT
+                                .Replace("{ModuleName}", moduleDir.Name.ToPascalCase())
+                                .Replace("{PackageId}", moduleDir.Name)
+                                .Replace("{TabField}", $"_{tabNameCamel}")
+                                .Replace("{Tab}", tabNamePascal)
                             );
                         }
                     }
@@ -336,11 +185,14 @@ namespace KDebugger.Tabs.{Tab}.Examples
                         var viewsDir = codeDir.CreateSubdirectory("Views");
                         var mainViewDir = viewsDir.CreateSubdirectory("Main");
 
-                        var viewFilePath = Path.Combine(mainViewDir.FullName, $"{tabName}TabMainView.cs");
+                        var viewFilePath = Path.Combine(mainViewDir.FullName, $"{tabNamePascal}TabMainView.cs");
                         using (var stream = File.CreateText(viewFilePath))
                         {
-                            stream.Write(SCRIPT_CONTENT_TAB_MAIN_VIEW
-                                .Replace("{Tab}", tabName)
+                            stream.Write(ModuleTemplateCreatorTemplates.TAB_MAIN_VIEW_CONTENT
+                                .Replace("{ModuleName}", moduleDir.Name.ToPascalCase())
+                                .Replace("{PackageId}", moduleDir.Name)
+                                .Replace("{TabField}", $"_{tabNameCamel}")
+                                .Replace("{Tab}", tabNamePascal)
                             );
                         }
                     }
@@ -351,22 +203,90 @@ namespace KDebugger.Tabs.{Tab}.Examples
                 {
                     var examplesDir = tabDir.CreateSubdirectory("Examples");
 
-                    var exampleFilePath = Path.Combine(examplesDir.FullName, $"{tabName}Example.cs");
+                    var exampleFilePath = Path.Combine(examplesDir.FullName, $"{tabNamePascal}Example.cs");
                     using (var stream = File.CreateText(exampleFilePath))
                     {
-                        stream.Write(SCRIPT_CONTENT_EXAMPLE
-                            .Replace("{Module}", Path.GetDirectoryName(modulePath).ToPascalCase())
-                            .Replace("{Tab}", tabName)
+                        stream.Write(ModuleTemplateCreatorTemplates.EXAMPLE_CONTENT
+                            .Replace("{ModuleName}", moduleDir.Name.ToPascalCase())
+                            .Replace("{PackageId}", moduleDir.Name)
+                            .Replace("{TabField}", $"_{tabNameCamel}")
+                            .Replace("{Tab}", tabNamePascal)
                         );
                     }
+                }
+                
+                // Prefab
+                {
+                    var cache = Path.Combine(KDebugEditor.Resources.CacheDirectory.FullName, "TemplateCreatorPrefabsToCreateData");
+                    var has = File.Exists(cache);
+                    using var stream = has ? File.AppendText(cache) : File.CreateText(cache);
+                    
+                    stream.Write($"{(has ? "\n" : "")}{GetRelativeToAssets(tabDir.FullName)}\u2192{tabNamePascal}\u2192{title}\u2192{iconAssetPath}");
                 }
             }
         }
         
-        [MethodImpl(256)]
-        private static string GetRelativeToAssets(string absPath)
+        [InitializeOnLoadMethod]
+        private static void CreateTabPrefabs()
         {
-            return Path.GetRelativePath(Application.dataPath, absPath);
+            var cache = Path.Combine(KDebugEditor.Resources.CacheDirectory.FullName, "TemplateCreatorPrefabsToCreateData");
+            
+            if (!File.Exists(cache)) return;
+            
+            var split = File.ReadAllText(cache)
+                .Split('\n')
+                .Where(t => !string.IsNullOrWhiteSpace(t) && t.Contains('\u2192'))
+                .ToArray();
+            
+            (string Path, string TabName, string TabTitle, string IconAssetPath)[] elements = split
+                .Select(t => t.Split('\u2192'))
+                .Select(t => (t[0], t[1], t[2], t[3]))
+                .ToArray();
+            
+            File.Delete(cache);
+            
+            if (elements.Length == 0) return;
+            
+            var allTypes = AppDomain.CurrentDomain.GetAssemblies().SelectMany(t => t.GetTypes()).ToArray();
+            
+            foreach (var elem in elements)
+            {
+                var obj = PrefabUtility.InstantiatePrefab(PrefabTabTemplate) as GameObject;
+                PrefabUtility.UnpackPrefabInstance(obj, PrefabUnpackMode.OutermostRoot, InteractionMode.AutomatedAction);
+                
+                obj!.name = $"Tab_{elem.TabName}";
+                
+                var tabType = allTypes.First(t => t.FullName == $"KDebugger.Tabs.{elem.TabName}Tab");
+                var tabComponent = obj.AddComponent(tabType);
+                
+                var viewType = allTypes.First(t => t.FullName == $"KDebugger.Tabs.{elem.TabName}.Views.{elem.TabName}TabMainView");
+                var mainViewComponent = obj.transform.GetChild(0).GetChild(0).gameObject.AddComponent(viewType);
+                
+                tabType.GetField("_title", BindingFlags.NonPublic | BindingFlags.Instance)
+                    ?.SetValue(tabComponent, elem.TabTitle);
+                
+                tabType.GetField("_buttonIcon", BindingFlags.NonPublic | BindingFlags.Instance)
+                    ?.SetValue(tabComponent, AssetDatabase.LoadAssetAtPath<Sprite>(Path.Combine("Assets", elem.IconAssetPath.Replace(".png", ""))));
+                
+                tabType.GetField("_mainView", BindingFlags.NonPublic | BindingFlags.Instance)
+                    ?.SetValue(tabComponent, mainViewComponent);
+                
+                var prefabPath = Path.Combine("Assets", elem.Path, $"Tab_{elem.TabName}.prefab");
+                
+                var prefab = PrefabUtility.SaveAsPrefabAsset(obj, prefabPath);
+                
+                Object.DestroyImmediate(obj);
+            }
+            
+            AssetDatabase.SaveAssets();
+        }
+        
+        [MethodImpl(256)]
+        private static string GetRelativeToAssets(string absPath, bool includeAssetsFolder = false)
+        {
+            return includeAssetsFolder
+                ? Path.Combine("Assets", Path.GetRelativePath(Application.dataPath, absPath))
+                : Path.GetRelativePath(Application.dataPath, absPath);
         }
         
         [Serializable]
@@ -381,7 +301,7 @@ namespace KDebugger.Tabs.{Tab}.Examples
         {
             public string Name;
             public string Title;
-            public Texture2D Icon;
+            public string IconPath;
             public bool CreateExamples;
         }
     }

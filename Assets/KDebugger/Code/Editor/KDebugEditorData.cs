@@ -33,9 +33,10 @@ namespace KDebugger.Editor
         [SerializeField] private References _refs;
         [SerializeField] private string _debuggerSite = "https://hoshiza.github.io/kdebugger.github.io/";
         [SerializeField] private string _debuggerDocs = "https://hoshiza.github.io/kdebugger.github.io/docs/";
+        [SerializeField] public bool _saveSelectedTab;
         
         [SerializeField, HideInInspector] private string _projectID = Guid.NewGuid().ToString();
-        
+
         public static string ProjectID => Instance._projectID;
 
         internal static bool SwitchResourcesWhenDisable => Instance._switchResourcesWhenDisable;
@@ -45,6 +46,8 @@ namespace KDebugger.Editor
         
         public static string DebuggerSite => Instance._debuggerSite;
         public static string DebuggerDocs => Instance._debuggerDocs;
+
+        public static bool SaveSelectedTab => _instance._saveSelectedTab;
     }
     
     [Serializable]

@@ -1,11 +1,10 @@
-using KDebugger.EditorUI;
+using KDebugger.Editor.UI;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
-
-#if UNITY_2021_2_OR_NEWER
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using KDebugger.Editor.UI.Windows.ModuleCreator;
 
 #if KDEBUGGER
 using System.Linq;
@@ -14,11 +13,11 @@ using System.Text.RegularExpressions;
 using KDebugger.Core;
 using KDebugger.Editor.Helpers;
 using KDebugger.Editor.Helpers.Extensions;
+using KDebugger.Editor.Helpers.Utilities;
 using KDebugger.Editor.PackageManager;
-using KDebugger.Editor.UI.Editors;
+using KDebugger.Editor.UI.Editors.Settings;
 using KDebugger.Services.Settings;
 using UnityEditor.UIElements;
-#endif
 #endif
 
 namespace KDebugger.Editor.UI.Windows
@@ -37,13 +36,12 @@ namespace KDebugger.Editor.UI.Windows
         [SerializeField] private Texture2D _settingsEditorIcon;
         [SerializeField] private Texture2D _packageManagerIcon;
         [SerializeField] private Texture2D _packageManagerBuiltInModulesIcon;
+        [SerializeField] private Texture2D _packageManagerCreateModuleIcon;
         [SerializeField] private Texture2D _docsIcon;
         [SerializeField] private Texture2D _linkIcon;
         [SerializeField] private Texture2D _unityIcon;
         [SerializeField] private Texture2D _websiteIcon;
         [SerializeField] private Texture2D _supportIcon;
-
-#if UNITY_2021_2_OR_NEWER
         
         [MenuItem("KDebugger/Preferences %&K")]
         public static void ShowWindow()
@@ -92,8 +90,9 @@ namespace KDebugger.Editor.UI.Windows
             #endregion
 
             Create_SideBar_Tabs();
+            Create_SideBar_Buttons();
             Create_SideBar_Links();
-
+            
             _contentContainer.SetEnabled(!EditorApplication.isPlaying);
 
             EditorApplication.playModeStateChanged += state =>
@@ -127,7 +126,9 @@ namespace KDebugger.Editor.UI.Windows
         
         private void Create_SideBar_Tabs()
         {
-            _tabs = new TabView(_categoryContainer, _contentContainer, "KDebugger.Preferences.SelectedTab")
+            _tabs = new TabView(_categoryContainer, _contentContainer, KDebugEditorData.SaveSelectedTab
+                    ? "KDebugger.Preferences.SelectedTab"
+                    : null)
                 .Init();
             
             foreach (var tab in _tabs.Tabs)
@@ -151,7 +152,25 @@ namespace KDebugger.Editor.UI.Windows
                 tab.Value.Button.Q("icon").style.backgroundImage = new StyleBackground(icon);
             }
         }
-        
+
+        private void Create_SideBar_Buttons()
+        {
+            _categoryContainer.Query(className: KDebuggerCommonStyleConst.TAB_BUTTON).ForEach(btn =>
+            {
+                var icon = btn.Q("icon");
+                
+                switch (btn.name)
+                {
+                    case "pm__create-module":
+                    {
+                        icon.style.backgroundImage = new StyleBackground(_packageManagerCreateModuleIcon);
+                        btn.RegisterCallback<ClickEvent>(evt => ModuleCreatorWindow.ShowWindow());
+                        break;
+                    }
+                }
+            });
+        }
+
         private void Create_SideBar_Links()
         {
             _categoryContainer.Query(className: KDebuggerCommonStyleConst.TAB_LINK_BUTTON).ForEach(btn =>
@@ -171,6 +190,7 @@ namespace KDebugger.Editor.UI.Windows
                 btn.tooltip = link.text;
                 
                 btn.RegisterCallback<ClickEvent>(_ => Application.OpenURL(link.text));
+                btn.RegisterCallback<ContextClickEvent>(_ => GUIUtility.systemCopyBuffer = link.text);
             });
             
             _categoryContainer.Q("docs").Q("icon").style.backgroundImage = new StyleBackground(_docsIcon);
@@ -181,7 +201,7 @@ namespace KDebugger.Editor.UI.Windows
             _categoryContainer.Q("links__support").Q("icon").style.backgroundImage = new StyleBackground(_supportIcon);
             _categoryContainer.Q("links__asset-store").Q("icon").style.backgroundImage = new StyleBackground(_unityIcon);
         }
-        
+
         #endregion
         
         #region Create Methods - Content
@@ -636,7 +656,7 @@ namespace KDebugger.Editor.UI.Windows
                     var modImportButton = header.Q<Button>("mod-import");
                     
                     modName.text = module.DisplayName;
-                    modVersion.text = module.Version;
+                    modVersion.text = module.RawVersion;
                     
                     modRemoveButton.clicked += () =>
                     {
@@ -681,16 +701,18 @@ namespace KDebugger.Editor.UI.Windows
                     modDefine.RegisterCallback<ClickEvent>(evt => GUIUtility.systemCopyBuffer = module.Define);
                     
                     {
-                        var linkRegex = new Regex(
-                            @"(?<link>(?:http(?:s)?:\/\/)?[\w.-]+(?:\.[\w\.-]+)+[\w\-\._~:/?#[\]@!\$&'\(\)\*\+,;=.]+\b/?)\)?", 
-                            RegexOptions.Multiline);
+                        var linkRegex = new Regex(RegexUtility.Patterns.URL, RegexOptions.Multiline);
+                        // var mdLinkRegex = new Regex(RegexUtility.Patterns.MARKDOWN_LINK, RegexOptions.Multiline);
                         
-                        modDescription.text = linkRegex.Replace(module.Description, m => 
-                            $"<a href={m.Value}>{m.Value}</a>");
+                        modDescription.text = linkRegex
+                            .Replace(module.Description, m => $"<a href={m.Value}>{m.Value}</a>");
+                        
+                        // modDescription.text = mdLinkRegex
+                        //     .Replace(module.Description, m => $"<a href={m.Groups["text"].Value}>{m.Groups["url"].Value}</a>");
                     }
                     
                     var links = content.Q("links");
-
+                    
                     var linkCounter = 0;
                     foreach (var linkDef in module.Links)
                     {
@@ -749,7 +771,5 @@ namespace KDebugger.Editor.UI.Windows
         }
 
         #endregion
-        
-#endif
     }
 }

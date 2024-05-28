@@ -15,6 +15,10 @@ namespace KDebugger.Tabs
 {
     public sealed class PlayerPrefsTab : DebugTab, IDebugTabSettings
     {
+        public const string RESOURCES_ROOT = "KDebugger/Modules/kdebugger.playerprefs_editor/Tabs/PlayerPrefs";
+        
+        public override string ModuleName => "kdebugger.playerprefs_editor";
+        
         public TabAPI API { get; private set; }
         public DebugTabSettings Settings { get; set; } = new TabSettings();
         

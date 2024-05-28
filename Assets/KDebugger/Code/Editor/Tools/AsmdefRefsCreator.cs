@@ -1,11 +1,29 @@
-﻿using System.IO;
+﻿using System.Collections.Generic;
+using System.IO;
+using KDebugger.Editor.Helpers;
 using UnityEditor;
 
 namespace KDebugger.Editor.Tools
 {
     internal static class AsmdefRefsCreator
     {
-        [MenuItem("Assets/Create/KDebugger/Dev/Asmrefs/KDebugger [Runtime]")]
+        [MenuItem("Assets/Create/KDebugger/Dev/Asmref/KDebugger [Runtime]", true)]
+        private static bool Validate_Create_Debugger_Reference() => 
+            Selection.activeObject != null && EditorUtility.IsPersistent(Selection.activeObject);
+
+        [MenuItem("Assets/Create/KDebugger/Dev/Asmref/KDebugger [Editor]", true)]
+        private static bool Validate_Create_DebuggerEditor_Reference() => 
+            Selection.activeObject != null && EditorUtility.IsPersistent(Selection.activeObject);
+        
+        [MenuItem("Assets/Create/KDebugger/Dev/Asmref/KDebugger Plugins [Runtime]", true)]
+        private static bool Validate_Create_Plugins_Reference() =>
+            Selection.activeObject != null && EditorUtility.IsPersistent(Selection.activeObject);
+        
+        [MenuItem("Assets/Create/KDebugger/Dev/Asmref/KDebugger Plugins [Editor]", true)]
+        private static bool Validate_Create_PluginsEditor_Reference() =>
+            Selection.activeObject != null && EditorUtility.IsPersistent(Selection.activeObject);
+
+        [MenuItem("Assets/Create/KDebugger/Dev/Asmref/KDebugger [Runtime]")]
         public static void Create_Debugger_Reference(MenuCommand command)
         {
             CreateAsmref(
@@ -15,8 +33,8 @@ namespace KDebugger.Editor.Tools
             
             AssetDatabase.Refresh();
         }
-        
-        [MenuItem("Assets/Create/KDebugger/Dev/Asmrefs/KDebugger [Editor]")]
+
+        [MenuItem("Assets/Create/KDebugger/Dev/Asmref/KDebugger [Editor]")]
         public static void Create_DebuggerEditor_Reference(MenuCommand command)
         {
             CreateAsmref(
@@ -27,7 +45,7 @@ namespace KDebugger.Editor.Tools
             AssetDatabase.Refresh();
         }
         
-        [MenuItem("Assets/Create/KDebugger/Dev/Asmrefs/KDebugger Plugins [Runtime]")]
+        [MenuItem("Assets/Create/KDebugger/Dev/Asmref/KDebugger Plugins [Runtime]")]
         public static void Create_Plugins_Reference(MenuCommand command)
         {
             CreateAsmref(
@@ -38,7 +56,7 @@ namespace KDebugger.Editor.Tools
             AssetDatabase.Refresh();
         }
         
-        [MenuItem("Assets/Create/KDebugger/Dev/Asmrefs/KDebugger Plugins [Editor]")]
+        [MenuItem("Assets/Create/KDebugger/Dev/Asmref/KDebugger Plugins [Editor]")]
         public static void Create_PluginsEditor_Reference(MenuCommand command)
         {
             CreateAsmref(
@@ -86,8 +104,12 @@ namespace KDebugger.Editor.Tools
             if (string.IsNullOrEmpty(path)) return;
             
             var assetPath = Path.Combine(path, $"{assetName}.asmref");
-            
-            var content = $"{{\n    \"reference\": \"GUID:{asmdefGuid}\"\n}}";
+
+            var content = JsonSerializer.Serialize(new Dictionary<string, string>
+            {
+                {"reference", $"GUID:{asmdefGuid}"}
+            });
+            // var content = $"{{\n    \"reference\": \"GUID:{asmdefGuid}\"\n}}";
             
 #if UNITY_2023_1_OR_NEWER
             if (AssetDatabase.AssetPathExists(assetPath))

@@ -27,3 +27,5 @@ MonoBehaviour:
     _userUserFolder: {fileID: 102900000, guid: a0a04594140e2704e8149dcadab96c2c, type: 3}
   _debuggerSite: https://hoshiza.github.io/kdebugger.github.io/
   _debuggerDocs: https://hoshiza.github.io/kdebugger.github.io/docs/
+  _saveSelectedTab: 0
+  _projectID: 742f4de5-d6ce-422e-8fb0-0c3f140dc675

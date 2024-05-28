@@ -293,7 +293,7 @@ MonoBehaviour:
     - rid: 29
       type: {class: Image_ColorWithSpriteBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}
       data:
-        _sprite: {fileID: 8581867767745177815, guid: 0665fced6992967418048d21d2525cd0, type: 3}
+        _sprite: {fileID: 21300000, guid: 0665fced6992967418048d21d2525cd0, type: 3}
         _color: {r: 1, g: 1, b: 1, a: 1}
     - rid: 30
       type: {class: Image_ColorWithSpriteBinder, ns: KDebugger.Services.Styling.Binding, asm: KDebugger}

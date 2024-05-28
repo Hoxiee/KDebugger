@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using JetBrains.Annotations;
 using KDebugger.Core;
 using KDebugger.Services.Panel;
@@ -15,6 +16,10 @@ namespace KDebugger.Tabs
 {
     public sealed class ConsoleTab : DebugTab, IDebugTabSettings
     {
+        public const string RESOURCES_ROOT = "KDebugger/Modules/kdebugger.essentials/Tabs/Console";
+        
+        public override string ModuleName => "kdebugger.essentials";
+        
         public TabAPI API { get; private set; }
         public DebugTabSettings Settings { get; set; } = new TabSettings();
         
@@ -150,13 +155,13 @@ namespace KDebugger.Tabs
             
             [Header("StackTrace - Icons")]
             [Tooltip("Leave empty if you want default icons.")]
-            [SerializeField, Find("console.infoicon")] private Sprite _infoIcon;
+            [SerializeField] private Sprite _infoIcon;
             
             [Tooltip("Leave empty if you want default icons.")]
-            [SerializeField, Find("console.warnicon")] private Sprite _warnIcon;
+            [SerializeField] private Sprite _warnIcon;
             
             [Tooltip("Leave empty if you want default icons.")]
-            [SerializeField, Find("console.erroricon")] private Sprite _errorIcon;
+            [SerializeField] private Sprite _errorIcon;
             
             public bool SyncCleanupWithUnityConsole => _syncCleanupWithUnityConsole;
             public bool EnableTwoLogLines => _enableTwoLogLines;
@@ -171,13 +176,13 @@ namespace KDebugger.Tabs
             public int VisibleMessageLength => _visibleMessageLength;
 
             public Sprite InfoIcon => _infoIcon ? _infoIcon : _infoIcon = 
-                Resources.Load<Sprite>("KDebugger/Modules/Essentials/Console/console.infoicon");
+                Resources.Load<Sprite>(Path.Combine(RESOURCES_ROOT, "console.infoicon"));
             
             public Sprite WarnIcon => _warnIcon ? _warnIcon : _warnIcon = 
-                Resources.Load<Sprite>("KDebugger/Modules/Essentials/Console/console.warnicon");
+                Resources.Load<Sprite>(Path.Combine(RESOURCES_ROOT, "console.warnicon"));
             
             public Sprite ErrorIcon => _errorIcon ? _errorIcon : _errorIcon = 
-                Resources.Load<Sprite>("KDebugger/Modules/Essentials/Console/console.erroricon");
+                Resources.Load<Sprite>(Path.Combine(RESOURCES_ROOT, "console.erroricon"));
         }
     }
 }

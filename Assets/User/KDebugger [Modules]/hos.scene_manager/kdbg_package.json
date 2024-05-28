@@ -1,0 +1,22 @@
+{
+    "package": "hos.scene_manager",
+    "displayName": "Scene Manager",
+    "define": "HOS_SCENE_MANAGER",
+    "version": "1.0.0",
+    "unity": null,
+    "description": "",
+    "dependencies": {
+        "kdebugger.essentials": "1.0.0"
+    },
+    "optionalDependencies": {
+        
+    },
+    "author": {
+        "name": "HoSHIZA",
+        "email": "",
+        "url": ""
+    },
+    "links": {
+        
+    }
+}

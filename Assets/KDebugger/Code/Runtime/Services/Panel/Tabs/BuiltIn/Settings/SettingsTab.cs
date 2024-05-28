@@ -16,6 +16,8 @@ namespace KDebugger.Tabs.Settings
 {
     public sealed class SettingsTab : DebugTab
     {
+        public override string ModuleName => "kdebugger";
+        
         public TabAPI API { get; private set; }
         
         [Title("Views")]

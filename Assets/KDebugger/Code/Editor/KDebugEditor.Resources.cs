@@ -32,7 +32,7 @@ namespace KDebugger.Editor
 #if !KDEBUGGER_PLUGINS_ENABLED
                 "internal:Plugins",
 #endif
-
+                
                 KDebugEditorData.Refs.UserModulesFolder.Path,
                 KDebugEditorData.Refs.UserUserFolder.Path,
                 
@@ -40,6 +40,8 @@ namespace KDebugger.Editor
                 
                 "all:KDebuggerContent",
                 "all:KDebuggerModule",
+                "all:KDebuggerPackage",
+                "all:KDebuggerData",
             };
 
             public static DirectoryInfo CacheDirectory => Directory

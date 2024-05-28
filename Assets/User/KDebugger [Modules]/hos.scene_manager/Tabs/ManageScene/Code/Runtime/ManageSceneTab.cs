@@ -1,0 +1,113 @@
+using System;
+using JetBrains.Annotations;
+using KDebugger.Core;
+using KDebugger.Services.Panel.Tabs;
+using KDebugger.Tabs;
+using KDebugger.Tabs.ManageScene.Views;
+using UnityEngine;
+
+// ReSharper disable once CheckNamespace
+namespace KDebugger.Tabs
+{
+    public sealed class ManageSceneTab : DebugTab, IDebugTabSettings
+    {
+        public const string RESOURCES_ROOT = "KDebugger/Modules/HosSceneManager/Tabs/ManageScene";
+        
+        public override string ModuleName => "HosSceneManager";
+                
+        public TabAPI API { get; private set; }
+        public DebugTabSettings Settings { get; set; } = new TabSettings();
+        
+        [Title("Views")]
+        [SerializeField] private ManageSceneTabMainView _mainView;
+        
+        #region Tab Callbacks
+        
+        // Callback for initial installation when not all components have been loaded yet.
+        protected override void OnSetup(TabController controller)
+        {
+            API = new TabAPI(this, (TabSettings) Settings);
+        }
+        
+        // Callback to initialize all views. Most components are already loaded by this time.
+        protected override void OnSetupViews()
+        {
+            _mainView.Setup(this);
+        }
+        
+        protected override void OnDispose()
+        {
+        }
+        
+        internal override void OnTabEnter()
+        {
+        }
+        
+        internal override void OnTabExit()
+        {
+        }
+        
+        internal override void OnTabReload()
+        {
+            _mainView.Refresh();
+        }
+        
+        #endregion
+
+        #region Private API
+
+        // API for use within this class.
+        
+        
+
+        #endregion
+        
+        #region Internal API
+        
+        // API used inside the module by other elements of this module,
+        // it is recommended to mark all methods in this block with the access modifier internal.
+        
+        
+        
+        #endregion
+        
+        [PublicAPI]
+        public readonly struct TabAPI
+        {
+            internal readonly ManageSceneTab TabInstance;
+            internal readonly TabSettings TabSettings;
+            
+            public bool Available => (bool) TabInstance;
+            
+            public TabAPI(ManageSceneTab tab, TabSettings settings)
+            {
+                TabInstance = tab;
+                TabSettings = settings;
+            }
+            
+            // API methods here.
+            
+            
+        }
+        
+        [Serializable]
+        public sealed class TabSettings : DebugTabSettings 
+        {
+            // Settings here.
+            
+            
+        }
+    }
+}
+
+// Adds a tab to a shared container for access via `KDebug.Tabs`
+public sealed partial class DebugTabsContainer
+{
+    private ManageSceneTab.TabAPI _manageScene;
+    
+    public ManageSceneTab.TabAPI ManageScene => !_manageScene.Available
+        ? _manageScene = Tabs.Has<ManageSceneTab>()
+            ? Tabs.Get<ManageSceneTab>().API
+            : default
+        : _manageScene;
+}

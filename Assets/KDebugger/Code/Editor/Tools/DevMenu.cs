@@ -16,6 +16,10 @@ namespace KDebugger.Editor.Tools
     public static class DevMenu
     {
 #if KDEBUGGER
+        [MenuItem("KDebugger/Dev/Pack Selected Directory into a Module", true)]
+        private static bool Validate_PackModule() => 
+            Selection.activeObject != null && EditorUtility.IsPersistent(Selection.activeObject);
+        
         [MenuItem("KDebugger/Dev/Update All Providers")]
         [SuppressMessage("ReSharper", "Unity.NoNullPropagation")]
         internal static void UpdateAllProviders()
@@ -104,7 +108,7 @@ namespace KDebugger.Editor.Tools
                 }
                 
                 ZipFile.CreateFromDirectory(obj.AbsPath, destFile);
-
+                
                 Debug.Log($"[KDebugger Package Manager] Module packed to: {destFile}");
                 
                 AssetDatabase.Refresh();

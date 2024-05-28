@@ -5,6 +5,8 @@ namespace KDebugger.Tabs.About
 {
     public sealed class AboutTab : DebugTab
     {
+        public override string ModuleName => "kdebugger";
+        
         protected override void OnSetup(TabController controller)
         {
             

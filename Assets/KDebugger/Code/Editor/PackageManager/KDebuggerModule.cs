@@ -1,130 +1,149 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text;
 using KDebugger.Editor.Helpers;
 using UnityEngine;
-using KDebugger.Plugins.UnityJSON;
-using TinyJson;
-using SemVer = KDebugger.Plugins.Artees.UnitySemVer.SemVer;
+using UnityEngine.Serialization;
 
 // ReSharper disable UnassignedReadonlyField
 // ReSharper disable InconsistentNaming
 namespace KDebugger.Editor.PackageManager
 {
-    [JSONObject]
     [Serializable]
-    public class KDebuggerModule
+    public struct KDebuggerModule
     {
-        [JSONNode(key = "package")]
+        public const string DEFINE_PREFIX = "KDBG__";
+        
+        [JsonNode("package")]
         public string Package;
         
-        [JSONNode(key = "displayName")]
+        [JsonNode("displayName")]
         public string DisplayName;
         
-        [JSONNode(key = "define")]
+        [JsonNode("define")]
         public string RawDefine;
         
-        [JSONNode(key = "version")] 
-        public string Version;
+        [JsonNode("version")] 
+        public string RawVersion;
         
-        [JSONNode(key = "unity")] 
-        public string Unity;
+        [JsonNode("unity")] 
+        public string RawUnity;
         
-        [JSONNode(key = "description")]
+        [JsonNode("description")]
         public string Description;
         
-        [JSONNode(key = "dependencies")]
+        [JsonNode("dependencies")]
         public Dictionary<string, string> Dependencies;
         
-        [JSONNode(key = "optionalDependencies")]
+        [JsonNode("optionalDependencies")]
         public Dictionary<string, string> OptionalDependencies;
         
-        [JSONNode(key = "author")] 
+        [JsonNode("author")]
         public AuthorInfo Author;
         
-        [JSONNode(key = "links")] 
+        [JsonNode("links")]
         public Dictionary<string, string> Links;
         
         public string Define => FormatDefine(RawDefine, Package);
-        public SemVer SemVer => SemVer.Parse(Version);
-        public UnityVer UnityVer => UnityVer.Parse(Unity);
-        public bool IsCompatibleWithCurrentUnityVersion => UnityVer.Parse(Application.unityVersion) >= UnityVer;
+        public KSemVer Version => KSemVer.Parse(RawVersion);
+        public KUnityVer Unity => KUnityVer.Parse(RawUnity);
+        
+        public bool IsCompatibleWithCurrentUnityVersion => 
+            KUnityVer.Parse(Application.unityVersion) >= KUnityVer.Parse(RawUnity);
         
         public bool IsValid =>
             !Equals(default) &&
             !string.IsNullOrEmpty(Package) &&
-            !string.IsNullOrEmpty(Version);
+            !string.IsNullOrEmpty(RawVersion);
         
-        [JSONConstructor]
         public KDebuggerModule(string package, string displayName, string unity, string version, string define, 
             string description, Dictionary<string, string> dependencies, Dictionary<string, string> optionalDependencies, 
             AuthorInfo author, Dictionary<string, string> links) 
-            // : this()
+            : this()
         {
             Package = package;
             DisplayName = displayName;
             RawDefine = define;
-            Version = version;
-            Unity = UnityVer.Parse(unity) == null ? null : unity;
+            
+            var rawVersion = KSemVer.Parse(version);
+            RawVersion = string.IsNullOrEmpty(version) ? null : rawVersion.ToString();
+            
+            var rawUnity = KUnityVer.Parse(unity);
+            RawUnity = string.IsNullOrEmpty(unity) ? null : rawUnity.ToString();
+            
             Description = description;
             Dependencies = dependencies ?? new Dictionary<string, string>();
             OptionalDependencies = optionalDependencies ?? new Dictionary<string, string>();
             Author = author;
             Links = links ?? new Dictionary<string, string>();
         }
-
+        
         public string ToJson()
         {
-            return JSON.Serialize(this);
+            return KJson.Serialize(this, true);
         }
-
+        
         public static KDebuggerModule FromJson(string json)
         {
-            return JSON.Deserialize<KDebuggerModule>(json);
+            return KJson.Deserialize<KDebuggerModule>(json);
+        }
+        
+        public override string ToString()
+        {
+            return new StringBuilder()
+                .Append(DisplayName)
+                .Append(" (")
+                .Append(Package)
+                .Append("@")
+                .Append(RawVersion)
+                .Append(!string.IsNullOrEmpty(Author.Name)
+                    ? $" by {Author.Name}"
+                    : string.Empty)
+                .Append(")")
+                .ToString();
         }
 
-        public override string ToString() => $"{DisplayName} ({Package}@{Version}" + (!string.IsNullOrEmpty(Author.Name)
-            ? $" by {Author.Name}"
-            : string.Empty) + ")";
-
-        public static string FormatDefine(string define, string package)
+        public static string FormatDefine(string define, string package, bool withoutPrefix = false)
         {
             if (string.IsNullOrEmpty(define))
             {
                 define = package;
             }
             
-            define = define.Replace('.', '_');
+            define = define.Replace('.', '_').ToUpper();
             
-            define = define.ToUpper();
-            
-            if (!define.StartsWith("KDBG__"))
+            if (define.StartsWith(DEFINE_PREFIX))
             {
-                define = $"KDBG__{define}";
+                define = withoutPrefix ? define.Remove(0, 5) : define;
+            }
+            else
+            {
+                define = withoutPrefix ? define : $"{DEFINE_PREFIX}{define}";
             }
             
             return define;
         }
 
-        [JSONObject]
         [Serializable]
-        public class AuthorInfo
+        public struct AuthorInfo
         {
-            [JSONNode(key = "name")]
+            [JsonNode("name")]
             public string Name;
             
-            [JSONNode(key = "email")]
+            [JsonNode("email")]
             public string Email;
             
-            [JSONNode(key = "url")]
+            [JsonNode("url")]
             public string Url;
             
-            [JSONConstructor]
             public AuthorInfo(string name, string email, string url)
             {
                 Name = name;
                 Email = email;
                 Url = url;
             }
+            
+            public override string ToString() => $"{Name} (Email: {Email}, Url: {Url})";
         }
     }
 

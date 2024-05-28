@@ -1,43 +1,38 @@
 ﻿using UnityEngine;
-using UnityEngine.UIElements;
 
-#if UNITY_2021_2_OR_NEWER
+#if KDEBUGGER
 using System.Linq;
 using System.Runtime.CompilerServices;
+using KDebugger.Core;
 using KDebugger.Editor.Helpers.Extensions;
+using KDebugger.Services.Panel.Tabs;
+using KDebugger.Services.Settings;
+using KDebugger.Tabs.About;
+using KDebugger.Tabs.Settings;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 using Button = UnityEngine.UIElements.Button;
 using Toggle = UnityEngine.UIElements.Toggle;
-
-#if KDEBUGGER
-using KDebugger.Core;
-using KDebugger.Tabs.About;
-using KDebugger.Tabs.Settings;
-using KDebugger.Services.Settings;
-using KDebugger.Services.Panel.Tabs;
-#endif
 #endif
 
-namespace KDebugger.Editor.UI.Editors
+namespace KDebugger.Editor.UI.Editors.Settings
 {
     public sealed class KSettingsEditor : ScriptableObject
     {
-#if UNITY_2021_2_OR_NEWER && KDEBUGGER
+#if KDEBUGGER
         private static KSettingsEditor _instance;
-
+        
         private static KSettingsEditor Instance => _instance ??= CreateInstance<KSettingsEditor>();
-#endif
         
         [SerializeField] private VisualTreeAsset _visualTree;
-
+        
         [SerializeField] private StyleSheet _commonStyleSheet;
         [SerializeField] private StyleSheet _styleSheet;
         
         [SerializeField] private VisualTreeAsset _shortcutTemplate;
-
-#if UNITY_2021_2_OR_NEWER && KDEBUGGER
+        
         public static void ShowWindow(KSettings settings)
         {
             Window.Show(settings);
@@ -53,9 +48,7 @@ namespace KDebugger.Editor.UI.Editors
         
         public static VisualElement CreateGUI(KSettings settings)
         {
-            if (!settings) return null;
-            
-            return CreateGUI(new SerializedObject(settings));
+            return settings ? CreateGUI(new SerializedObject(settings)) : null;
         }
         
         public static VisualElement CreateGUI(SerializedObject settingsObj)
@@ -75,7 +68,7 @@ namespace KDebugger.Editor.UI.Editors
                     flexGrow = 1f
                 }
             };
-
+            
             {
                 Instance._visualTree.CloneTree(root);
                 
@@ -88,10 +81,13 @@ namespace KDebugger.Editor.UI.Editors
             #endregion
             
             var tabs = new TabView(
-                buttonsContainer: root.Q("tab-buttons"),
-                contentContainer: root.Q("tab-content"),
-                $"KDebugger.Settings_{settings.GetInstanceID()}.SelectedTab").Init();
-
+                    buttonsContainer: root.Q("tab-buttons"),
+                    contentContainer: root.Q("tab-content"),
+                    KDebugEditorData.SaveSelectedTab
+                        ? $"KDebugger.Settings_{settings.GetInstanceID()}.SelectedTab"
+                        : null)
+                .Init();
+            
             ConfigureSelectedForEditing();
             
             Category_Project();
@@ -177,9 +173,12 @@ namespace KDebugger.Editor.UI.Editors
                 var category = tabs.GetTab("tabs");
 
                 var categoryTabs = new TabView(
-                    category.Q("tab-buttons"), 
-                    category.Q("tab-content"),
-                    $"KDebugger.Settings_{settings.GetInstanceID()}.Tabs.SelectedTab").Init();
+                        category.Q("tab-buttons"), 
+                        category.Q("tab-content"), 
+                        KDebugEditorData.SaveSelectedTab 
+                            ? $"KDebugger.Settings_{settings.GetInstanceID()}.Tabs.SelectedTab" 
+                            : null)
+                    .Init();
 
                 var subCategoryEnableTabs = categoryTabs.GetTab("enable-tabs");
                 var subCategoryConfigureTabs = categoryTabs.GetTab("configure-tabs");
@@ -212,12 +211,29 @@ namespace KDebugger.Editor.UI.Editors
                     tabList.bindItem = (element, i) =>
                     {
                         var tabAsset = sortedTabAssets[i];
+
+                        element.style.flexDirection = new StyleEnum<FlexDirection>(FlexDirection.Row);
+                        element.style.alignItems = new StyleEnum<Align>(Align.Center);
                         
                         var toggle = new Toggle();
                         {
                             toggle.userData = tabAsset;
                             toggle.text = $"   {tabAsset.Title}";
                         }
+
+                        var space = new VisualElement
+                        {
+                            name = "space",
+                            style =
+                            {
+                                flexGrow = 1,
+                            }
+                        };
+
+                        var moduleName = new Label(tabAsset.ModuleName)
+                        {
+                            name = "module-name",
+                        };
 
                         var userDataTab = (DebugTab)toggle.userData;
 
@@ -247,6 +263,8 @@ namespace KDebugger.Editor.UI.Editors
                         toggle.SetValueWithoutNotify(settings.Tabs.Any(t => t.Tab == userDataTab));
 
                         element.Add(toggle);
+                        element.Add(space);
+                        element.Add(moduleName);
                     };
                     tabList.unbindItem = (element, i) => element.Clear();
                     tabList.itemIndexChanged += (from, to) => SortTabs();
@@ -306,11 +324,14 @@ namespace KDebugger.Editor.UI.Editors
             void Category_UI()
             {
                 var category = tabs.GetTab("ui");
-                
+
                 var categoryTabs = new TabView(
-                    buttonsContainer: category.Q("tab-buttons"),
-                    contentContainer: category.Q("tab-content"),
-                    $"KDebugger.Settings_{settings.GetInstanceID()}.UI.SelectedTab").Init();
+                        buttonsContainer: category.Q("tab-buttons"),
+                        contentContainer: category.Q("tab-content"),
+                        KDebugEditorData.SaveSelectedTab 
+                            ? $"KDebugger.Settings_{settings.GetInstanceID()}.UI.SelectedTab" 
+                            : null)
+                    .Init();
                 
                 SubCategory_Main();
                 SubCategory_Styling();
@@ -392,11 +413,14 @@ namespace KDebugger.Editor.UI.Editors
                 void SubCategory_Setup()
                 {
                     var subCategory = categoryTabs.GetTab("setup");
-                    
+
                     var subCategoryTabs = new TabView(
-                        buttonsContainer: subCategory.Q("tab-buttons"),
-                        contentContainer: subCategory.Q("tab-content"),
-                        $"KDebugger.Settings_{settings.GetInstanceID()}.UI.Setup.SelectedTab").Init();
+                            buttonsContainer: subCategory.Q("tab-buttons"),
+                            contentContainer: subCategory.Q("tab-content"),
+                            KDebugEditorData.SaveSelectedTab
+                                ? $"KDebugger.Settings_{settings.GetInstanceID()}.UI.Setup.SelectedTab"
+                                : null)
+                        .Init();
                     
                     SubSubCategory_Behaviour();
                     SubSubCategory_Graphic();

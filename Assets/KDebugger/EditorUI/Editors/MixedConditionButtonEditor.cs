@@ -2,7 +2,7 @@
 using UnityEditor;
 using UnityEditor.UI;
 
-namespace KDebugger.EditorUI.Editors
+namespace KDebugger.Editor.UI.Editors
 {
     [CustomEditor(typeof(MixedConditionButton), true)]
     internal sealed class MixedConditionButtonEditor : ButtonEditor

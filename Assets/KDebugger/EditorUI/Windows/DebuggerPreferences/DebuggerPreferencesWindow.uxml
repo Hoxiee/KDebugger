@@ -27,6 +27,10 @@
                 <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px; visibility: visible;" />
                 <ui:Label text="Built-In Modules" name="label" style="padding-top: 5px; padding-bottom: 4px; padding-right: 10px; padding-left: 8px; flex-direction: row;" />
             </ui:VisualElement>
+            <ui:VisualElement name="pm__create-module" class="tab__nested tab__button" style="flex-direction: row; align-items: center;">
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px; visibility: visible;" />
+                <ui:Label text="Create Module" name="label" style="padding-top: 5px; padding-bottom: 4px; padding-right: 10px; padding-left: 8px; flex-direction: row;" />
+            </ui:VisualElement>
             <ui:VisualElement name="__space" />
             <ui:VisualElement name="docs" class="tab__link-button" style="flex-direction: row; align-items: center;">
                 <ui:Label text="https://k-debugger.github.io/docs/" name="link" enable-rich-text="false" style="display: none;" />

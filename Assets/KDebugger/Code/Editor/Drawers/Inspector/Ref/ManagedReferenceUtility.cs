@@ -1,5 +1,6 @@
 ﻿#if UNITY_2019_3_OR_NEWER
 using System;
+using System.Linq;
 using System.Reflection;
 using UnityEditor;
 using UnityEngine;
@@ -27,7 +28,13 @@ namespace KDebugger.Editor.Drawers
 
             if (result == null)
             {
-                result = (type != null) ? Activator.CreateInstance(type) : null;
+                if (type != null)
+                {
+                    var ctor = type.GetConstructors(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+                        .FirstOrDefault(t => !t.GetParameters().Any());
+                    
+                    result = ctor != null ? ctor.Invoke(null) : null;
+                }
             }
 
             property.managedReferenceValue = result;
@@ -41,7 +48,7 @@ namespace KDebugger.Editor.Drawers
             {
                 return null;
             }
-
+            
             var splitIndex = typeName.IndexOf(' ');
             var assembly = Assembly.Load(typeName.Substring(0, splitIndex));
             

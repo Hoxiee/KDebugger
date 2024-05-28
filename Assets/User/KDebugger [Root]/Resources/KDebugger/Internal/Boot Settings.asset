@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bab1cee2047448d68bfcce555159f2fc, type: 3}
   m_Name: Boot Settings
   m_EditorClassIdentifier: 
-  _projectID: cf537354-db3e-4cc4-9817-d0e27f4a3230
+  _projectID: 742f4de5-d6ce-422e-8fb0-0c3f140dc675
   _initMode: 2
   _enableAuth: 0
   _auth:

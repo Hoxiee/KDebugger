@@ -2,7 +2,7 @@
 using JetBrains.Annotations;
 using KDebugger.Core;
 using KDebugger.Core.Providers;
-using KDebugger.Extensions;
+using KDebugger.Utilities;
 using KDebugger.Workflow;
 using TMPro;
 using UnityEngine;
@@ -117,7 +117,7 @@ namespace KDebugger.Services.VisualParameters.Parameters
             
             base.Setup(property, label);
             
-            var value = property.GetValue().To<T>() ?? (T)property.GetValue();
+            var value = ConvertUtility.ChangeType<T>(property.GetValue()) ?? (T)property.GetValue();
             
             DoneSetup(property.PropertyType, value, setDefaultValue: false);
         }
@@ -163,7 +163,8 @@ namespace KDebugger.Services.VisualParameters.Parameters
 
             // Property.ValueChanged += OnPropertyValueChanged;
 
-            var value = property.GetValue().To<T>() ?? (T)property.GetValue();
+            var propertyValue = property.GetValue();
+            var value = ConvertUtility.ChangeType<T>(propertyValue) ?? (T)propertyValue;
 
             DoneSetup(typeof(T), 
                 value,
@@ -173,7 +174,7 @@ namespace KDebugger.Services.VisualParameters.Parameters
 
         public override void SetValue(object value)
         {
-            SetValue(value.To<T>());
+            SetValue(ConvertUtility.ChangeType<T>(value));
         }
 
         public override object GetValue()

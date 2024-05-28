@@ -14,6 +14,10 @@ namespace KDebugger.Tabs
 {
     public sealed class SystemTab : DebugTab, IDebugTabSettings
     {
+        public const string RESOURCES_ROOT = "KDebugger/Modules/kdebugger.essentials/Tabs/System";
+        
+        public override string ModuleName => "kdebugger.essentials";
+        
         public TabAPI API { get; private set; }
         public DebugTabSettings Settings { get; set; } = new TabSettings();
         

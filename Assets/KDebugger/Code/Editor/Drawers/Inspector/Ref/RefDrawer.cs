@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using KDebugger.Core;
 using UnityEditor;
 using UnityEditor.IMGUI.Controls;
@@ -113,6 +114,8 @@ namespace KDebugger.Editor.Drawers
                         (p.IsPublic || p.IsNestedPublic) &&
                         !p.IsAbstract &&
                         !p.IsGenericType &&
+                        p.GetConstructors(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+                            .Any(t => !t.GetParameters().Any()) &&
                         !k_UnityObjectType.IsAssignableFrom(p) 
                     ),
                     k_MaxTypePopupLineCount,
