@@ -105,7 +105,7 @@ namespace KDebugger.Editor.Tools
             
             var assetPath = Path.Combine(path, $"{assetName}.asmref");
 
-            var content = JsonSerializer.Serialize(new Dictionary<string, string>
+            var content = KJsonSerializer.Serialize(new Dictionary<string, string>
             {
                 {"reference", $"GUID:{asmdefGuid}"}
             });

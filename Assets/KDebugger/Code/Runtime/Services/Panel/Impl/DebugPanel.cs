@@ -218,7 +218,7 @@ namespace KDebugger.Services.Panel
             }
             else
             {
-                UIUtility.DestroyBlocker(_blocker);
+                _blocker.Dispose();
                 
                 if (_settings.UI.AutoShowCursor)
                 {

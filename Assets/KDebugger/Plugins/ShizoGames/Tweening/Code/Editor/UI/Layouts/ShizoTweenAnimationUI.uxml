@@ -1,0 +1,15 @@
+<engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
+    <Style src="project://database/Assets/KDebugger/Plugins/ShizoGames/Tweening/Code/Editor/UI/Layouts/ShizoTweenAnimationUI.uss?fileID=7433441132597879392&amp;guid=1bdca811dcb1fc240a4024c00a70ac69&amp;type=3#ShizoTweenAnimationUI" />
+    <engine:VisualElement name="control-container">
+        <engine:Button text="Play Animation Preview" name="preview-animation" />
+        <engine:VisualElement style="flex-grow: 1; flex-direction: row;">
+            <engine:Button text="Start" name="preview-start" style="width: 42px;" />
+            <engine:ProgressBar title="0/0 Seconds, [0%]" name="preview-progress" style="flex-grow: 1; padding-bottom: 0;" />
+            <engine:Button text="End" name="preview-end" style="width: 42px;" />
+        </engine:VisualElement>
+    </engine:VisualElement>
+    <editor:ObjectField label="Script" enabled="false" allow-scene-objects="false" type="UnityEngine.MonoBehaviour, UnityEngine.CoreModule" />
+    <engine:VisualElement name="main-container" style="flex-grow: 1;">
+        <engine:ListView name="sequence-list" header-title="Animation Sequence" show-border="true" reorderable="true" reorder-mode="Animated" virtualization-method="DynamicHeight" binding-path="_sequence" show-foldout-header="true" />
+    </engine:VisualElement>
+</engine:UXML>

@@ -1,0 +1,23 @@
+{
+    "package": "kdebugger.optional_thirdparty",
+    "displayName": "Optional ThirdParty",
+    "define": "OPTIONAL_THIRDPARTY",
+    "version": "1.0.0-alpha",
+    "unity": null,
+    "description": "Сет сторонних плагинов для улучшения взаимодействия с некоторыми элементами, в особенности с инспектором.\n\nСписок плагинов:\n- TypeDrawer",
+    "dependencies": {
+        "kdebugger.essentials": null
+    },
+    "optionalDependencies": {
+        
+    },
+    "author": {
+        "name": "S::GΔMES",
+        "email": "hoshiza78@gmail.com",
+        "url": "https://github.com/HoSHIZA"
+    },
+    "links": {
+        "documentation": "https://k-debugger.github.io/docs/modules/essentials/",
+        "changelog": "https://k-debugger.github.io/docs/modules/essentials/changelog/"
+    }
+}

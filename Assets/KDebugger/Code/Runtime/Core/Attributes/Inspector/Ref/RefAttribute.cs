@@ -10,7 +10,7 @@ namespace KDebugger.Core
     /// </summary>
     [Conditional("UNITY_EDITOR")]
     [AttributeUsage(AttributeTargets.Field, AllowMultiple = false)]
-    internal sealed class RefAttribute : PropertyAttribute 
+    public sealed class RefAttribute : PropertyAttribute 
     {
 	    
     }

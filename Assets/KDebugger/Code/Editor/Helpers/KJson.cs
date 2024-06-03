@@ -5,62 +5,68 @@ using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using System.Text.RegularExpressions;
 
 namespace KDebugger.Editor.Helpers
 {
     [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
     public class JsonNodeAttribute : Attribute
     {
-        public string Key { get; }
-
+        public readonly string Key;
+        
         public JsonNodeAttribute()
         {
         }
-
+        
         public JsonNodeAttribute(string key)
         {
             Key = key;
         }
     }
     
+    [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
+    public class JsonIgnoreAttribute : Attribute
+    {
+        public JsonIgnoreAttribute()
+        {
+        }
+    }
+    
     [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct)]
     public class JsonObjectAttribute : Attribute
     {
-        public bool IgnoreDefault { get; }
+        public readonly bool IgnoreDefault;
 
-        public JsonObjectAttribute(bool ignoreDefault = false)
+        public JsonObjectAttribute()
+        {
+        }
+        
+        public JsonObjectAttribute(bool ignoreDefault)
         {
             IgnoreDefault = ignoreDefault;
         }
     }
-    
-    [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
-    public class JsonIgnoreAttribute : Attribute
-    {
-    }
-    
+
     public static class KJson
     {
         public static string Serialize<T>(T obj, bool pretty = false)
         {
-            var json = JsonSerializer.Serialize(obj);
+            var json = KJsonSerializer.Serialize(obj);
 
-            return pretty ? JsonFormatter.PrettyPrint(json) : json;
+            return pretty ? KJsonUtility.PrettyPrint(json) : json;
         }
         
         public static T Deserialize<T>(string json)
         {
-            return JsonDeserializer.Deserialize<T>(json);
+            return KJsonDeserializer.Deserialize<T>(json);
         }
         
-        public static string PrettyPrint(string json)
+        public static string PrettyPrint(string json, int indentPower = 4)
         {
-            return JsonFormatter.PrettyPrint(json);
+            return KJsonUtility.PrettyPrint(json, indentPower);
         }
     }
 
-    public static class JsonSerializer
+    public static class KJsonSerializer
     {
         public static string Serialize<T>(T obj)
         {
@@ -79,7 +85,7 @@ namespace KDebugger.Editor.Helpers
             }
             else if (value is string)
             {
-                sb.AppendFormat("\"{0}\"", EscapeString((string)(object)value));
+                sb.AppendFormat(@"""{0}""", KJsonUtility.EscapeString((string)(object)value));
             }
             else if (value is bool)
             {
@@ -188,44 +194,16 @@ namespace KDebugger.Editor.Helpers
 
             sb.Append("}");
         }
-
-        private static string EscapeString(string s)
-        {
-            var sb = new StringBuilder();
-            foreach (var c in s)
-            {
-                switch (c)
-                {
-                    case '"':   sb.Append("\\\""); break;
-                    case '\\':  sb.Append(@"\\"); break;
-                    case '\b':  sb.Append(@"\b"); break;
-                    case '\f':  sb.Append(@"\f"); break;
-                    case '\n':  sb.Append(@"\n"); break;
-                    case '\r':  sb.Append(@"\r"); break;
-                    case '\t':  sb.Append(@"\t"); break;
-                    default:
-                    {
-                        if (char.GetUnicodeCategory(c) != UnicodeCategory.Control) sb.Append(c); 
-                        
-                        break;
-                    }
-                }
-            }
-
-            return sb.ToString();
-        }
     }
     
-    public static class JsonDeserializer
+    public static class KJsonDeserializer
     {
         public static T Deserialize<T>(string json)
         {
-            var tokens = JsonTokenizer.Tokenize(json).GetEnumerator();
-            
-            return (T)Deserialize(typeof(T), tokens);
-        }
+            return (T)Deserialize(typeof(T), KJsonTokenizer.Tokenize(json).GetEnumerator());
+        } 
         
-        private static object Deserialize(Type type, IEnumerator<JsonTokenizer.JsonToken> tokens)
+        private static object Deserialize(Type type, IEnumerator<KJsonTokenizer.Token> tokens)
         {
             if (type.IsValueType)
             {
@@ -253,7 +231,7 @@ namespace KDebugger.Editor.Helpers
                 var elementType = type.GetElementType();
                 var list = new List<object>();
                 
-                while (tokens.MoveNext() && tokens.Current.Type != JsonTokenizer.JsonTokenType.ArrayEnd)
+                while (tokens.MoveNext() && tokens.Current.Type != KJsonTokenizer.TokenType.ArrayEnd)
                 {
                     list.Add(Deserialize(elementType, tokens));
                 }
@@ -267,7 +245,7 @@ namespace KDebugger.Editor.Helpers
                 var listType = typeof(List<>).MakeGenericType(elementType);
                 var list = (IList)Activator.CreateInstance(listType);
                 
-                while (tokens.MoveNext() && tokens.Current.Type != JsonTokenizer.JsonTokenType.ArrayEnd)
+                while (tokens.MoveNext() && tokens.Current.Type != KJsonTokenizer.TokenType.ArrayEnd)
                 {
                     list.Add(Deserialize(elementType, tokens));
                 }
@@ -279,42 +257,42 @@ namespace KDebugger.Editor.Helpers
             {
                 var keyType = type.GetGenericArguments()[0];
                 var valueType = type.GetGenericArguments()[1];
-                var dictionaryType = typeof(Dictionary<,>).MakeGenericType(keyType, valueType);
-                var dictionary = (IDictionary)Activator.CreateInstance(dictionaryType);
+                var dictType = typeof(Dictionary<,>).MakeGenericType(keyType, valueType);
+                var dict = (IDictionary)Activator.CreateInstance(dictType);
                 
                 var expectKey = true;
                 object key = null;
                 
-                while (tokens.MoveNext() && tokens.Current.Type != JsonTokenizer.JsonTokenType.ObjectEnd)
+                while (tokens.MoveNext() && tokens.Current.Type != KJsonTokenizer.TokenType.ObjectEnd)
                 {
-                    if (expectKey && tokens.Current.Type == JsonTokenizer.JsonTokenType.String)
+                    if (expectKey && tokens.Current.Type == KJsonTokenizer.TokenType.String)
                     {
                         key = Deserialize(keyType, tokens);
                         expectKey = false;
                     }
-                    else if (!expectKey && tokens.Current.Type == JsonTokenizer.JsonTokenType.Colon)
+                    else if (!expectKey && tokens.Current.Type == KJsonTokenizer.TokenType.Colon)
                     {
                         tokens.MoveNext();
                         var value = Deserialize(valueType, tokens);
-                        dictionary.Add(key, value);
+                        dict.Add(key, value);
                         expectKey = true;
                     }
                 }
                 
-                return dictionary;
+                return dict;
             }
 
             if (type.IsClass || type.IsValueType)
             {
                 var instance = Activator.CreateInstance(type);
                 
-                while (tokens.MoveNext() && tokens.Current.Type != JsonTokenizer.JsonTokenType.ObjectEnd)
+                while (tokens.MoveNext() && tokens.Current.Type != KJsonTokenizer.TokenType.ObjectEnd)
                 {
-                    if (tokens.Current.Type == JsonTokenizer.JsonTokenType.String)
+                    if (tokens.Current.Type == KJsonTokenizer.TokenType.String)
                     {
                         var propertyName = tokens.Current.Value;
                         tokens.MoveNext();
-                        if (tokens.Current.Type == JsonTokenizer.JsonTokenType.Colon)
+                        if (tokens.Current.Type == KJsonTokenizer.TokenType.Colon)
                         {
                             tokens.MoveNext();
 
@@ -352,69 +330,180 @@ namespace KDebugger.Editor.Helpers
         }
     }
     
-    public static class JsonTokenizer
+    public static class KJsonTokenizer
     {
-        public static readonly Regex TokenRegex =
-            new Regex(@"(""((?:\\.|[^""])*)""|-?\d+(?:\.\d+)?(?:[eE]-?\d+)?|true|false|null|[\[\]{}:,])|(\s+)");
-
-        public static IEnumerable<JsonToken> Tokenize(string json)
+        public static IEnumerable<Token> Tokenize(string json, bool suppressError = true)
         {
-            foreach (Match match in TokenRegex.Matches(json))
+            var i = 0;
+            while (i < json.Length)
             {
-                var value = match.Groups[1].Value;
-                if (!string.IsNullOrWhiteSpace(value))
+                if (char.IsWhiteSpace(json[i]))
                 {
-                    yield return TokenizeValue(value);
+                    i++;
+                    continue;
                 }
-            }
-        }
-
-        private static JsonToken TokenizeValue(string value)
-        {
-            switch (value)
-            {
-                case "[":       return new JsonToken(JsonTokenType.ArrayStart, value);
-                case "]":       return new JsonToken(JsonTokenType.ArrayEnd, value);
-                case "{":       return new JsonToken(JsonTokenType.ObjectStart, value);
-                case "}":       return new JsonToken(JsonTokenType.ObjectEnd, value);
-                case ":":       return new JsonToken(JsonTokenType.Colon, value);
-                case ",":       return new JsonToken(JsonTokenType.Comma, value);
-                case "true":    return new JsonToken(JsonTokenType.True, value);
-                case "false":   return new JsonToken(JsonTokenType.False, value);
-                case "null":    return new JsonToken(JsonTokenType.Null, value);
-                default:
+                
+                switch (json[i])
                 {
-                    if (value.StartsWith("\"") && value.EndsWith("\""))
+                    case '{':   yield return new Token(TokenType.ObjectStart, "{"); i++; break;
+                    case '}':   yield return new Token(TokenType.ObjectEnd, "}"); i++; break;
+                    case '[':   yield return new Token(TokenType.ArrayStart, "["); i++; break;
+                    case ']':   yield return new Token(TokenType.ArrayEnd, "]"); i++; break;
+                    case ':':   yield return new Token(TokenType.Colon, ":"); i++; break;
+                    case ',':   yield return new Token(TokenType.Comma, ","); i++; break;
+                    default:
                     {
-                        return new JsonToken(JsonTokenType.String, UnescapeString(value.Trim('"')));
+                        if (i + 4 < json.Length && json.Substring(i, 4) == "true")
+                        {
+                            yield return new Token(TokenType.True, "true");
+                            i += 4;
+                        }
+                        else if (i + 5 < json.Length && json.Substring(i, 5) == "false")
+                        {
+                            yield return new Token(TokenType.False, "false");
+                            i += 5;
+                        }
+                        else if (i + 4 < json.Length && json.Substring(i, 4) == "null")
+                        {
+                            yield return new Token(TokenType.Null, "null");
+                            i += 4;
+                        }
+                        else if (json[i] == '"')
+                        {
+                            var sb = new StringBuilder();
+                            
+                            i++;
+                            while (i < json.Length)
+                            {
+                                if (json[i] == '\\')
+                                {
+                                    if (++i < json.Length)
+                                    {
+                                        switch (json[i])
+                                        {
+                                            case '"':   sb.Append('"');     break;
+                                            case '\\':  sb.Append('\\');    break;
+                                            case '/':   sb.Append('/');     break;
+                                            case 'b':   sb.Append('\b');    break;
+                                            case 'f':   sb.Append('\f');    break;
+                                            case 'n':   sb.Append('\n');    break;
+                                            case 'r':   sb.Append('\r');    break;
+                                            case 't':   sb.Append('\t');    break;
+                                            case 'u':
+                                            {
+                                                if (json.Length > i + 4 && int.TryParse(json.Substring(i + 1, 4),
+                                                        NumberStyles.HexNumber, null, out var h))
+                                                {
+                                                    sb.Append((char)h);
+                                                    i += 4;
+                                                }
+                                                break;
+                                            }
+                                            default:    sb.Append(json[i]); break;
+                                        }
+                                    }
+                                }
+                                else if (json[i] == '"')
+                                {
+                                    break;
+                                }
+                                else
+                                {
+                                    sb.Append(json[i]);
+                                }
+                                
+                                i++;
+                            }
+                            
+                            yield return new Token(TokenType.String, sb.ToString());
+                            
+                            i++;
+                        }
+                        else if (char.IsDigit(json[i]) || json[i] == '-')
+                        {
+                            var sb = new StringBuilder();
+
+                            if (json[i] == '-')
+                            {
+                                AppendCurrentChar();
+                            }
+
+                            AppendDigitSequence();
+
+                            if (i < json.Length && json[i] == '.')
+                            {
+                                AppendCurrentChar();
+                                AppendDigitSequence();
+                            }
+
+                            if (i < json.Length && (json[i] == 'e' || json[i] == 'E'))
+                            {
+                                AppendCurrentChar();
+
+                                if (i < json.Length && (json[i] == '+' || json[i] == '-'))
+                                {
+                                    AppendCurrentChar();
+                                }
+
+                                AppendDigitSequence();
+                            }
+
+                            yield return new Token(TokenType.Number, sb.ToString());
+
+                            void AppendCurrentChar()
+                            {
+                                sb.Append(json[i]);
+                                i++;
+                            }
+
+                            void AppendDigitSequence()
+                            {
+                                while (i < json.Length && char.IsDigit(json[i]))
+                                {
+                                    sb.Append(json[i]);
+                                    i++;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            if (!suppressError)
+                            {
+                                throw new Exception($"Unexpected character '{json[i]}' at position {i}");
+                            }
+                            
+#if UNITY_5_3_OR_NEWER || UNITY_EDITOR
+                            UnityEngine.Debug.LogError($"Unexpected character '{json[i]}' at position {i}");
+#endif
+                            
+                            i++;
+                        }
+
+                        break;
                     }
-                    
-                    return new JsonToken(JsonTokenType.Number, value);
                 }
             }
         }
         
-        private static string UnescapeString(string s)
+        public readonly struct Token
         {
-            return Regex.Replace(s, @"\\(.)", "$1");
-        }
-        
-        public class JsonToken
-        {
-            public JsonTokenType Type { get; }
-            public string Value { get; }
-
-            public JsonToken(JsonTokenType type, string value)
+            public readonly TokenType Type;
+            public readonly string Value;
+            
+            public Token(TokenType type, string value)
             {
                 Type = type;
                 Value = value;
             }
-
+            
             public override string ToString() => $"{Type.ToString()}: {Value}";
         }
         
-        public enum JsonTokenType
+        public enum TokenType
         {
+            Null,
+            True,
+            False,
             String,
             Number,
             ObjectStart,
@@ -423,48 +512,114 @@ namespace KDebugger.Editor.Helpers
             ArrayEnd,
             Colon,
             Comma,
-            True,
-            False,
-            Null
         }
     }
     
-    public static class JsonFormatter
+    public static class KJsonUtility
     {
-        public static string PrettyPrint(string json)
+        public static string PrettyPrint(string json, int indentPower = 4)
         {
-            var level = 0;
-            var output = new List<string>();
-            var indent = 4;
-
-            foreach (var ch in json)
+            var sb = new StringBuilder();
+            
+            var tokens = KJsonTokenizer.Tokenize(json).ToArray();
+            
+            var indentLevel = 0;
+            
+            for (var i = 0; i < tokens.Length; i++)
             {
-                switch (ch)
+                var token = tokens[i];
+                
+                switch (token.Type)
                 {
-                    case '[':
-                    case '{':
-                        output.Add(ch.ToString());
-                        output.Add(Environment.NewLine);
-                        output.Add(new string(' ', ++level * indent));
+                    case KJsonTokenizer.TokenType.ObjectStart:
+                    case KJsonTokenizer.TokenType.ArrayStart:
+                    {
+                        if (i > 0 && tokens[i - 1].Type != KJsonTokenizer.TokenType.Colon)
+                        {
+                            sb.AppendLine();
+                            AppendIndent(indentLevel);
+                        }
+                        sb.Append(token.Value);
+                        sb.AppendLine();
+                        AppendIndent(++indentLevel);
                         break;
-                    case ']':
-                    case '}':
-                        output.Add(Environment.NewLine);
-                        output.Add(new string(' ', --level * indent));
-                        output.Add(ch.ToString());
+                    }
+                    case KJsonTokenizer.TokenType.ObjectEnd:
+                    case KJsonTokenizer.TokenType.ArrayEnd:
+                    {
+                        sb.AppendLine();
+                        AppendIndent(--indentLevel);
+                        sb.Append(token.Value);
                         break;
-                    case ',':
-                        output.Add(ch.ToString());
-                        output.Add(Environment.NewLine);
-                        output.Add(new string(' ', level * indent));
+                    }
+                    case KJsonTokenizer.TokenType.Colon:
+                    {
+                        sb.Append(token.Value);
+                        sb.Append(' ');
                         break;
+                    }
+                    case KJsonTokenizer.TokenType.Comma:
+                    {
+                        sb.Append(token.Value);
+                        sb.AppendLine();
+                        AppendIndent(indentLevel);
+                        break;
+                    }
+                    case KJsonTokenizer.TokenType.String:
+                    {
+                        sb.Append('"');
+                        sb.Append(EscapeString(token.Value));
+                        sb.Append('"');
+                        break;
+                    }
+                    case KJsonTokenizer.TokenType.Null:
+                    case KJsonTokenizer.TokenType.True:
+                    case KJsonTokenizer.TokenType.False:
+                    case KJsonTokenizer.TokenType.Number:
                     default:
-                        output.Add(ch.ToString());
+                    {
+                        sb.Append(token.Value);
                         break;
+                    }
                 }
             }
 
-            return string.Concat(output);
+            return sb.ToString();
+            
+            void AppendIndent(int level)
+            {
+                sb.Append(' ', level * indentPower);
+            }
+        }
+        
+        public static string EscapeString(string input)
+        {
+            var sb = new StringBuilder();
+            
+            foreach (var c in input)
+            {
+                switch (c)
+                {
+                    case '\n':  sb.Append(@"\n"); break;
+                    case '\t':  sb.Append(@"\t"); break;
+                    case '\b':  sb.Append(@"\b"); break;
+                    case '\f':  sb.Append(@"\f"); break;
+                    case '\r':  sb.Append(@"\r"); break;
+                    case '\\':  sb.Append(@"\\"); break;
+                    case '"':   sb.Append(@"\"""); break;
+                    default:
+                    {
+                        if (char.GetUnicodeCategory(c) != UnicodeCategory.Control)
+                        {
+                            sb.Append(c);
+                        }
+                        
+                        break;
+                    }
+                }
+            }
+            
+            return sb.ToString();
         }
     }
 }

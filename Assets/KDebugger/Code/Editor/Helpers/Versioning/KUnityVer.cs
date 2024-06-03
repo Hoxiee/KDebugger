@@ -8,7 +8,7 @@ namespace KDebugger.Editor.Helpers
     {
         public const string REGEX_PATTERN =
             @"^(?<major>(20(1([89])|2([0-3])))|6000|([6-9]\d{3}))(?>\.(?<minor>\d{1,2}))(?>\.(?<patch>\d{1,3}))?(?(patch)(?<release>[bf])(?<build>\d{1,3}))?$";
-
+        
         public static readonly Regex Regex = new Regex(REGEX_PATTERN, RegexOptions.Compiled);
         
         public int Major { get; }
@@ -16,9 +16,9 @@ namespace KDebugger.Editor.Helpers
         public int Patch { get; }
         public string Release { get; }
         public int Build { get; }
-
+        
         public string Core => $"{Major.ToString()}.{Minor.ToString()}.{Patch.ToString()}";
-
+        
         public KUnityVer(uint major, uint minor, uint patch, string release = null, uint build = 0)
         {
             Major = (int)major;

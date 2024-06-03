@@ -98,7 +98,7 @@ namespace KDebugger.Core.Components
 
             if (!skipAnimation && _settings.UI.Styling.Animations.Enabled)
             {
-                UIUtility.DestroyBlocker(_blocker, _settings.UI.Styling.Animations.AnimationDuration);
+                _blocker.Dispose(_settings.UI.Styling.Animations.AnimationDuration);
 
                 _containerCanvasGroup.TweenCanvasGroupAlpha(0f, _settings.UI.Styling.Animations.AnimationDuration)
                     .SetOnComplete(() =>
@@ -111,7 +111,7 @@ namespace KDebugger.Core.Components
             }
             else
             {
-                UIUtility.DestroyBlocker(_blocker);
+                _blocker.Dispose();
 
                 _container.gameObject.SetActive(false);
                 

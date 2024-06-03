@@ -5,7 +5,7 @@
     "define": "PLAYERPREFS_EDITOR",
     "description": "Addon that adds a viewer/editor for PlayerPrefs values.",
     "dependencies": {
-        "essentials": "*"
+        "essentials": null
     },
     "optionalDependencies": {
 

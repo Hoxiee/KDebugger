@@ -40,9 +40,7 @@ namespace KDebugger.Editor
 #endif
         }
         
-#if KDEBUGGER && !UNITY_2021_2_OR_NEWER
-        [MenuItem("KDebugger/Disable", priority = 999)]
-#else
+#if KDEBUGGER
         [UsedImplicitly]
 #endif
         public static void DisableKDebugger()
@@ -50,8 +48,7 @@ namespace KDebugger.Editor
             SetEnable(false);
         }
         
-#if !KDEBUGGER && !UNITY_2021_2_OR_NEWER
-        [MenuItem("KDebugger/Enable", priority = 999)]
+#if !KDEBUGGER
 #else
         [UsedImplicitly]
 #endif

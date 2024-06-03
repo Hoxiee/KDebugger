@@ -5,7 +5,7 @@
     "define": "SCENE_MANAGER",
     "description": "A module that allows you to manage scenes at runtime. Adds a tab and a drawer.",
     "dependencies": {
-        "essentials": "*"
+        "essentials": null
     },
     "optionalDependencies": {
 

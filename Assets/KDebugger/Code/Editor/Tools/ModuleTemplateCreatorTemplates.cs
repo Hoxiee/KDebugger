@@ -144,7 +144,7 @@ namespace KDebugger.Tabs.{Tab}.Views
         public const string EXAMPLE_CONTENT = @"using KDebugger.Core;
 
 // ReSharper disable once CheckNamespace
-namespace KDebugger.Tabs.{ModuleName}.Examples
+namespace KDebugger.Tabs.{Tab}.Examples
 {
     internal sealed class {Tab}Example : KExample
     {

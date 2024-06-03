@@ -8,7 +8,7 @@
         
     },
     "optionalDependencies": {
-        "essentials": "*"
+        "essentials": null
     },
     "author": {
         "name": "HoSHIZA",

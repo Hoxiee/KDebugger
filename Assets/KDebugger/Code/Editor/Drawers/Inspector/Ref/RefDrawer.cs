@@ -1,6 +1,7 @@
 ﻿#if UNITY_2019_3_OR_NEWER
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
 using KDebugger.Core;
@@ -111,7 +112,7 @@ namespace KDebugger.Editor.Drawers
                 var baseType = ManagedReferenceUtility.GetType(managedReferenceFieldTypename);
                 var popup = new AdvancedTypePopup(
                     TypeCache.GetTypesDerivedFrom(baseType).Append(baseType).Where(p =>
-                        (p.IsPublic || p.IsNestedPublic) &&
+                        (p.IsPublic || p.IsNested) &&
                         !p.IsAbstract &&
                         !p.IsGenericType &&
                         p.GetConstructors(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
@@ -163,7 +164,7 @@ namespace KDebugger.Editor.Drawers
 
             var type = ManagedReferenceUtility.GetType(managedReferenceFullTypename);
             string typeName = null;
-
+            
             var typeMenu = TypeMenuUtility.GetAttribute(type);
             if (typeMenu != null)
             {
@@ -177,6 +178,12 @@ namespace KDebugger.Editor.Drawers
             if (string.IsNullOrWhiteSpace(typeName))
             {
                 typeName = ObjectNames.NicifyVariableName(type.Name);
+            }
+
+            var displayNameAttr = type.GetCustomAttribute<DisplayNameAttribute>();
+            if (displayNameAttr != null && !string.IsNullOrWhiteSpace(displayNameAttr.DisplayName))
+            {
+                typeName = ObjectNames.NicifyVariableName(displayNameAttr.DisplayName);
             }
 
             var result = new GUIContent(typeName);

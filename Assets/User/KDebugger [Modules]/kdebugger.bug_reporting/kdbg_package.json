@@ -5,7 +5,7 @@
     "define": "BUG_REPORTING",
     "description": "Customizable bug reporting system.",
     "dependencies": {
-        "essentials": "*"
+        "essentials": null
     },
     "optionalDependencies": {
 

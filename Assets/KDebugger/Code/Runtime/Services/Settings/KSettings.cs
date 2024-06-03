@@ -33,7 +33,7 @@ namespace KDebugger.Services.Settings
         
         internal DebugTabDefinition[] Tabs => _tabs;
         
-#if UNITY_EDITOR && UNITY_2021_2_OR_NEWER
+#if UNITY_EDITOR
         /// <remarks>Property only for Editor!</remarks>
         internal ref DebugTabDefinition[] TabsRef => ref _tabs;
 #endif
@@ -453,7 +453,7 @@ namespace KDebugger.Services.Settings
                 [SerializeField] private GraphicSetup _graphic;
                 [SerializeField] private CanvasSetup _canvas;
                 [SerializeField] private CanvasScalerSetup _canvasScaler;
-
+                
 #if UNITY_EDITOR
                 public bool LiveUpdateInEditor => _liveUpdateInEditor;
 #endif

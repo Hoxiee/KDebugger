@@ -6,7 +6,7 @@
     "unity": null,
     "description": "",
     "dependencies": {
-        "kdebugger.essentials": "1.0.0"
+        "kdebugger.essentials": null
     },
     "optionalDependencies": {
         

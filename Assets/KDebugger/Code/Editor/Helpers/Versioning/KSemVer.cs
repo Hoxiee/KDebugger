@@ -8,7 +8,7 @@ namespace KDebugger.Editor.Helpers
     {
         public const string REGEX_PATTERN =
             @"^(?<major>0|[1-9]\d*)\.(?<minor>0|[1-9]\d*)\.(?<patch>0|[1-9]\d*)(?:-(?<release>(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+(?<build>[0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$";
-
+        
         public static readonly Regex Regex = new Regex(REGEX_PATTERN, RegexOptions.Compiled);
         
         public int Major { get; }
@@ -97,10 +97,12 @@ namespace KDebugger.Editor.Helpers
             {
                 sb.Append("-").Append(Release);
             }
+            
             if (!string.IsNullOrEmpty(Build))
             {
                 sb.Append("+").Append(Build);
             }
+            
             return sb.ToString();
         }
         

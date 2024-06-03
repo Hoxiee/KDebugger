@@ -80,9 +80,10 @@ namespace KDebugger.Tabs.Commands.Cmd
         protected override void Disabled()
         {
             Hide(true);
-
-            DestroyBlocker();
-
+            
+            _blocker?.Dispose();
+            _blocker = null;
+            
             if (_button)
             {
                 _button.interactable = true;
@@ -166,17 +167,10 @@ namespace KDebugger.Tabs.Commands.Cmd
                 Show();
             }
         }
-
+        
         public UIUtility.Blocker GetOrCreateBlocker()
         {
             return _blocker ??= UIUtility.CreateBlocker(_debugPanel.Canvas, RectTransform, () => Hide());
-        }
-
-        public void DestroyBlocker()
-        {
-            UIUtility.DestroyBlocker(_blocker);
-            
-            _blocker = null;
         }
         
         private void ReadjustPositionAndSize(Resolution obj) => ReadjustPositionAndSize();
