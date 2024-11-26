@@ -1,0 +1,6 @@
+[submodule "Assets/Dependency/Ni-Essentials"]
+	path = Assets/Dependency/Ni-Essentials
+	url = https://github.com/HoSHIZA/Ni-Essentials.git
+[submodule "Assets/Dependency/Ni-Extensions"]
+	path = Assets/Dependency/Ni-Extensions
+	url = https://github.com/HoSHIZA/Ni-Extensions.git
