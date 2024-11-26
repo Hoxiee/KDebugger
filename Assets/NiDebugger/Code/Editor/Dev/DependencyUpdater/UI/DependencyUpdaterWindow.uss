@@ -1,0 +1,149 @@
+.main-container {
+    flex-grow: 1;
+}
+
+.left-pane {
+    flex-grow: 1;
+    background-color: var(--unity-colors-window-background);
+    border-right-width: 1px;
+    border-right-color: var(--unity-colors-default-border);
+}
+
+.section-header {
+    padding: 5px;
+    -unity-font-style: bold;
+    background-color: var(--unity-colors-toolbar_button-background);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--unity-colors-default-border);
+}
+
+.dependency-list {
+    flex-grow: 1;
+}
+
+.dependency-list-item {
+    padding: 5px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--unity-colors-default-border-accent);
+}
+
+.dependency-list-item:hover {
+    background-color: var(--unity-colors-highlight-background-hover);
+}
+
+.dependency-list-item:selected {
+    background-color: var(--unity-colors-highlight-background);
+}
+
+.loading-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    background-image: resource("loading");
+    -unity-background-scale-mode: scale-to-fit;
+    rotate: 0deg;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { rotate: 0deg; }
+    to { rotate: 360deg; }
+}
+
+.loading-text {
+    margin-top: 10px;
+    color: white;
+    -unity-font-style: bold;
+}
+
+.details-section {
+    flex-grow: 1;
+    padding: 10px;
+}
+
+.details-container {
+    flex-grow: 1;
+}
+
+.card {
+    background-color: var(--unity-colors-box-background);
+    border-radius: 3px;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-width: 1px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.card-header {
+    -unity-font-style: bold;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--unity-colors-default-border);
+}
+
+.rule-group {
+    margin-top: 10px;
+    padding: 5px;
+    background-color: var(--unity-colors-window-background);
+    border-width: 1px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.rules-container {
+    margin-top: 5px;
+}
+
+.rule-container {
+    margin-bottom: 5px;
+    padding: 5px;
+    background-color: var(--unity-colors-box-background);
+    border-width: 1px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.rule-header {
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-bottom: 5px;
+}
+
+.remove-rule-button {
+    padding: 2px 5px;
+    margin-bottom: 5px;
+    background-color: var(--unity-colors-button-background);
+}
+
+.add-rule-button {
+    margin-top: 10px;
+    align-self: flex-end;
+}
+
+.button-container {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 5px;
+}
+
+.unity-text-field {
+    margin: 5px 0;
+}
+
+.unity-text-field > Label {
+    min-width: 100px;
+}
+
+.update-button {
+    margin-top: 10px;
+    align-self: flex-end;
+}

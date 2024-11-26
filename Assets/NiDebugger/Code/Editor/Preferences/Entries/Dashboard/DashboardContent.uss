@@ -1,0 +1,9 @@
+.dbg-epw-dashboard__scroll-view {
+    flex-grow: 1;
+}
+
+.dbg-epw-dashboard__disable-button {
+    height: 44px;
+    font-size: 14px;
+    -unity-font-style: bold;
+}

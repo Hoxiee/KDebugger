@@ -1,0 +1,227 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
+    <Style src="project://database/Assets/NiDebugger/Code/Editor/UI/NiDebugger.CommonEditorStyle.uss?fileID=7433441132597879392&amp;guid=b219b5d88fdc414a88c9d4e993941d55&amp;type=3#NiDebugger.CommonEditorStyle" />
+    <ui:VisualElement name="mainContainer" style="flex-grow: 1; flex-direction: row;">
+        <ui:ScrollView name="root-tab-buttons" horizontal-scroller-visibility="Hidden" class="border__border-color common__background-color" style="padding-top: 12px; border-right-width: 2px; width: 225px;">
+            <ui:VisualElement name="debugger" class="tab__clickable" style="flex-direction: row; align-items: center;">
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
+                <ui:Label text="Debugger" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="__space" />
+            <ui:VisualElement name="settings__boot" class="tab__clickable" style="flex-direction: row; align-items: center;">
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
+                <ui:Label text="Settings" name="label" style="padding-top: 5px; padding-bottom: 4px; padding-right: 10px; padding-left: 8px; flex-direction: row;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="settings__current" class="tab__nested tab__clickable" style="flex-direction: row; align-items: center;">
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; margin-left: 8px; height: 16px; flex-shrink: 0;" />
+                <ui:Label text="Settings (Current)" name="label" style="padding-top: 5px; padding-bottom: 4px; padding-right: 10px; padding-left: 8px; flex-direction: row;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="settings__editor" class="tab__nested tab__clickable" style="flex-direction: row; align-items: center;">
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
+                <ui:Label text="Editor Settings" name="label" style="padding-top: 5px; padding-bottom: 4px; padding-right: 10px; padding-left: 8px; flex-direction: row;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="__space" />
+            <ui:VisualElement name="pm" class="tab__clickable" style="flex-direction: row; align-items: center;">
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
+                <ui:Label text="Package Manager [WIP]" name="label" style="padding-top: 5px; padding-bottom: 4px; padding-right: 10px; padding-left: 8px; flex-direction: row;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="pm__built-in" class="tab__nested tab__clickable" style="flex-direction: row; align-items: center;">
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px; visibility: visible;" />
+                <ui:Label text="Built-In Modules" name="label" style="padding-top: 5px; padding-bottom: 4px; padding-right: 10px; padding-left: 8px; flex-direction: row;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="pm__create-module" class="tab__nested tab__button" style="flex-direction: row; align-items: center;">
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px; visibility: visible;" />
+                <ui:Label text="Create Module" name="label" style="padding-top: 5px; padding-bottom: 4px; padding-right: 10px; padding-left: 8px; flex-direction: row;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="__space" />
+            <ui:VisualElement name="docs" class="tab__link-button" style="flex-direction: row; align-items: center;">
+                <ui:Label text="https://nidebugger.github.io/docs/&#10;" name="link" enable-rich-text="false" style="display: none;" />
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
+                <ui:Label text="Documentation" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="docs__overview" class="tab__nested tab__link-button" style="flex-direction: row; align-items: center;">
+                <ui:Label text="https://nidebugger.github.io/docs/overview/" name="link" enable-rich-text="false" style="display: none;" />
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
+                <ui:Label text="Overview" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="docs__quick-start" class="tab__nested tab__link-button" style="flex-direction: row; align-items: center;">
+                <ui:Label text="https://nidebugger.github.io/docs/quick-start/" name="link" enable-rich-text="false" style="display: none;" />
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
+                <ui:Label text="Quick Start" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="docs__modules" class="tab__nested tab__link-button" style="flex-direction: row; align-items: center;">
+                <ui:Label text="https://nidebugger.github.io/docs/modules/" name="link" enable-rich-text="false" style="display: none;" />
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
+                <ui:Label text="Modules" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="docs__dev-manual" class="tab__nested tab__link-button" style="flex-direction: row; align-items: center;">
+                <ui:Label text="https://nidebugger.github.io/docs/dev-manual/" name="link" enable-rich-text="false" style="display: none;" />
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
+                <ui:Label text="Dev Manual" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="docs__themes" class="tab__nested tab__link-button" style="flex-direction: row; align-items: center;">
+                <ui:Label text="https://nidebugger.github.io/docs/themes/" name="link" enable-rich-text="false" style="display: none;" />
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
+                <ui:Label text="Themes" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="__space" />
+            <ui:VisualElement name="links" style="flex-direction: row; align-items: center;">
+                <ui:Label name="link" enable-rich-text="false" style="display: none;" />
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
+                <ui:Label text="Links" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="links__website" class="tab__nested tab__link-button" style="flex-direction: row; align-items: center;">
+                <ui:Label text="https://nidebugger.github.io/" name="link" enable-rich-text="false" style="display: none;" />
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
+                <ui:Label text="Website" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="links__support" class="tab__nested tab__link-button" style="flex-direction: row; align-items: center;">
+                <ui:Label name="link" enable-rich-text="false" text="https://nidebugger.github.io/support/" style="display: none;" />
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
+                <ui:Label text="Support" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="links__asset-store" class="tab__nested tab__link-button" style="flex-direction: row; align-items: center;">
+                <ui:Label name="link" enable-rich-text="false" style="display: none;" />
+                <ui:VisualElement name="icon" class="tab-icon" style="width: 16px; flex-shrink: 0; margin-left: 8px; height: 16px;" />
+                <ui:Label text="Asset Store" name="label" style="padding-top: 4px; padding-bottom: 5px; padding-right: 10px; padding-left: 8px; flex-direction: row; -unity-text-align: middle-left;" />
+            </ui:VisualElement>
+        </ui:ScrollView>
+        <ui:VisualElement name="root-tab-content" class="common__background-color" style="flex-grow: 1;">
+            <ui:VisualElement name="debugger" style="flex-grow: 1; display: flex; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
+                <ui:ScrollView name="content" horizontal-scroller-visibility="Hidden" mode="Vertical" style="flex-grow: 1; margin-bottom: 8px;">
+                    <NiGames.Essentials.Editor.Elements.UI.Card title="Debugger Loading" name="group__loading">
+                        <ui:Label text="Specifies how to load the Debugger. A more detailed description will appear in the tooltip when you hover over the button." style="font-size: 12px; white-space: normal; margin-bottom: 8px;" />
+                        <ui:VisualElement name="buttons" style="flex-direction: row;">
+                            <ui:Button text="Disabled" name="disabled" tooltip="Disables any type of enabling except manual enable." style="margin-top: 0; margin-right: 8px; margin-bottom: 0; margin-left: 0; padding-top: 4px; padding-right: 8px; padding-bottom: 4px; padding-left: 8px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;" />
+                            <ui:Button text="Manual" name="manual" tooltip="Debugger will load when NiDebug.Init() is manually called." style="margin-top: 0; margin-right: 8px; margin-bottom: 0; margin-left: 0; padding-top: 4px; padding-right: 8px; padding-bottom: 4px; padding-left: 8px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;" />
+                            <ui:Button text="Automatic" name="auto" tooltip="Debugger is automatically loads when you start the game." style="margin-top: 0; margin-right: 8px; margin-bottom: 0; margin-left: 0; padding-top: 4px; padding-right: 8px; padding-bottom: 4px; padding-left: 8px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;" />
+                            <ui:VisualElement name="__space" style="flex-grow: 1;" />
+                            <ui:Button text="Enable Auth [WIP]" name="enable-auth" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 4px; padding-right: 8px; padding-bottom: 4px; padding-left: 8px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;" />
+                        </ui:VisualElement>
+                    </NiGames.Essentials.Editor.Elements.UI.Card>
+                    <NiGames.Essentials.Editor.Elements.UI.Card name="group__auth" title="Debugger Auth">
+                        <uie:EnumField label="Auth Screen" vtype="NiDebugger.NiBootSettings+AuthSettings+AuthScreen, NiDebugger" name="screen" binding-path="_auth._screen" style="margin-left: 0; margin-right: 0; margin-top: 0; height: 18px;" />
+                        <ui:TextField label="Access Code" max-length="12" name="access-code" binding-path="_auth._accessCode" style="margin-right: 0; margin-left: 0;" />
+                        <ui:Toggle label="Entry Every Time" name="entry-every-time" binding-path="_auth._everyTime" style="margin-right: 0; margin-bottom: 1px; margin-left: 0; margin-top: 2px;" />
+                        <ui:Toggle label="Save Access Code" name="save-state" binding-path="_auth._saveStateToPlayerPrefs" style="margin-right: 0; margin-bottom: 1px; margin-left: 0; flex-grow: 1; margin-top: 2px;" />
+                    </NiGames.Essentials.Editor.Elements.UI.Card>
+                    <NiGames.Essentials.Editor.Elements.UI.Card name="group_dashboard" title="Debugger Dashboard">
+                        <ui:Label text="Disabling will exclude all Debugger assets and scripts from your build. You will be able to turn it on at any time." style="font-size: 12px; white-space: normal; margin-bottom: 8px;" />
+                        <ui:VisualElement name="mbox" class="help-box__background-color help-box__border" style="padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px; font-size: 11px; flex-direction: row; border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; margin-bottom: 8px; align-items: center;">
+                            <ui:VisualElement class="icon__info" style="max-width: 24px; min-width: 24px; max-height: 24px; min-height: 24px;" />
+                            <ui:Label text="All code sections that use Debugger must be wrapped in the &#10;`&lt;b&gt;#if NI_DEBUGGER&lt;/b&gt;` compilation directive." style="margin-top: 0; margin-right: 5px; margin-bottom: 0; margin-left: 5px; flex-grow: 1; white-space: normal; flex-shrink: 1; -unity-text-align: upper-center;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="mbox" class="help-box__background-color help-box__border" style="padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px; font-size: 11px; flex-direction: row; border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; align-items: center;">
+                            <ui:VisualElement class="icon__info" style="max-width: 24px; min-width: 24px; max-height: 24px; min-height: 24px;" />
+                            <ui:Label text="If you use any resources from Debugger, you can disable resource disabling, which will stop excluding resources from the build and editor." style="margin-top: 0; margin-right: 5px; margin-bottom: 0; margin-left: 5px; flex-grow: 1; white-space: normal; flex-shrink: 1; -unity-text-align: upper-center; font-size: 11px;" />
+                        </ui:VisualElement>
+                        <ui:Button text="Enable resource disabling" name="enable-resource-disabling" tooltip="Enables Debugger resource management when disabling." style="border-top-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; border-bottom-left-radius: 3px; height: 20px; margin-top: 1px; margin-right: 0; margin-bottom: 1px; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;" />
+                    </NiGames.Essentials.Editor.Elements.UI.Card>
+                </ui:ScrollView>
+                <ui:Button text="Disable Debugger" name="disable-debugger" style="padding-left: 0; padding-right: 0; margin-right: 0; margin-left: 0; margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px; height: 44px; font-size: 14px; -unity-font-style: bold; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="settings__boot" style="flex-grow: 1; display: none;">
+                <ui:ScrollView name="content" horizontal-scroller-visibility="Hidden" style="padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px; display: flex; flex-grow: 1;">
+                    <ui:VisualElement name="group__profile" style="flex-shrink: 1;">
+                        <ui:VisualElement name="header">
+                            <ui:Label text="Debugger Settings Profile" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="content">
+                            <ui:VisualElement name="settings">
+                                <ui:VisualElement name="mbox-required" class="help-box__background-color help-box__border" style="padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px; font-size: 11px; flex-direction: row; border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; margin-bottom: 0; align-items: center; display: flex;">
+                                    <ui:VisualElement class="icon__error" style="max-width: 24px; min-width: 24px; max-height: 24px; min-height: 24px;" />
+                                    <ui:Label text="Field is required!" style="margin-top: 0; margin-right: 5px; margin-bottom: 0; margin-left: 5px; -unity-text-align: middle-left; flex-grow: 1; white-space: normal; flex-shrink: 1;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+                                    <uie:ObjectField label="Main Settings" allow-scene-objects="false" type="NiDebugger.NiSettings, NiDebugger" name="field" binding-path="_settings" style="margin-right: 1px; margin-left: 0; flex-grow: 1;" />
+                                    <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement name="__space" />
+                            <ui:Label text="Override for Platforms" name="label" style="padding-bottom: 2px; padding-top: 2px; font-size: 14px;" />
+                            <ui:VisualElement name="platforms" style="flex-grow: 1;">
+                                <ui:VisualElement name="editor" style="flex-grow: 1; flex-direction: row;">
+                                    <uie:ObjectField label="Editor" allow-scene-objects="false" type="NiDebugger.NiSettings, NiDebugger" name="field" binding-path="_override._editorSettings" style="margin-right: 1px; margin-left: 0; flex-grow: 1;" />
+                                    <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="windows" style="flex-grow: 1; flex-direction: row;">
+                                    <uie:ObjectField label="Windows" allow-scene-objects="false" type="NiDebugger.NiSettings, NiDebugger" name="field" binding-path="_override._windowsSettings" style="margin-right: 0; margin-left: 0; flex-grow: 1;" />
+                                    <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="osx" style="flex-grow: 1; flex-direction: row;">
+                                    <uie:ObjectField label="Osx" allow-scene-objects="false" type="NiDebugger.NiSettings, NiDebugger" name="field" binding-path="_override._osxSettings" style="margin-right: 0; margin-left: 0; flex-grow: 1;" />
+                                    <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="linux" style="flex-grow: 1; flex-direction: row;">
+                                    <uie:ObjectField label="Linux" allow-scene-objects="false" type="NiDebugger.NiSettings, NiDebugger" name="field" binding-path="_override._linuxSettings" style="margin-right: 0; margin-left: 0; flex-grow: 1;" />
+                                    <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="webgl" style="flex-grow: 1; flex-direction: row;">
+                                    <uie:ObjectField label="WebGL" allow-scene-objects="false" type="NiDebugger.NiSettings, NiDebugger" name="field" binding-path="_override._webglSettings" style="margin-right: 0; margin-left: 0; flex-grow: 1;" />
+                                    <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="android" style="flex-grow: 1; flex-direction: row;">
+                                    <uie:ObjectField label="Android" allow-scene-objects="false" type="NiDebugger.NiSettings, NiDebugger" name="field" binding-path="_override._androidSettings" style="margin-right: 0; margin-left: 0; flex-grow: 1;" />
+                                    <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="ios" style="flex-grow: 1; flex-direction: row;">
+                                    <uie:ObjectField label="IOS" allow-scene-objects="false" type="NiDebugger.NiSettings, NiDebugger" name="field" binding-path="_override._iosSettings" style="margin-right: 1px; margin-left: 0; flex-grow: 1;" />
+                                    <ui:Button text="Edit" name="edit" tooltip="Left button to open in this window. Right button to open the settings editor in a new window." style="border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-left: 1px; margin-right: 1px; margin-top: 1px; margin-bottom: 1px; padding-right: 12px; padding-left: 12px; display: none;" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="group__impl" class="advanced" style="flex-shrink: 1;">
+                        <ui:VisualElement name="__space--double" />
+                        <ui:VisualElement name="header">
+                            <ui:Label text="Implementations [Advanced]" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="content">
+                            <NiGames.Essentials.Editor.ReferenceField name="event-bus" binding-path="_eventBusImpl" label="IEventBus" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="group__references" class="advanced" style="flex-shrink: 1;">
+                        <ui:VisualElement name="__space--double" />
+                        <ui:VisualElement name="header">
+                            <ui:Label text="References [Advanced]" name="label" style="-unity-font-style: bold; font-size: 14px; padding-bottom: 4px; padding-top: 2px;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="content">
+                            <uie:ObjectField label="Debug Panel" type="KDebugger.Services.Panel.DebugPanel, KDebugger" name="debug-panel" binding-path="_debugPanelPrefab" style="margin-left: 0; margin-right: 0;" />
+                            <uie:ObjectField label="On Screen Messages Controller  " type="NiDebugger.OnScreenLog.OnScreenLogController, NiDebugger" name="on-screen-messages-controller" binding-path="_onScreenLogPrefab" style="margin-left: 0; margin-right: 0;" />
+                            <ui:VisualElement name="__space" style="flex-grow: 1;" />
+                            <uie:ObjectField label="Commands" type="NiDebugger.Commands.CommandStorage, NiDebugger" allow-scene-objects="false" name="commands" binding-path="_commands" style="margin-left: 0; margin-right: 0;" />
+                            <uie:ObjectField label="Visual Parameters" type="NiDebugger.VisualParameters.VisualParameterStorage, NiDebugger" allow-scene-objects="false" name="visual-parameters" binding-path="_visualParameters" style="margin-left: 0; margin-right: 0;" />
+                            <uie:ObjectField label="Theme Database" type="KDebugger.Services.Styling.ThemeDatabase, KDebugger" allow-scene-objects="false" name="theme-database" binding-path="_themeDatabase" style="margin-left: 0; margin-right: 0;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+                <ui:VisualElement name="bottom-bar" class="border__border-color" style="flex-direction: row; border-top-width: 2px; align-items: center; padding-right: 6px; padding-left: 6px; padding-top: 6px; padding-bottom: 6px; flex-shrink: 1;">
+                    <ui:TextField label="Project ID" name="project-id" hide-placeholder-on-focus="true" readonly="true" focusable="false" enabled="false" binding-path="_projectID" style="flex-shrink: 1; flex-grow: 1; height: 18px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="settings__current" style="flex-grow: 1; display: none;" />
+            <ui:VisualElement name="settings__editor" style="flex-grow: 1; display: none;">
+                <ui:VisualElement name="tab-buttons" class="border__border-color" style="flex-grow: 0; height: 24px; border-bottom-width: 1px; flex-direction: row; flex-wrap: wrap; flex-shrink: 0;">
+                    <ui:Label text="Main" name="main" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 16px; padding-bottom: 0; padding-left: 18px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1; border-right-width: 1px;" />
+                    <ui:Label text="References" name="references" class="border__border-color tab__clickable" style="border-left-width: 0; padding-top: 0; padding-right: 8px; padding-bottom: 0; padding-left: 8px; -unity-font-style: bold; -unity-text-align: middle-center; flex-grow: 1;" />
+                </ui:VisualElement>
+                <ui:ScrollView name="tab-content" horizontal-scroller-visibility="Hidden" style="flex-grow: 1; flex-shrink: 1;">
+                    <ui:VisualElement name="main" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;">
+                        <ui:Toggle label="Switch Resources when Disable   " binding-path="_resources._switchWhenDisable" name="switch-resources-when-disable" style="margin-left: 0; margin-right: 0;" />
+                        <ui:VisualElement name="__space" style="flex-grow: 1;" />
+                        <ui:ListView binding-path="_resources._directoriesToDisable" show-border="true" reorderable="true" show-foldout-header="true" header-title="Directories to Disable" reorder-mode="Animated" binding-source-selection-mode="AutoAssign" show-add-remove-footer="true" name="directories-to-disable" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="references" style="flex-grow: 1; display: none; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px;" />
+                </ui:ScrollView>
+            </ui:VisualElement>
+            <ui:VisualElement name="pm" style="flex-grow: 1; display: none;">
+                <ui:ScrollView name="module-list" style="margin-top: 8px; margin-right: 8px; margin-bottom: 0; margin-left: 8px; background-color: rgb(0, 0, 0); border-top-left-radius: 4px; border-top-right-radius: 4px; border-bottom-right-radius: 4px; border-bottom-left-radius: 4px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="pm__built-in" style="flex-grow: 1; display: none;">
+                <ui:ScrollView name="module-list" style="margin-top: 10px; margin-right: 8px; margin-bottom: 10px; margin-left: 8px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="pm__registry" style="flex-grow: 1; display: none;">
+                <ui:ScrollView name="module-list" style="margin-top: 8px; margin-right: 8px; margin-bottom: 0; margin-left: 8px; background-color: rgb(0, 0, 0); border-top-left-radius: 4px; border-top-right-radius: 4px; border-bottom-right-radius: 4px; border-bottom-left-radius: 4px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

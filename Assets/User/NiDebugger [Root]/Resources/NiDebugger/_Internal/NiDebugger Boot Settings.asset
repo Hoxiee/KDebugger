@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0566f0f8b24c449482a9b1dc2c22176c, type: 3}
+  m_Name: NiDebugger Boot Settings
+  m_EditorClassIdentifier: 
+  _initMode: 2
+  _enableAuth: 0
+  _auth:
+    _screen: 0
+    _everyTime: 0
+    _saveStateToPlayerPrefs: 0
+    _accessCode: 0000
+  _settings: {fileID: 11400000, guid: 9f1603b743c57e547af6063cf13be014, type: 2}
+  _references:
+    _commands:
+      _value: {fileID: 11400000, guid: 8023bd86a3a9abf4bba0ba15d9184980, type: 2}
+    _onScreenLog: {fileID: 8916840624472296670, guid: 5a4d91487ff65dd4da268560c1cb2fa4, type: 3}
+  _override:
+    _editorSettings: {fileID: 0}
+    _windowsSettings: {fileID: 0}
+    _osxSettings: {fileID: 0}
+    _linuxSettings: {fileID: 0}
+    _webglSettings: {fileID: 0}
+    _androidSettings: {fileID: 0}
+    _iosSettings: {fileID: 0}
+  _projectID: 84deebcf-8646-48dc-98fd-b1c02cad8aa3

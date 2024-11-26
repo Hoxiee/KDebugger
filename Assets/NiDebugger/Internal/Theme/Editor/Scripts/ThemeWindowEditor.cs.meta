@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: a5da6b6a91dedd541a988b54d46e34ff
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - m_ViewDataDictionary: {instanceID: 0}
+  - templateColorFill: {fileID: 9197481963319205126, guid: 25a907634b615264aa2155148b8acfc6, type: 3}
+  - templateControlPanel: {fileID: 9197481963319205126, guid: 63cf359610dba9d4fa546bdf82313b66, type: 3}
+  - templateTheme: {fileID: 9197481963319205126, guid: 345edeb97d66deb4788339c8b1ec9e43, type: 3}
+  - templateThemeColor: {fileID: 9197481963319205126, guid: 3e7bf2f9476846d4d8c6ebe44e8feb9f, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

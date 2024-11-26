@@ -1,0 +1,19 @@
+{
+    "name": "NiGames.EditorPreferencesWindow.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:afe90e86c50ef014096aaccc78292b4b",
+        "GUID:80d5adfeb304c704fac5c60a8c20d5a0"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

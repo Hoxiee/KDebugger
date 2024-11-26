@@ -1,0 +1,298 @@
+{
+    "debugLevel": 2,
+    "currentThemeIndex": 1,
+    "colors": [
+        {
+            "guid": "d4119910-fbbc-4df8-9439-56a3f9615434",
+            "name": "Primary"
+        },
+        {
+            "guid": "fea0fe71-0cb0-47fb-909e-589caad54548",
+            "name": "On Primary"
+        },
+        {
+            "guid": "10ba600b-e474-429d-b6ef-7b6cf7a2a33e",
+            "name": "Primary Container"
+        },
+        {
+            "guid": "91396b81-e505-480d-8597-88dae41a9f06",
+            "name": "On Primary Container"
+        },
+        {
+            "guid": "20843793-cede-4a0c-8357-e3ed7cd0757c",
+            "name": "Secondary"
+        },
+        {
+            "guid": "6a87c341-359a-4d84-9aac-aa37a1db6efd",
+            "name": "On Secondary"
+        },
+        {
+            "guid": "8206c4e4-1eff-4a42-926b-61333ac72e56",
+            "name": "Secondary Container"
+        },
+        {
+            "guid": "1b6a8c96-d955-485c-b19d-710b95b58c4c",
+            "name": "On Secondary Container"
+        },
+        {
+            "guid": "d1fc7c79-c154-4289-a37e-9cb693d51a54",
+            "name": "Tertiary"
+        },
+        {
+            "guid": "66b5aa66-b41e-4d59-9d8b-0d0903c66769",
+            "name": "On Tertiary"
+        },
+        {
+            "guid": "456cd584-c04b-4b7d-9414-9adce8b4acbb",
+            "name": "Tertiary Container"
+        },
+        {
+            "guid": "f1ded121-7c2f-4e06-870b-fbf4a3f6eba5",
+            "name": "On Tertiary Container"
+        },
+        {
+            "guid": "32c243a0-6b06-4f08-a6c1-858284776a50",
+            "name": "Error"
+        },
+        {
+            "guid": "23b4eff3-044c-4072-a194-0610a5a4768e",
+            "name": "On Error"
+        },
+        {
+            "guid": "9349a19d-2de4-4f1c-87cf-625d677cb970",
+            "name": "Error Container"
+        },
+        {
+            "guid": "e8aeba05-4e7f-4b14-9847-c4d0eda5d6b7",
+            "name": "On Error Container"
+        },
+        {
+            "guid": "c84fd1c4-709d-4e7a-b69a-b984fdf9aae5",
+            "name": "Background"
+        },
+        {
+            "guid": "9b762bfd-bb96-473d-9a9d-36dd4c4d1839",
+            "name": "On Background"
+        },
+        {
+            "guid": "d9f578be-7e42-459f-9efb-363c7f5b1ab2",
+            "name": "Surface"
+        },
+        {
+            "guid": "0e556e97-fd98-4f01-a052-0332c0bee1e3",
+            "name": "On Surface"
+        },
+        {
+            "guid": "b9c52e5c-9eea-4371-95d5-9a509649277f",
+            "name": "Outline"
+        },
+        {
+            "guid": "6c3d9558-05d0-4b7e-9dda-7c1b3d03feed",
+            "name": "Surface-Variant"
+        },
+        {
+            "guid": "48ad25ff-d1e2-4686-819a-143d22b2c5ff",
+            "name": "On Surface-Variant"
+        }
+    ],
+    "themes": [
+        {
+            "guid": "f3299f09-7997-4110-98ce-5de7625eff30",
+            "expanded": true,
+            "themeName": "Light",
+            "colors": [
+                {
+                    "guid": "d4119910-fbbc-4df8-9439-56a3f9615434",
+                    "colorHex": "#6750A4FF"
+                },
+                {
+                    "guid": "fea0fe71-0cb0-47fb-909e-589caad54548",
+                    "colorHex": "#FFFFFFFF"
+                },
+                {
+                    "guid": "10ba600b-e474-429d-b6ef-7b6cf7a2a33e",
+                    "colorHex": "#EADDFFFF"
+                },
+                {
+                    "guid": "91396b81-e505-480d-8597-88dae41a9f06",
+                    "colorHex": "#21005DFF"
+                },
+                {
+                    "guid": "20843793-cede-4a0c-8357-e3ed7cd0757c",
+                    "colorHex": "#625B71FF"
+                },
+                {
+                    "guid": "6a87c341-359a-4d84-9aac-aa37a1db6efd",
+                    "colorHex": "#FFFFFFFF"
+                },
+                {
+                    "guid": "8206c4e4-1eff-4a42-926b-61333ac72e56",
+                    "colorHex": "#E8DEF8FF"
+                },
+                {
+                    "guid": "1b6a8c96-d955-485c-b19d-710b95b58c4c",
+                    "colorHex": "#1D192BFF"
+                },
+                {
+                    "guid": "d1fc7c79-c154-4289-a37e-9cb693d51a54",
+                    "colorHex": "#7D5260FF"
+                },
+                {
+                    "guid": "66b5aa66-b41e-4d59-9d8b-0d0903c66769",
+                    "colorHex": "#FFFFFFFF"
+                },
+                {
+                    "guid": "456cd584-c04b-4b7d-9414-9adce8b4acbb",
+                    "colorHex": "#FFD8E4FF"
+                },
+                {
+                    "guid": "f1ded121-7c2f-4e06-870b-fbf4a3f6eba5",
+                    "colorHex": "#31111DFF"
+                },
+                {
+                    "guid": "32c243a0-6b06-4f08-a6c1-858284776a50",
+                    "colorHex": "#B3261EFF"
+                },
+                {
+                    "guid": "23b4eff3-044c-4072-a194-0610a5a4768e",
+                    "colorHex": "#FFFFFFFF"
+                },
+                {
+                    "guid": "9349a19d-2de4-4f1c-87cf-625d677cb970",
+                    "colorHex": "#F9DEDCFF"
+                },
+                {
+                    "guid": "e8aeba05-4e7f-4b14-9847-c4d0eda5d6b7",
+                    "colorHex": "#410E0BFF"
+                },
+                {
+                    "guid": "c84fd1c4-709d-4e7a-b69a-b984fdf9aae5",
+                    "colorHex": "#FFFBFEFF"
+                },
+                {
+                    "guid": "9b762bfd-bb96-473d-9a9d-36dd4c4d1839",
+                    "colorHex": "#1C1B1FFF"
+                },
+                {
+                    "guid": "d9f578be-7e42-459f-9efb-363c7f5b1ab2",
+                    "colorHex": "#FFFBFEFF"
+                },
+                {
+                    "guid": "0e556e97-fd98-4f01-a052-0332c0bee1e3",
+                    "colorHex": "#1C1B1FFF"
+                },
+                {
+                    "guid": "b9c52e5c-9eea-4371-95d5-9a509649277f",
+                    "colorHex": "#79747EFF"
+                },
+                {
+                    "guid": "6c3d9558-05d0-4b7e-9dda-7c1b3d03feed",
+                    "colorHex": "#E7E0ECFF"
+                },
+                {
+                    "guid": "48ad25ff-d1e2-4686-819a-143d22b2c5ff",
+                    "colorHex": "#49454FFF"
+                }
+            ]
+        },
+        {
+            "guid": "5f09a36d-4a53-4cc8-a4c9-735fe292a444",
+            "expanded": true,
+            "themeName": "Dark",
+            "colors": [
+                {
+                    "guid": "d4119910-fbbc-4df8-9439-56a3f9615434",
+                    "colorHex": "#D0BCFFFF"
+                },
+                {
+                    "guid": "fea0fe71-0cb0-47fb-909e-589caad54548",
+                    "colorHex": "#381E72FF"
+                },
+                {
+                    "guid": "10ba600b-e474-429d-b6ef-7b6cf7a2a33e",
+                    "colorHex": "#4F378BFF"
+                },
+                {
+                    "guid": "91396b81-e505-480d-8597-88dae41a9f06",
+                    "colorHex": "#EADDFFFF"
+                },
+                {
+                    "guid": "20843793-cede-4a0c-8357-e3ed7cd0757c",
+                    "colorHex": "#CCC2DCFF"
+                },
+                {
+                    "guid": "6a87c341-359a-4d84-9aac-aa37a1db6efd",
+                    "colorHex": "#332D41FF"
+                },
+                {
+                    "guid": "8206c4e4-1eff-4a42-926b-61333ac72e56",
+                    "colorHex": "#4A4458FF"
+                },
+                {
+                    "guid": "1b6a8c96-d955-485c-b19d-710b95b58c4c",
+                    "colorHex": "#E8DEF8FF"
+                },
+                {
+                    "guid": "d1fc7c79-c154-4289-a37e-9cb693d51a54",
+                    "colorHex": "#EFB8C8FF"
+                },
+                {
+                    "guid": "66b5aa66-b41e-4d59-9d8b-0d0903c66769",
+                    "colorHex": "#492532FF"
+                },
+                {
+                    "guid": "456cd584-c04b-4b7d-9414-9adce8b4acbb",
+                    "colorHex": "#633B48FF"
+                },
+                {
+                    "guid": "f1ded121-7c2f-4e06-870b-fbf4a3f6eba5",
+                    "colorHex": "#FFD8E4FF"
+                },
+                {
+                    "guid": "32c243a0-6b06-4f08-a6c1-858284776a50",
+                    "colorHex": "#F2B8B5FF"
+                },
+                {
+                    "guid": "23b4eff3-044c-4072-a194-0610a5a4768e",
+                    "colorHex": "#601410FF"
+                },
+                {
+                    "guid": "9349a19d-2de4-4f1c-87cf-625d677cb970",
+                    "colorHex": "#8C1D18FF"
+                },
+                {
+                    "guid": "e8aeba05-4e7f-4b14-9847-c4d0eda5d6b7",
+                    "colorHex": "#F9DEDCFF"
+                },
+                {
+                    "guid": "c84fd1c4-709d-4e7a-b69a-b984fdf9aae5",
+                    "colorHex": "#1C1B1FFF"
+                },
+                {
+                    "guid": "9b762bfd-bb96-473d-9a9d-36dd4c4d1839",
+                    "colorHex": "#E6E1E5FF"
+                },
+                {
+                    "guid": "d9f578be-7e42-459f-9efb-363c7f5b1ab2",
+                    "colorHex": "#1C1B1FFF"
+                },
+                {
+                    "guid": "0e556e97-fd98-4f01-a052-0332c0bee1e3",
+                    "colorHex": "#E6E1E5FF"
+                },
+                {
+                    "guid": "b9c52e5c-9eea-4371-95d5-9a509649277f",
+                    "colorHex": "#938F99FF"
+                },
+                {
+                    "guid": "6c3d9558-05d0-4b7e-9dda-7c1b3d03feed",
+                    "colorHex": "#49454FFF"
+                },
+                {
+                    "guid": "48ad25ff-d1e2-4686-819a-143d22b2c5ff",
+                    "colorHex": "#CAC4D0FF"
+                }
+            ]
+        }
+    ]
+}

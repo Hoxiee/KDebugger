@@ -1,0 +1,56 @@
+<#@ template language="C#" #>
+<#@ output extension=".cs" #>
+using System;
+using System.Runtime.CompilerServices;
+using NiDebugger.Tweening.Helpers;
+using UnityEngine;
+
+namespace NiDebugger.Tweening
+{
+    internal static partial class Tween
+    {
+<# 
+var types = new[] { "Single", "Int32", "Color", "Color32", "String", "Vector2", "Vector3", "Vector4" };
+
+foreach (var type in types)
+{
+#>
+        [MethodImpl(256)]
+        public static TweenBuilder<<#= type #>> CreateTween(<#= type #> from, <#= type #> to, float duration)
+        {
+            return TweenBuilder<<#= type #>>.Create(from, to, duration, LerpFunction.<#= type #>);
+        }
+        
+        [MethodImpl(256)]
+        public static TweenBuilder<<#= type #>> CreateTweenInf(<#= type #> from, <#= type #> to)
+        {
+            return TweenBuilder<<#= type #>>.Create(from, to, 0f, LerpFunction.<#= type #>);
+        }
+        
+        [MethodImpl(256)]
+        public static TweenBuilder<<#= type #>> CreateTween(<#= type #> to, float duration)
+        {
+            return TweenBuilder<<#= type #>>.Create(default, to, duration, LerpFunction.<#= type #>);
+        }
+        
+        [MethodImpl(256)]
+        public static TweenBuilder<<#= type #>> CreateTweenInf(<#= type #> to)
+        {
+            return TweenBuilder<<#= type #>>.Create(default, to, 0f, LerpFunction.<#= type #>);
+        }
+        
+        [MethodImpl(256)]
+        public static TweenBuilder<<#= type #>> CreateTween(this MonoBehaviour owner, <#= type #> from, <#= type #> to, float duration)
+        {
+            return TweenBuilder<<#= type #>>.Create(owner, from, to, duration, LerpFunction.<#= type #>);
+        }
+        
+        [MethodImpl(256)]
+        public static TweenBuilder<<#= type #>> CreateTween(this MonoBehaviour owner, <#= type #> to, float duration)
+        {
+            return TweenBuilder<<#= type #>>.Create(owner, default, to, duration, LerpFunction.<#= type #>);
+        }
+
+<# } #>
+    }
+}

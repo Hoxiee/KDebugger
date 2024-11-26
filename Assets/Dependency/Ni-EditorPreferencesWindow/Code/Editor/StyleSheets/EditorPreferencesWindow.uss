@@ -1,0 +1,108 @@
+TwoPaneSplitView > .unity-two-pane-split-view__dragline-anchor {
+    width: 2px;
+    background-color: var(--unity-colors-window-border);
+}
+
+TwoPaneSplitView > .unity-two-pane-split-view__dragline-anchor:hover {
+    background-color: var(--unity-colors-highlight-background-hover-lighter);
+}
+
+.epw {
+}
+
+/* ====== [Sidebar] ====== */
+
+.epw__sidebar__scroll-view {
+    min-width: 200px;
+    padding-top: 12px;
+}
+
+.epw__selectable {
+}
+
+.epw__selectable:hover {
+    background-color: var(--unity-colors-highlight-background-hover);
+}
+
+.epw__space {
+}
+
+/* ====== [Tab] ====== */
+
+.epw__tab {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* ====== [Tab Button] ====== */
+
+.epw__tab-button {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.epw__tab-button--selected {
+    background-color: var(--unity-colors-highlight-background-inactive);
+}
+
+.epw__tab-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-left: 8px;
+    -unity-background-image-tint-color: var(--unity-colors-default-text);
+}
+
+.epw__tab-label {
+    flex-shrink: 1;
+    flex-grow: 1;
+    flex-direction: row;
+    padding: 4px 10px 5px 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-text-align: middle-left;
+}
+
+.epw__tab-content {
+    flex-grow: 1;
+    padding: 6px;
+}
+
+/* ====== [Tab Sub-Button] ====== */
+
+.epw__tab-sub-button {
+    flex-grow: 0;
+    flex-shrink: 0;
+    justify-content: center;
+    min-height: 100%;
+}
+
+.epw__tab-sub-button-icon {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    margin-right: 8px;
+    margin-left: 8px;
+    -unity-background-image-tint-color: var(--unity-colors-default-text);
+}
+
+/* ====== [Other] ====== */
+
+.epw__category {
+}
+
+.epw__category-content {
+}
+
+.epw__foldout-arrow {
+    rotate: 0deg;
+}
+
+.epw__foldout-arrow--expanded {
+    rotate: 180deg;
+}
+
+.epw__nested {
+    padding-left: 24px;
+}

@@ -1,0 +1,18 @@
+{
+    "name": "NiDebugger.Internal.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:e24e34291186d404a83b5af81e62cf2e"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

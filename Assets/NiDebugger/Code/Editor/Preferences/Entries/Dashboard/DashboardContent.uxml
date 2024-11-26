@@ -1,0 +1,43 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
+    <ui:ScrollView class="dbg-epw-dashboard__scroll-view" style="flex-grow: 1;">
+        <NiGames.Essentials.Editor.UI.Card name="card-loading" title="Debugger Loading" is-collapsable="false">
+            <ui:Label tabindex="-1" text="Specifies how to load the Debugger. A more detailed description will appear in the tooltip when you hover over the button." style="white-space: normal; margin-bottom: 8px;" />
+            <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+                <ui:Button text="Disabled" tooltip="Disables any type of enabling except manual enable." name="disabled" class="dbg-epw__button" style="margin-right: 8px;" />
+                <ui:Button text="Manual" tooltip="Debugger will load when NiDebug.Init() is manually called." name="manual" class="dbg-epw__button" style="margin-right: 8px;" />
+                <ui:Button text="Automatic" tooltip="Debugger is automatically loads when you start the game." name="auto" class="dbg-epw__button" />
+                <ui:VisualElement style="flex-grow: 1;" />
+                <ui:Button text="Enable Auth [WIP]" name="enable-auth" class="dbg-epw__button" />
+            </ui:VisualElement>
+        </NiGames.Essentials.Editor.UI.Card>
+        <NiGames.Essentials.Editor.UI.Card name="card-auth" title="Authorization" is-collapsable="true" is-expanded="false">
+            <ui:Label tabindex="-1" text="Reference Field: [Authorization Provider] (IAuthProvider)" parse-escape-sequences="true" display-tooltip-when-elided="true" />
+            <ui:Toggle label="Entry Every Time" name="entry-every-time" />
+        </NiGames.Essentials.Editor.UI.Card>
+        <NiGames.Essentials.Editor.UI.Card name="card-resource-management" title="Resource Management" is-collapsable="true" is-expanded="false">
+            <NiGames.Essentials.Editor.UI.HelpBox message-type="Info" text-anchor="MiddleCenter" text="When resource disabling is enabled, resources used by Debugger will no longer appear in the editor and will not be included in the build." style="margin-left: 0; margin-right: 0; margin-bottom: 4px;" />
+            <ui:Label tabindex="-1" text="Disabling will exclude all Debugger assets and scripts from your build. You will be able to turn it on at any time." style="white-space: normal; margin-bottom: 8px; display: none;" />
+            <ui:Toggle label="DIsable Resources" name="disable-resources" />
+        </NiGames.Essentials.Editor.UI.Card>
+        <NiGames.Essentials.Editor.UI.TabGroup>
+            <ui:Label tabindex="-1" text="Tab ONE" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Tab_One" />
+            <ui:Label tabindex="-1" text="Content Two" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Tab-Two" />
+            <ui:Button text="BEBRA BEBRA BEBRA!!!" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Tab-Threet" />
+        </NiGames.Essentials.Editor.UI.TabGroup>
+        <NiGames.Essentials.Editor.UI.TabView buttons-align="FlexStart" orientation="Vertical" button-panel-resizable="true" button-panel-align="Stretch" show-selection-line="true" show-background-selection="true" show-separators="false">
+            <ui:Button text="BEBRA BEBRA BEBRA!!!" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Tab-Three" />
+            <NiGames.Essentials.Editor.UI.Tab name="Test" />
+            <ui:Label tabindex="-1" text="Tab ONE" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Tab_One" />
+            <ui:Label tabindex="-1" text="Content Two" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Tab-Two" />
+            <NiGames.Essentials.Editor.UI.Tab name="Tab-FIRST" display-name="1 TAB">
+                <NiGames.Essentials.Editor.UI.Card title="SVETLANA" is-collapsable="true" style="margin-bottom: 0;">
+                    <ui:TextField picking-mode="Ignore" label="Text Field" value="filler text" />
+                </NiGames.Essentials.Editor.UI.Card>
+            </NiGames.Essentials.Editor.UI.Tab>
+        </NiGames.Essentials.Editor.UI.TabView>
+    </ui:ScrollView>
+    <ui:VisualElement style="flex-shrink: 0; margin-top: 4px;">
+        <NiGames.Essentials.Editor.UI.HelpBox text="All code sections that use Debugger must be wrapped in the \n`&lt;b&gt;#if NI_DEBUGGER&lt;/b&gt;` compilation directive." text-anchor="MiddleCenter" message-type="Info" style="margin-right: 0; margin-left: 0; margin-bottom: 4px; flex-shrink: 0;" />
+        <ui:Button text="Disable Debugger" parse-escape-sequences="true" display-tooltip-when-elided="true" name="disable-debugger" class="dbg-epw__button dbg-epw-dashboard__disable-button" />
+    </ui:VisualElement>
+</ui:UXML>

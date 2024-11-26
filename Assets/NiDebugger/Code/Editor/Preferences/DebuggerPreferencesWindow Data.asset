@@ -1,0 +1,270 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f75213ffd9044f29e57ed6aed62e2f8, type: 3}
+  m_Name: DebuggerPreferencesWindow Data
+  m_EditorClassIdentifier: 
+  _title: Debugger Preferences
+  _icon:
+    _unityIconName: 
+    _texture: {fileID: 2800000, guid: d31016eb0e31a2b419aed4aba86b8a27, type: 3}
+  _minSidebarSize: 225
+  Entries:
+  - rid: 6756669713606508555
+  - rid: 6756669713606508558
+  - rid: 6756669713606508562
+  - rid: 6756669713606508568
+  - rid: 6756669713606508577
+  - rid: 6756669713606508595
+  - rid: 6756669768520695828
+  - rid: 6756669713606508585
+  - rid: 6756669713606508584
+  - rid: 6756669713606508590
+  - rid: 6756669713606508591
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6756669713606508555
+      type: {class: TabEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Dashboard
+        Tooltip: 
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 2800000, guid: 7d61f3cedaf055548bef224665d5fa7e, type: 3}
+        Content:
+          rid: 6756669768520695810
+    - rid: 6756669713606508558
+      type: {class: SpaceEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        _spaceInPixel: 12
+    - rid: 6756669713606508562
+      type: {class: CategoryEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Settings
+        Tooltip: 
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 2800000, guid: ebaa1ac0735bfef42bb992d1f806794d, type: 3}
+        Collapsable: 1
+        CollapseByDefault: 0
+        _content:
+          rid: -2
+        _subEntries:
+        - rid: 6756669713606508575
+        - rid: 6756669713606508564
+        - rid: 6756669713606508566
+    - rid: 6756669713606508564
+      type: {class: TabEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Settings (Current)
+        Tooltip: 
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 2800000, guid: 8a7502203e5d5df4699767661005038f, type: 3}
+        Content:
+          rid: -2
+    - rid: 6756669713606508566
+      type: {class: TabEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Editor Settings
+        Tooltip: 
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 2800000, guid: 6facc241da0ef1b488319e3972eff1eb, type: 3}
+        Content:
+          rid: -2
+    - rid: 6756669713606508568
+      type: {class: SpaceEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        _spaceInPixel: 12
+    - rid: 6756669713606508575
+      type: {class: TabEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Boot Settings
+        Tooltip: 
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 2800000, guid: ebaa1ac0735bfef42bb992d1f806794d, type: 3}
+        Content:
+          rid: 6756669768520695814
+    - rid: 6756669713606508577
+      type: {class: CategoryEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Package Manager
+        Tooltip: 
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 2800000, guid: 860bced41ca79de43a76eb6afb331d9e, type: 3}
+        Collapsable: 1
+        CollapseByDefault: 0
+        _content:
+          rid: 6756669768520695815
+        _subEntries:
+        - rid: 6756669713606508578
+        - rid: 6756669713606508580
+        - rid: 6756669713606508583
+    - rid: 6756669713606508578
+      type: {class: TabEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Repository
+        Tooltip: 
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 2800000, guid: e1b6d7bd1d4d4fc43b3db2d67f904ad0, type: 3}
+        Content:
+          rid: -2
+    - rid: 6756669713606508580
+      type: {class: TabEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Installed
+        Tooltip: 
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 2800000, guid: cd646a4bef71ec249bce68aa09db25b0, type: 3}
+        Content:
+          rid: -2
+    - rid: 6756669713606508583
+      type: {class: ActionEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Create Module
+        Tooltip: 
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 2800000, guid: 701acd22c7e03d54884121f2579c80a4, type: 3}
+        Event:
+          m_PersistentCalls:
+            m_Calls: []
+    - rid: 6756669713606508584
+      type: {class: CategoryEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Documentation
+        Tooltip: 
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 2800000, guid: 39a9d41b25072c147b5e8f178178c6f0, type: 3}
+        Collapsable: 1
+        CollapseByDefault: 1
+        _content:
+          rid: -2
+        _subEntries:
+        - rid: 6756669713606508586
+        - rid: 6756669713606508587
+        - rid: 6756669713606508588
+        - rid: 6756669713606508589
+    - rid: 6756669713606508585
+      type: {class: SpaceEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        _spaceInPixel: 12
+    - rid: 6756669713606508586
+      type: {class: LinkEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Overview
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 0}
+        Link: https://nidebugger.github.io/docs/overview/
+    - rid: 6756669713606508587
+      type: {class: LinkEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Quick Start
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 0}
+        Link: https://nidebugger.github.io/docs/quick-start/
+    - rid: 6756669713606508588
+      type: {class: LinkEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Dev Manual
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 0}
+        Link: https://nidebugger.github.io/docs/dev-manual/
+    - rid: 6756669713606508589
+      type: {class: LinkEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Styling
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 0}
+        Link: https://nidebugger.github.io/docs/styling/
+    - rid: 6756669713606508590
+      type: {class: SpaceEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        _spaceInPixel: 12
+    - rid: 6756669713606508591
+      type: {class: CategoryEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Links
+        Tooltip: 
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 2800000, guid: 38e60cebd8945804a926e2a0325436f9, type: 3}
+        Collapsable: 1
+        CollapseByDefault: 1
+        _content:
+          rid: -2
+        _subEntries:
+        - rid: 6756669713606508592
+        - rid: 6756669713606508593
+        - rid: 6756669713606508594
+    - rid: 6756669713606508592
+      type: {class: LinkEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Website
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 2800000, guid: 9e76f3a6e53b76a4eb808b7e025853d7, type: 3}
+        Link: https://nidebugger.github.io/
+    - rid: 6756669713606508593
+      type: {class: LinkEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Support
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 2800000, guid: 856f67d51a87d94488a4486c872e1d19, type: 3}
+        Link: https://nidebugger.github.io/support/
+    - rid: 6756669713606508594
+      type: {class: LinkEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Asset Store
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 2800000, guid: 5b2fe8d97274b054994d2d08f77dd7a9, type: 3}
+        Link: 
+    - rid: 6756669713606508595
+      type: {class: SpaceEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        _spaceInPixel: 12
+    - rid: 6756669768520695810
+      type: {class: DashboardContent, ns: NiDebugger.Editor.Preferences.Entries, asm: NiDebugger.Editor}
+      data: 
+    - rid: 6756669768520695814
+      type: {class: DashboardContent, ns: NiDebugger.Editor.Preferences.Entries, asm: NiDebugger.Editor}
+      data: 
+    - rid: 6756669768520695815
+      type: {class: DashboardContent, ns: NiDebugger.Editor.Preferences.Entries, asm: NiDebugger.Editor}
+      data: 
+    - rid: 6756669768520695828
+      type: {class: CategoryEntry, ns: NiGames.EditorPreferencesWindow, asm: NiDebugger.Internal.Editor}
+      data:
+        Title: Debugger Dependencies
+        Tooltip: 
+        Icon:
+          _unityIconName: 
+          _texture: {fileID: 2800000, guid: 1db6b2562058200449d2451837250e93, type: 3}
+        Collapsable: 1
+        CollapseByDefault: 1
+        _content:
+          rid: -2
+        _subEntries: []

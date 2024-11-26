@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1443b398d8e346ff9d88ef5867d0f106, type: 3}
+  m_Name: DependencyUpdater Data
+  m_EditorClassIdentifier: 
+  Dependencies:
+  - Name: Ni-Essentials
+    Repository: https://github.com/HoSHIZA/Ni-Essentials.git
+    RelativeLocalPath: NiDebugger/Internal/Ni-Essentials-Test
+    UpdateRules:
+    - rid: 6756669405733847058
+    - rid: 6756669405733847059
+  - Name: Ni-PlayerPrefs
+    Repository: https://github.com/HoSHIZA/Ni-PlayerPrefs.git
+    RelativeLocalPath: NiDebugger/Internal/Ni-PlayerPrefs
+    UpdateRules:
+    - rid: 6756669405733847060
+    - rid: 6756669405733847061
+  references:
+    version: 2
+    RefIds:
+    - rid: 6756669405733847058
+      type: {class: NamespaceChangeRule, ns: NiDebugger.Editor.Dev.DependencyUpdater.Rules, asm: NiDebugger.Editor}
+      data:
+        _oldNamespace: NiGames.Essentials
+        _newNamespace: NiDebugger.Essentials
+    - rid: 6756669405733847059
+      type: {class: AmdefToAsmrefRule, ns: NiDebugger.Editor.Dev.DependencyUpdater.Rules, asm: NiDebugger.Editor}
+      data:
+        _runtime: 1
+        _editor: 1
+    - rid: 6756669405733847060
+      type: {class: NamespaceChangeRule, ns: NiDebugger.Editor.Dev.DependencyUpdater.Rules, asm: NiDebugger.Editor}
+      data:
+        _oldNamespace: NiGames.PlayerPrefs
+        _newNamespace: NiDebugger.Internal.PlayerPrefs
+    - rid: 6756669405733847061
+      type: {class: AmdefToAsmrefRule, ns: NiDebugger.Editor.Dev.DependencyUpdater.Rules, asm: NiDebugger.Editor}
+      data:
+        _runtime: 1
+        _editor: 1

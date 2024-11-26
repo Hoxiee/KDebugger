@@ -1,0 +1,145 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d6d2b6318684717a87b253d490958c9, type: 3}
+  m_Name: Default Settings
+  m_EditorClassIdentifier: 
+  _project:
+    _logLevel: 2147483647
+    _collectGarbageAfterStartup: 1
+    _hideInHierarchy: 0
+    _description: 
+  _features:
+    _enableAboutTab: 1
+    _enableSettingsTab: 1
+    _enableExamples: 0
+    _configs:
+      _fpsCounterPollingTime: 0.5
+      _enabledSettingGroups: 2147483647
+  _shortcuts:
+    _enable: 1
+    _closePanelOnEscape: 1
+    _allShortcuts:
+    - Modifiers: 0
+      Key: 96
+      Action: panel.toggle
+    - Modifiers: 0
+      Key: 286
+      Action: panel.reload
+    - Modifiers: 1
+      Key: 49
+      Action: panel.tab.0
+    - Modifiers: 1
+      Key: 50
+      Action: panel.tab.1
+    - Modifiers: 1
+      Key: 51
+      Action: panel.tab.2
+    - Modifiers: 1
+      Key: 52
+      Action: panel.tab.3
+    - Modifiers: 1
+      Key: 53
+      Action: panel.tab.4
+    - Modifiers: 1
+      Key: 54
+      Action: panel.tab.5
+    - Modifiers: 1
+      Key: 55
+      Action: panel.tab.6
+    - Modifiers: 1
+      Key: 56
+      Action: panel.tab.7
+    - Modifiers: 1
+      Key: 57
+      Action: panel.tab.8
+    - Modifiers: 1
+      Key: 48
+      Action: panel.tab.settings
+    - Modifiers: 6
+      Key: 113
+      Action: action.quit
+    - Modifiers: 6
+      Key: 112
+      Action: action.pause
+    - Modifiers: 6
+      Key: 114
+      Action: action.restart
+    - Modifiers: 3
+      Key: 99
+      Action: action.gc_collect
+    - Modifiers: 6
+      Key: 109
+      Action: action.hide_debug_ui
+    - Modifiers: 6
+      Key: 99
+      Action: action.on_screen_log.clear_keyless
+    - Modifiers: 6
+      Key: 119
+      Action: feature.show_wireframes
+  _ui:
+    _autoShowCursor: 1
+    _autoGenEventSystem: 1
+    _genEventSystemType: 0
+    _styling:
+      _showDebuggerVersion: 1
+      _backgroundAlpha: 1
+      _theme: 
+      _animations:
+        _enabled: 1
+        _openPanelAnimation: 1
+        _duration: 0.15
+    _openTrigger:
+      _selectedTypes: 1
+      _overrideOnMobile: 0
+      _configs:
+        _screenButton:
+          _draggable: 1
+          _strict: 1
+          _alignment: 2
+          _indent: 16
+          _alpha: 1
+        _invisibleTrigger:
+          _mode: 0
+          _alignment: 0
+          _alpha: 1
+          _size: 64
+          _clickCount: 1
+          _pressDuration: 0.9
+          _swipeThreshold: 50
+    _infoPanel:
+      _enabled: 1
+      _refreshRate: 0.25
+      _elements: 2147483647
+    _setup:
+      _liveUpdateInEditor: 1
+      _layer:
+        serializedVersion: 2
+        m_Bits: 0
+      _scrollSensitivity: 30
+      _graphic:
+        _sortingOrder: 20000
+      _canvas:
+        _renderMode: 0
+        _debugCamera: {fileID: 0}
+      _canvasScaler:
+        _scaleMode: 1
+        _scaleFactor: 1
+        _referenceResolution: {x: 1920, y: 1080}
+        _screenMatchMode: 0
+        _matchWidthOrHeight: 0.75
+        _defaultScreenDPI: 96
+        _fallbackScreenDPI: 96
+        _referencePixelsPerUnit: 100
+  _providers: []
+  references:
+    version: 2
+    RefIds: []

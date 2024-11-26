@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f476e47da3754934b5a031005ab3f3dc, type: 3}
+  m_Name: NiDebugger Editor Settings
+  m_EditorClassIdentifier: 
+  _projectID: e575ad0f-bafb-4fb1-b689-04b4c4767f34
+  _resources:
+    _switchWhenDisable: 1
+    _switchAsync: 1
+    _directoriesToDisable:
+    - NiDebuggerContent
+  _preferences:
+    _saveSelectedTab: 0
+    _debuggerSite: https://nidebugger.github.io/
+    _debuggerDocs: https://nidebugger.github.io/docs/
+  _references:
+    _cscRsp: {fileID: 102900000, guid: d21033f327674920bac87ce13506267a, type: 3}
+    _rootAsmdef: {fileID: 5897886265953266890, guid: dd92a83689fe9c644acb3117dd8f5442, type: 3}
+    _rootEditorAsmdef: {fileID: 5897886265953266890, guid: 2c318e5a15534af4a9d9c3e3254bdc10, type: 3}
+    _internalAsmdef: {fileID: 5897886265953266890, guid: e24e34291186d404a83b5af81e62cf2e, type: 3}
+    _internalEditorAsmdef: {fileID: 5897886265953266890, guid: 3b2d160badd725c4db71174922d8d8c4, type: 3}
+    _pluginsAsmdef: {fileID: 0}
+    _pluginsEditorAsmdef: {fileID: 0}
+    _rootFolder: {fileID: 102900000, guid: 0c4c08ef8020fbe40ab9535788cf31a2, type: 3}
+    _userModulesFolder: {fileID: 102900000, guid: 962ceed490b00be42a54b0582217f6ff, type: 3}
+    _userRootFolder: {fileID: 102900000, guid: e1808b9bddd6b974fb2793a833a2caaf, type: 3}
+    _userUserFolder: {fileID: 102900000, guid: 15e3a43b02f701f48a50d415976995b9, type: 3}
