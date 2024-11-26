@@ -1,6 +1,6 @@
-﻿using KDebugger.Plugins.ShizoGames.ShizoExtensions;
-using KDebugger.Services.Settings;
+﻿using KDebugger.Services.Settings;
 using KDebugger.Setup.Base;
+using NiGames.Extensions;
 using UnityEngine;
 
 namespace KDebugger.Setup

@@ -1,5 +1,5 @@
 ﻿using JetBrains.Annotations;
-using KDebugger.Plugins.ShizoGames.UGUIExtended.Components;
+using NiGames.ComponentsForUGUI.Components;
 using KDebugger.Tabs.SystemData.Block.Contents.Base;
 using KDebugger.Workflow;
 using TMPro;

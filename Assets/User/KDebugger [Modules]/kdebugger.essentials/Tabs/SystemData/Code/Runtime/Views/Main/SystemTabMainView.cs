@@ -5,6 +5,7 @@ using KDebugger.Services.Panel.Tabs;
 using KDebugger.Tabs.SystemData.Block;
 using KDebugger.Tabs.SystemData.Block.Contents.Base;
 using KDebugger.Tabs.SystemData.BuiltIn;
+using NiGames.Essentials;
 using UnityEngine;
 
 namespace KDebugger.Tabs.SystemData.Views.Main

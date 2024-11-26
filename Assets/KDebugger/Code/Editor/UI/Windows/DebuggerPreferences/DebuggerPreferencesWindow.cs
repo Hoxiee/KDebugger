@@ -1,10 +1,10 @@
-using KDebugger.Editor.UI;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using KDebugger.Editor.UI.Windows.ModuleCreator;
+using NiGames.Essentials.Editor;
 
 #if KDEBUGGER
 using System.Linq;
@@ -12,7 +12,6 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using KDebugger.Core;
 using KDebugger.Editor.Helpers;
-using KDebugger.Editor.Helpers.Extensions;
 using KDebugger.Editor.Helpers.Utilities;
 using KDebugger.Editor.PackageManager;
 using KDebugger.Editor.UI.Editors.Settings;
@@ -562,7 +561,7 @@ namespace KDebugger.Editor.UI.Windows
             {
                 var subCategory = categoryTabs.GetTab("references");
                 
-                foreach (var child in _editorDataObj.FindProperty("_refs").Children())
+                foreach (var child in _editorDataObj.FindProperty("_refs").GetChildProperties())
                 {
                     var childProp = new PropertyField();
                     childProp.Bind(_editorDataObj);
@@ -701,7 +700,7 @@ namespace KDebugger.Editor.UI.Windows
                     modDefine.RegisterCallback<ClickEvent>(evt => GUIUtility.systemCopyBuffer = module.Define);
                     
                     {
-                        var linkRegex = new Regex(RegexUtility.Patterns.URL, RegexOptions.Multiline);
+                        var linkRegex = new Regex(RegexPatternHelper.Patterns.URL, RegexOptions.Multiline);
                         // var mdLinkRegex = new Regex(RegexUtility.Patterns.MARKDOWN_LINK, RegexOptions.Multiline);
                         
                         modDescription.text = linkRegex

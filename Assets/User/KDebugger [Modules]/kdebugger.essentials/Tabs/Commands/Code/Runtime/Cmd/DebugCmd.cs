@@ -4,6 +4,7 @@ using KDebugger.Core.Providers;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.VisualParameters.Parameters;
 using KDebugger.Workflow;
+using NiGames.Essentials;
 using TMPro;
 using UnityEngine;
 

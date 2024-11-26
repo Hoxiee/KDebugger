@@ -11,7 +11,7 @@ namespace KDebugger.Editor.UI.Editors
         private SerializedProperty _clickCount;
         private SerializedProperty _pressDurationProperty;
         private SerializedProperty _onSuccess;
-
+        
         protected override void OnEnable()
         {
             base.OnEnable();
@@ -21,7 +21,7 @@ namespace KDebugger.Editor.UI.Editors
             _pressDurationProperty = serializedObject.FindProperty("pressDuration");
             _onSuccess = serializedObject.FindProperty("onSuccess");
         }
-
+        
         public override void OnInspectorGUI()
         {
             serializedObject.Update();

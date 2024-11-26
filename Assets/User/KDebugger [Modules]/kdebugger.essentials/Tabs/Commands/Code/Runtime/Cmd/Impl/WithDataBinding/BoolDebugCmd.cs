@@ -1,5 +1,5 @@
 ﻿using System;
-using KDebugger.Plugins.ShizoGames.UGUIExtended.Components;
+using NiGames.ComponentsForUGUI.Components;
 using UnityEngine;
 
 namespace KDebugger.Tabs.Commands.Cmd.Impl.WithDataBinding

@@ -6,6 +6,7 @@ using KDebugger.Workflow;
 using UnityEngine;
 using JetBrains.Annotations;
 using KDebugger.Core;
+using NiGames.Essentials;
 
 namespace KDebugger.Services.Styling
 {

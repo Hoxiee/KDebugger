@@ -2,8 +2,9 @@
 using JetBrains.Annotations;
 using KDebugger.Core;
 using KDebugger.Core.Providers;
-using KDebugger.Utilities;
+using KDebugger.Utility;
 using KDebugger.Workflow;
+using NiGames.Essentials;
 using TMPro;
 using UnityEngine;
 

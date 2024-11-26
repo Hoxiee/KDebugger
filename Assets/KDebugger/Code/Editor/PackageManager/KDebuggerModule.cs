@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Text;
 using KDebugger.Editor.Helpers;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 // ReSharper disable UnassignedReadonlyField
 // ReSharper disable InconsistentNaming

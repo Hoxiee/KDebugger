@@ -1,3 +1,5 @@
+using System;
+using NiGames.Essentials.Editor;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -8,7 +10,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using KDebugger.Editor.Helpers;
-using KDebugger.Editor.Helpers.Extensions;
 using KDebugger.Editor.Helpers.Utilities;
 using KDebugger.Editor.PackageManager;
 using KDebugger.Editor.Tools;
@@ -155,7 +156,17 @@ namespace KDebugger.Editor.UI.Windows.ModuleCreator
             {
                 var newValue = ValidatePackageId(package, evt.newValue, evt.previousValue);
                 
-                define.textEdition.placeholder = KDebuggerModule.FormatDefine(newValue, newValue, true);
+                var placeholder = KDebuggerModule.FormatDefine(newValue, newValue, true);
+                
+#if UNITY_2023_3_OR_NEWER
+                define.textEdition.placeholder = placeholder;
+#else
+                if (string.Equals(define.value, placeholder, StringComparison.OrdinalIgnoreCase) ||
+                    string.IsNullOrEmpty(define.value))
+                {
+                    define.SetValueWithoutNotify(placeholder);
+                }
+#endif
             });
             
             AddLengthValidatorToInputField(displayName, 3);
@@ -183,15 +194,15 @@ namespace KDebugger.Editor.UI.Windows.ModuleCreator
                 if (evt.previousValue.Equals(newValue)) return;
                 
                 var valid = newValue == 
-                    string.Empty || (newValue.Length >= 3 && RegexUtility.Expressions.Define.IsMatch(newValue));
+                    string.Empty || (newValue.Length >= 3 && RegexPatternHelper.Expressions.Define.IsMatch(newValue));
                 
                 SetInputFieldInvalid(define, !valid);
             });
             
             var ver = tab.Q("version");
-            var verMajor = ver.Q<UnsignedIntegerField>("major");
-            var verMinor = ver.Q<UnsignedIntegerField>("minor");
-            var verPatch = ver.Q<UnsignedIntegerField>("patch");
+            var verMajor = ver.Q<IntegerField>("major");
+            var verMinor = ver.Q<IntegerField>("minor");
+            var verPatch = ver.Q<IntegerField>("patch");
             
             verMajor.RegisterValueChangedCallback(_ => ValidateVersionInput());
             verMinor.RegisterValueChangedCallback(_ => ValidateVersionInput());
@@ -300,7 +311,7 @@ namespace KDebugger.Editor.UI.Windows.ModuleCreator
                 if (previousValue.Equals(newValue)) return newValue;
                 
                 var valid = newValue == 
-                    string.Empty || (newValue.Length >= 3 && RegexUtility.Expressions.Package.IsMatch(newValue));
+                    string.Empty || (newValue.Length >= 3 && RegexPatternHelper.Expressions.Package.IsMatch(newValue));
                 
                 SetInputFieldInvalid(field, !valid);
                 
@@ -532,10 +543,19 @@ namespace KDebugger.Editor.UI.Windows.ModuleCreator
                     }
                     
                     tabName.SetValueWithoutNotify(newValue);
-                    
-                    tabTitle.textEdition.placeholder = string.IsNullOrEmpty(newValue) 
-                        ? "Tab Title" 
+
+                    var placeholder = string.IsNullOrEmpty(newValue)
+                        ? "Tab Title"
                         : ObjectNames.NicifyVariableName(newValue);
+                    
+#if UNITY_2023_3_OR_NEWER
+                    tabTitle.textEdition.placeholder = placeholder;
+#else
+                    if (string.Equals(tabTitle.value, placeholder) || string.IsNullOrEmpty(tabTitle.value))
+                    {
+                        tabTitle.SetValueWithoutNotify(placeholder);
+                    }
+#endif
                     
                     if (evt.previousValue.Equals(newValue)) return;
                     
@@ -590,11 +610,11 @@ namespace KDebugger.Editor.UI.Windows.ModuleCreator
             var define = modInfoTab.Q<TextField>("define");
             
             var ver = modInfoTab.Q("version");
-            var verMajor = ver.Q<UnsignedIntegerField>("major");
+            var verMajor = ver.Q<IntegerField>("major");
             var verMajorInc = ver.Q<Button>("major-inc");
-            var verMinor = ver.Q<UnsignedIntegerField>("minor");
+            var verMinor = ver.Q<IntegerField>("minor");
             var verMinorInc = ver.Q<Button>("minor-inc");
-            var verPatch = ver.Q<UnsignedIntegerField>("patch");
+            var verPatch = ver.Q<IntegerField>("patch");
             var verPatchInc = ver.Q<Button>("patch-inc");
             var verPreRelease = ver.Q<TextField>("pre-release");
             

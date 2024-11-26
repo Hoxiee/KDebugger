@@ -1,6 +1,6 @@
 ﻿using KDebugger.Core;
 using KDebugger.Core.Providers;
-using KDebugger.Plugins.ShizoGames.UGUIExtended.Layout;
+using NiGames.ComponentsForUGUI.Layout;
 using KDebugger.Services.VisualParameters.Parameters;
 using UnityEngine;
 using UnityEngine.UI;

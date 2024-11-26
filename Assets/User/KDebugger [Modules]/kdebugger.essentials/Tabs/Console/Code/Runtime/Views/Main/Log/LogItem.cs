@@ -26,8 +26,11 @@ namespace KDebugger.Tabs.Console.Views.Main.Log
         
         public void Set(LogEntry value)
         {
-            Reset();
-
+            if (_logEntry != null)
+            {
+                Reset();
+            }
+            
             _logEntry = value;
 
             switch (value.LogType)

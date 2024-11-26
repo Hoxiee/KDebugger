@@ -1,5 +1,6 @@
 ﻿using KDebugger.Core;
 using KDebugger.Workflow;
+using NiGames.Essentials;
 using UnityEngine;
 
 namespace KDebugger.Services.Panel.Tabs
@@ -12,11 +13,7 @@ namespace KDebugger.Services.Panel.Tabs
         
         [Title("Tab Setup")]
         [SerializeField] private bool _createButton = true;
-        
-        [ShowIf(nameof(_createButton))]
         [SerializeField] private Sprite _buttonIcon;
-        
-        [HideIf(nameof(_createButton))]
         [SerializeField] private TabButton _buttonToAttach;
         
         [Space]

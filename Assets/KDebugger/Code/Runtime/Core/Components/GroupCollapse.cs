@@ -1,5 +1,5 @@
-using KDebugger.Plugins.UnityTweens2;
 using KDebugger.Services.Settings;
+using KDebugger.Tweening;
 using KDebugger.Workflow;
 using UnityEngine;
 using UnityEngine.UI;
@@ -51,7 +51,9 @@ namespace KDebugger.Core.Components
 
             if (gameObject.activeInHierarchy && _settings.UI.Styling.Animations.Enabled)
             {
-                _arrow.TweenLocalRotationZ(rotation, _settings.UI.Styling.Animations.AnimationDuration).SetUseUnscaledTime(true);
+                this.CreateTween(_arrow.localEulerAngles.z, rotation, _settings.UI.Styling.Animations.AnimationDuration)
+                    .WithTimeKind(TimeKind.UnscaledTime)
+                    .Run(_arrow, (v, target) => target.localEulerAngles = new Vector3(target.localEulerAngles.x, target.localEulerAngles.z, v));
             }
             else
             {

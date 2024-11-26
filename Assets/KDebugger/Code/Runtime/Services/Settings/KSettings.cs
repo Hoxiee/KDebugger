@@ -295,7 +295,7 @@ namespace KDebugger.Services.Settings
                 [SerializeField] private bool _showDebuggerVersion = true;
                 [SerializeField] private float _backgroundAlpha = 1f;
                 
-                [SerializeField, Find] private Theme _theme;
+                [SerializeField] private Theme _theme;
                 
                 [SerializeField] private AnimationSettings _animations;
                 

@@ -2,15 +2,17 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using KDebugger.Core;
-using KDebugger.Plugins.ShizoGames.ShizoExtensions;
-using KDebugger.Plugins.ShizoGames.ShizoUtility;
-using KDebugger.Plugins.UnityTweens2;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Settings;
+using KDebugger.Tweening;
 using KDebugger.Workflow;
+using NiGames.Essentials;
+using NiGames.Essentials.Helpers;
+using NiGames.Extensions;
 using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
+using TimeKind = KDebugger.Tweening.TimeKind;
 
 namespace KDebugger.Tabs.Commands.Cmd
 {
@@ -29,7 +31,7 @@ namespace KDebugger.Tabs.Commands.Cmd
         
         public event Action OnShow, OnHide;
         
-        private UIUtility.Blocker _blocker;
+        private Blocker _blocker;
         private CanvasGroup _canvasGroup;
         private Button _button;
 
@@ -74,7 +76,7 @@ namespace KDebugger.Tabs.Commands.Cmd
                 _button.interactable = false;
             }
             
-            ScreenUtility.ResolutionChanged += ReadjustPositionAndSize;
+            ScreenHelper.ResolutionChanged += ReadjustPositionAndSize;
         }
 
         protected override void Disabled()
@@ -91,7 +93,7 @@ namespace KDebugger.Tabs.Commands.Cmd
                 // EventSystem.current.SetSelectedGameObject(_button.gameObject);
             }
             
-            ScreenUtility.ResolutionChanged -= ReadjustPositionAndSize;
+            ScreenHelper.ResolutionChanged -= ReadjustPositionAndSize;
         }
 
         [MethodImpl(256)]
@@ -114,9 +116,9 @@ namespace KDebugger.Tabs.Commands.Cmd
             
             if (!ignoreAnimation && _settings.UI.Styling.Animations.Enabled)
             {
-                _canvasGroup.alpha = 0;
-                _canvasGroup.TweenCanvasGroupAlpha(1f, _settings.UI.Styling.Animations.AnimationDuration)
-                    .SetUseUnscaledTime(true);
+                this.CreateTween(0f, 1f, _settings.UI.Styling.Animations.AnimationDuration)
+                    .WithTimeKind(TimeKind.UnscaledTime)
+                    .Run(_canvasGroup, (v, target) => target.alpha = v);
             }
             else
             {
@@ -139,14 +141,14 @@ namespace KDebugger.Tabs.Commands.Cmd
             
             if (!ignoreAnimation && _settings.UI.Styling.Animations.Enabled)
             {
-                _canvasGroup.TweenCanvasGroupAlpha(0f, _settings.UI.Styling.Animations.AnimationDuration)
-                    .SetOnComplete(() =>
+                this.CreateTween(1f, 0f, _settings.UI.Styling.Animations.AnimationDuration)
+                    .WithTimeKind(TimeKind.UnscaledTime)
+                    .OnComplete(() =>
                     {
                         gameObject.SetActive(false);
-
                         OnHide?.Invoke();
                     })
-                    .SetUseUnscaledTime(true);
+                    .Run(_canvasGroup, (v, target) => target.alpha = v);
             }
             else
             {
@@ -168,9 +170,9 @@ namespace KDebugger.Tabs.Commands.Cmd
             }
         }
         
-        public UIUtility.Blocker GetOrCreateBlocker()
+        public Blocker GetOrCreateBlocker()
         {
-            return _blocker ??= UIUtility.CreateBlocker(_debugPanel.Canvas, RectTransform, () => Hide());
+            return _blocker ??= new Blocker(_debugPanel.Canvas, RectTransform);
         }
         
         private void ReadjustPositionAndSize(Resolution obj) => ReadjustPositionAndSize();

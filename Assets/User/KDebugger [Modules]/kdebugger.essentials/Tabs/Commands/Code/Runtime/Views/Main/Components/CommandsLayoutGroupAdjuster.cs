@@ -1,7 +1,7 @@
-﻿using KDebugger.Plugins.ShizoGames.ShizoUtility;
-using KDebugger.Plugins.ShizoGames.UGUIExtended.Layout;
-using KDebugger.Plugins.ShizoGames.UGUIExtended.Responsive.Base;
+﻿using NiGames.ComponentsForUGUI.Layout;
+using NiGames.ComponentsForUGUI.Responsive.Base;
 using UnityEngine;
+using ScreenOrientation = NiGames.Essentials.ScreenOrientation;
 
 namespace KDebugger.Tabs.Commands.Views.Main.Components
 {
@@ -24,17 +24,17 @@ namespace KDebugger.Tabs.Commands.Views.Main.Components
             _refreshMode = RefreshMode.UseScreenOrientation;
         }
 
-        protected override void Refresh_UseScreenOrientation(ScreenUtility.ScreenOrientation orientation)
+        protected override void Refresh_UseScreenOrientation(ScreenOrientation orientation)
         {
             if (!_invert)
             {
-                _layoutGroup.ChangeLayoutType(orientation == ScreenUtility.ScreenOrientation.Landscape
+                _layoutGroup.ChangeLayoutType(orientation == ScreenOrientation.Landscape
                     ? AdvancedLayoutGroup.LayoutGroupType.Horizontal
                     : AdvancedLayoutGroup.LayoutGroupType.Vertical);
             }
             else
             {
-                _layoutGroup.ChangeLayoutType(orientation == ScreenUtility.ScreenOrientation.Landscape
+                _layoutGroup.ChangeLayoutType(orientation == ScreenOrientation.Landscape
                     ? AdvancedLayoutGroup.LayoutGroupType.Vertical
                     : AdvancedLayoutGroup.LayoutGroupType.Horizontal);
             }

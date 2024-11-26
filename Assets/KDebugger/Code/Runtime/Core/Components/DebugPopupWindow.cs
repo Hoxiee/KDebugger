@@ -1,14 +1,17 @@
 ﻿using System;
 using System.Runtime.CompilerServices;
-using KDebugger.Plugins.ShizoGames.ShizoExtensions;
-using KDebugger.Plugins.ShizoGames.ShizoUtility;
-using KDebugger.Plugins.UnityTweens2;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Settings;
+using KDebugger.Tweening;
 using KDebugger.Workflow;
+using NiGames.Essentials;
+using NiGames.Essentials.Helpers;
+using NiGames.Extensions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using ScreenOrientation = NiGames.Essentials.ScreenOrientation;
+using TimeKind = KDebugger.Tweening.TimeKind;
 
 namespace KDebugger.Core.Components
 {
@@ -32,7 +35,7 @@ namespace KDebugger.Core.Components
         public event Action WindowHidden;
         
         private CanvasGroup _containerCanvasGroup;
-        private UIUtility.Blocker _blocker;
+        private Blocker _blocker;
 
         public RectTransform Container => _container;
         
@@ -49,14 +52,14 @@ namespace KDebugger.Core.Components
         {
             AdjustRect();
             
-            ScreenUtility.OrientationChanged += AdjustRect;
+            ScreenHelper.OrientationChanged += AdjustRect;
         }
 
         protected override void Disabled()
         {
             Hide(true);
             
-            ScreenUtility.OrientationChanged -= AdjustRect;
+            ScreenHelper.OrientationChanged -= AdjustRect;
         }
         
         public void SetTitle(string text)
@@ -70,13 +73,12 @@ namespace KDebugger.Core.Components
             
             if (!skipAnimation && _settings.UI.Styling.Animations.Enabled)
             {
-                _containerCanvasGroup.alpha = 0f;
-                _containerCanvasGroup.TweenCanvasGroupAlpha(1f, _settings.UI.Styling.Animations.AnimationDuration)
-                    .SetUseUnscaledTime(true);
+                this.CreateTween(0f, 1f, _settings.UI.Styling.Animations.AnimationDuration)
+                    .WithTimeKind(TimeKind.UnscaledTime)
+                    .Run(_containerCanvasGroup, (v, target) => target.alpha = v);
             }
-            
-            _blocker = UIUtility.CreateBlocker(
-                _debugPanel.Canvas, RectTransform, () => Hide(), 
+
+            _blocker = new Blocker(_debugPanel.Canvas, RectTransform, () => Hide(),
                 _blockerColor, _settings.UI.Styling.Animations.AnimationDuration);
 
             if (addToEscapeLocker)
@@ -99,15 +101,15 @@ namespace KDebugger.Core.Components
             if (!skipAnimation && _settings.UI.Styling.Animations.Enabled)
             {
                 _blocker.Dispose(_settings.UI.Styling.Animations.AnimationDuration);
-
-                _containerCanvasGroup.TweenCanvasGroupAlpha(0f, _settings.UI.Styling.Animations.AnimationDuration)
-                    .SetOnComplete(() =>
+                
+                this.CreateTween(_containerCanvasGroup.alpha, 0f, _settings.UI.Styling.Animations.AnimationDuration)
+                    .WithTimeKind(TimeKind.UnscaledTime)
+                    .OnComplete(() =>
                     {
                         _container.gameObject.SetActive(false);
-
                         WindowHidden?.Invoke();
                     })
-                    .SetUseUnscaledTime(true);
+                    .Run(_containerCanvasGroup, (v, target) => target.alpha = v);
             }
             else
             {
@@ -139,7 +141,7 @@ namespace KDebugger.Core.Components
         }
         
         [MethodImpl(256)]
-        private void AdjustRect(ScreenUtility.ScreenOrientation obj)
+        private void AdjustRect(ScreenOrientation obj)
         {
             AdjustRect();
         }
@@ -147,7 +149,7 @@ namespace KDebugger.Core.Components
         [MethodImpl(256)]
         private void AdjustRect()
         {
-            if (ScreenUtility.IsPortrait)
+            if (ScreenHelper.IsPortrait)
             {
                 _container.anchorMin = new Vector2(0.05f, 0.5f);
                 _container.anchorMax = new Vector2(0.95f, 0.5f);

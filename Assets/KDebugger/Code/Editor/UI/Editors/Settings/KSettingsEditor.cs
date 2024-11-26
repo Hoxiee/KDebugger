@@ -1,10 +1,10 @@
-﻿using UnityEngine;
+﻿using NiGames.Essentials.Editor;
+using UnityEngine;
 
 #if KDEBUGGER
 using System.Linq;
 using System.Runtime.CompilerServices;
 using KDebugger.Core;
-using KDebugger.Editor.Helpers.Extensions;
 using KDebugger.Services.Panel.Tabs;
 using KDebugger.Services.Settings;
 using KDebugger.Tabs.About;
@@ -300,8 +300,8 @@ namespace KDebugger.Editor.UI.Editors.Settings
                         var groupName = $"settings__{tab.Tab.name}";
 
                         var group = CreateGroup(groupName, tab.Tab.Title);
-
-                        foreach (var child in tabSettings.Children())
+                        
+                        foreach (var child in tabSettings.GetChildProperties())
                         {
                             var childProp = new PropertyField();
                             childProp.Bind(serializedObject);

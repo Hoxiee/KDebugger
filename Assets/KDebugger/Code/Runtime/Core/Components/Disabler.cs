@@ -5,10 +5,7 @@ namespace KDebugger.Core.Components
     [DefaultExecutionOrder(64000)]
     public sealed class Disabler : MonoBehaviour
     {
-        [HideIf(ActionOnConditionFail.JustDisable, nameof(_onStart))]
         [SerializeField] private bool _onAwake;
-        
-        [HideIf(ActionOnConditionFail.JustDisable, nameof(_onAwake))]
         [SerializeField] private bool _onStart;
 
         [Space]

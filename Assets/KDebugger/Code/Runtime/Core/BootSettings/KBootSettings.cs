@@ -2,7 +2,7 @@
 using System.Linq;
 using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
-using KDebugger.Core.OnScreenMessages;
+using KDebugger.OnScreenLog;
 using KDebugger.Core.ServiceLocator;
 using KDebugger.Services.Commands;
 using KDebugger.Services.EventBus;
@@ -14,7 +14,7 @@ using KDebugger.Workflow;
 using UnityEngine;
 
 #if UNITY_EDITOR
-using KDebugger.Plugins.ShizoGames.ShizoUtility;
+using NiGames.Essentials;
 #endif
 
 namespace KDebugger.Core
@@ -48,7 +48,7 @@ namespace KDebugger.Core
         [SerializeField] private AuthSettings _auth;
         [SerializeField] private KSettings _settings;
         [SerializeField] private SettingOverride _overrides;
-        [SerializeReference, Ref] private IEventBus _eventBus = new BasicEventBus();
+        [SerializeReference] private IEventBus _eventBus = new BasicEventBus();
         [SerializeField] private DebugPanel _debugPanelPrefab;
         [SerializeField] private DebugMessagesController _onScreenMessagesControllerPrefab;
         [SerializeField] private CommandHolder _commands;

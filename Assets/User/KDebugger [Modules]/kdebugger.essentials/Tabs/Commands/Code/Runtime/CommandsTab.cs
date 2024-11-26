@@ -9,6 +9,7 @@ using KDebugger.Services.Panel.Tabs;
 using KDebugger.Tabs;
 using KDebugger.Tabs.Commands.Cmd;
 using KDebugger.Tabs.Commands.Views.Main;
+using NiGames.Essentials;
 using UnityEngine;
 
 // ReSharper disable once CheckNamespace

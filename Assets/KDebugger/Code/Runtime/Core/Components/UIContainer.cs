@@ -1,5 +1,5 @@
-﻿using KDebugger.Plugins.UnityTweens2;
-using KDebugger.Services.Settings;
+﻿using KDebugger.Services.Settings;
+using KDebugger.Tweening;
 using KDebugger.Workflow;
 using UnityEngine;
 
@@ -47,17 +47,17 @@ namespace KDebugger.Core.Components
                 if (visible)
                 {
                     gameObject.SetActive(true);
-                    
-                    CanvasGroup
-                        .TweenCanvasGroupAlpha(1f, _settings.UI.Styling.Animations.AnimationDuration)
-                        .SetUseUnscaledTime(true);
+
+                    this.CreateTween(CanvasGroup.alpha, 1f, _settings.UI.Styling.Animations.AnimationDuration)
+                        .WithTimeKind(TimeKind.UnscaledTime)
+                        .Run(CanvasGroup, (v, target) => target.alpha = v);
                 }
                 else
                 {
-                    CanvasGroup
-                        .TweenCanvasGroupAlpha(0f, _settings.UI.Styling.Animations.AnimationDuration)
-                        .SetOnComplete(() => gameObject.SetActive(false))
-                        .SetUseUnscaledTime(true);
+                    this.CreateTween(CanvasGroup.alpha, 0f, _settings.UI.Styling.Animations.AnimationDuration)
+                        .WithTimeKind(TimeKind.UnscaledTime)
+                        .OnComplete(() => gameObject.SetActive(false))
+                        .Run(CanvasGroup, (v, target) => target.alpha = v);
                 }
             }
             else

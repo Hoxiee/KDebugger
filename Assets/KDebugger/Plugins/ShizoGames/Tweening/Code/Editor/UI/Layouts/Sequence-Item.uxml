@@ -1,8 +1,0 @@
-<engine:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:engine="UnityEngine.UIElements" xmlns:editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
-    <engine:VisualElement name="sequence-item" style="background-color: rgb(95, 69, 69);">
-        <engine:Foldout text="At 0s [Unassigned] [RectTransform]" name="foldout">
-            <KDebugger.Plugins.ShizoGames.ShizoUtility.Editor.Elements.SerializeReferenceField label="Type" name="type" base-type="ShizoGames.Tweening.UI.ShizoTweenAnimationUI+SequenceItem, Assembly-CSharp" />
-            <engine:VisualElement name="container" />
-        </engine:Foldout>
-    </engine:VisualElement>
-</engine:UXML>

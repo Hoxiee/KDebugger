@@ -6,8 +6,9 @@ using KDebugger.Plugins.ShizoGames.PlayerPrefsAccessor;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Panel.Tabs;
 using KDebugger.Tabs;
-using KDebugger.Tabs.PlayerPrefs.Views.Main;
 using KDebugger.Tabs.PlayerPrefs.Popups;
+using KDebugger.Tabs.PlayerPrefs.Views.Main;
+using NiGames.Essentials;
 using UnityEngine;
 
 // ReSharper disable once CheckNamespace
@@ -200,8 +201,6 @@ namespace KDebugger.Tabs
             
             [Space]
             [SerializeField] private bool _hideUnnecessaryPrefs = true;
-            
-            [ShowIf(ActionOnConditionFail.DontDraw, nameof(_hideUnnecessaryPrefs))]
             [SerializeField] private string[] _hiddenPlayerPrefs = new string[]
             {
                 "[Uu]nity*",

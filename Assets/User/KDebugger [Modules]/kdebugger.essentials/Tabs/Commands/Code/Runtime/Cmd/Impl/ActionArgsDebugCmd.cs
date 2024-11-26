@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Linq;
 using KDebugger.Core.Providers;
-using KDebugger.Plugins.ShizoGames.UGUIExtended.Responsive;
-using KDebugger.Plugins.ShizoGames.UGUIExtended.Responsive.Base;
+using NiGames.ComponentsForUGUI.Responsive;
+using NiGames.ComponentsForUGUI.Responsive.Base;
 using KDebugger.Services.VisualParameters;
 using KDebugger.Services.VisualParameters.Parameters;
 using UnityEngine;

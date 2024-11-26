@@ -12,7 +12,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 
-namespace KDebugger.Utilities
+namespace KDebugger.Utility
 {
     /// <inheritdoc/>
     /// <summary>

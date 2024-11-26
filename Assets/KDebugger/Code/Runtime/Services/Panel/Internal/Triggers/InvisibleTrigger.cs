@@ -1,7 +1,6 @@
 ﻿using KDebugger.Core.Components;
-using KDebugger.Plugins.ShizoGames.ShizoExtensions;
-using KDebugger.Plugins.ShizoGames.ShizoExtensions.Base;
 using KDebugger.Services.Settings;
+using NiGames.Extensions;
 using UnityEngine;
 
 namespace KDebugger.Services.Panel.Internal.Triggers
@@ -13,7 +12,7 @@ namespace KDebugger.Services.Panel.Internal.Triggers
 
         protected override void Configure()
         {
-            Icon.color = Icon.color.WithA(Settings.UI.OpenTrigger.Configs.InvisibleTrigger.Alpha);
+            Icon.color = new Color(Icon.color.r, Icon.color.g, Icon.color.b, Settings.UI.OpenTrigger.Configs.InvisibleTrigger.Alpha);
             
             _button.mode = Settings.UI.OpenTrigger.Configs.InvisibleTrigger.Mode;
             _button.clickCount = Settings.UI.OpenTrigger.Configs.InvisibleTrigger.ClickCount;

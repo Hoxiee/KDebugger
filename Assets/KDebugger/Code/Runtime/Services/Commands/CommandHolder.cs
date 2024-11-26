@@ -8,7 +8,7 @@ using KDebugger.Workflow;
 using UnityEngine;
 
 #if UNITY_EDITOR
-using KDebugger.Plugins.ShizoGames.ShizoUtility;
+using NiGames.Essentials;
 using System.Diagnostics;
 #endif
 
@@ -121,7 +121,7 @@ namespace KDebugger.Services.Commands
             
             [Space]
             [Tooltip("The event on the event bus that must be called when the Execute method is triggered.")]
-            [SerializeReference, Ref] private IDebugShortcutEvent _event = null;
+            [SerializeReference, Reference] private IDebugShortcutEvent _event = null;
             
             /// <summary>
             /// Gets the name of the command.

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using KDebugger.Core;
 using KDebugger.Core.Components;
-using KDebugger.Plugins.ShizoGames.ShizoUtility;
 using KDebugger.Services.EventBus;
 using KDebugger.Services.Panel.Internal;
 using KDebugger.Services.Panel.Internal.Triggers;
@@ -11,6 +10,7 @@ using KDebugger.Services.Settings;
 using KDebugger.Services.Panel.Tabs;
 using KDebugger.Workflow;
 using KDebugger.Workflow.Events;
+using NiGames.Essentials;
 using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
@@ -43,7 +43,7 @@ namespace KDebugger.Services.Panel
         private bool _firstShow;
         private bool? _cursorVisible;
         private CursorLockMode? _cursorLockMode;
-        private UIUtility.Blocker _blocker;
+        private Blocker _blocker;
         private readonly Stack<EscapeLockObject> _escapeLockStack = new Stack<EscapeLockObject>();
 
         public event Action<bool> PanelVisibilityChanged;
@@ -205,7 +205,7 @@ namespace KDebugger.Services.Panel
             
             if (visible)
             {
-                _blocker = UIUtility.CreateBlocker(_panelCanvas, _panelCanvas.transform as RectTransform);
+                _blocker = new Blocker(_panelCanvas, _panelCanvas.transform as RectTransform);
                 
                 if (_settings.UI.AutoShowCursor)
                 {

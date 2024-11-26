@@ -4,6 +4,7 @@ using KDebugger.Core;
 using KDebugger.Services.Panel.Tabs;
 using KDebugger.Tabs;
 using KDebugger.Tabs.SwitchScene.Views;
+using NiGames.Essentials;
 using UnityEngine;
 
 // ReSharper disable once CheckNamespace

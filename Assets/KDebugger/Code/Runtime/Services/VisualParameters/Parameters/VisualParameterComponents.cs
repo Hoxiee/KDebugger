@@ -1,6 +1,6 @@
-﻿using KDebugger.Plugins.ShizoGames.ShizoExtensions;
-using KDebugger.Plugins.ShizoGames.UGUIExtended.Responsive;
+﻿using NiGames.ComponentsForUGUI.Responsive;
 using KDebugger.Workflow;
+using NiGames.Extensions;
 using TMPro;
 using UnityEngine;
 

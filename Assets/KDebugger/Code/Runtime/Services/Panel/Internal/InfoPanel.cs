@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using KDebugger.Core;
-using KDebugger.Core.ServiceLocator;
-using KDebugger.Plugins.ShizoGames.ShizoUtility;
 using KDebugger.Services.Settings;
 using KDebugger.Services.Styling;
 using KDebugger.Services.Styling.Binding;
 using KDebugger.Workflow;
+using NiGames.Essentials;
+using NiGames.Essentials.Helpers;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Profiling;
@@ -87,7 +87,7 @@ namespace KDebugger.Services.Panel.Internal
         {
             var infoString = new StringBuilder();
             
-            if (ScreenUtility.IsLandscape)
+            if (ScreenHelper.IsLandscape)
             {
                 for (var i = 0; i < _stringGetters.Count; i++)
                 {

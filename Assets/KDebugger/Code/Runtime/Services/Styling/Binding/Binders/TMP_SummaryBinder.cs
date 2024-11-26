@@ -1,5 +1,5 @@
 ﻿using System;
-using KDebugger.Utilities;
+using KDebugger.Utility;
 using TMPro;
 using UnityEngine;
 

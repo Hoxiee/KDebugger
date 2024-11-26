@@ -1,7 +1,7 @@
 ﻿using System.IO;
 using KDebugger.Editor.PackageManager;
-using KDebugger.Plugins.ShizoGames.ShizoUtility;
 using KDebugger.Services.Settings;
+using NiGames.Essentials.Editor;
 using UnityEditor;
 
 namespace KDebugger.Editor.Processors

@@ -6,9 +6,6 @@ namespace KDebugger.Services.Styling.Binding
 {
     public class ThemeBinder : DebugBehaviour
     {
-#if UNITY_EDITOR
-        [Dropdown(nameof(EditorProp_ThemeEntryList))]
-#endif
         [SerializeField] private string _guid;
         
         [SerializeField, HideInInspector] protected Theme.Entry Entry;
@@ -66,46 +63,11 @@ namespace KDebugger.Services.Styling.Binding
         #region EDITOR
         
 #if UNITY_EDITOR
-        private DropdownList<string> EditorProp_ThemeEntryList
-        {
-            get
-            {
-                var list = new DropdownList<string>()
-                {
-                    { "[None]", string.Empty }
-                };
-                
-                if (!KBootSettings.ThemeDatabase) return list;
-                
-                foreach (var definitionEntry in KBootSettings.ThemeDatabase.Definition.Entries)
-                {
-                    if (definitionEntry?.Type == null) continue;
-
-                    if (KBootSettings.ThemeDatabase.CurrentTheme.TryGetEntryByGUID(definitionEntry.GUID, out var entry))
-                    {
-                        if (entry.Binder.GetType().BaseType!.IsGenericType)
-                        {
-                            if (GetComponent(entry.Binder.GetType().BaseType!.GenericTypeArguments[0]))
-                            {
-                                list.Add(entry.ID, entry.GUID);
-                            }
-                        }
-                        else
-                        {
-                            list.Add(entry.ID, entry.GUID);
-                        }
-                    }
-                }
-                
-                return list;
-            }
-        }
-        
         [ContextMenu("Refresh")]
         internal void Editor_Refresh()
         {
             if (!enabled) return;
-
+            
             if (!KBootSettings.ThemeDatabase.CurrentTheme || 
                 !KBootSettings.ThemeDatabase.CurrentTheme.TryGetEntryByGUID(_guid, out var entry))
             {
@@ -116,11 +78,6 @@ namespace KDebugger.Services.Styling.Binding
             entry.Binder.Bind(this);
             
             OnBind();
-        }
-
-        private void OnValidate()
-        {
-            Editor_Refresh();
         }
 #endif
         

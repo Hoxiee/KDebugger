@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using KDebugger.Editor.Helpers.Extensions;
+using NiGames.Essentials.Editor;
 using UnityEditor;
 using UnityEngine.UIElements;
 

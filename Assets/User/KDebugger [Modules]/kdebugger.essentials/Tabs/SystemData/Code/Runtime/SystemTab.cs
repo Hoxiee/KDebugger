@@ -7,6 +7,7 @@ using KDebugger.Tabs;
 using KDebugger.Tabs.SystemData.Block;
 using KDebugger.Tabs.SystemData.Block.Contents.Base;
 using KDebugger.Tabs.SystemData.Views.Main;
+using NiGames.Essentials;
 using UnityEngine;
 
 // ReSharper disable once CheckNamespace
@@ -153,11 +154,7 @@ namespace KDebugger.Tabs
             
             [Space]
             [SerializeField] private bool _changeAlpha = true;
-            
-            [ShowIf(ActionOnConditionFail.DontDraw, nameof(_changeAlpha))]
             [SerializeField, Range(0, 255)] private float _unlockedAlpha = 255;
-            
-            [ShowIf(ActionOnConditionFail.DontDraw, nameof(_changeAlpha))]
             [SerializeField, Range(0, 255)] private float _lockedAlpha = 100;
             
             public int DefaultSortIndex => _defaultSortIndex;

@@ -4,7 +4,7 @@
         <ui:Button text="Ctrl" name="ctrl" focusable="false" style="margin-left: 0; margin-right: 0; padding-left: 6px; padding-right: 6px; border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0; border-right-width: 0; border-left-width: 0;" />
         <ui:Button text="Shift" name="shift" focusable="false" style="margin-left: 0; margin-right: 0; padding-left: 6px; padding-right: 6px; border-top-left-radius: 0; border-bottom-left-radius: 0;" />
         <ui:VisualElement style="flex-direction: row; flex-grow: 1; margin-left: 5px;">
-            <ui:EnumField type="UnityEngine.KeyCode, UnityEngine.CoreModule" name="key" style="margin-right: 4px; width: 25%; flex-shrink: 1; min-width: 75px; margin-left: 0;" />
+            <uie:EnumField type="UnityEngine.KeyCode, UnityEngine.CoreModule" name="key" style="margin-right: 4px; width: 25%; flex-shrink: 1; min-width: 75px; margin-left: 0;" />
             <ui:DropdownField name="action" style="margin-right: 0; margin-left: 0; flex-grow: 1; width: 75%; flex-shrink: 1;" />
         </ui:VisualElement>
     </ui:VisualElement>

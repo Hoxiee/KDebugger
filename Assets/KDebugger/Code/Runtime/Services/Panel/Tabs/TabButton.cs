@@ -1,5 +1,4 @@
-﻿using KDebugger.Core;
-using KDebugger.Workflow;
+﻿using KDebugger.Workflow;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,8 +11,6 @@ namespace KDebugger.Services.Panel.Tabs
     {
         [SerializeField] private TextMeshProUGUI _titleText;
         [SerializeField] private Image _iconImage;
-        
-        [NotNull]
         [SerializeField] private Button _button;
         [SerializeField] private RectTransform _customContent;
         

@@ -26,7 +26,7 @@ MonoBehaviour:
     _tabSettings:
       rid: 6703934823309508969
   _project:
-    _logLevel: 2147483647
+    _logLevel: -1
     _collectGarbageAfterStartup: 1
     _hideInHierarchy: 0
     _description: 
@@ -36,9 +36,9 @@ MonoBehaviour:
     _enableExamples: 1
     _configs:
       _fpsCounterPollingTime: 0.5
-      _enabledSettingGroups: 2147483647
+      _enabledSettingGroups: -1
   _shortcuts:
-    _enable: 1
+    _enable: 0
     _closePanelOnEscape: 1
     _allShortcuts:
     - _modifiers: 0
@@ -131,7 +131,7 @@ MonoBehaviour:
     _infoPanel:
       _enabled: 1
       _refreshRate: 0.25
-      _elements: 2147483647
+      _elements: -1
     _setup:
       _liveUpdateInEditor: 1
       _layer:
@@ -173,7 +173,7 @@ MonoBehaviour:
       type: {class: SystemTab/TabSettings, ns: KDebugger.Tabs, asm: KDebugger}
       data:
         _defaultSortIndex: 1000
-        _infoBlocks: 2147483647
+        _infoBlocks: -1
         _strictWithinScreen: 1
         _changeAlpha: 1
         _unlockedAlpha: 255

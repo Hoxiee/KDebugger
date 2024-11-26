@@ -1,16 +1,15 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using KDebugger.Core;
-using KDebugger.Plugins.ShizoGames.ShizoExtensions.Base;
-using KDebugger.Plugins.UnityTweens2;
-using KDebugger.Plugins.UnityTweens2.Core;
 using KDebugger.Plugins.VirtualList;
 using KDebugger.Services.Panel;
 using KDebugger.Services.Panel.Tabs;
 using KDebugger.Services.Styling.Binding;
 using KDebugger.Tabs.Console.Views.Main.Log;
 using KDebugger.Tabs.Utilities;
-using KDebugger.Utilities;
+using KDebugger.Tweening;
+using KDebugger.Tweening.Easing;
+using KDebugger.Utility;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -45,7 +44,8 @@ namespace KDebugger.Tabs.Console.Views.Main
         
         private KCircularBuffer<LogEntry> _allLogEntries;
         private KCircularBuffer<LogEntry> _visibleLogEntries;
-        
+
+        private CanvasGroup _adjustButtonCanvasGroup;
         private LogEntry _prevEntry;
 
         [Resolve] private IDebugPanel _debugPanel;
@@ -54,9 +54,9 @@ namespace KDebugger.Tabs.Console.Views.Main
         internal int WarnCount { get; private set; } = 0;
         internal int ErrorCount { get; private set; } = 0;
 
-        protected override void Disabled()
+        protected override void Awaked()
         {
-            this.TweenCancelAll();
+            _adjustButtonCanvasGroup = _adjustButton.GetComponent<CanvasGroup>();
         }
 
         protected override void OnSetup()
@@ -90,11 +90,10 @@ namespace KDebugger.Tabs.Console.Views.Main
             
             _adjustButton.onClick.AddListener(() =>
             {
-                this
-                    .TweenValueFloat(0, 0.33f, v => _scrollRect.verticalNormalizedPosition = v)
-                    .SetFrom(_scrollRect.verticalNormalizedPosition)
-                    .SetUseUnscaledTime(true)
-                    .SetEase(EaseType.CubicOut);
+                this.CreateTween(_scrollRect.verticalNormalizedPosition, 0f, 0.33f)
+                    .WithTimeKind(TimeKind.UnscaledTime)
+                    .WithEase(Ease.OutCubic)
+                    .Run(_scrollRect, (v, target) => target.verticalNormalizedPosition = v);
                 
                 _virtualLayout.Invalidate();
             });
@@ -167,8 +166,6 @@ namespace KDebugger.Tabs.Console.Views.Main
                     {
                         trigger.SetIcon(icon);
                         
-                        trigger.Icon.TweenCancelAll();
-                        
                         if (trigger.TryGetComponent(out ThemeBinder themeBinder))
                         {
                             themeBinder.enabled = false;
@@ -176,19 +173,23 @@ namespace KDebugger.Tabs.Console.Views.Main
                             trigger.Icon.color = Color.white;
                         }
                         
-                        trigger.Icon.color = trigger.Icon.color.WithA(0.175f);
-                        trigger.Icon.TweenGraphicAlpha(1, 0.33f)
-                            .SetOnComplete(() =>
+                        this.CreateTween(_scrollRect.verticalNormalizedPosition, 0f, 0.33f)
+                            .WithTimeKind(TimeKind.UnscaledTime)
+                            .WithEase(Ease.OutCubic)
+                            .WithLoops(5, NLoopType.Yoyo)
+                            .OnComplete(() =>
                             {
-                                trigger.Icon.TweenGraphicColor(_cachedTriggersColor[trigger], 0.33f);
-
+                                this.CreateTween(trigger.Icon.color, _cachedTriggersColor[trigger], 0.33f)
+                                    .WithTimeKind(TimeKind.UnscaledTime)
+                                    .Run(trigger.Icon, (v, target) => target.color = v);
+                                
                                 if (themeBinder != null)
                                 {
                                     themeBinder.enabled = true;
                                     themeBinder.Refresh();
                                 }
                             })
-                            .SetOnCancel(() =>
+                            .OnCancel(() =>
                             {
                                 trigger.Icon.color = _cachedTriggersColor[trigger];
                                 
@@ -198,8 +199,7 @@ namespace KDebugger.Tabs.Console.Views.Main
                                     themeBinder.Refresh();
                                 }
                             })
-                            .SetLoopCount(5)
-                            .SetPingPong();
+                            .Run(trigger.Icon, (v, target) => target.color = new Color(target.color.r, target.color.g, target.color.b, v));
                     }
 
                     _debugPanel.PanelVisibilityChanged += SetDefaultIconWhenPanelIsVisible;
@@ -312,13 +312,16 @@ namespace KDebugger.Tabs.Console.Views.Main
             {
                 _adjustButton.gameObject.SetActive(true);
 
-                _adjustButton.TweenCanvasGroupAlpha(1, 0.11f);
+                this.CreateTween(0f, 1f, 0.11f)
+                    .WithTimeKind(TimeKind.UnscaledTime)
+                    .Run(_adjustButtonCanvasGroup, (v, target) => target.alpha = v);
             }
             else
             {
-                _adjustButton.TweenCanvasGroupAlpha(0, 0.11f)
-                    .SetUseUnscaledTime(true)
-                    .SetOnComplete(() => _adjustButton.gameObject.SetActive(false));
+                this.CreateTween(1f, 0f, 0.11f)
+                    .WithTimeKind(TimeKind.UnscaledTime)
+                    .OnComplete(() => _adjustButton.gameObject.SetActive(false))
+                    .Run(_adjustButtonCanvasGroup, (v, target) => target.alpha = v);
             }
         }
         

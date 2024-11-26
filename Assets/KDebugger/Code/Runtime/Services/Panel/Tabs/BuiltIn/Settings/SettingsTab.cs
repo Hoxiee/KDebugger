@@ -8,6 +8,7 @@ using KDebugger.Services.Panel.Tabs;
 using KDebugger.Services.VisualParameters.Parameters;
 using KDebugger.Services.VisualParameters.Parameters.Impl.WithDataBinding;
 using KDebugger.Tabs.Settings.Views.Main;
+using NiGames.Essentials;
 using TMPro;
 using UnityEngine;
 
