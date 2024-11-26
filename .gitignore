@@ -91,6 +91,12 @@ Assets/*
 !Assets/Dependency/
 !Assets/Dependency.meta
 
+!Assets/Resources/
+!Assets/Resources.meta
+
+!Assets/Scenes/
+!Assets/Scenes.meta
+
 !Assets/TextMesh Pro/
 !Assets/TextMesh Pro.meta
 
